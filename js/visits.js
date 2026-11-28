@@ -13,8 +13,8 @@
  }
  function showCountries(data) {
   const tbody=document.getElementById('visitor-country-rows');tbody.replaceChildren();
-  const list=data.countries.filter(item=>item.country_code!=='LOCAL'&&(!onlineOnly || Number(item.online)>0));
-  if(!list.length){const row=document.createElement('tr'),cell=document.createElement('td');cell.colSpan=3;cell.textContent=onlineOnly?'Nenhum navegador ativo neste momento.':'As origens aparecerão com as primeiras visitas.';row.append(cell);tbody.append(row);}
+  const list=data.countries.filter(item=>!['LOCAL','XX'].includes(item.country_code)&&(!onlineOnly || Number(item.online)>0));
+  if(!list.length){const row=document.createElement('tr'),cell=document.createElement('td');cell.colSpan=3;cell.textContent=onlineOnly?'Nenhum acesso ativo com localização disponível.':'Os países aparecerão quando houver visitas com localização disponível.';row.append(cell);tbody.append(row);}
   list.forEach(function(item){
    const row=document.createElement('tr'),name=document.createElement('td'),total=document.createElement('td'),online=document.createElement('td');
    const button=document.createElement('button');button.type='button';button.className='geo-country-button';button.setAttribute('aria-expanded',String(expandedCountries.has(item.country_code)));
@@ -41,7 +41,8 @@
   latestData=data;
   showCountries(data);
   if(map)map.setData(data.map_locations||[],onlineOnly);
-  widget.querySelector('.visitor-status').textContent = 'Contador próprio do Aula Interativa. Atualizado automaticamente.';
+  const unlocated=data.countries.filter(item=>item.country_code==='XX').reduce((total,item)=>total+Number(item.visits||0),0);
+  widget.querySelector('.visitor-status').textContent = 'Contador próprio do Aula Interativa. Atualizado automaticamente.'+(unlocated?' '+number.format(unlocated)+(unlocated===1?' visita sem localização disponível, incluída no total.':' visitas sem localização disponível, incluídas no total.'):'');
  }
  if(widget)widget.querySelectorAll('[data-visitor-filter]').forEach(function(button){button.addEventListener('click',function(){onlineOnly=this.dataset.visitorFilter==='online';widget.querySelectorAll('[data-visitor-filter]').forEach(other=>{const selected=other===this;other.classList.toggle('active',selected);other.setAttribute('aria-pressed',String(selected));});if(latestData){showCountries(latestData);if(map)map.setData(latestData.map_locations||[],onlineOnly);}});});
  async function request(body) {

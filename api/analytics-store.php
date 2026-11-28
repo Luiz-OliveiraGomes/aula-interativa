@@ -66,6 +66,28 @@ final class AulaVisitStore
         $this->db->prepare('DELETE FROM active_tabs WHERE visit_id=? AND tab_id=?')->execute([$visitId, $tabId]);
     }
 
+    public function locate(string $visitId, array $location, int $now): void
+    {
+        if (in_array($location['country_code'] ?? 'XX', ['XX','LOCAL'], true)) return;
+        $this->db->beginTransaction();
+        try {
+            $previous = $this->db->prepare('SELECT p.location_key,l.country_code FROM presence_locations p JOIN locations l ON l.location_key=p.location_key WHERE p.visit_id=?');
+            $previous->execute([$visitId]);
+            $old = $previous->fetch(PDO::FETCH_ASSOC);
+            if ($old && $old['country_code'] === 'XX') {
+                $key = hash('sha256', implode('|', [$location['country_code'],$location['region'],$location['city']]));
+                $this->db->prepare('INSERT INTO locations (location_key,country_code,country,region,city,visits,latitude,longitude) VALUES (?,?,?,?,?,1,?,?) ON CONFLICT(location_key) DO UPDATE SET visits=visits+1')
+                    ->execute([$key,$location['country_code'],$location['country'],$location['region'],$location['city'],$location['latitude'] ?? null,$location['longitude'] ?? null]);
+                $this->db->prepare('UPDATE locations SET visits=MAX(0,visits-1) WHERE location_key=?')->execute([$old['location_key']]);
+                $this->db->prepare('UPDATE presence_locations SET location_key=?,last_seen=? WHERE visit_id=?')->execute([$key,$now,$visitId]);
+            }
+            $this->db->commit();
+        } catch (Throwable $error) {
+            if ($this->db->inTransaction()) $this->db->rollBack();
+            throw $error;
+        }
+    }
+
     public function snapshot(int $now): array
     {
         $totals = $this->db->query('SELECT visits,pageviews FROM totals WHERE id=1')->fetch(PDO::FETCH_ASSOC);
@@ -109,14 +131,36 @@ final class AulaVisitStore
 function aulaVisitorLocation(string $ip): array
 {
     $unknown = ['country_code'=>'XX', 'country'=>'Origem não identificada', 'region'=>'', 'city'=>'Localização indisponível'];
+    if (str_starts_with(strtolower($ip), '::ffff:') && filter_var(substr($ip,7), FILTER_VALIDATE_IP, FILTER_FLAG_IPV4)) $ip = substr($ip,7);
+    if (!filter_var($ip, FILTER_VALIDATE_IP)) return $unknown;
     if (!filter_var($ip, FILTER_VALIDATE_IP, FILTER_FLAG_NO_PRIV_RANGE | FILTER_FLAG_NO_RES_RANGE)) {
         return ['country_code'=>'LOCAL', 'country'=>'Acesso local', 'region'=>'', 'city'=>'Nesta máquina ou rede local'];
     }
-    if (!in_array('https', stream_get_wrappers(), true)) return $unknown;
-    $context = stream_context_create(['http'=>['timeout'=>2, 'ignore_errors'=>true], 'ssl'=>['verify_peer'=>true, 'verify_peer_name'=>true]]);
-    $body = @file_get_contents('https://ipwho.is/' . rawurlencode($ip) . '?fields=success,country_code,country,region,city,latitude,longitude&lang=pt-BR', false, $context, 0, 8192);
+    $url = 'https://ipwho.is/' . rawurlencode($ip) . '?fields=success,country_code,country,region,city,latitude,longitude';
+    $body = false;
+    if (function_exists('curl_init')) {
+        $request = curl_init($url);
+        curl_setopt_array($request, [CURLOPT_RETURNTRANSFER=>true, CURLOPT_CONNECTTIMEOUT_MS=>1500, CURLOPT_TIMEOUT_MS=>4000, CURLOPT_SSL_VERIFYPEER=>true, CURLOPT_SSL_VERIFYHOST=>2, CURLOPT_FOLLOWLOCATION=>false]);
+        $body = curl_exec($request);
+        if (curl_getinfo($request, CURLINFO_HTTP_CODE) !== 200) $body = false;
+        curl_close($request);
+    } elseif (in_array('https', stream_get_wrappers(), true) && ini_get('allow_url_fopen')) {
+        $context = stream_context_create(['http'=>['timeout'=>4, 'ignore_errors'=>false, 'follow_location'=>0], 'ssl'=>['verify_peer'=>true, 'verify_peer_name'=>true]]);
+        $body = @file_get_contents($url, false, $context, 0, 8192);
+    }
     $data = $body ? json_decode($body, true, 16) : null;
-    if (!is_array($data) || ($data['success'] ?? false) !== true || !preg_match('/^[A-Z]{2}$/', $data['country_code'] ?? '')) return $unknown;
+    if (!is_array($data) || ($data['success'] ?? false) !== true || !preg_match('/^[A-Z]{2}$/', $data['country_code'] ?? '') || $data['country_code'] === 'XX') return $unknown;
     foreach (['country', 'region', 'city'] as $field) $data[$field] = trim(substr(strip_tags((string)($data[$field] ?? '')), 0, 160));
     return ['country_code'=>$data['country_code'], 'country'=>$data['country'], 'region'=>$data['region'], 'city'=>$data['city'] ?: 'Cidade não identificada', 'latitude'=>isset($data['latitude'])?round((float)$data['latitude'],1):null, 'longitude'=>isset($data['longitude'])?round((float)$data['longitude'],1):null];
+}
+
+/** Failed lookups are retried at most once per minute, without storing an IP. */
+function aulaRefreshVisitorLocation(array &$session, string $ip, int $now, bool $force = false, ?callable $lookup = null): bool
+{
+    $previous = $session['aula_location'] ?? [];
+    if (!$force && $previous && ($previous['country_code'] ?? 'XX') !== 'XX') return false;
+    if (!$force && $now - ($session['aula_location_checked_at'] ?? 0) < 60) return false;
+    $session['aula_location_checked_at'] = $now;
+    $session['aula_location'] = ($lookup ?? 'aulaVisitorLocation')($ip);
+    return !$force && ($previous['country_code'] ?? '') === 'XX' && !in_array($session['aula_location']['country_code'] ?? 'XX', ['XX','LOCAL'], true);
 }

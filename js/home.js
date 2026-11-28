@@ -63,7 +63,7 @@
     const body = 'Nome: ' + data.get('name') + '\nE-mail: ' + data.get('email') + '\n\n' + data.get('message');
     const feedback = document.getElementById('contact-status');
     feedback.hidden = false;
-    feedback.textContent = 'Mensagem preparada. Conclua o envio no seu aplicativo de e-mail. Você também pode escrever diretamente para hectors@ect.ufrn.br.';
-    window.location.href = 'mailto:hectors@ect.ufrn.br?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+    feedback.textContent = 'Mensagem preparada. Conclua o envio no seu aplicativo de e-mail. Você também pode escrever diretamente para leny.carrion@ufrn.br.';
+    window.location.href = 'mailto:leny.carrion@ufrn.br?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
   });
 })();

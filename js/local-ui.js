@@ -33,6 +33,10 @@
    entry.button.setAttribute('aria-pressed', String(expanded));
    const api = entry.graph.aulaGraphApi;
    if (!api || typeof api.setSize !== 'function') return;
+   if (entry.api !== api) {
+    entry.api = api;
+    entry.lastSize = null;
+   }
    if (!entry.originalSize) entry.originalSize = {
     width: Number(entry.graph.dataset.aulaGraphWidth) || entry.graph.clientWidth,
     height: Number(entry.graph.dataset.aulaGraphHeight) || entry.graph.clientHeight
@@ -175,6 +179,12 @@
   }
  });
  window.addEventListener('aula:graph-ready', function () { findGraphs(); scheduleFit(); });
+ window.addEventListener('aula:graph-reset', function (event) {
+  panels.forEach(function (entry) {
+   if (!event.detail?.id || entry.graph.id === event.detail.id) entry.lastSize = null;
+  });
+  scheduleFit();
+ });
  findGraphs();
  // As duas visualizações de transformações lineares são criadas após o carregamento.
  if (location.pathname.startsWith('/transformacoes-lineares/')) new MutationObserver(findGraphs).observe(document.body, {childList:true, subtree:true});

@@ -50,6 +50,8 @@
 .project p { margin: 0; font-size: 15px; line-height: 1.65; }
 .project .project-credit { color: #7416ad; margin-top: 8px; font-size: 13px; }
 .project-credit a, .footer-credit a { text-decoration: underline; text-underline-offset: 3px; }
+.project .project-context { margin-top: 22px; }
+.project-context h3 { margin: 0 0 8px; font-size: 20px; line-height: 1.3; }
 .activities { padding-bottom: 34px; }
 .catalog-tools { display: flex; align-items: center; gap: 24px; margin: 0 0 26px; }
 .activity-search { flex: 1; display: flex; align-items: center; gap: 12px; border: 1px solid #d6cfdf; border-radius: 11px; background: #ffffffbf; padding: 5px 17px; margin: 0; font-weight: 400; }
@@ -101,7 +103,7 @@
 .homepage .visitor-counter .container { width: 100%; padding: 0; }
 .homepage .visitor-counter h3 { font-size: 26px; font-weight: 600; margin-bottom: 22px; }
 .homepage .geo-counter-frame { border: 0; background: #faf8fc; border-radius: 13px; gap: 24px; padding: 16px; }
-.homepage .geo-map { height: 260px; border-color: #e6deee; border-radius: 9px; background: #f2edf7; }
+.homepage .geo-map { height: auto; aspect-ratio: 2 / 1; border-color: #e6deee; border-radius: 9px; background: #dfeef3; }
 .homepage .geo-map-land path { fill: #ccb5dd; stroke: white; }
 .homepage .geo-map-land path:hover { fill: #ad88c8; }
 .homepage .geo-map-grid path { stroke: #e0d3ea; }
@@ -166,7 +168,7 @@
   .contact-submit { align-items: start; flex-direction: column; gap: 12px; }
   .homepage .visitor-counter { width: calc(100% - 32px); padding: 22px 18px; }
   .homepage .geo-counter-frame { padding: 10px; gap: 15px; }
-  .homepage .geo-map { height: 220px; }
+  .homepage .geo-map { height: auto; }
   .homepage .visitor-counter h3 { font-size: 23px; }
   .institution { gap: 12px; font-size: 13px; flex-wrap: wrap; }
   .institution img:first-child { width: 78px; }

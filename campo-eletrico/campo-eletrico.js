@@ -74,6 +74,7 @@ function campo(){
 			}
 		}
 	}
+	window.dispatchEvent(new CustomEvent('aula:graph-reset', {detail:{id:'applet_container'}}));
 }
 
 function allInvisible(){

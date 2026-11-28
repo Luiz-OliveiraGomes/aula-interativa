@@ -7,7 +7,7 @@
  class VisitorMap {
   constructor(container){
    this.container=container;this.locations=[];this.onlineOnly=false;this.view={x:0,y:0,w:width,h:height};this.drag=null;this.mapState='loading';
-   this.svg=node('svg',{viewBox:'0 0 1000 500',role:'img','aria-label':'Mapa-múndi das origens aproximadas dos visitantes'});
+   this.svg=node('svg',{viewBox:'0 0 1000 500',preserveAspectRatio:'xMidYMid slice',role:'img','aria-label':'Mapa-múndi das origens aproximadas dos visitantes'});
    this.svg.append(node('rect',{x:0,y:0,width:1000,height:500,fill:'#dfeef3'}));
    const grid=node('g',{'class':'geo-map-grid'});
    for(let lon=-180;lon<=180;lon+=45){const x=project(lon,0)[0];grid.append(node('path',{d:'M'+x+' 0V500'}));}
@@ -37,8 +37,8 @@
    container.parentElement.querySelector('[data-map-reset]').addEventListener('click',()=>this.reset());
   }
   updateView(){
-   this.view.x=Math.max(-this.view.w*0.1,Math.min(width-this.view.w*0.9,this.view.x));
-   this.view.y=Math.max(-this.view.h*0.1,Math.min(height-this.view.h*0.9,this.view.y));
+   this.view.x=Math.max(0,Math.min(width-this.view.w,this.view.x));
+   this.view.y=Math.max(0,Math.min(height-this.view.h,this.view.y));
    this.svg.setAttribute('viewBox',[this.view.x,this.view.y,this.view.w,this.view.h].join(' '));this.drawPoints();
   }
   zoom(factor){

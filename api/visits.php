@@ -26,13 +26,18 @@ try {
         session_start(['use_strict_mode'=>1, 'cookie_httponly'=>true, 'cookie_samesite'=>'Lax', 'cookie_secure'=>str_starts_with($expected,'https://')]);
         if ($input['type'] === 'ping' || $input['type'] === 'leave') {
             if (!empty($_SESSION['aula_visit_id'])) {
+                if ($input['type'] === 'ping' && aulaRefreshVisitorLocation($_SESSION, $_SERVER['REMOTE_ADDR'] ?? '', $now)) {
+                    $store->locate($_SESSION['aula_visit_id'], $_SESSION['aula_location'], $now);
+                }
                 if ($input['type'] === 'leave') $store->leave($_SESSION['aula_visit_id'], $eventId);
                 else $store->ping($_SESSION['aula_visit_id'], $now, $eventId);
             }
         } else {
             $newVisit = empty($_SESSION['aula_visit_id']) || $now - ($_SESSION['aula_last_seen'] ?? 0) > 1800;
             $visitId = $newVisit ? bin2hex(random_bytes(24)) : $_SESSION['aula_visit_id'];
-            $location = $newVisit || empty($_SESSION['aula_location']) ? aulaVisitorLocation($_SERVER['REMOTE_ADDR'] ?? '') : $_SESSION['aula_location'];
+            $recovered = aulaRefreshVisitorLocation($_SESSION, $_SERVER['REMOTE_ADDR'] ?? '', $now, $newVisit);
+            $location = $_SESSION['aula_location'];
+            if ($recovered) $store->locate($visitId, $location, $now);
             if ($store->record($eventId, $visitId, $newVisit, $location, $now)) {
                 $_SESSION['aula_visit_id'] = $visitId;
                 $_SESSION['aula_last_seen'] = $now;

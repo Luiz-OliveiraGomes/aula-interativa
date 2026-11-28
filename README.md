@@ -2,7 +2,7 @@
 
 Plataforma educacional para explorar **Álgebra Linear e Cálculo** com gráficos, animações e atividades interativas.
 
-Esta versão reúne **34 atividades**, uma interface renovada e melhorias de navegação, preenchimento de parâmetros e enquadramento dos gráficos. O projeto continua em desenvolvimento.
+Esta versão reúne **36 atividades**, uma interface renovada e melhorias de navegação, preenchimento de parâmetros e enquadramento dos gráficos. O projeto continua em desenvolvimento.
 
 ## O que já está disponível
 
@@ -19,6 +19,19 @@ Esta versão reúne **34 atividades**, uma interface renovada e melhorias de nav
 - Conchas de Raup, com parâmetros D, T e W, exemplos e equação de evolução por escala e rotação.
 - Curvas polares em 3D: cardioides, espirais, rosáceas e uma superfície de revolução.
 - Contador de visitas com mapa de origem aproximada e estimativa de sessões ativas.
+
+## Atualização de 28/11/2026
+
+- **Integrais duplas:** nova atividade para comparar regiões dos tipos I e II, com faixas verticais e horizontais, representação 3D e limites de integração.
+- **Integrais triplas:** nova atividade com caixa, tetraedro e cilindro, cortes móveis e visualização dos limites em z.
+- Nas duas atividades, o aluno pode escrever o próprio integrando, curvas e limites. A tripla aceita superfícies inferior e superior de z em função de x e y. Os campos também ficam disponíveis na tela cheia.
+- Os exemplos prontos usam valores analíticos; funções e regiões personalizadas usam aproximação numérica, identificada por **≈**. São aceitas funções reais e contínuas no domínio informado. A validação numérica verifica pontos amostrados e não substitui uma análise matemática do domínio.
+- Ao trocar a ordem de uma região personalizada na integral dupla, é preciso reescrever os limites; a inversão das curvas não é automática. Cada formulário descreve uma região simples nessa ordem; regiões que exigem decomposição devem ser estudadas por partes.
+- Corrigido o redimensionamento do campo elétrico ao trocar as combinações de cargas em tela cheia.
+- Ajustados o mapa de visitantes, o tratamento de origens não identificadas, a exibição de acessos locais e o carregamento de fórmulas.
+- Biografia de David Raup e contextualização do modelo de evolução incluídas na atividade de conchas; título da integral de linha e contato do projeto atualizados.
+
+O teste do assistente de IA foi encerrado e está desativado. A aplicação funciona sem modelo local nem chave de API. IA e RAG continuam como possibilidades futuras; anotações pessoais, modelos e dados de visitantes não acompanham este repositório.
 
 ## Atualização de 26/11/2026
 
@@ -96,6 +109,8 @@ node tests/check-surface.cjs
 node tests/check-raup.cjs
 node tests/check-evolution.cjs
 node tests/check-coordinates.cjs
+node tests/check-multiple-integrals.cjs
+node tests/check-custom-integrals.cjs
 ```
 
 ## Organização

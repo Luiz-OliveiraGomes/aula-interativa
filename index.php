@@ -1,5 +1,7 @@
 <?php
 $activities = [
+ ['integral-dupla/', 'imagens/inicio/catalogo/integral-dupla.svg', 'Integrais duplas: regiões dos tipos I e II', 'calculo', 'Compare faixas verticais e horizontais, entenda os limites e visualize a mesma integral em duas ordens.'],
+ ['integral-tripla/', 'imagens/inicio/catalogo/integral-tripla.svg', 'Integrais triplas', 'calculo', 'Explore cortes de caixas, tetraedros e cilindros para entender a integração de dentro para fora.'],
  ['coordenadas-cilindricas/', 'imagens/inicio/catalogo/coordenadas-cilindricas.svg', 'Coordenadas Cilíndricas', 'calculo', 'Explore a distância ao eixo, o ângulo e a altura com um ponto interativo no espaço.'],
  ['polares-3d/', 'imagens/inicio/catalogo/polares-3d.svg', 'Curvas polares em 3D', 'calculo', 'Explore cardioides, espirais e rosáceas no espaço, alterando o raio e a altura.'],
     ['independencia-linear/', 'imagens/inicio/catalogo/independencia-linear.png', 'Independência Linear', 'algebra', 'Mova os vetores e observe quando um deles pode ser escrito como combinação dos demais.'],
@@ -20,7 +22,7 @@ $activities = [
     ['projecao/', 'imagens/inicio/catalogo/projecao.png', 'Projeção de sólidos nos planos cartesianos', 'calculo', 'Observe as projeções de um sólido e relacione sua forma às regiões nos planos cartesianos.'],
     ['fluxo/', 'imagens/inicio/catalogo/fluxo.png', 'Fluxo através de um plano', 'calculo', 'Ajuste o campo e o plano para investigar como a orientação influencia o fluxo.'],
     ['campo-vetorial/', 'imagens/inicio/catalogo/campo-vetorial.png', 'Campo vetorial em movimento', 'calculo', 'Observe a direção e a intensidade dos vetores e acompanhe o movimento no campo.'],
-    ['integral-linha/', 'imagens/inicio/catalogo/integral-linha.png', 'Integral de linha', 'calculo', 'Defina a curva e a função escalar para visualizar a integral ao longo do caminho.'],
+    ['integral-linha/', 'imagens/inicio/catalogo/integral-linha.png', 'Integral de linha de campo escalar', 'calculo', 'Defina a curva e a função escalar para visualizar a integral ao longo do caminho.'],
     ['campo-eletrico/', 'imagens/inicio/catalogo/campo-eletrico.png', 'Campo elétrico de um dipolo', 'calculo', 'Explore a orientação do campo elétrico produzido por duas cargas de sinais opostos.'],
     ['super-parametrica/', 'imagens/inicio/catalogo/super-parametrica.png', 'Superfícies Paramétricas', 'calculo', 'Edite as três coordenadas e seus intervalos para gerar uma superfície e calcular sua área.'],
     ['fluxo-parametrico/', 'imagens/inicio/catalogo/fluxo-parametrico.png', 'Fluxo em Superfícies Paramétricas', 'calculo', 'Defina o campo e a superfície parametrizada para visualizar e calcular o fluxo.'],
@@ -48,12 +50,12 @@ $activities = [
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/vendor/bootstrap/css/bootstrap.min.css">
-  <link rel="stylesheet" href="/css/local.css">
-  <link rel="stylesheet" href="/css/home.css">
+  <link rel="stylesheet" href="/css/local.css?v=20261127-visitantes-2">
+  <link rel="stylesheet" href="/css/home.css?v=20261128-textos-professor">
   <script src="/js/navigation.js" defer></script>
-  <script src="/js/home.js" defer></script>
-  <script src="/js/visitor-map.js?v=20261126-2" defer></script>
-  <script src="/js/visits.js?v=20261126-2" defer></script>
+  <script src="/js/home.js?v=20261128-textos-professor" defer></script>
+  <script src="/js/visitor-map.js?v=20261127-visitantes-2" defer></script>
+  <script src="/js/visits.js?v=20261127-visitantes-2" defer></script>
 </head>
 <body class="homepage" id="myPage">
   <a class="skip-link" href="#conteudo">Ir para o conteúdo</a>
@@ -82,7 +84,8 @@ $activities = [
     <section id="sobre" class="project home-container" aria-labelledby="project-title">
       <h2 id="project-title">Sobre o projeto</h2>
       <div><p>Projeto em desenvolvimento que visa auxiliar estudantes das disciplinas de Álgebra Linear e Cálculo, com ênfase nos temas de difícil compreensão, facilitando sua visualização na prática.</p>
-      <p class="project-credit">Projeto do professor Hector Carrion (ECT/UFRN), desenvolvido originalmente por Maciel Barbosa (aluno do curso de Ciências e Tecnologia da UFRN). Esta versão é desenvolvida por <a href="https://github.com/Luiz-OliveiraGomes" target="_blank" rel="noopener noreferrer">Luiz Felipe</a>.</p></div>
+      <p class="project-credit">Projeto do professor Hector Carrion (ECT/UFRN), desenvolvido originalmente por Maciel Barbosa (aluno do curso de Ciências e Tecnologia da UFRN). Esta versão é desenvolvida por <a href="https://github.com/Luiz-OliveiraGomes" target="_blank" rel="noopener noreferrer">Luiz Felipe</a>.</p>
+      </div>
     </section>
     <section id="atividades" class="activities home-container" aria-labelledby="activities-title">
       <h2 id="activities-title">O que você quer explorar?</h2>
@@ -147,7 +150,7 @@ $activities = [
     <section id="contato" class="contact home-container" aria-labelledby="contact-title">
       <div class="contact-copy"><h2 id="contact-title">Contato</h2><h3>Envie-nos o seu feedback</h3>
         <p>Campus Universitário UFRN, s/n · Lagoa Nova<br>59078-970 · Natal/RN · Brasil</p>
-        <a class="text-link" href="mailto:hectors@ect.ufrn.br">hectors@ect.ufrn.br <span aria-hidden="true">↗</span></a>
+        <a class="text-link" href="mailto:leny.carrion@ufrn.br">leny.carrion@ufrn.br <span aria-hidden="true">↗</span></a>
       </div>
       <form id="contact-form" class="contact-form">
         <div class="contact-fields"><label>Nome<input name="name" autocomplete="name" required maxlength="120"></label><label>E-mail<input name="email" type="email" autocomplete="email" required maxlength="254"></label></div>
