@@ -147,7 +147,7 @@ GeoGebra, Three.js, MathJax, Bootstrap, jQuery e os demais componentes mantêm s
   - respostas numéricas aceitam expressões como `8/3`, `2pi`, `sqrt(2)` e `ln(2)/6`, avaliadas por um analisador próprio, sem `eval`;
   - fórmulas renderizadas pelo MathJax local.
 - **Trilha sugerida** em cada atividade (`js/activity-extras.js`): posição na trilha, "Requisitos para entender" e botões de atividade anterior e próxima. A página inicial mostra os requisitos em cada cartão.
-- **Página de materiais** (`/materiais/`): livro, notas de aula, slides e provas anteriores com gabarito de Cálculo II e III. Os PDFs ficam só no servidor do site e não entram neste repositório (`materiais/.gitignore`).
+- **Página de materiais** (`/materiais/`): livro, notas de aula, slides e provas anteriores com gabarito de Cálculo II e III. Os PDFs estão em `materiais/` e `materiais/provas/`.
 - **Correções de conteúdo:** rótulo da elipse em Seções Cônicas, erros de digitação, exemplos resolvidos em Limite de Duas Variáveis, hipóteses do Teorema de Stokes, ressalva sobre séries de Taylor e relação de dimensões na Soma Direta.
 - **Acessibilidade e divulgação:** texto alternativo em todas as imagens e prévia de compartilhamento (Open Graph) na página inicial.
 
