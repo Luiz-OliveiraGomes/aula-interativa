@@ -2,7 +2,9 @@
 
 Plataforma educacional para explorar **Álgebra Linear e Cálculo** com gráficos, animações e atividades interativas.
 
-Esta versão reúne **36 atividades**, uma interface renovada e melhorias de navegação, preenchimento de parâmetros e enquadramento dos gráficos. O projeto continua em desenvolvimento.
+Esta versão reúne **36 atividades** (11 de Álgebra Linear e 25 de Cálculo), trilhas de estudo, quizzes com resolução e uma biblioteca de materiais em PDF. O projeto continua em desenvolvimento.
+
+**Atualização de 01/12/2026:** 190 questões fixas, 79 geradores de exercícios e 22 PDFs de apoio. Veja o [registro completo das mudanças](docs/ATUALIZACOES-2026-12-01.md).
 
 ## O que já está disponível
 
@@ -19,6 +21,41 @@ Esta versão reúne **36 atividades**, uma interface renovada e melhorias de nav
 - Conchas de Raup, com parâmetros D, T e W, exemplos e equação de evolução por escala e rotação.
 - Curvas polares em 3D: cardioides, espirais, rosáceas e uma superfície de revolução.
 - Contador de visitas com mapa de origem aproximada e estimativa de sessões ativas.
+- Trilhas sugeridas com requisitos para entender cada assunto e navegação entre atividades.
+- Quizzes por atividade, com fórmulas em MathJax, correção imediata e resolução passo a passo.
+- Biblioteca de Cálculo II e III com livro, notas de aula, slides e provas com gabarito.
+
+## Atualização de 01/12/2026
+
+### Quizzes e resoluções
+
+Cada atividade oferece o botão **Fazer o quiz**, que abre uma página própria em `/quiz/?atividade=<pasta>`. São **190 questões fixas**, incluindo **68 baseadas no livro de Cálculo III do professor**, e **79 geradores** de exercícios com valores sorteados. Os enunciados identificam as curvas, superfícies e demais objetos necessários para resolver cada problema.
+
+As rodadas têm **8 questões**, com correção imediata, contagem de acertos e a opção **Ver resolução**, que mostra os passos e a resposta. As fórmulas usam o MathJax incluído no projeto. Respostas numéricas aceitam frações, vírgula decimal, `pi`, `raiz(2)`, `sqrt(2)` e outras expressões, interpretadas sem `eval`.
+
+O navegador salva quais questões fixas foram respondidas e as próximas rodadas priorizam as que faltam. Depois de esgotar o banco fixo, o ciclo reinicia. Os exercícios gerados podem repetir combinações de valores; o progresso não é compartilhado entre navegadores ou dispositivos.
+
+![Quiz de integral dupla com questões, fórmulas e acesso às resoluções](docs/imagens/quiz-integral-dupla-20261201.png)
+
+### Trilhas e materiais de estudo
+
+- Trilhas de **11 atividades de Álgebra Linear** e **25 de Cálculo**, com a posição “n de N” no topo.
+- **Requisitos para entender** nas atividades e nos cartões da página inicial, além de botões de atividade anterior e próxima.
+- Botão **Explorar atividades ↓** e descrição atualizada de Transformações Lineares na página inicial.
+- Página `/materiais/`, acessível pelo menu, pela página inicial e pelas atividades.
+- **22 PDFs incluídos no repositório:** 1 livro de Cálculo III, 6 notas de Cálculo II, 7 slides de Cálculo III e 8 provas ou gabaritos de 2024.2 e 2025.2.
+- Filtro por disciplina nas notas e slides, opções para abrir ou baixar os PDFs e links para atividades e quizzes relacionados.
+- Removido o link pessoal do OneDrive do rodapé do gabarito da P2 de 2025.2.
+
+![Biblioteca de materiais com livro, notas, slides e acesso às provas](docs/imagens/materiais-20261201.png)
+
+### Conteúdo e apresentação
+
+Foram revisados os textos de Seções Cônicas, Stokes, Transformações Lineares, Independência Linear, LILD, Operadores Lineares, Limite e Ciclóides. As melhorias didáticas incluem a **Ideia central** e exemplos de limites, as hipóteses e a orientação no Teorema de Stokes, a ressalva sobre séries de Taylor, o intervalo **(−2, 6)** da série estudada e a relação entre dimensões na soma direta.
+
+As 36 atividades carregam os novos arquivos `activity-extras.js` e `activity-extras.css`. Também foram revisados os atributos `alt` das imagens e adicionados metadados Open Graph para a prévia de compartilhamento da página inicial.
+
+O [registro detalhado de 01/12](docs/ATUALIZACOES-2026-12-01.md) lista as correções por atividade, os recursos novos e o alcance das verificações.
 
 ## Atualização de 28/11/2026
 
@@ -111,6 +148,7 @@ node tests/check-evolution.cjs
 node tests/check-coordinates.cjs
 node tests/check-multiple-integrals.cjs
 node tests/check-custom-integrals.cjs
+node tests/check-quiz.cjs
 ```
 
 ## Organização
@@ -124,6 +162,8 @@ node tests/check-custom-integrals.cjs
 | `imagens/` | Ilustrações e miniaturas |
 | `vendor/` | Bibliotecas e recursos de terceiros |
 | `tests/` | Testes dos modelos matemáticos |
+| `quiz/` | Página de autoavaliação por atividade |
+| `materiais/` | Biblioteca, livro, notas, slides e provas em PDF |
 | `docs/` | Imagens e planejamento de evolução |
 
 ## Créditos
@@ -136,25 +176,3 @@ node tests/check-custom-integrals.cjs
 Referência do projeto: [Aula Interativa — ECT/UFRN](https://aulainterativa.ect.ufrn.br/).
 
 GeoGebra, Three.js, MathJax, Bootstrap, jQuery e os demais componentes mantêm seus próprios termos e avisos de licença. As construções e os materiais educacionais conservam a autoria indicada em cada atividade.
-
-
-## Atualizações de 01/12/2026
-
-- **Quiz em página própria** (`/quiz/?atividade=<pasta>`), aberto pelo botão "Fazer o quiz" de cada atividade:
-  - 190 questões fixas, 68 delas baseadas em exercícios do livro *Cálculo III: Funções de Várias Variáveis* (D. A. Z. Villanueva e H. L. Carrion Salazar), com a referência de cada exercício;
-  - 79 modelos que sorteiam números e geram a questão com a resposta e a resolução passo a passo (`js/quiz-generators.js`), com aritmética exata de frações;
-  - rodadas de 8 questões que não repetem as fixas até o aluno ver todas (progresso salvo só no navegador, via `localStorage`);
-  - respostas numéricas aceitam expressões como `8/3`, `2pi`, `sqrt(2)` e `ln(2)/6`, avaliadas por um analisador próprio, sem `eval`;
-  - fórmulas renderizadas pelo MathJax local.
-- **Trilha sugerida** em cada atividade (`js/activity-extras.js`): posição na trilha, "Requisitos para entender" e botões de atividade anterior e próxima. A página inicial mostra os requisitos em cada cartão.
-- **Página de materiais** (`/materiais/`): livro, notas de aula, slides e provas anteriores com gabarito de Cálculo II e III. Os PDFs estão em `materiais/` e `materiais/provas/`.
-- **Correções de conteúdo:** rótulo da elipse em Seções Cônicas, erros de digitação, exemplos resolvidos em Limite de Duas Variáveis, hipóteses do Teorema de Stokes, ressalva sobre séries de Taylor e relação de dimensões na Soma Direta.
-- **Acessibilidade e divulgação:** texto alternativo em todas as imagens e prévia de compartilhamento (Open Graph) na página inicial.
-
-### Testes dos quizzes
-
-```bash
-node tests/check-quiz.cjs
-```
-
-Gera milhares de questões de cada modelo, confere a estrutura e recalcula as respostas de integrais, somas e limites por métodos numéricos independentes.
