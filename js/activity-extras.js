@@ -1,0 +1,196 @@
+/*
+ * Aula Interativa: trilha sugerida, navegação entre atividades e autoavaliação.
+ * Não altera gráficos nem scripts das atividades: só acrescenta blocos fora das construções.
+ */
+(function () {
+  'use strict';
+
+  // Trilha sugerida (ordem didática). [pasta, título curto, pré-requisitos]
+  var TRAILS = {
+    algebra: {
+      name: 'Álgebra Linear',
+      items: [
+        ['independencia-linear', 'Independência Linear', 'vetores no plano, múltiplo escalar'],
+        ['LILD', 'Dependência e Independência Linear em Rn', 'independência linear, matrizes'],
+        ['SomaDiretaR2', 'Soma Direta em R²', 'subespaços, combinação linear'],
+        ['SomaDiretaR3', 'Soma Direta em R³', 'soma direta em R², dimensão'],
+        ['rotacao-de-vetores', 'Rotação de vetores', 'vetores em R³, seno e cosseno'],
+        ['operadores-lineares', 'Operadores Lineares', 'vetores no plano, transformação linear'],
+        ['transformacoes-lineares', 'Transformações lineares e não lineares', 'operadores lineares, matrizes 2×2'],
+        ['secoes-conicas', 'Seções Cônicas', 'distância entre pontos, equações do 2º grau'],
+        ['IntersecaoPlano', 'Interseção de cone duplo com plano', 'seções cônicas, equação do plano'],
+        ['intersecao-quadricas', 'Interseção de planos com quádricas', 'seções cônicas, superfícies quádricas'],
+        ['interseçao-hiperboloide2', 'Interseção com hiperboloide de duas folhas', 'interseção com quádricas']
+      ]
+    },
+    calculo: {
+      name: 'Cálculo',
+      items: [
+        ['curvasPlanas', 'Curvas planas em coordenadas polares', 'coordenadas polares, seno e cosseno'],
+        ['polares-3d', 'Curvas polares em 3D', 'curvas polares planas'],
+        ['cicloides', 'Ciclóides', 'equações paramétricas'],
+        ['riemann', 'Integração por Soma de Riemann', 'área, noção de integral definida'],
+        ['serie-geometrica', 'Séries Geométricas', 'progressão geométrica, limite'],
+        ['serie-potencia', 'Série de Potência', 'séries geométricas'],
+        ['funcoes-vetoriais', 'Funções Vetoriais', 'equações paramétricas, derivada'],
+        ['cinematica', 'Cinemática de partícula no R³', 'funções vetoriais, derivada'],
+        ['superficie-de-revolucao', 'Superfície de Revolução', 'gráficos de funções, rotação em torno de um eixo'],
+        ['limite-duas-var', 'Limite de Duas Variáveis', 'limite de uma variável, funções de duas variáveis'],
+        ['PlanoTangente', 'Plano Tangente', 'derivadas parciais, equação do plano'],
+        ['coordenadas-cilindricas', 'Coordenadas Cilíndricas', 'coordenadas polares'],
+        ['coordenadas-esfericas', 'Coordenadas Esféricas', 'coordenadas cilíndricas'],
+        ['projecao', 'Projeção de sólidos', 'sólidos no espaço, planos coordenados'],
+        ['riemann-3d', 'Integração dupla por Soma de Riemann', 'Soma de Riemann, funções de duas variáveis'],
+        ['integral-dupla', 'Integrais duplas', 'Soma de Riemann dupla, integral definida'],
+        ['integral-tripla', 'Integrais triplas', 'integrais duplas'],
+        ['campo-vetorial', 'Campo vetorial', 'vetores, funções de duas variáveis'],
+        ['campo-eletrico', 'Campo elétrico de um dipolo', 'campos vetoriais'],
+        ['integral-linha', 'Integral de linha de campo escalar', 'funções vetoriais, comprimento de arco'],
+        ['super-parametrica', 'Superfícies Paramétricas', 'funções vetoriais, produto vetorial'],
+        ['fluxo', 'Fluxo através de um plano', 'produto escalar, vetor normal'],
+        ['fluxo-parametrico', 'Fluxo em Superfícies Paramétricas', 'fluxo em um plano, superfícies paramétricas'],
+        ['stokes', 'Teorema de Stokes', 'integral de linha, fluxo, rotacional'],
+        ['conchas-raup', 'Conchas de Raup', 'superfícies paramétricas, crescimento exponencial']
+      ]
+    }
+  };
+
+  function currentSlug() {
+    var parts = location.pathname.split('/').filter(Boolean).map(function (p) {
+      try { return decodeURIComponent(p); } catch (e) { return p; }
+    }).filter(function (p) { return p !== 'versao-teste'; });
+    return (parts[0] || '').normalize('NFC');
+  }
+
+  function el(tag, cls, text) {
+    var node = document.createElement(tag);
+    if (cls) node.className = cls;
+    if (text !== undefined) node.textContent = text;
+    return node;
+  }
+
+  function findTrail(slug) {
+    for (var key in TRAILS) {
+      var items = TRAILS[key].items;
+      for (var i = 0; i < items.length; i++) {
+        if (items[i][0].normalize('NFC') === slug) return { key: key, trail: TRAILS[key], index: i };
+      }
+    }
+    return null;
+  }
+
+  function link(item, label, cls) {
+    var a = el('a', cls);
+    a.href = '../' + item[0] + '/';
+    var small = el('span', 'aula-trail-dir', label);
+    var title = el('span', 'aula-trail-title', item[1]);
+    a.append(small, title);
+    return a;
+  }
+
+  function buildTrailTop(found) {
+    var item = found.trail.items[found.index];
+    var box = el('nav', 'aula-trail-top');
+    box.setAttribute('aria-label', 'Posição na trilha sugerida');
+    var pos = el('span', 'aula-trail-pos', 'Trilha sugerida de ' + found.trail.name + ' · ' + (found.index + 1) + ' de ' + found.trail.items.length);
+    box.append(pos);
+    if (item[2]) box.append(el('span', 'aula-trail-req', 'Requisitos para entender: ' + item[2]));
+    return box;
+  }
+
+  function buildTrailBottom(found) {
+    var items = found.trail.items;
+    var nav = el('nav', 'aula-trail-nav');
+    nav.setAttribute('aria-label', 'Atividade anterior e próxima');
+    if (found.index > 0) nav.append(link(items[found.index - 1], '← Anterior', 'aula-trail-prev'));
+    else nav.append(el('span', 'aula-trail-spacer'));
+    var catalog = el('a', 'aula-trail-catalog', 'Ver todas as atividades');
+    catalog.href = '../index.php#' + (found.key === 'algebra' ? 'algebra-linear' : 'calculo');
+    nav.append(catalog);
+    if (found.index < items.length - 1) nav.append(link(items[found.index + 1], 'Próxima →', 'aula-trail-next'));
+    else nav.append(el('span', 'aula-trail-spacer'));
+    return nav;
+  }
+
+  // Material de apoio por atividade (arquivos em /materiais/)
+  var LIVRO = ['livro-calculo-iii-funcoes-de-varias-variaveis.pdf', 'Livro Cálculo III'];
+  var MAT = {
+    'riemann-3d': [['integral-dupla.pdf', 'Slides: Integral Dupla'], LIVRO],
+    'integral-dupla': [['integral-dupla.pdf', 'Slides: Integral Dupla'], ['mudanca-de-coordenadas-integrais-duplas.pdf', 'Slides: Mudança de Coordenadas'], LIVRO],
+    'curvasPlanas': [['cdi2-sistemas-de-coordenadas.pdf', 'Notas: Sistemas de Coordenadas'], ['mudanca-de-coordenadas-integrais-duplas.pdf', 'Slides: Mudança de Coordenadas (coordenadas polares)']],
+    'polares-3d': [['cdi2-sistemas-de-coordenadas.pdf', 'Notas: Sistemas de Coordenadas']],
+    'serie-geometrica': [['cdi2-sequencias.pdf', 'Notas: Sequências'], ['cdi2-series-infinitas.pdf', 'Notas: Séries Infinitas'], ['cdi2-series-alternadas.pdf', 'Notas: Séries Alternadas']],
+    'serie-potencia': [['cdi2-serie-de-potencia.pdf', 'Notas: Séries de Potências'], ['cdi2-series-alternadas.pdf', 'Notas: Séries Alternadas']],
+    'intersecao-quadricas': [['cdi2-funcoes-de-varias-variaveis.pdf', 'Notas: Funções de Várias Variáveis']],
+    'integral-tripla': [['integral-tripla.pdf', 'Slides: Integral Tripla'], LIVRO],
+    'projecao': [['integral-tripla.pdf', 'Slides: Integral Tripla (método das projeções)']],
+    'coordenadas-cilindricas': [['cdi2-sistemas-de-coordenadas.pdf', 'Notas: Sistemas de Coordenadas'], ['integral-tripla.pdf', 'Slides: Integral Tripla'], LIVRO],
+    'coordenadas-esfericas': [['cdi2-sistemas-de-coordenadas.pdf', 'Notas: Sistemas de Coordenadas'], ['integral-tripla.pdf', 'Slides: Integral Tripla'], LIVRO],
+    'campo-vetorial': [['campos-vetoriais-modulo-1.pdf', 'Slides: Campos Vetoriais, Módulo 1'], ['campos-vetoriais-modulo-2.pdf', 'Slides: Campos Vetoriais, Módulo 2'], LIVRO],
+    'campo-eletrico': [['campos-vetoriais-modulo-1.pdf', 'Slides: Campos Vetoriais, Módulo 1'], ['campos-vetoriais-modulo-2.pdf', 'Slides: Campos Vetoriais, Módulo 2']],
+    'integral-linha': [['campos-vetoriais-modulo-2.pdf', 'Slides: Campos Vetoriais, Módulo 2'], LIVRO],
+    'fluxo': [['campos-vetoriais-modulo-3.pdf', 'Slides: Campos Vetoriais, Módulo 3']],
+    'fluxo-parametrico': [['campos-vetoriais-modulo-3.pdf', 'Slides: Campos Vetoriais, Módulo 3'], ['superficies-parametrizadas.pdf', 'Slides: Superfícies Parametrizadas'], LIVRO],
+    'stokes': [['campos-vetoriais-modulo-3.pdf', 'Slides: Campos Vetoriais, Módulo 3'], ['superficies-parametrizadas.pdf', 'Slides: Superfícies Parametrizadas'], LIVRO],
+    'super-parametrica': [['superficies-parametrizadas.pdf', 'Slides: Superfícies Parametrizadas'], LIVRO],
+    'superficie-de-revolucao': [['superficies-parametrizadas.pdf', 'Slides: Superfícies Parametrizadas'], LIVRO],
+    'PlanoTangente': [['cdi2-funcoes-de-varias-variaveis.pdf', 'Notas: Funções de Várias Variáveis'], ['superficies-parametrizadas.pdf', 'Slides: Superfícies Parametrizadas'], LIVRO],
+    'limite-duas-var': [['cdi2-funcoes-de-varias-variaveis.pdf', 'Notas: Funções de Várias Variáveis'], LIVRO]
+  };
+
+  function addMenuLink() {
+    var nav = document.getElementById('home-navigation');
+    if (!nav || nav.querySelector('a[href*="materiais"]')) return;
+    var a = el('a', '', 'Materiais'); a.href = '../materiais/';
+    var contato = nav.querySelector('a[href*="contato"]');
+    if (contato) nav.insertBefore(a, contato); else nav.append(a);
+  }
+
+  function buildQuizCard(slug) {
+    var section = el('section', 'aula-quiz aula-quiz-card');
+    section.setAttribute('aria-labelledby', 'aula-quiz-title');
+    var h = el('h2', '', 'Teste o que você aprendeu');
+    h.id = 'aula-quiz-title';
+    var p = el('p', 'aula-quiz-lead', 'Questões sobre esta atividade, com resposta conferida na hora e resolução passo a passo. Nas atividades de Cálculo III, há exercícios do livro do professor.');
+    var a = el('a', 'aula-quiz-go', 'Fazer o quiz →');
+    a.href = '../quiz/?atividade=' + encodeURIComponent(slug);
+    section.append(h, p, a);
+    var mats = MAT[slug];
+    if (mats) {
+      var box = el('div', 'aula-materials');
+      box.append(el('strong', '', 'Material de apoio: '));
+      mats.forEach(function (m, i) {
+        var link = el('a', '', m[1]); link.href = '../materiais/' + m[0]; link.target = '_blank'; link.rel = 'noopener';
+        if (i) box.append(document.createTextNode(' · '));
+        box.append(link);
+      });
+      var all = el('a', 'aula-materials-all', 'todos os materiais'); all.href = '../materiais/';
+      box.append(document.createTextNode(' · '), all);
+      section.append(box);
+    }
+    return section;
+  }
+
+  function init() {
+    if (!document.body || !document.body.classList.contains('activity-page')) return;
+    addMenuLink();
+    if (document.querySelector('.aula-quiz, .aula-trail-nav')) return;
+    var slug = currentSlug();
+    var found = findTrail(slug);
+    var footer = document.querySelector('body > footer');
+    var header = document.querySelector('body > header.home-header');
+    var wrap = el('div', 'aula-extras');
+    if (found) wrap.append(buildQuizCard(found.trail.items[found.index][0]));
+    if (found) wrap.append(buildTrailBottom(found));
+    if (wrap.childNodes.length) {
+      if (footer) footer.before(wrap); else document.body.append(wrap);
+    }
+    if (found) {
+      var top = buildTrailTop(found);
+      if (header) header.after(top); else document.body.prepend(top);
+    }
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+})();

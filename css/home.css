@@ -185,3 +185,9 @@
   .brand-orbit { width: 35px; height: 21px; }
   .category-filters button { padding-inline: 9px; font-size: 12px; }
 }
+
+.card-prereq { margin: -4px 0 10px; font-size: 13px; line-height: 1.45; color: var(--muted, #666273); }
+.card-prereq span { font-weight: 700; color: #5d1394; }
+.materials-teaser { display: flex; flex-wrap: wrap; gap: 18px 32px; align-items: center; justify-content: space-between; margin-top: 56px; margin-bottom: 24px; padding: 28px 32px; border-radius: 18px; background: #fff; border: 1px solid #e6e0ea; }
+.materials-teaser h2 { margin: 0 0 6px; }
+.materials-teaser p { margin: 0; max-width: 720px; color: var(--muted, #666273); }

@@ -31,6 +31,8 @@
 <link rel="stylesheet" href="/css/responsive-graphs.css?v=20261126-6">
 <link rel="stylesheet" href="/css/coordinate-controls.css?v=20261126-11">
 <script src="/js/fullscreen-parameters.js?v=20261126-11" defer></script>
+<link rel="stylesheet" href="/css/activity-extras.css?v=20261201-1">
+<script src="/js/activity-extras.js?v=20261201-1" defer></script>
 </head>
 <body class="activity-page calculus-page">
   <header class="home-header">
@@ -56,18 +58,18 @@
         </p>
         `f(x)=sum_(n=0)^ooubrace((-1/4)^n(x-2)^n)_(A_n)-=sum_(n=0)^ooar^n:.{(a=1),(r=-1/4(x-2)):}`
         <br><br>
-        `a->` 1&deg; termo da série geométrica
+        `a->` 1º termo da série geométrica
         <br>
-        `b->` razão da série geométrica
+        `r->` razão da série geométrica
         <br>
-        `A_n->` n-ésimo da série geométrica
+        `A_n->` n-ésimo termo da série geométrica
         <br><br>
         <p class="recuo">
-          Logo, a série de potência é convergente quando `|r|lt1`, ou seja, no intervalo de convergência `I_c=(:-2,6:)`
+          Logo, a série de potência é convergente quando `|r|lt1`, ou seja, no intervalo de convergência `I_c=(-2,6)`. De fato, `|r|=|x-2|/4 lt 1` equivale a `-2 lt x lt 6`. Nos extremos `x=-2` e `x=6` temos `|r|=1` e a série diverge.
         </p>
         <br>
         <p class="recuo">
-          A aproximação da função `f(x)` pela série de potência no intervalo de convergência pode ser visualizado da seguinte forma:
+          A aproximação da função `f(x)` pela série de potência no intervalo de convergência pode ser visualizada da seguinte forma:
         </p>
         <img class="img-responsive" src="../imagens/series-geometricas-termos.PNG" alt="Termos da série geométrica">
         <br><br>
@@ -86,16 +88,19 @@
         <br><br><br>
         <h4>Conclusão</h4>
         <p class="recuo">
-          As somas parciais se aproximam à função `f(x)` no intervalo de convergência `I_c` quanto maior for o número de termos da série. Com essa afirmação podemos perceber que algumas funções (diferenciáveis em todo o domínio) podem ser expandidas como uma soma infinita de série de potência. Essas são chamadas de <ins>Série de Taylor</ins>.
+          Dentro do intervalo de convergência `I_c`, as somas parciais se aproximam de `f(x)` à medida que aumentamos o número de termos. A convergência é mais lenta perto dos extremos do intervalo. A série obtida aqui é a <ins>Série de Taylor</ins> de `f` centrada em `x=2`: seus coeficientes coincidem com `f^((n))(2)/(n!)`.
+        </p>
+        <p class="recuo">
+          Atenção: ser diferenciável não basta para que uma função seja igual à sua Série de Taylor. É preciso que ela tenha derivadas de todas as ordens no ponto e que o resto da aproximação tenda a zero no intervalo considerado.
         </p>
       </div>
       <div class="col-sm-2"></div>
     </div>
   </div>
   <footer class="text-center rodape">
-      <img src="../imagens/ect-logo.png">
+      <img alt="ECT" src="../imagens/ect-logo.png">
       Escola de Ciências e Tecnologia - UFRN
-      <img src="../imagens/ufrn-logo.png">
+      <img alt="UFRN" src="../imagens/ufrn-logo.png">
   </footer>
 </body>
 </html>

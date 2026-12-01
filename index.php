@@ -14,7 +14,7 @@ $activities = [
     ['SomaDiretaR2/', 'imagens/inicio/catalogo/soma-r2.png', 'Soma Direta em R²', 'algebra', 'Observe como vetores de dois subespaços se combinam para representar pontos do plano.'],
     ['SomaDiretaR3/', 'imagens/inicio/catalogo/soma-r3.png', 'Soma Direta em R³', 'algebra', 'Visualize a decomposição de vetores do espaço em componentes de subespaços complementares.'],
     ['LILD/', 'imagens/inicio/catalogo/dependencia.png', 'Dependência e Independência Linear em Rn', 'algebra', 'Escolha um conjunto de vetores e investigue as relações de dependência linear entre eles.'],
-    ['transformacoes-lineares/', 'imagens/inicio/catalogo/transformacoes.png', 'Transformações lineares e não lineares', 'algebra', 'Manipule matrizes e veja como elas transformam vetores e figuras no plano.'],
+    ['transformacoes-lineares/', 'imagens/inicio/catalogo/transformacoes.png', 'Transformações lineares e não lineares', 'algebra', 'Compare transformações definidas por matrizes, como rotação, escala e cisalhamento, com transformações não lineares, como z², aplicadas a figuras do plano.'],
     ['curvasPlanas/', 'imagens/inicio/catalogo/curvasPlanas.png', 'Gráfico de curvas planas em coordenadas polares', 'calculo', 'Altere a expressão em coordenadas polares e acompanhe a construção da curva.'],
     ['riemann/', 'imagens/inicio/riemann.png', 'Integração por Soma de Riemann', 'calculo', 'Varie a partição e compare somas de retângulos que aproximam a área sob uma curva.'],
     ['cicloides/', 'imagens/inicio/catalogo/cicloides.png', 'Ciclóides', 'calculo', 'Acompanhe a trajetória de um ponto ligado a uma circunferência em movimento.'],
@@ -37,6 +37,44 @@ $activities = [
     ['cinematica/', 'imagens/inicio/catalogo/cinematica.png', 'Cinemática de partícula no R³', 'calculo', 'Defina uma trajetória no espaço e acompanhe posição, velocidade e aceleração da partícula.'],
     ['conchas-raup/', 'imagens/icon-conchas-raup.png', 'Conchas de Raup', 'calculo', 'Explore a família de superfícies de Raup e veja como D, T e W controlam a forma da concha.'],
 ];
+$prerequisites = [
+ 'independencia-linear/' => 'vetores no plano, múltiplo escalar',
+ 'LILD/' => 'independência linear, matrizes',
+ 'SomaDiretaR2/' => 'subespaços, combinação linear',
+ 'SomaDiretaR3/' => 'soma direta em R², dimensão',
+ 'rotacao-de-vetores/' => 'vetores em R³, seno e cosseno',
+ 'operadores-lineares/' => 'vetores no plano, transformação linear',
+ 'transformacoes-lineares/' => 'operadores lineares, matrizes 2×2',
+ 'secoes-conicas/' => 'distância entre pontos, equações do 2º grau',
+ 'IntersecaoPlano/' => 'seções cônicas, equação do plano',
+ 'intersecao-quadricas/' => 'seções cônicas, superfícies quádricas',
+ 'interseçao-hiperboloide2/' => 'interseção com quádricas',
+ 'curvasPlanas/' => 'coordenadas polares, seno e cosseno',
+ 'polares-3d/' => 'curvas polares planas',
+ 'cicloides/' => 'equações paramétricas',
+ 'riemann/' => 'área, noção de integral definida',
+ 'serie-geometrica/' => 'progressão geométrica, limite',
+ 'serie-potencia/' => 'séries geométricas',
+ 'funcoes-vetoriais/' => 'equações paramétricas, derivada',
+ 'cinematica/' => 'funções vetoriais, derivada',
+ 'superficie-de-revolucao/' => 'gráficos de funções, rotação em torno de um eixo',
+ 'limite-duas-var/' => 'limite de uma variável, funções de duas variáveis',
+ 'PlanoTangente/' => 'derivadas parciais, equação do plano',
+ 'coordenadas-cilindricas/' => 'coordenadas polares',
+ 'coordenadas-esfericas/' => 'coordenadas cilíndricas',
+ 'projecao/' => 'sólidos no espaço, planos coordenados',
+ 'riemann-3d/' => 'Soma de Riemann, funções de duas variáveis',
+ 'integral-dupla/' => 'Soma de Riemann dupla, integral definida',
+ 'integral-tripla/' => 'integrais duplas',
+ 'campo-vetorial/' => 'vetores, funções de duas variáveis',
+ 'campo-eletrico/' => 'campos vetoriais',
+ 'integral-linha/' => 'funções vetoriais, comprimento de arco',
+ 'super-parametrica/' => 'funções vetoriais, produto vetorial',
+ 'fluxo/' => 'produto escalar, vetor normal',
+ 'fluxo-parametrico/' => 'fluxo em um plano, superfícies paramétricas',
+ 'stokes/' => 'integral de linha, fluxo, rotacional',
+ 'conchas-raup/' => 'superfícies paramétricas, crescimento exponencial',
+];
 ?>
 <!DOCTYPE html>
 <html lang="pt-BR">
@@ -44,6 +82,17 @@ $activities = [
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Explore Cálculo e Álgebra Linear com gráficos, superfícies e atividades interativas do projeto Aula Interativa da ECT/UFRN.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:site_name" content="Aula Interativa">
+  <meta property="og:title" content="Aula Interativa · Matemática para explorar">
+  <meta property="og:description" content="Atividades interativas de Cálculo e Álgebra Linear da ECT/UFRN: gráficos, superfícies e autoavaliação.">
+  <meta property="og:url" content="https://aulainterativa.ect.ufrn.br/">
+  <meta property="og:image" content="https://aulainterativa.ect.ufrn.br/imagens/inicio/matematica.png">
+  <meta property="og:image:width" content="960">
+  <meta property="og:image:height" content="640">
+  <meta property="og:image:alt" content="Superfície dourada, fita de Möbius violeta e superfície ondulada verde-água">
+  <meta name="twitter:card" content="summary_large_image">
   <title>Aula Interativa · Matemática para explorar</title>
   <link rel="icon" href="/icon/favicon.ico">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -51,7 +100,7 @@ $activities = [
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/vendor/bootstrap/css/bootstrap.min.css">
   <link rel="stylesheet" href="/css/local.css?v=20261127-visitantes-2">
-  <link rel="stylesheet" href="/css/home.css?v=20261128-textos-professor">
+  <link rel="stylesheet" href="/css/home.css?v=20261201-trilha">
   <script src="/js/navigation.js" defer></script>
   <script src="/js/home.js?v=20261128-textos-professor" defer></script>
   <script src="/js/visitor-map.js?v=20261127-visitantes-2" defer></script>
@@ -67,6 +116,7 @@ $activities = [
         <a href="#sobre">Sobre</a>
         <a href="#algebra-linear">Álgebra Linear</a>
         <a href="#calculo">Cálculo</a>
+        <a href="materiais/">Materiais</a>
         <a href="#contato">Contato</a>
         <a class="button button-small" href="#atividades">Explorar atividades</a>
       </nav>
@@ -77,7 +127,7 @@ $activities = [
       <div class="hero-content">
         <h1 id="hero-title">Matemática para ver,<br><span>explorar e entender.</span></h1>
         <p>Experimente gráficos e superfícies. Mude os parâmetros e descubra a matemática em movimento.</p>
-        <div class="hero-actions"><a class="button" href="#atividades">Explorar atividades <span aria-hidden="true">↗</span></a><a class="text-link" href="#sobre">Conheça o projeto</a></div>
+        <div class="hero-actions"><a class="button" href="#atividades">Explorar atividades <span aria-hidden="true">↓</span></a><a class="text-link" href="#sobre">Conheça o projeto</a></div>
       </div>
       <div class="hero-art"><img src="/imagens/inicio/matematica.png" width="960" height="640" alt="Superfície dourada, fita de Möbius violeta e superfície ondulada verde-água"></div>
     </section>
@@ -139,13 +189,18 @@ $activities = [
             <?php if ($subject !== $category) continue; ?>
             <a class="activity-card" href="<?= htmlspecialchars($href) ?>" data-title="<?= htmlspecialchars($title) ?>">
               <div class="activity-image"><img src="<?= htmlspecialchars($image) ?>" alt="" width="320" height="200" loading="lazy"></div>
-              <div class="activity-content"><h3><?= htmlspecialchars($title) ?></h3><p><?= htmlspecialchars($description) ?></p><span class="explore-link">Explorar <span aria-hidden="true">→</span></span></div>
+              <div class="activity-content"><h3><?= htmlspecialchars($title) ?></h3><p><?= htmlspecialchars($description) ?></p><?php if (!empty($prerequisites[$href])): ?><p class="card-prereq"><span>Requisitos para entender:</span> <?= htmlspecialchars($prerequisites[$href]) ?></p><?php endif; ?><span class="explore-link">Explorar <span aria-hidden="true">→</span></span></div>
             </a>
             <?php endforeach; ?>
           </div>
         </section>
         <?php endforeach; ?>
       </div>
+    </section>
+    <section id="materiais" class="materials-teaser home-container" aria-labelledby="materials-title">
+      <div><h2 id="materials-title">Materiais de estudo</h2>
+      <p>O livro <em>Cálculo III: Funções de Várias Variáveis</em>, notas de aula e slides de Cálculo II e III e provas anteriores com gabarito, livres para estudar antes da disciplina ou revisar o que já viu.</p></div>
+      <a class="button" href="materiais/">Ver materiais <span aria-hidden="true">→</span></a>
     </section>
     <section id="contato" class="contact home-container" aria-labelledby="contact-title">
       <div class="contact-copy"><h2 id="contact-title">Contato</h2><h3>Envie-nos o seu feedback</h3>

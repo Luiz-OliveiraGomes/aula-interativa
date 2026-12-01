@@ -32,6 +32,8 @@
 <link rel="stylesheet" href="/css/responsive-graphs.css?v=20261126-6">
 <link rel="stylesheet" href="/css/coordinate-controls.css?v=20261126-11">
 <script src="/js/fullscreen-parameters.js?v=20261126-11" defer></script>
+<link rel="stylesheet" href="/css/activity-extras.css?v=20261201-1">
+<script src="/js/activity-extras.js?v=20261201-1" defer></script>
 </head>
 <body class="activity-page calculus-page">
     <header class="home-header">
@@ -56,8 +58,13 @@
             <h4 class="recuo">Gráfico `(f): = {(x,y,f(x,y))` \(\in\) \(\mathbb{R}^3\)`}`</h4>
             <br>
             <div style="border-top:solid;border-bottom: solid;border-width: 1px;">
-                <h3>AFIRMAÇÃO:</h3>
-                <h4 class="recuo">`lim_((x,y)->(x_0,y_0)) f(x,y)` depende do caminho de aproximação ao ponto `(x_0,y_0)`</h4>
+                <h3>IDEIA CENTRAL:</h3>
+                <h4 class="recuo">Se `lim_((x,y)->(x_0,y_0)) f(x,y)` existe, ele é o mesmo por qualquer caminho de aproximação ao ponto `(x_0,y_0)`. Assim, se dois caminhos levam a valores diferentes, o limite não existe.</h4>
+                <p class="recuo">Atenção: obter o mesmo valor em alguns caminhos não prova que o limite existe. Por exemplo, `f(x,y)=(xy)/(x^2+y^2)` vale 0 ao longo dos dois eixos, mas vale `1/2` ao longo da reta `y=x`.</p>
+            </div>
+            <div class="borded" style="margin-top:16px;text-align:left">
+                <h4>Um exemplo em que o limite existe</h4>
+                <p class="recuo">Para `f(x,y)=(x^2y)/(x^2+y^2)`, temos `0 &lt;= x^2/(x^2+y^2) &lt;= 1`, logo `|f(x,y)| &lt;= |y|`. Como `|y| -> 0` quando `(x,y) -> (0,0)`, o Teorema do Confronto garante que `lim_((x,y)->(0,0)) f(x,y) = 0`.</p>
             </div>
             <br>
         </div>
@@ -75,42 +82,44 @@
         <br>
         <div id="exemplo" style="width:1100px;height: 1040px">
             <div align="middle" id="texto_exemplo2" style="display: none;">
-            <h4>Como podemos verificar no exemplo à seguir:</h4>
+            <h4>Como podemos verificar no exemplo a seguir:</h4>
             <br>
             <h4>`z = f(x,y) = (x^2 - y^2)/(x^2 + y^2)` </h4>
             <br>
             <h4>Note que:</h4>
             <br>
-            <h4>D1`->`<span style="border:solid;border-radius: 10px;padding: 20px;border-width: 1px;">`lim_((x,0)->(0,0)) f(x,y) = L_1`</span> ; D2`->`<span style="border:solid;border-radius: 10px;padding: 20px;border-width: 1px;">`lim_((0,y)->(0,0)) f(x,y) = L_2`</span></h4>
+            <h4>D1`->`<span style="border:solid;border-radius: 10px;padding: 20px;border-width: 1px;">`lim_((x,0)->(0,0)) f(x,y) = L_1 = 1`</span> ; D2`->`<span style="border:solid;border-radius: 10px;padding: 20px;border-width: 1px;">`lim_((0,y)->(0,0)) f(x,y) = L_2 = -1`</span></h4>
             <br>
-            <h4>`lim_((x,y)->(0,0)) f(x,y)` \(\nexists\);</h4>
+            <h4>Como `L_1 != L_2`, `lim_((x,y)->(0,0)) f(x,y)` \(\nexists\).</h4>
+            <p>Pelo eixo x (`y=0`): `x^2/x^2=1`. Pelo eixo y (`x=0`): `(-y^2)/y^2=-1`.</p>
             <br>
             </div>
             <div align="middle" id="texto_exemplo1" style="display: block;">
-            <h4>Como podemos verificar no exemplo à seguir:</h4>
+            <h4>Como podemos verificar no exemplo a seguir:</h4>
             <br>
             <h4>`z = f(x,y) = (x^2 + 2y^2)/(x^2 - y^2)` </h4>
             <br>
             <h4>Note que:</h4>
             <br>
-            <h4>D1`->`<span style="border:solid;border-radius: 10px;padding: 20px;border-width: 1px;">`lim_((x,0)->(0,0)) f(x,y) = L_1`</span> ; D2`->`<span style="border:solid;border-radius: 10px;padding: 20px;border-width: 1px;">`lim_((0,y)->(0,0)) f(x,y) = L_2`</span></h4>
+            <h4>D1`->`<span style="border:solid;border-radius: 10px;padding: 20px;border-width: 1px;">`lim_((x,0)->(0,0)) f(x,y) = L_1 = 1`</span> ; D2`->`<span style="border:solid;border-radius: 10px;padding: 20px;border-width: 1px;">`lim_((0,y)->(0,0)) f(x,y) = L_2 = -2`</span></h4>
             <br>
-            <h4>`lim_((x,y)->(0,0)) f(x,y)` \(\nexists\);</h4>
+            <h4>Como `L_1 != L_2`, `lim_((x,y)->(0,0)) f(x,y)` \(\nexists\).</h4>
+            <p>Pelo eixo x (`y=0`): `x^2/x^2=1`. Pelo eixo y (`x=0`): `(2y^2)/(-y^2)=-2`. Observe também que `f` não está definida nas retas `y=x` e `y=-x`, onde o denominador se anula.</p>
             <br>
             </div>
             <br>
-            <h4 align="middle"> Use <img src="../imagens/mouse-scroll.png"> Para apagar rastro</h4>
+            <h4 align="middle"> Use <img alt="" src="../imagens/mouse-scroll.png"> para apagar o rastro</h4>
         <div class="geogebra">
                 <div id="applet_container"></div>
             </div>
         </div>
                 <br>
                 <div align="middle">
-                    <img src="../imagens/mouse-click.png"/><b class="fonte8">Visualização </b>
-                    <img src="../imagens/mouse-scroll.png"><b class="fonte8"> Zoom | Para apagar rastro</b>
+                    <img alt="" src="../imagens/mouse-click.png"/><b class="fonte8">Visualização </b>
+                    <img alt="" src="../imagens/mouse-scroll.png"><b class="fonte8"> Zoom | Para apagar rastro</b>
                     <br>
-                    <img src="../imagens/trasladarz.png"><b class="fonte8"></b>
-                    <img src="../imagens/mouse-click.png"><b class="fonte8">Transladar </b>
+                    <img alt="" src="../imagens/trasladarz.png"><b class="fonte8"></b>
+                    <img alt="" src="../imagens/mouse-click.png"><b class="fonte8">Transladar </b>
                 </div>
                 <br><br>
         <form>
@@ -133,16 +142,16 @@
         </div>
         </form>
         <br>
-        <h4 align="middle">Escolha um equação de duas variáveis e o ponto `(x_0,y_0)`</h4>
+        <h4 align="middle">Escolha uma equação de duas variáveis e o ponto `(x_0,y_0)`</h4>
         <br>
         <h4 align="middle">Utilize o ponto "D", com o mouse, para gerar caminhos de aproximação à `(x_0,y_0)`</h4>
         <br>
         <h6>Desenvolvedor: <a href="https://www.escavador.com/sobre/224536528/lucas-batista-da-fonseca" target="_blank" rel="noopener noreferrer">Lucas Batista da Fonseca</a></h6>
     </div>
     <footer class="text-center rodape">
-        <img src="../imagens/ect-logo.png">
+        <img alt="ECT" src="../imagens/ect-logo.png">
         Escola de Ciências e Tecnologia - UFRN
-        <img src="../imagens/ufrn-logo.png">
+        <img alt="UFRN" src="../imagens/ufrn-logo.png">
     </footer>
 </body>
 </html>

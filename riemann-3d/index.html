@@ -34,6 +34,8 @@
 <link rel="stylesheet" href="/css/responsive-graphs.css?v=20261126-6">
 <link rel="stylesheet" href="/css/coordinate-controls.css?v=20261126-11">
 <script src="/js/fullscreen-parameters.js?v=20261126-11" defer></script>
+<link rel="stylesheet" href="/css/activity-extras.css?v=20261201-1">
+<script src="/js/activity-extras.js?v=20261201-1" defer></script>
 </head>
 <body class="activity-page calculus-page">
   <header class="home-header">
@@ -67,7 +69,7 @@
       </div>
       <div class="col-sm-6">
         <div id="geogebra1"></div>
-        <img src="../imagens/mouse-click-right.png"/><b class="fonte8"> Visualização</b>
+        <img alt="" src="../imagens/mouse-click-right.png"/><b class="fonte8"> Visualização</b>
       </div>
     </div>
     <h3>Calculando a Soma de Riemann</h3><br>
@@ -131,8 +133,8 @@
       </div>
       <div class="col-sm-6">
         <div id="geogebra2"></div>
-        <img src="../imagens/mouse-click.png"/><b class="fonte8">Visualização </b>
-        <img src="../imagens/mouse-scroll.png"><b class="fonte8"> Zoom</b>
+        <img alt="" src="../imagens/mouse-click.png"/><b class="fonte8">Visualização </b>
+        <img alt="" src="../imagens/mouse-scroll.png"><b class="fonte8"> Zoom</b>
         <br><br>
         (*)Em relação aos valores f(x,y) dos vértices das células.
       </div>
@@ -146,7 +148,7 @@
         <p class="recuo">Considere a função `f = RR^2rarrRR//z=f(x,y)`. Queremos calcular a integral dupla `intint_D f(x,y)dxdy` no retângulo `[x_min,x_max]xx[y_min,y_max]`.</p><br>
         <p class="recuo"><ins>O procedimento</ins>: considere que a função seja contínua pelo menos no domínio `D`. O retângulo `D` é particionado de acordo com a seguinte figura:</p>
         <figure>
-          <img src="../imagens/dominio.png" width="75%">
+          <img alt="Domínio retangular dividido em uma grade, com o ponto (xi*, yj*) em um retângulo e o prisma de volume ΔVij de altura f(xi*, yj*)" src="../imagens/dominio.png" width="75%">
           <figcaption>Domínio `D` particionado e o respectivo `DeltaV_(ij)`.</figcaption>
         </figure>
         <br>
@@ -158,7 +160,7 @@
           <li><p><b>Integração por soma superior</b>: a altura do prisma é o <ins>maior</ins> valor da função entre os vértices da célula;</p></li>
         </ul>
         <div align="middle">
-          <img width="60%" src="../imagens/tipos-soma.png">
+          <img alt="Prismas da soma inferior (altura menor nos vértices) e da soma superior (altura maior nos vértices) sobre o mesmo retângulo da partição" width="60%" src="../imagens/tipos-soma.png">
         </div>
         <br>
         <p>OBS.: O caso específico escolhido não afeta o resultado final da integral, pois quando o número de partições tendem ao infinito não importa como o domínio foi particionado ou qual ponto foi utilizado para obter a altura de cada prisma. O método escolhido pode apenas interferir na velocidade em que a soma converge para o valor real.</p>
@@ -167,9 +169,9 @@
     </div>
   </div>
   <footer class="text-center rodape">
-    <img src="../imagens/ect-logo.png">
+    <img alt="ECT" src="../imagens/ect-logo.png">
     Escola de Ciências e Tecnologia - UFRN
-    <img src="../imagens/ufrn-logo.png">
+    <img alt="UFRN" src="../imagens/ufrn-logo.png">
   </footer>
 </body>
 </html>

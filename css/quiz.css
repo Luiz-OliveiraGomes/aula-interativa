@@ -1,0 +1,47 @@
+/* Aula Interativa: página de quiz */
+.quiz-page{margin:0;background:#f0faf7;color:#361044;font:400 16px/1.6 "DM Sans",sans-serif;-webkit-font-smoothing:antialiased}
+.quiz-page *{box-sizing:border-box}
+.quiz-page a{color:inherit}
+.quiz-main{width:min(900px,calc(100% - 32px));margin:32px auto 48px}
+.quiz-back{display:inline-block;margin-bottom:12px;color:#5d1394;font-weight:600;text-decoration:none}
+.quiz-back:hover{text-decoration:underline}
+.quiz-title{font:700 clamp(26px,3vw,36px)/1.15 "Bricolage Grotesque","DM Sans",sans-serif;letter-spacing:-.03em;margin:0 0 8px}
+.quiz-lead{margin:0 0 10px;color:#5b4e66}
+.quiz-book{margin:0 0 14px;padding:10px 14px;border-left:4px solid #8117cb;background:#faf6ff;border-radius:0 10px 10px 0;font-size:14px;color:#4b2a5c}
+.quiz-score{position:sticky;top:90px;z-index:5;margin:14px 0 20px;padding:10px 16px;background:#361044;color:#fff;border-radius:10px;font-weight:600;font-size:15px}
+.quiz-list{list-style:none;margin:0;padding:0;display:grid;gap:18px}
+.quiz-card{background:#fff;border:1px solid #e1cdf1;border-radius:16px;padding:20px 22px}
+.quiz-head{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin-bottom:8px}
+.quiz-num{font-weight:700;color:#8117cb;font-size:14px;text-transform:uppercase;letter-spacing:.04em}
+.quiz-source{font-size:12.5px;color:#685474;background:#f4eefa;border-radius:6px;padding:2px 8px}
+.quiz-source.is-book{background:#e1f5ee;color:#1d5b4b}
+.quiz-stmt{font-size:17px;font-weight:600;line-height:1.9;margin:0 0 12px}
+.quiz-options{border:0;margin:0 0 6px;padding:0;min-width:0}
+.quiz-option{display:flex;gap:10px;align-items:center;padding:8px 12px;margin:6px 0;border:1px solid #eadff3;border-radius:10px;cursor:pointer;line-height:1.9}
+.quiz-option:hover{background:#faf6ff}
+.quiz-option input{accent-color:#8117cb;flex:0 0 auto}
+.quiz-numeric label{font-weight:600}
+.quiz-numeric input{margin-left:6px;padding:9px 12px;border:1px solid #d9c2ed;border-radius:8px;font:inherit;width:min(320px,100%)}
+.quiz-numeric input:focus{outline:2px solid #a842f2;outline-offset:1px}
+.quiz-hint{display:block;margin:6px 0 4px;color:#685474;font-size:13px}
+.quiz-btn{display:inline-block;margin-top:10px;border:0;border-radius:8px;padding:9px 18px;background:#8117cb;color:#fff!important;font:600 14px "DM Sans",sans-serif;cursor:pointer;text-decoration:none}
+.quiz-btn:hover,.quiz-btn:focus-visible{background:#6a0fb0}
+.quiz-btn-ghost{background:#fff;color:#5d1394!important;border:1px solid #c9a6e6}
+.quiz-btn-ghost:hover{background:#faf6ff}
+.quiz-feedback{margin:12px 0 0;padding:10px 12px;border-radius:8px;border:1px solid #e1cdf1;line-height:1.8}
+.quiz-feedback.is-right{border-color:#5fb49c;background:#e9f8f2;color:#1d5b4b}
+.quiz-feedback.is-wrong{border-color:#e0a35c;background:#fff6eb;color:#6b3f0b}
+.quiz-solution{margin-top:14px;border-top:1px dashed #e1cdf1;padding-top:10px}
+.quiz-solution summary{cursor:pointer;font-weight:600;color:#5d1394}
+.quiz-steps{margin:10px 0 6px;padding-left:22px;line-height:2}
+.quiz-steps li{margin:4px 0}
+.quiz-answer{margin:6px 0 0;font-weight:700}
+.quiz-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+.quiz-page .MathJax_CHTML{font-size:112%!important}
+.quiz-footer{display:flex;align-items:center;justify-content:center;gap:16px;padding:18px;background:#351045;color:#fff;font-size:14px;flex-wrap:wrap}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);border:0}
+@media(max-width:640px){.quiz-card{padding:16px}.quiz-score{top:70px}.quiz-stmt{font-size:16px}}
+.quiz-page .home-header a{text-decoration:none}
+.quiz-bankinfo{margin:0 0 10px;font-size:14px;color:#685474}
+.quiz-source.is-gen{background:#fff4df;color:#6b4a0b}
+.quiz-finished{margin-top:20px;padding:18px;border-radius:14px;background:#e9f8f2;border:1px solid #5fb49c;color:#1d5b4b;font-size:16px}

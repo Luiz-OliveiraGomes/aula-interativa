@@ -31,6 +31,8 @@
 <link rel="stylesheet" href="/css/responsive-graphs.css?v=20261126-6">
 <link rel="stylesheet" href="/css/coordinate-controls.css?v=20261126-11">
 <script src="/js/fullscreen-parameters.js?v=20261126-11" defer></script>
+<link rel="stylesheet" href="/css/activity-extras.css?v=20261201-1">
+<script src="/js/activity-extras.js?v=20261201-1" defer></script>
 </head>
 <body class="activity-page calculus-page">
     <header class="home-header">
@@ -111,8 +113,8 @@
             <div class="col-sm-6 geogebra">
                 <div id="applet_container"></div>
                 <br>
-                <img src="../imagens/mouse-click.png"/><b class="fonte8">Visualização </b>
-                <img src="../imagens/mouse-scroll.png"><b class="fonte8"> Zoom</b>
+                <img alt="" src="../imagens/mouse-click.png"/><b class="fonte8">Visualização </b>
+                <img alt="" src="../imagens/mouse-scroll.png"><b class="fonte8"> Zoom</b>
                 <br><br>
                 <div>
                     <p class="recuo">`(**)`</p>
@@ -121,15 +123,16 @@
                     <p class="recuo">`dArarr` elemento infinitesimal de área</p>
                     <br>
                     <br>
-                    <p class="recuo col-sm-10">Para obedecer ao Teorema de Stokes, um movél `m` que percorre a curva `C` deve ter sempre a superfície `S` à sua esquerda.</p>
+                    <p class="recuo col-sm-10">Orientação: a normal `hatn` e o sentido de percurso de `C` precisam ser compatíveis. Um móvel `m` que percorre a curva `C`, em pé no sentido de `hatn`, deve ter sempre a superfície `S` à sua esquerda (regra da mão direita). Para uma superfície parametrizada, `hatn` tem o sentido de `bb"S"_u xx bb"S"_v`; trocar a ordem de `u` e `v` inverte a normal e o sinal do fluxo.</p>
+                    <p class="recuo col-sm-10"><b>Hipóteses do teorema:</b> `S` é uma superfície orientável e suave por partes; sua borda `C` é uma curva fechada, simples e suave por partes; e as componentes de `bb"F"` têm derivadas parciais contínuas (classe `C^1`) numa região que contém `S`. A curva informada nos campos acima deve ser exatamente a borda da superfície.</p>
                 </div>
             </div>
         </div>
     </div>
     <footer class="text-center rodape">
-        <img src="../imagens/ect-logo.png">
+        <img alt="ECT" src="../imagens/ect-logo.png">
         Escola de Ciências e Tecnologia - UFRN
-        <img src="../imagens/ufrn-logo.png">
+        <img alt="UFRN" src="../imagens/ufrn-logo.png">
     </footer>
 </body>
 </html>

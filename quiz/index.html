@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Quiz · Aula Interativa</title>
+  <meta name="description" content="Quiz com resolução passo a passo das atividades do Aula Interativa (ECT/UFRN).">
+  <link rel="icon" href="/icon/favicon.ico">
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/home.css?v=20261201-trilha">
+  <link rel="stylesheet" href="/css/quiz.css?v=20261201-1">
+  <script type="text/x-mathjax-config">
+    MathJax.Hub.Config({ showMathMenu: false, messageStyle: 'none', tex2jax: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']], processEscapes: true }, CommonHTML: { scale: 105 } });
+  </script>
+  <script src="/vendor/mathjax/MathJax.js?config=TeX-MML-AM_CHTML" async></script>
+  <script src="/js/navigation.js" defer></script>
+  <script src="/js/quiz-data.js?v=20261201-1" defer></script>
+  <script src="/js/quiz-generators.js?v=20261201-1" defer></script>
+  <script src="/js/quiz-page.js?v=20261201-1" defer></script>
+</head>
+<body class="quiz-page">
+  <header class="home-header">
+    <div class="home-container header-inner">
+      <a class="home-brand" href="../index.php#myPage"><span class="brand-orbit" aria-hidden="true"></span>Aula Interativa</a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="home-navigation" aria-label="Abrir menu"><span></span><span></span><span></span></button>
+      <nav id="home-navigation" aria-label="Navegação principal">
+        <a href="../index.php#sobre">Sobre</a>
+        <a href="../index.php#algebra-linear">Álgebra Linear</a>
+        <a href="../index.php#calculo">Cálculo</a>
+        <a href="../materiais/">Materiais</a>
+        <a href="../index.php#contato">Contato</a>
+      </nav>
+    </div>
+  </header>
+  <main id="quiz-root" class="quiz-main">
+    <p class="quiz-lead">Carregando o quiz…</p>
+    <noscript><p class="quiz-lead">O quiz precisa de JavaScript ativado.</p></noscript>
+  </main>
+  <footer class="quiz-footer">
+    <img src="/imagens/ect-logo.png" alt="ECT" height="38">
+    <span>Escola de Ciências e Tecnologia · UFRN</span>
+    <img src="/imagens/ufrn-logo.png" alt="UFRN" height="38">
+  </footer>
+</body>
+</html>

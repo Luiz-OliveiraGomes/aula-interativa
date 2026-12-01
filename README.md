@@ -136,3 +136,25 @@ node tests/check-custom-integrals.cjs
 Referência do projeto: [Aula Interativa — ECT/UFRN](https://aulainterativa.ect.ufrn.br/).
 
 GeoGebra, Three.js, MathJax, Bootstrap, jQuery e os demais componentes mantêm seus próprios termos e avisos de licença. As construções e os materiais educacionais conservam a autoria indicada em cada atividade.
+
+
+## Atualizações de 01/12/2026
+
+- **Quiz em página própria** (`/quiz/?atividade=<pasta>`), aberto pelo botão "Fazer o quiz" de cada atividade:
+  - 190 questões fixas, 68 delas baseadas em exercícios do livro *Cálculo III: Funções de Várias Variáveis* (D. A. Z. Villanueva e H. L. Carrion Salazar), com a referência de cada exercício;
+  - 79 modelos que sorteiam números e geram a questão com a resposta e a resolução passo a passo (`js/quiz-generators.js`), com aritmética exata de frações;
+  - rodadas de 8 questões que não repetem as fixas até o aluno ver todas (progresso salvo só no navegador, via `localStorage`);
+  - respostas numéricas aceitam expressões como `8/3`, `2pi`, `sqrt(2)` e `ln(2)/6`, avaliadas por um analisador próprio, sem `eval`;
+  - fórmulas renderizadas pelo MathJax local.
+- **Trilha sugerida** em cada atividade (`js/activity-extras.js`): posição na trilha, "Requisitos para entender" e botões de atividade anterior e próxima. A página inicial mostra os requisitos em cada cartão.
+- **Página de materiais** (`/materiais/`): livro, notas de aula, slides e provas anteriores com gabarito de Cálculo II e III. Os PDFs ficam só no servidor do site e não entram neste repositório (`materiais/.gitignore`).
+- **Correções de conteúdo:** rótulo da elipse em Seções Cônicas, erros de digitação, exemplos resolvidos em Limite de Duas Variáveis, hipóteses do Teorema de Stokes, ressalva sobre séries de Taylor e relação de dimensões na Soma Direta.
+- **Acessibilidade e divulgação:** texto alternativo em todas as imagens e prévia de compartilhamento (Open Graph) na página inicial.
+
+### Testes dos quizzes
+
+```bash
+node tests/check-quiz.cjs
+```
+
+Gera milhares de questões de cada modelo, confere a estrutura e recalcula as respostas de integrais, somas e limites por métodos numéricos independentes.
