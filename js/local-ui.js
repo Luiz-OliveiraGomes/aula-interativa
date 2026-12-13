@@ -88,7 +88,8 @@
   if (attached.has(graph) || getComputedStyle(graph).display === 'none') return;
   attached.add(graph);
   let panel;
-  if (graph.id === 'canvas-container') panel = graph.parentElement;
+  const graphProprio = graph.hasAttribute('data-aula-graph');
+  if (graph.id === 'canvas-container' || graphProprio) panel = graph.parentElement;
   else {
    panel = document.createElement('div');
    graph.before(panel);
@@ -100,9 +101,10 @@
   toolbar.className = 'local-graph-toolbar';
   const hint = document.createElement('span');
   hint.className = 'local-graph-hint';
-  hint.textContent = '3D: arraste com o botão direito para girar. Shift + arrastar move a vista. Use a roda do mouse para zoom.';
+  hint.textContent = graph.dataset.aulaGraphHint ||
+   '3D: arraste com o botão direito para girar. Shift + arrastar move a vista. Use a roda do mouse para zoom.';
   toolbar.append(hint);
-  if (graph.id !== 'canvas-container' && graph.tagName !== 'CANVAS') {
+  if (!graphProprio && graph.id !== 'canvas-container' && graph.tagName !== 'CANVAS') {
    const move = document.createElement('button');
    move.type = 'button'; move.textContent = 'Mover vista'; move.setAttribute('aria-pressed','false');
    move.title = 'Ative para arrastar a vista com o botão esquerdo. Desative para selecionar pontos.';
@@ -164,7 +166,7 @@
  }
 
  function findGraphs() {
-  document.querySelectorAll('#canvas-container, #applet_container, #applet-container, #geogebra, #geogebra1, #geogebra2, #firstGraphDiv, #polarCanvas, #simpleCanvasContainer, #cycloidCanvasContainer').forEach(attachFullscreen);
+  document.querySelectorAll('#canvas-container, #applet_container, #applet-container, #geogebra, #geogebra1, #geogebra2, #firstGraphDiv, #polarCanvas, #simpleCanvasContainer, #cycloidCanvasContainer, [data-aula-graph]').forEach(attachFullscreen);
   if (location.pathname.startsWith('/transformacoes-lineares/')) {
    document.querySelectorAll('canvas').forEach(function (canvas) { attachFullscreen(canvas.parentElement); });
   }

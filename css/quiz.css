@@ -9,8 +9,8 @@
 .quiz-lead{margin:0 0 10px;color:#5b4e66}
 .quiz-book{margin:0 0 14px;padding:10px 14px;border-left:4px solid #8117cb;background:#faf6ff;border-radius:0 10px 10px 0;font-size:14px;color:#4b2a5c}
 .quiz-score{position:sticky;top:90px;z-index:5;margin:14px 0 20px;padding:10px 16px;background:#361044;color:#fff;border-radius:10px;font-weight:600;font-size:15px}
-.quiz-list{list-style:none;margin:0;padding:0;display:grid;gap:18px}
-.quiz-card{background:#fff;border:1px solid #e1cdf1;border-radius:16px;padding:20px 22px}
+.quiz-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:minmax(0,1fr);gap:18px}
+.quiz-card{min-width:0;overflow-wrap:anywhere;background:#fff;border:1px solid #e1cdf1;border-radius:16px;padding:20px 22px}
 .quiz-head{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin-bottom:8px}
 .quiz-num{font-weight:700;color:#8117cb;font-size:14px;text-transform:uppercase;letter-spacing:.04em}
 .quiz-source{font-size:12.5px;color:#685474;background:#f4eefa;border-radius:6px;padding:2px 8px}
@@ -19,6 +19,7 @@
 .quiz-options{border:0;margin:0 0 6px;padding:0;min-width:0}
 .quiz-option{display:flex;gap:10px;align-items:center;padding:8px 12px;margin:6px 0;border:1px solid #eadff3;border-radius:10px;cursor:pointer;line-height:1.9}
 .quiz-option:hover{background:#faf6ff}
+.quiz-option > span{min-width:0}
 .quiz-option input{accent-color:#8117cb;flex:0 0 auto}
 .quiz-numeric label{font-weight:600}
 .quiz-numeric input{margin-left:6px;padding:9px 12px;border:1px solid #d9c2ed;border-radius:8px;font:inherit;width:min(320px,100%)}
@@ -37,10 +38,11 @@
 .quiz-steps li{margin:4px 0}
 .quiz-answer{margin:6px 0 0;font-weight:700}
 .quiz-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
-.quiz-page .MathJax_CHTML{font-size:112%!important}
+.quiz-page .MathJax_CHTML{font-size:112%!important;max-width:100%;overflow-x:auto;vertical-align:middle}
+.quiz-page .MJXc-display{max-width:100%;overflow-x:auto;overflow-y:hidden}
 .quiz-footer{display:flex;align-items:center;justify-content:center;gap:16px;padding:18px;background:#351045;color:#fff;font-size:14px;flex-wrap:wrap}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);border:0}
-@media(max-width:640px){.quiz-card{padding:16px}.quiz-score{top:70px}.quiz-stmt{font-size:16px}}
+@media(max-width:640px){.quiz-card{padding:16px}.quiz-score{top:70px}.quiz-stmt{font-size:16px}.quiz-numeric input{display:block;margin-left:0}}
 .quiz-page .home-header a{text-decoration:none}
 .quiz-bankinfo{margin:0 0 10px;font-size:14px;color:#685474}
 .quiz-source.is-gen{background:#fff4df;color:#6b4a0b}

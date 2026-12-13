@@ -1,4 +1,4 @@
-(function(root,factory){const model=factory();if(typeof module==='object'&&module.exports)module.exports=model;else root.AulaMultipleIntegrals=model;})(typeof globalThis!=='undefined'?globalThis:this,function(){
+(function(root,factory){if(typeof module==='object'&&module.exports)module.exports=factory(require('./aula-graph/expr.js'));else root.AulaMultipleIntegrals=factory(root.AulaExpr);})(typeof globalThis!=='undefined'?globalThis:this,function(AulaExpr){
  'use strict';
  const examples={
   double:{triangle:{name:'Triângulo',description:'A região é limitada por x = 0, y = 0 e x + y = L.'},parabola:{name:'Região sob uma parábola',description:'A região fica entre y = 0 e y = x²/L, com 0 ≤ x ≤ L.'},disk:{name:'Disco',description:'A região é o disco x² + y² ≤ L².'}},
@@ -6,34 +6,11 @@
  };
  function size(value){const n=Number(value);if(!Number.isFinite(n)||n<.25||n>5)throw Error('Use uma dimensão L entre 0,25 e 5.');return n;}
  function compile(source,variables=['x','y','z']){
-  const expression=String(source).trim().replaceAll('π','pi').replaceAll('²','^2').replaceAll('³','^3').replace(/(\d),(\d)/g,'$1.$2').replace(/\blog\b/g,'ln');
+  const expression=String(source).trim();
   if(!expression||expression.length>200)throw Error('Preencha a expressão com até 200 caracteres.');
-  const tokens=[];let rest=expression,index=0,depth=0;
-  while(rest.trim()){
-   rest=rest.trimStart();const match=/^(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?|^[a-zA-Z]+|^[+\-*/^()]/.exec(rest);
-   if(!match||tokens.length>=256)throw Error('Use números, x, y, z, operações e as funções indicadas.');
-   tokens.push(match[0]);rest=rest.slice(match[0].length);
-  }
-  const functions={sin:Math.sin,cos:Math.cos,tan:Math.tan,asin:Math.asin,acos:Math.acos,atan:Math.atan,sqrt:Math.sqrt,abs:Math.abs,exp:Math.exp,log:Math.log,ln:Math.log};
-  function primary(){
-   if(++depth>40)throw Error('Simplifique a expressão: há parênteses demais.');
-   const token=tokens[index++];let result;
-   if(token==='('){result=sum();if(tokens[index++]!==')')throw Error('Confira o fechamento dos parênteses.');}
-   else if(token!==undefined&&!Number.isNaN(Number(token))){const n=Number(token);result={fn:()=>n,tex:token};}
-   else if(token==='pi'||token==='e'){result={fn:()=>token==='pi'?Math.PI:Math.E,tex:token==='pi'?'\\pi':'e'};}
-   else if(variables.includes(token)){result={fn:(x,y,z)=>token==='x'?x:token==='y'?y:z,tex:token};}
-   else if(Object.hasOwn(functions,token)){
-    if(tokens[index++]!=='(')throw Error('Escreva '+token+'(...), com parênteses.');const arg=sum();if(tokens[index++]!==')')throw Error('Confira os parênteses da função.');
-    const fn=functions[token];result={fn:(x,y,z)=>fn(arg.fn(x,y,z)),tex:token==='sqrt'?'\\sqrt{'+arg.tex+'}':token==='abs'?'\\left|'+arg.tex+'\\right|':(token==='exp'?'e^{'+arg.tex+'}':'\\'+(token==='log'?'ln':token)+'\\left('+arg.tex+'\\right)')};
-   }else throw Error('Use apenas '+(variables.join(', ')||'constantes')+' e as funções indicadas nesta expressão.');
-   depth--;return result;
-  }
-  function power(){const left=primary();if(tokens[index]==='^'){index++;const right=unary();return{fn:(x,y,z)=>left.fn(x,y,z)**right.fn(x,y,z),tex:'{'+left.tex+'}^{'+right.tex+'}'};}return left;}
-  function unary(){if(tokens[index]==='+'||tokens[index]==='-'){const sign=tokens[index++],arg=unary();return{fn:(x,y,z)=>(sign==='-'?-1:1)*arg.fn(x,y,z),tex:sign+'\\left('+arg.tex+'\\right)'};}return power();}
-  function product(){let value=unary();while(tokens[index]==='*'||tokens[index]==='/'){const op=tokens[index++],left=value,right=unary();value={fn:(x,y,z)=>op==='*'?left.fn(x,y,z)*right.fn(x,y,z):left.fn(x,y,z)/right.fn(x,y,z),tex:op==='/'?'\\frac{'+left.tex+'}{'+right.tex+'}':left.tex+'\\cdot '+right.tex};}return value;}
-  function sum(){let value=product();while(tokens[index]==='+'||tokens[index]==='-'){const op=tokens[index++],left=value,right=product();value={fn:(x,y,z)=>op==='+'?left.fn(x,y,z)+right.fn(x,y,z):left.fn(x,y,z)-right.fn(x,y,z),tex:'\\left('+left.tex+op+right.tex+'\\right)'};}return value;}
-  const parsed=sum();if(index!==tokens.length)throw Error('Use * para multiplicar, por exemplo 2*x, e confira os parênteses.');
-  return{expression,tex:parsed.tex,fn:parsed.fn};
+  const {fn,tex}=AulaExpr.compile(expression,variables,'integrais');
+  const coords=variables.map(name=>name==='x'?0:name==='y'?1:2);
+  return {expression: expression.replaceAll('π','pi').replaceAll('²','^2').replaceAll('³','^3').replace(/(\d),(\d)/g,'$1.$2').replace(/\blog\b/g,'ln'),tex,fn:(...args)=>fn(...coords.map(i=>args[i]))};
  }
  function region(kind,id,L,order='I'){
   L=size(L);if(!examples[kind]?.[id])throw Error('Escolha uma região da lista.');

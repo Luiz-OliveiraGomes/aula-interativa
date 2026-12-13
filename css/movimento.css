@@ -1,0 +1,300 @@
+.home-header .home-brand { border-radius: 8px; }
+
+.home-header .home-brand:focus:not(:focus-visible) { outline: none; }
+
+.home-header .home-brand:focus-visible {
+  outline: 2px solid #e4b7ff;
+  outline-offset: 5px;
+}
+
+.home-header .menu-toggle[aria-expanded="true"] span:first-child {
+  transform: translateY(7px) rotate(45deg);
+}
+
+.home-header .menu-toggle[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+
+.home-header .menu-toggle[aria-expanded="true"] span:last-child {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes aula-entrada {
+    from { opacity: .18; translate: 0 20px; }
+    to { opacity: 1; translate: 0 0; }
+  }
+
+  @keyframes aula-abertura {
+    from { opacity: .25; translate: 0 -5px; }
+    to { opacity: 1; translate: 0 0; }
+  }
+
+  @keyframes aula-traco {
+    from { scale: 0 1; }
+    to { scale: 1 1; }
+  }
+
+  @keyframes aula-menu-entrada {
+    from { opacity: .28; translate: 0 -13px; }
+    to { opacity: 1; translate: 0 0; }
+  }
+
+  @keyframes aula-menu-brilho {
+    from { translate: -155% 0; }
+    to { translate: 380% 0; }
+  }
+
+  .home-header .home-brand,
+  .home-header #home-navigation > * {
+    animation: aula-menu-entrada 540ms cubic-bezier(.22, 1, .36, 1) backwards;
+  }
+
+  .home-header[data-aguarda-transicao] .home-brand,
+  .home-header[data-aguarda-transicao] #home-navigation > * {
+    animation-name: none;
+  }
+
+  .home-header #home-navigation > :nth-child(2) { animation-delay: 45ms; }
+  .home-header #home-navigation > :nth-child(3) { animation-delay: 75ms; }
+  .home-header #home-navigation > :nth-child(4) { animation-delay: 105ms; }
+  .home-header #home-navigation > :nth-child(5) { animation-delay: 135ms; }
+  .home-header #home-navigation > :nth-child(6) { animation-delay: 165ms; }
+  .home-header #home-navigation > :nth-child(n+7) { animation-delay: 195ms; }
+
+  .home-header .brand-orbit {
+    transition: rotate 380ms cubic-bezier(.22, 1, .36, 1), scale 260ms ease;
+  }
+
+  .home-header .home-brand:is(:hover, :focus-visible) .brand-orbit {
+    rotate: 25deg;
+    scale: 1.1;
+  }
+
+  .home-header #home-navigation > a:not(.button),
+  .home-header .previa-menu-grupo > summary {
+    transition: color 180ms ease, translate 200ms ease;
+  }
+
+  .home-header #home-navigation > a:not(.button):is(:hover, :focus-visible),
+  .home-header .previa-menu-grupo > summary:is(:hover, :focus-visible) {
+    color: #f2dcff;
+    translate: 0 -3px;
+  }
+
+  .home-header .previa-menu-grupo[open] > div {
+    animation: aula-abertura 240ms cubic-bezier(.22, 1, .36, 1) backwards;
+  }
+
+  .home-header .previa-menu-grupo > div a {
+    transition: background-color 180ms ease, translate 180ms ease;
+  }
+
+  .home-header .previa-menu-grupo > div a:is(:hover, :focus-visible) {
+    translate: 3px 0;
+  }
+
+  .home-header #home-navigation > .button {
+    position: relative;
+    overflow: hidden;
+    transition: background-color 180ms ease, box-shadow 220ms ease, transform 220ms ease;
+  }
+
+  .home-header #home-navigation > .button:is(:hover, :focus-visible) {
+    box-shadow: 0 5px 20px #bc58fa60;
+    transform: translateY(-2px);
+  }
+
+  .home-header #home-navigation > .button::after {
+    content: "";
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 32%;
+    background: linear-gradient(110deg, transparent, #ffffff40, transparent);
+    translate: -155% 0;
+    pointer-events: none;
+  }
+
+  .home-header #home-navigation > .button:is(:hover, :focus-visible)::after {
+    animation: aula-menu-brilho 520ms ease-out;
+  }
+
+  .home-header .menu-toggle span { transition: transform 220ms ease, opacity 150ms ease; }
+
+  :is(.project, .activities, .materials-teaser, .contact-copy, .sobre-secao, .mat-section, .guide-topic) > h2::after {
+    content: "";
+    display: block;
+    width: min(6rem, 45%);
+    height: 3px;
+    margin-top: .38em;
+    border-radius: 3px;
+    background: #a65bd1;
+    transform-origin: left center;
+  }
+
+  :is(.project, .activities, .materials-teaser, .contact-copy, .sobre-secao, .mat-section, .guide-topic) > h2.aula-aparece::after {
+    animation: aula-traco 540ms cubic-bezier(.22, 1, .36, 1) 120ms both;
+  }
+
+  .homepage .hero-content > *,
+  .homepage .hero-art {
+    animation: aula-entrada 650ms cubic-bezier(.22, 1, .36, 1) both;
+  }
+
+  .homepage .hero-content > p { animation-delay: 85ms; }
+  .homepage .hero-actions { animation-delay: 150ms; }
+  .homepage .hero-art { animation-delay: 135ms; }
+
+  .homepage .activity-card :is(.activity-image, .explore-link),
+  .homepage .featured-card :is(.featured-image, .explore-link),
+  .homepage .hero-art img {
+    overflow: hidden;
+  }
+
+  .homepage :is(.activity-image, .featured-image, .hero-art) img {
+    transition: scale 420ms cubic-bezier(.22, 1, .36, 1);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .homepage :is(.activity-card, .featured-card):hover img { scale: 1.06; }
+    .homepage .hero-art:hover img { scale: 1.035; }
+  }
+
+  .homepage :is(.activity-card, .featured-card):is(:hover, :focus-visible) {
+    box-shadow: 0 0 0 2px #a65bd1, 0 12px 26px #320c421a;
+  }
+
+  .homepage :is(.activity-card, .featured-card):focus-visible img { scale: 1.06; }
+  .homepage :is(.activity-card, .featured-card):focus-visible .explore-link span { transform: translateX(4px); }
+
+  .homepage .category-filters button,
+  main :is(.button, .btn, .mat-btn, .quiz-btn, .mat-index a, .lista-tabs a, .mat-filter button, .pessoa-links a),
+  :is(.activity-page .enxuta-atalhos a, .ajuda-tour-card) {
+    transition: background-color 180ms ease, border-color 180ms ease, box-shadow 180ms ease, translate 180ms ease;
+  }
+
+  .homepage .category-filters button:active,
+  main :is(.button, .btn, .mat-btn, .quiz-btn, .mat-index a, .lista-tabs a, .mat-filter button, .pessoa-links a):active,
+  .activity-page .enxuta-atalhos a:active { translate: 0 2px; }
+
+  .aula-aparece,
+  .activity-page .enxuta-atalhos { animation: aula-entrada 430ms cubic-bezier(.22, 1, .36, 1) backwards; }
+
+  .aula-aparece { animation-delay: var(--aula-atraso, 0ms); }
+  .aula-aparece:focus-within { animation: none; }
+
+  :is(.manual-atividade, .manual-atividade details, .enxuta-detalhes, .contas-calculo, .fluxo-contas, .mat-related, .quiz-solution, .ajuda-surface details)[open] > :not(summary),
+  :is(.quiz-feedback, .quiz-finished, .ajuda-surface):not([hidden]) {
+    animation: aula-abertura 230ms cubic-bezier(.22, 1, .36, 1) backwards;
+  }
+
+  :is(.mat-card, .pessoa, .sobre-numero) {
+    transition: box-shadow 220ms ease, translate 220ms ease;
+  }
+
+  :is(.mat-card, .pessoa):focus-within {
+    box-shadow: 0 0 0 2px #a65bd1;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    :is(.mat-card, .pessoa, .sobre-numero):hover {
+      translate: 0 -3px;
+      box-shadow: 0 0 0 1px #a65bd1, 0 10px 26px #320c421a;
+    }
+  }
+
+  .quiz-option {
+    transition: border-color 160ms ease, background-color 160ms ease, box-shadow 160ms ease;
+  }
+
+  .activity-page :is(input:not([type="range"]), select, textarea) {
+    transition: border-color 160ms ease, box-shadow 160ms ease;
+  }
+}
+
+.quiz-option:has(input:checked) {
+  border-color: #a65bd1;
+  box-shadow: inset 3px 0 #a65bd1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-header #home-navigation :is(a, summary) { transition: none; }
+  .homepage :is(.activity-card, .featured-card, .explore-link span, .button, .category-filters button) {
+    transition: none;
+  }
+  .homepage :is(.activity-card, .featured-card, .button):hover,
+  .homepage :is(.activity-card, .featured-card):hover .explore-link span {
+    transform: none;
+  }
+}
+
+.manual-key-menu { margin: 0 0 14px; }
+[data-aula-keyboard-plot]:focus-visible { outline: 2px solid #9a57d0; outline-offset: 2px; }
+
+/* Cada disciplina usa a mesma cor no título, nos controles e nos resultados das atividades. */
+body.activity-page[data-nav-section] {
+  --act-paper: #fff;
+  --act-on-color: #fff;
+  --act-tint: color-mix(in srgb, var(--act-accent) 13%, var(--act-paper));
+  --act-edge: color-mix(in srgb, var(--act-accent) 45%, var(--act-paper));
+}
+
+body.activity-page[data-nav-section="calc1"] { --act-accent: #a44627; }
+body.activity-page[data-nav-section="calculo"] { --act-accent: #126f68; }
+body.activity-page[data-nav-section="edt"] { --act-accent: #7635aa; }
+body.activity-page[data-nav-section="algebra"] { --act-accent: #2d5e9e; }
+
+html[data-tema="escuro"] body.activity-page[data-nav-section] {
+  --act-paper: #241b2a;
+  --act-on-color: #211629;
+  --act-tint: color-mix(in srgb, var(--act-accent) 23%, var(--act-paper));
+  --act-edge: color-mix(in srgb, var(--act-accent) 56%, var(--act-paper));
+}
+
+html[data-tema="escuro"] body.activity-page[data-nav-section="calc1"] { --act-accent: #f3aa8c; }
+html[data-tema="escuro"] body.activity-page[data-nav-section="calculo"] { --act-accent: #80d6c6; }
+html[data-tema="escuro"] body.activity-page[data-nav-section="edt"] { --act-accent: #d6a6fb; }
+html[data-tema="escuro"] body.activity-page[data-nav-section="algebra"] { --act-accent: #9ac4ff; }
+
+body.activity-page[data-nav-section]:not([data-activity="projecoes-de-superficies"])
+  :is(main, body > .container, .raup-heading) > :is(h1, h2:first-child) {
+  padding: 16px clamp(14px, 3vw, 30px);
+  border-inline-start: 5px solid var(--act-accent);
+  border-radius: 10px;
+  background: var(--act-tint);
+}
+
+body.activity-page[data-nav-section] :is(.act-controls, .activity-controls, .nivel-controles, .manual-atividade) {
+  border-color: var(--act-edge);
+  background: var(--act-tint);
+}
+
+body.activity-page[data-nav-section] :is(.act-controls, .activity-controls, .nivel-controles) {
+  border-top: 4px solid var(--act-accent);
+}
+
+body.activity-page[data-nav-section] :is(.act-equation, .integral-equation, .act-result, .integral-result, .learning-result) {
+  border-inline-start: 4px solid var(--act-accent);
+  background: var(--act-tint);
+}
+
+body.activity-page[data-nav-section] :is(.act-result, .integral-result) output {
+  color: var(--act-accent);
+}
+
+body.activity-page[data-nav-section] .local-graph-panel:not(:fullscreen, .local-graph-expanded) {
+  outline: 1px solid var(--act-edge);
+  border-radius: 10px;
+}
+
+body.activity-page[data-nav-section] :is(input[type="range"], input[type="checkbox"]) {
+  accent-color: var(--act-accent);
+}
+
+body.activity-page[data-nav-section] :is(.enxuta-atalhos a:first-child, .act-primary, .integral-primary, .generate-surface, .raup-submit) {
+  border-color: var(--act-accent);
+  background: var(--act-accent);
+  color: var(--act-on-color);
+}
+
+body.activity-page[data-nav-section] :is(.enxuta-atalhos a:first-child, .act-primary, .integral-primary, .generate-surface, .raup-submit):is(:hover, :focus-visible) {
+  background: color-mix(in srgb, var(--act-accent) 88%, var(--act-on-color));
+}

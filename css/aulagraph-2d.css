@@ -1,0 +1,23 @@
+.act-stage .aulagraph-activity-canvas {
+  display: block;
+  width: 100%;
+  height: clamp(19rem, 46vw, 31rem);
+}
+.aulagraph-legend {
+  display: flex;
+  gap: .35rem 1rem;
+  flex-wrap: wrap;
+  margin: .55rem 0 .3rem;
+  padding: 0;
+  list-style: none;
+  font-size: .81rem;
+}
+.aulagraph-legend li { display: flex; align-items: center; gap: .35rem; }
+.aulagraph-legend i { width: .85rem; height: .28rem; border-radius: 1rem; }
+.local-graph-panel:fullscreen .act-plot-area,
+.local-graph-expanded .act-plot-area { display: flex; flex-direction: column; }
+.local-graph-panel:fullscreen .aulagraph-activity-canvas,
+.local-graph-expanded .aulagraph-activity-canvas { flex: 1 1 0; min-height: 0; }
+.local-graph-panel:fullscreen .aulagraph-legend,
+.local-graph-expanded .aulagraph-legend { flex: 0 0 auto; }
+.aulagraph-point-help { margin: .7rem 0; color: inherit; font-size: .9rem; }

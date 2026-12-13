@@ -1,0 +1,13 @@
+.riemann-app { padding-bottom: 1.75rem; }
+.riemann-plot-header, .riemann-leitura,
+.act-controls .riemann-range-label { display: flex; align-items: center; justify-content: space-between; gap: .65rem; }
+.riemann-plot-header { flex-wrap: wrap; margin: 0 0 .7rem; }
+.riemann-plot-header h2 { margin: 0; font-size: 1.25rem; }
+.riemann-leitura { flex-wrap: wrap; padding: .65rem .15rem; font-variant-numeric: tabular-nums; }
+.riemann-leitura output { color: inherit; font-weight: 700; }
+.riemann-table caption { caption-side: top; }
+.riemann-table td { font-variant-numeric: tabular-nums; }
+.riemann-app .local-graph-panel:fullscreen .riemann-leitura,
+.riemann-app .local-graph-expanded .riemann-leitura { flex: 0 0 auto; }
+.riemann-app #act-error:empty { display: none; }
+.riemann-app #grafico-riemann:focus:not(:focus-visible) { outline: 0; }

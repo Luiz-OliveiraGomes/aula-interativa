@@ -3,7 +3,7 @@ function createLocalRenderer(options) {
 	if (new URLSearchParams(window.location.search).get('renderer') !== 'canvas') {
 		try { return new THREE.WebGLRenderer(options); } catch (error) { /* Usa a alternativa local. */ }
 	}
-	return new SurfaceCanvasRenderer();
+	return new SurfaceCanvasRenderer(options);
 }
 
 function resizeLocalGraph(renderer, camera, container, normalHeight) {
@@ -25,7 +25,7 @@ function setupLocalGraphControls(container, camera, controls, renderer) {
 }
 
 // Renderização por software para navegadores sem WebGL disponível.
-function SurfaceCanvasRenderer() {
+function SurfaceCanvasRenderer(options = {}) {
 	this.domElement = document.createElement('canvas');
 	const context = this.domElement.getContext('2d');
 	if (!context) throw new Error('Canvas 2D indisponível');
@@ -70,6 +70,8 @@ function SurfaceCanvasRenderer() {
 				projected.push({x:(point.x + 1) * width / 2, y:(1 - point.y) * height / 2, z:point.z});
 			}
 			const color = material.color ? material.color.getStyle() : '#888888';
+			const vertexColors = options.aulaGraph && material.vertexColors === THREE.VertexColors
+				? geometry.attributes?.color : null;
 			function add(indices, line, lineColor, offset) {
 				let points = indices.map(i => projected[i]);
 				if (line) {
@@ -91,7 +93,17 @@ function SurfaceCanvasRenderer() {
 					});
 				}
 				if (points.some(p => !p || !Number.isFinite(p.x) || !Number.isFinite(p.y) || p.z < -1 || p.z > 1)) return;
-				primitives.push({points:points, depth:points.reduce((sum,p) => sum+p.z,0)/points.length + (offset || 0), color:lineColor || color, line:line});
+				const shade = !line && vertexColors
+					? new THREE.Color().fromArray([0, 1, 2].map(channel => indices.reduce(
+						(sum, i) => sum + vertexColors.array[i * 3 + channel], 0) / indices.length)).getStyle()
+					: color;
+				const overlay = options.aulaGraph && !material.depthTest;
+				const referenceGrid = object.isLineSegments && object.renderOrder < 0;
+				primitives.push({
+					points, depth: referenceGrid ? Infinity : overlay ? -Infinity
+						: points.reduce((sum, p) => sum + p.z, 0) / points.length + (offset || 0),
+					color: lineColor || shade, line, overlay, opacity: options.aulaGraph ? material.opacity : 1
+				});
 			}
 			if (object.isMesh) {
 				if (geometry.faces) geometry.faces.forEach(f => add([f.a,f.b,f.c],false));
@@ -125,13 +137,15 @@ function SurfaceCanvasRenderer() {
 		});
 		primitives.sort((a,b) => b.depth-a.depth);
 		primitives.forEach(function (primitive) {
+			context.globalAlpha = primitive.opacity;
 			context.beginPath();
 			primitive.points.forEach((p,i) => i ? context.lineTo(p.x,p.y) : context.moveTo(p.x,p.y));
 			context.strokeStyle = primitive.color;
 			context.fillStyle = primitive.color;
-			context.lineWidth = primitive.line ? 0.5 : 0.6;
+			context.lineWidth = primitive.overlay ? 1.5 : primitive.line ? 0.5 : 0.6;
 			if (!primitive.line) { context.closePath(); context.fill(); }
 			context.stroke();
 		});
+		context.globalAlpha = 1;
 	};
 }

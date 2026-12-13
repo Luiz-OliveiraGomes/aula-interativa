@@ -2,58 +2,30 @@
 <html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Matemática Polar | Gráfico em Coordenadas Polares</title>
     <style>
-        * {
-            box-sizing: border-box;
-            user-select: none; /* Evita seleção acidental, mas não atrapalha inputs */
-        }
-
-        body {
-            background: linear-gradient(145deg, #e0eafc 0%, #cfdef3 100%);
-            min-height: 100vh;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            font-family: 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
-            margin: 0;
-            padding: 20px;
-        }
-
         /* JANELA PRINCIPAL - estilo card flutuante */
-        .polar-window {
-            background: rgba(255, 255, 255, 0.95);
-            backdrop-filter: blur(2px);
-            border-radius: 2rem;
-            box-shadow: 0 25px 45px rgba(0, 0, 0, 0.2), 0 0 0 1px rgba(255, 255, 255, 0.5) inset;
-            width: 100%;
-            max-width: 1300px;
-            transition: all 0.2s ease;
-            overflow: hidden;
-            padding: 1.8rem 2rem 2rem 2rem;
+        .container.polar-window {
+            box-sizing: border-box;
+            width: min(1200px, calc(100% - 32px));
+            margin: 24px auto;
+            padding: clamp(16px, 3vw, 32px);
+            border: 1px solid #e3dcea;
+            border-radius: 16px;
+            background: #fff;
         }
 
         /* Título principal */
         .window-title {
-            font-size: 1.9rem;
-            font-weight: 700;
-            background: linear-gradient(135deg, #1a2a4f, #0f2b3d);
-            background-clip: text;
-            -webkit-background-clip: text;
-            color: transparent;
-            text-shadow: 2px 2px 8px rgba(0,0,0,0.05);
-            margin-bottom: 0.25rem;
-            letter-spacing: -0.3px;
-            display: inline-block;
-            border-left: 7px solid #f39c12;
-            padding-left: 20px;
+            margin: 0 0 12px;
+            font: 700 clamp(25px, 4vw, 38px)/1.15 "Bricolage Grotesque", "DM Sans", sans-serif;
+            color: var(--ink, #361044);
         }
 
         .sub {
             color: #2c3e66;
-            margin-left: 28px;
-            margin-top: -8px;
+            margin: 0;
             margin-bottom: 1.5rem;
             font-size: 0.85rem;
             font-weight: 500;
@@ -62,15 +34,15 @@
 
         /* grid de 2 colunas: controles + canvas */
         .dashboard {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 1.8rem;
-            margin-top: 0.5rem;
+            display: grid;
+            grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+            align-items: start;
+            gap: clamp(12px, 2vw, 24px);
+            margin-top: 16px;
         }
 
         .controls {
-            flex: 1.1;
-            min-width: 260px;
+            min-width: 0;
             background: #f8faff;
             border-radius: 1.5rem;
             padding: 1.4rem 1.6rem;
@@ -79,8 +51,7 @@
         }
 
         .graph-container {
-            flex: 2.2;
-            min-width: 380px;
+            min-width: 0;
             background: #ffffff;
             border-radius: 1.5rem;
             box-shadow: 0 12px 24px rgba(0, 0, 0, 0.1);
@@ -99,6 +70,8 @@
             border: 1px solid #dce5f0;
             cursor: crosshair;
         }
+
+        .polar-window :is(input, textarea, select, button) { box-sizing: border-box; max-width: 100%; }
 
         /* campos de entrada */
         .input-group {
@@ -148,7 +121,7 @@
             box-shadow: 0 0 0 3px rgba(243, 156, 18, 0.2);
         }
 
-        textarea {
+        .polar-window textarea {
             min-height: 80px;
             line-height: 1.4;
         }
@@ -160,7 +133,7 @@
             margin-left: 8px;
         }
 
-        button {
+        #plotBtn {
             background: #1f3a5f;
             border: none;
             padding: 12px 18px;
@@ -175,7 +148,7 @@
             box-shadow: 0 2px 6px rgba(0,0,0,0.1);
         }
 
-        button:hover {
+        #plotBtn:hover {
             background: #f39c12;
             color: #1e2a3a;
             transform: scale(0.98);
@@ -228,22 +201,25 @@
             border-color: #dee5f0;
         }
 
-        @media (max-width: 800px) {
-            .polar-window {
-                padding: 1.2rem;
-            }
-            .graph-container {
-                min-width: 280px;
-            }
+        @media (max-width: 767px) {
+            .dashboard { grid-template-columns: minmax(0, 1fr); }
+            .controls, .graph-container { padding: 12px; }
+        }
+        [data-tema="escuro"] .polar-window, [data-tema="escuro"] .polar-window .graph-container {
+            background: #231a2b;
+            border-color: #44344d;
+        }
+        [data-tema="escuro"] .polar-window .sub, [data-tema="escuro"] .polar-window .helper {
+            color: #e1cfea !important;
         }
     </style>
 <link rel="stylesheet" href="/css/local.css?v=20261126-6">
 <script src="/js/local-ui.js?v=20261126-11" defer></script>
 <script src="/js/visits.js" defer></script>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/css/home.css">
+  <link rel="stylesheet" href="/css/home.css?v=20261213-cartoes">
   <link rel="stylesheet" href="/css/activity.css">
-  <script src="/js/navigation.js" defer></script>
+  <script src="/js/navigation.js?v=20261204-aba" defer></script>
   <script src="/js/activity-ui.js" defer></script>
 <link rel="stylesheet" href="/css/learning.css?v=20261126-3">
 <script src="/js/learning-ui.js?v=20261126-11" defer></script>
@@ -252,12 +228,29 @@
 <script src="/js/fullscreen-parameters.js?v=20261126-11" defer></script>
 <link rel="stylesheet" href="/css/activity-extras.css?v=20261201-1">
 <script src="/js/activity-extras.js?v=20261201-1" defer></script>
-</head>
-<body class="activity-page calculus-page">
+<link rel="icon" href="/icon/favicon.ico?v=20261201-modern" sizes="any">
+  <link rel="icon" type="image/svg+xml" href="/icon/favicon.svg?v=20261201-modern">
+  <link rel="icon" type="image/png" sizes="96x96" href="/icon/favicon-96.png?v=20261201-modern">
+  <link rel="apple-touch-icon" sizes="180x180" href="/icon/apple-touch-icon.png?v=20261201-modern">
+  <!-- tema claro/escuro --><script>(function(){try{var t=localStorage.getItem("aula-tema");if(t!=="claro"&&t!=="escuro")t=window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"escuro":"claro";document.documentElement.setAttribute("data-tema",t)}catch(e){}})();</script><link rel="stylesheet" href="/css/tema-escuro.css?v=20261201-tema"><link rel="stylesheet" href="/css/tema.css?v=20261201-tema"><script src="/js/tema.js?v=20261201-tema" defer></script><!-- /tema -->
+<link rel="stylesheet" href="/css/pagina-enxuta.css?v=1"><script src="/js/pagina-enxuta.js?v=1" defer></script><link rel="stylesheet" href="/css/contas-calculo.css"><script src="/js/contas-calculo.js" defer></script><link rel="stylesheet" href="/css/manual-atividade.css"><script src="/js/manual-atividade.js?v=20261204" defer></script><link rel="stylesheet" href="/css/ajuda.css"><script src="/js/ajuda-dados.js" defer></script><script src="/js/ajuda-interface.js?v=20261204" defer></script><script src="/js/ajuda-quiz.js" defer></script><script src="/js/ajuda.js" defer></script><link rel="stylesheet" href="/css/movimento.css?v=20261204-cabecalho2"><script src="/js/movimento.js?v=20261204-cabecalho2" defer></script></head>
+<body class="activity-page calculus-page" data-nav-section="calculo">
+  <header class="home-header">
+    <div class="home-container header-inner">
+      <a class="home-brand" href="/index.php#myPage"><span class="brand-orbit" aria-hidden="true"></span>Aula Interativa</a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="home-navigation" aria-label="Abrir menu"><span></span><span></span><span></span></button>
+      <nav id="home-navigation" aria-label="Navegação principal">
+        <a href="/index.php#sobre">Sobre</a>
+        <a href="/index.php#algebra-linear">Álgebra Linear</a>
+        <a href="/index.php#calculo">Cálculo</a>
+        <a href="/index.php#contato">Contato</a>
+      </nav>
+    </div>
+  </header>
 
-<div class="polar-window">
+<main class="container polar-window">
     <div>
-        <div class="window-title">Gráfico de curvas planas em coordenadas polares</div>
+        <h1 class="window-title">Gráfico de curvas planas em coordenadas polares</h1>
         <div class="sub">Neste projeto apresentamos como se constrói o gráfico de curvas planas em coordenadas polares, sempre respeitando a condição r = √(x² + y²) maior ou igual a zero.</div>
         <div class="helper" style="margin-top: 6px; font-size: 0.82rem; color: #4f6480;">
             O que implica que as rosáceas sejam <strong>r = a cos(nθ)</strong> ou <strong>r = a sin(nθ)</strong> sempre terão <strong>n pétalas</strong>. Aqui, <strong>a &gt; 0</strong> é um número real constante e <strong>n</strong> é um número inteiro, diferente de zero.
@@ -275,7 +268,7 @@
                     </label>
                 </div>
                 <textarea id="funcInput" placeholder="Ex: 2 * sin(2 * theta)   ou   2 + 2*cos(theta)" rows="2">2 * sin(2 * theta)</textarea>
-                <div class="helper">Use <strong>theta</strong> como variável. Funções: sin, cos, tan, abs, sqrt, exp, pow, + - * /</div>
+                <div class="helper">Use <strong>theta</strong> ou <strong>θ</strong>. Exemplos: <code>2sen(2θ)</code>, <code>1,5 + cos(θ)</code> e <code>pow(2,3)</code>.</div>
             </div>
 
             <div class="input-group">
@@ -316,7 +309,7 @@
 
             <button id="plotBtn">📈  Plotar Gráfico Polar</button>
             <div style="margin-top: 12px; font-size: 0.7rem; background:#eff3f9; border-radius: 1rem; padding: 8px; text-align:center;">
-                ⚡ r ≥ 0 sempre tratado como positivo | se r<0 -> |r| é traçado (módulo)</0>.
+                O gráfico traça apenas os pontos com r ≥ 0.
             </div>
             <div id="statusMsg" class="status">✅ Pronto! Insira equação e θ-range.</div>
         </div>
@@ -326,8 +319,10 @@
             <canvas id="polarCanvas" width="600" height="600" style="width:100%; max-width:600px; height:auto; aspect-ratio:1/1"></canvas>
         </div>
     </div>
-</div>
+</main>
 
+<script src="/js/aula-graph/expr-polar.js?v=20261212-polar"></script>
+<script src="/js/aula-graph/polar.js?v=20261212-polar"></script>
 <script>
     (function() {
         // ----- ELEMENTOS -----
@@ -364,135 +359,7 @@
             drawGridAndAxes(); // redesenha grid sempre que resize, mas sem plotar equação ainda
         }
 
-        // Normaliza símbolos e nomenclatura matemática para a sintaxe de JavaScript.
-        // Ex.: sin, cos, tan, pi, theta, π, θ, ^, √
-        function normalizeMathExpression(expression) {
-            if (typeof expression !== 'string') return '';
-            let expr = expression.trim();
-            if (expr === '') return '';
-
-            expr = expr.replace(/×/g, '*');
-            expr = expr.replace(/÷/g, '/');
-            expr = expr.replace(/·/g, '*');
-            expr = expr.replace(/[−–—]/g, '-');
-            expr = expr.replace(/π/g, 'pi');
-            expr = expr.replace(/θ/g, 'theta');
-            expr = expr.replace(/\^/g, '**');
-
-            // Converte multiplicação implícita: 2pi, 3sin(x), 4cos(theta)
-            expr = expr.replace(/([0-9.])\s*(pi|theta|sin|cos|tan|asin|acos|atan|sqrt|abs|exp|pow|ln|log|e)\b/gi, '$1*$2');
-            expr = expr.replace(/\bpi\b/gi, 'pi');
-            expr = expr.replace(/\btheta\b/gi, 'theta');
-
-            // Suporte para a forma ortográfica de raízes e operações matemáticas humanizadas
-            expr = expr.replace(/\b√\b|sqrt\(/gi, 'sqrt(');
-            expr = expr.replace(/\bπ\b/g, 'pi');
-            expr = expr.replace(/\bθ\b/g, 'theta');
-
-            return expr;
-        }
-
-        // Função para avaliar r = f(theta) usando javascript Function
-        // IMPORTANTE: aqui NÃO tomamos valor absoluto. r é uma distância física
-        // (r = sqrt(x^2+y^2) >= 0), então quando f(theta) resulta em um valor negativo,
-        // esse ponto simplesmente NÃO existe na curva - ele não deve ser espelhado
-        // para o lado oposto (isso é o que causava o dobro de pétalas / formas erradas
-        // quando n era par). Retornamos o valor com sinal e decidimos o que fazer com
-        // ele no momento de desenhar (drawPolarCurve).
-        function buildRFunction(expression) {
-            try {
-                const normalizedExpression = normalizeMathExpression(expression);
-                const fnBody = `
-                    const pi = Math.PI;
-                    const e = Math.E;
-                    const theta = arg;
-                    const sin = Math.sin;
-                    const cos = Math.cos;
-                    const tan = Math.tan;
-                    const asin = Math.asin;
-                    const acos = Math.acos;
-                    const atan = Math.atan;
-                    const atan2 = Math.atan2;
-                    const sqrt = Math.sqrt;
-                    const abs = Math.abs;
-                    const exp = Math.exp;
-                    const pow = Math.pow;
-                    const min = Math.min;
-                    const max = Math.max;
-                    const floor = Math.floor;
-                    const ceil = Math.ceil;
-                    const round = Math.round;
-                    const ln = Math.log;
-                    const log = Math.log;
-                    return (${normalizedExpression});
-                `;
-                const rFunc = new Function('arg', fnBody);
-                // teste de avaliação com theta=0 para capturar erros de sintaxe
-                rFunc(0);
-                return (thetaVal) => {
-                    let r = rFunc(thetaVal);
-                    if (isNaN(r) || !isFinite(r)) return null; // ponto inválido -> não plotável
-                    return r; // mantemos o sinal original de propósito
-                };
-            } catch(e) {
-                console.warn(e);
-                return null;
-            }
-        }
-
-        // converte string para número (suporta expressões "pi", "2*pi", "pi/2", "π/2")
-        function parseThetaValue(str) {
-            if (typeof str !== 'string') return 0;
-            str = str.trim().toLowerCase();
-            const expr = normalizeMathExpression(str);
-            if (expr === '') return 0;
-            try {
-                const evalExpr = new Function(`
-                    const pi = Math.PI;
-                    const e = Math.E;
-                    const sin = Math.sin;
-                    const cos = Math.cos;
-                    const tan = Math.tan;
-                    const asin = Math.asin;
-                    const acos = Math.acos;
-                    const atan = Math.atan;
-                    const atan2 = Math.atan2;
-                    const sqrt = Math.sqrt;
-                    const abs = Math.abs;
-                    const exp = Math.exp;
-                    const pow = Math.pow;
-                    const min = Math.min;
-                    const max = Math.max;
-                    const floor = Math.floor;
-                    const ceil = Math.ceil;
-                    const round = Math.round;
-                    const ln = Math.log;
-                    const log = Math.log;
-                    return (${expr});
-                `);
-                const val = evalExpr();
-                if (isNaN(val) || !isFinite(val)) return 0;
-                return val;
-            } catch(e) {
-                console.warn('Erro ao interpretar intervalo de θ:', e);
-                return 0;
-            }
-        }
-
-        // Gera array de pontos polares (theta, r) respeitando intervalo e passo.
-        // r pode vir negativo ou null aqui - a decisão de plotar ou não é feita em drawPolarCurve.
-        function computePoints(rFunc, tStart, tEnd, step) {
-            const points = [];
-            if (step <= 0) step = 0.02;
-            let theta = tStart;
-            while (theta <= tEnd + 1e-9) {
-                let r = rFunc(theta);
-                points.push({ theta: theta, r: r });
-                theta += step;
-                if (points.length > 20000) break;
-            }
-            return points;
-        }
+        const polar = window.AulaGraph.polar;
 
         function getEffectiveThetaStep(tStart, tEnd, manualStep) {
             const range = Math.abs(tEnd - tStart);
@@ -862,7 +729,7 @@
 
         // engine principal de plotagem
         function plotGraph() {
-            statusDiv.innerHTML = "⌛ Calculando e renderizando...";
+            statusDiv.textContent = "⌛ Calculando e renderizando...";
             statusDiv.style.color = "#d49b3a";
 
             const curveSpecs = [
@@ -902,20 +769,24 @@
                     }
                 }
 
-                const rFunc = buildRFunction(rawExpr);
-                if (!rFunc) {
-                    statusDiv.innerHTML = `❌ Erro na fórmula da ${spec.name.toLowerCase()}. Verifique sintaxe.`;
-                    statusDiv.style.color = "#b33";
-                    drawGridAndAxes(5);
-                    return;
+                let rFunc, tStart, tEnd, step;
+                try {
+                    rFunc = polar.compile(rawExpr);
+                } catch (error) {
+                    messages.push(spec.name + ": fórmula inválida. " + error.message);
+                    continue;
                 }
-
-                let tStart = parseThetaValue(spec.startInput.value);
-                let tEnd = parseThetaValue(spec.endInput.value);
-                let step = parseFloat(spec.stepInput.value.trim());
-                if (isNaN(step) || step <= 0) step = 0.02;
-                if (isNaN(tStart)) tStart = 0;
-                if (isNaN(tEnd)) tEnd = 2 * Math.PI;
+                try {
+                    tStart = polar.constant(spec.startInput.value, 0);
+                    tEnd = polar.constant(spec.endInput.value, 2 * Math.PI);
+                    step = polar.constant(spec.stepInput.value, 0.02);
+                    if (step <= 0 || !Number.isFinite(tEnd - tStart)) {
+                        throw new Error("Use um passo positivo e um intervalo finito.");
+                    }
+                } catch (error) {
+                    messages.push(spec.name + ": intervalo ou passo inválido. " + error.message);
+                    continue;
+                }
 
                 if (tStart >= tEnd) {
                     messages.push(`${spec.name} ignorada: o início deve ser menor que o fim.`);
@@ -923,7 +794,7 @@
                 }
 
                 const effectiveStep = getEffectiveThetaStep(tStart, tEnd, step);
-                const points = computePoints(rFunc, tStart, tEnd, effectiveStep);
+                const points = polar.sample(rFunc, tStart, tEnd, effectiveStep);
                 if (points.length === 0) {
                     messages.push(`${spec.name} ignorada: nenhum ponto gerado.`);
                     continue;
@@ -949,9 +820,10 @@
 
             if (curvesToDraw.length === 0) {
                 drawGridAndAxes(5);
-                statusDiv.innerHTML = `⚠️ Nenhuma curva válida para desenhar.${messages.length ? " " + messages.join(" ") : ""}`;
+                statusDiv.textContent = `⚠️ Nenhuma curva válida para desenhar.${messages.length ? " " + messages.join(" ") : ""}`;
                 statusDiv.style.color = "#f1c40f";
                 window.lastComputedCurves = [];
+                window.lastComputedPoints = [];
                 return;
             }
 
@@ -967,8 +839,9 @@
 
             const plottedNames = curvesToDraw.map(c => c.name).join(' + ');
             const curveDetails = curvesToDraw.map(c => `${c.name}: r = ${c.rawExpr.substring(0, 30)} | θ∈[${c.tStart.toFixed(2)}, ${c.tEnd.toFixed(2)}] | passo ${c.effectiveStep.toFixed(4)}`).join(' | ');
-            statusDiv.innerHTML = `✅ ${plottedNames} exibida(s). ${curveDetails}${messages.length ? ` | ${messages.join(' ')}` : ''}`;
+            statusDiv.textContent = `✅ ${plottedNames} exibida(s). ${curveDetails}${messages.length ? ` | ${messages.join(' ')}` : ''}`;
             statusDiv.style.color = "#2c6e2c";
+            window.dispatchEvent(new CustomEvent("aula:graph-ready"));
         }
 
         window.setThetaInterval = function(start, end, step) {

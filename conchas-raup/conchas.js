@@ -1,3 +1,102 @@
+
+var AulaExibicao = window.AulaExibicao || (() => {
+  function barra(host) {
+    const elemento = document.createElement('div');
+    elemento.style.cssText = 'display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;margin:8px 0;font-size:14px';
+    host.before(elemento);
+    return elemento;
+  }
+  function seletor(container, rotulo, opcoes, aplicar) {
+    const label=document.createElement('label'), select=document.createElement('select');
+    label.style.margin='0';
+    label.append(rotulo+' ',select);
+    for(const [valor,texto] of opcoes) {
+      const option=document.createElement('option');
+      option.value=valor;option.textContent=texto;select.append(option);
+    }
+    select.addEventListener('change',()=>aplicar(select.value));
+    container.append(label);
+    return select;
+  }
+  const opcoes3d=[
+    ['original','Original'],['malha','Malha'],['sem-malha','Sem malha (translúcida)'],['macico','Maciço (opaco)']
+  ];
+
+  function plano(plot) {
+    const controle=barra(plot.el);
+    seletor(controle,'Grade do plano',[['malha','Com grade'],['sem-malha','Sem grade']],valor=>{
+      plot.semGrade=valor==='sem-malha';
+      plot.draw();
+    });
+  }
+
+  function geogebra(host,api) {
+    if(!host || !api) return;
+    const controle=barra(host);
+    if(typeof api.getGridVisible==='function' && typeof api.setGridVisible==='function') {
+      const grade=seletor(controle,'Grade de referência',[['malha','Com grade'],['sem-malha','Sem grade']],valor=>{
+        api.setGridVisible(valor==='malha');
+        api.setGridVisible(3,valor==='malha');
+      });
+      grade.value=api.getGridVisible() || api.getGridVisible(3) ? 'malha' : 'sem-malha';
+    }
+    if(typeof api.getFilling!=='function'||typeof api.setFilling!=='function') return;
+    const formas=/^(surface(?:cartesian)?|cartesiansurface|quadric(?:part|limited)?|sphere|cone|cylinder|polyhedron|prism|pyramid|cube|net|implicitSurface)$/i;
+    const originais=new Map();
+    let modo='original', pendente=false;
+    const preenchimento=seletor(controle,'Preenchimento 3D',[
+      ['original','Original'],['malha','Sem preenchimento'],['sem-malha','Translúcido'],['macico','Maciço (opaco)']
+    ],valor=>{ modo=valor; atualizar(); });
+    function atualizar() {
+      const nomes=api.getAllObjectNames().filter(nome=>formas.test(api.getObjectType(nome)));
+      preenchimento.parentElement.hidden=nomes.length===0;
+      for(const nome of nomes) {
+        if(modo==='original') {
+          if(originais.has(nome)) api.setFilling(nome,originais.get(nome));
+          originais.delete(nome);
+          continue;
+        }
+        const atual=api.getFilling(nome);
+        if(!Number.isFinite(atual)||atual<0) continue;
+        if(!originais.has(nome)) originais.set(nome,atual);
+        api.setFilling(nome,modo==='macico'?1:modo==='sem-malha'?0.48:0);
+      }
+    }
+    function agendar() {
+      if(pendente) return;
+      pendente=true;
+      requestAnimationFrame(()=>{pendente=false;atualizar();});
+    }
+    if(typeof api.registerAddListener==='function') api.registerAddListener(agendar);
+    if(typeof api.registerRemoveListener==='function') api.registerRemoveListener(nome=>{originais.delete(nome);agendar();});
+    atualizar();
+  }
+
+  function tres(host, aplicar) {
+    return seletor(barra(host),'Exibição da superfície',opcoes3d,aplicar);
+  }
+
+  function material(mesh,modo) {
+    if(!mesh) return;
+    const mat=mesh.material;
+    if(!mesh.userData.estiloOriginal) mesh.userData.estiloOriginal={
+      map:mat.map,opacity:mat.opacity,transparent:mat.transparent,depthWrite:mat.depthWrite,wireframe:mat.wireframe
+    };
+    Object.assign(mat,mesh.userData.estiloOriginal);
+    if(modo!=='original') {
+      mat.map=null;
+      mat.wireframe=modo==='malha';
+      mat.opacity=modo==='sem-malha'?0.48:1;
+      mat.transparent=modo==='sem-malha';
+      mat.depthWrite=!mat.transparent;
+    }
+    mat.needsUpdate=true;
+  }
+  return {plano,geogebra,tres,material};
+})();
+
+
+
 (function () {
  'use strict';
  const model=window.RaupModel;
@@ -140,7 +239,7 @@
    grid.position.set(focus.x,focus.y,built.data.floor-0.3);
    reference.add(grid);
    scene.add(reference);
-   wire.visible=input('raup-show-mesh').checked;
+   aplicarModo();
    reference.visible=input('raup-show-grid').checked;
    error.hidden=true;
    input('turns').value=Number(turns.toFixed(3));
@@ -189,7 +288,16 @@
   const turns=Number(this.value);
   if (Number.isFinite(turns) && turns>0) {input('theta-min').value='0';input('theta-max').value='2*pi*'+turns;}
  });
- input('raup-show-mesh').addEventListener('change',function () {if(wire)wire.visible=this.checked;});
+ input('raup-show-mesh').closest('label').hidden = true;
+ const modoRaup = AulaExibicao.tres(graph, aplicarModo);
+ function aplicarModo() {
+   if (!surface || !wire) return;
+   const modo=modoRaup.value;
+   surface.visible=modo!=='malha';
+   wire.visible=modo==='original'||modo==='malha';
+   AulaExibicao.material(surface, modo==='malha'?'original':modo);
+   renderer.render(scene,camera);
+ }
  input('raup-show-grid').addEventListener('change',function () {if(reference)reference.visible=this.checked;});
  document.querySelectorAll('[data-raup-example]').forEach(function (button) {
   button.addEventListener('click',function () {input('raup-model').value='raup';showModel();putConfig(model.examples[Number(this.dataset.raupExample)]);updateSurface(true);});

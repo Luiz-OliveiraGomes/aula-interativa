@@ -153,7 +153,7 @@
   .project { grid-template-columns: 1fr; gap: 17px; padding-block: 32px; }
   .project > div { padding-left: 17px; }
   .catalog-tools { flex-direction: column; align-items: stretch; }
-  .category-filters { width: max-content; max-width: 100%; }
+  .category-filters { flex-wrap: wrap; width: max-content; max-width: 100%; }
   .featured-grid { grid-template-columns: 1fr; gap: 16px; margin-bottom: 30px; }
   .featured-card { flex-direction: row; padding: 9px; }
   .featured-image { width: 39%; height: auto; min-height: 180px; flex-shrink: 0; }
@@ -191,3 +191,19 @@
 .materials-teaser { display: flex; flex-wrap: wrap; gap: 18px 32px; align-items: center; justify-content: space-between; margin-top: 56px; margin-bottom: 24px; padding: 28px 32px; border-radius: 18px; background: #fff; border: 1px solid #e6e0ea; }
 .materials-teaser h2 { margin: 0 0 6px; }
 .materials-teaser p { margin: 0; max-width: 720px; color: var(--muted, #666273); }
+
+/* Imagens dos cartões (destaques e listas completas): a imagem ocupa o topo inteiro do cartão,
+   sobre o mesmo lilás das miniaturas, sem a moldura cinza dentro do cartão. */
+.activity-card, .featured-card { overflow: hidden; border-color: #eadff2; box-shadow: 0 1px 2px #320c420d, 0 4px 14px #320c420a; }
+.activity-image, .featured-image { height: auto; aspect-ratio: 16 / 9; padding: 0; background: #f5f1fa; border-bottom: 1px solid #f0e8f6; }
+.activity-image { margin: -7px -7px 4px; border-radius: 14px 14px 0 0; }
+.featured-image { margin: -10px -10px 6px; border-radius: 19px 19px 0 0; }
+.activity-image img, .featured-image img { object-fit: cover; object-position: center; }
+.activity-image img[src*="icon-conchas-raup"], .featured-image img[src*="icon-conchas-raup"] { object-fit: contain; padding: 6px; }
+@media (max-width: 760px) {
+  .featured-image { width: 39%; aspect-ratio: auto; min-height: 180px; margin: -9px 12px -9px -9px; border-radius: 19px 0 0 19px; border-bottom: 0; border-right: 1px solid #f0e8f6; }
+}
+@media (max-width: 420px) {
+  .featured-image { width: auto; aspect-ratio: 16 / 9; min-height: 0; margin: -9px -9px 6px; border-radius: 19px 19px 0 0; border-right: 0; border-bottom: 1px solid #f0e8f6; }
+}
+html[data-tema="escuro"] .activity-image, html[data-tema="escuro"] .featured-image { border-color: #362b3b; }

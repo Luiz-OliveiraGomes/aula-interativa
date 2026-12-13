@@ -6,6 +6,13 @@
   'use strict';
 
   var ACTIVITIES = {
+    'superficies-quadricas': ['Superfícies quádricas', 'calculo'],
+    'curvas-de-nivel': ['Curvas de nível', 'calculo'],
+    'superficies-de-nivel': ['Superfícies de nível', 'calculo'],
+    'derivadas-parciais': ['Derivadas parciais', 'calculo'],
+    'teorema-da-divergencia': ['Teorema da Divergência', 'calculo'],
+    'calc1-derivada': ['Derivada: da secante à tangente', 'calculo'],
+    'calc1-area-entre-curvas': ['Área entre curvas e centroide', 'calculo'],
     'independencia-linear': ['Independência Linear', 'algebra'],
     'LILD': ['Dependência e Independência Linear em Rn', 'algebra'],
     'SomaDiretaR2': ['Soma Direta em R²', 'algebra'],
@@ -64,48 +71,10 @@
   }
 
   // ---------- avaliador numérico seguro (sem eval) ----------
-  var FUNCS = { sqrt: Math.sqrt, raiz: Math.sqrt, ln: Math.log, log: Math.log, exp: Math.exp, sin: Math.sin, sen: Math.sin, cos: Math.cos, tan: Math.tan, tg: Math.tan, sinh: Math.sinh, senh: Math.sinh, cosh: Math.cosh, tanh: Math.tanh, arctan: Math.atan, atan: Math.atan, arcsin: Math.asin, arcsen: Math.asin, arccos: Math.acos, abs: Math.abs };
-  var CONSTS = { pi: Math.PI, e: Math.E };
+  var AulaExpr = typeof module === 'object' && module.exports ? require('./aula-graph/expr.js') : window.AulaExpr;
   function evaluate(input) {
-    var s = String(input).toLowerCase()
-      .replace(/π/g, 'pi').replace(/√/g, 'sqrt').replace(/×|·/g, '*').replace(/÷/g, '/').replace(/−/g, '-')
-      .replace(/\s+/g, '');
-    // vírgula decimal (3,5) vira ponto; não há argumentos múltiplos nas funções aceitas
-    s = s.replace(/(\d),(\d)/g, '$1.$2');
-    if (!s || s.length > 200 || /[^0-9a-z.+\-*/^()]/.test(s)) throw new Error('caractere');
-    var tokens = s.match(/\d+(?:\.\d+)?|\.\d+|[a-z]+|[+\-*/^()]/g) || [];
-    if (tokens.join('') !== s) throw new Error('token');
-    // multiplicação implícita: 2pi, 3(…), (…)(…), pi sqrt(…)
-    var t = [];
-    tokens.forEach(function (tok, i) {
-      var prev = t[t.length - 1];
-      var prevEnds = prev !== undefined && (/^[\d.]/.test(prev) || prev === ')' || CONSTS.hasOwnProperty(prev));
-      var curStarts = /^[\d.]/.test(tok) || tok === '(' || /^[a-z]/.test(tok);
-      if (prevEnds && curStarts) t.push('*');
-      t.push(tok);
-    });
-    var pos = 0;
-    function peek() { return t[pos]; }
-    function next() { return t[pos++]; }
-    function expr() { var v = term(); while (peek() === '+' || peek() === '-') { var op = next(); var r = term(); v = op === '+' ? v + r : v - r; } return v; }
-    function term() { var v = unary(); while (peek() === '*' || peek() === '/') { var op = next(); var r = unary(); v = op === '*' ? v * r : v / r; } return v; }
-    function unary() { if (peek() === '-') { next(); return -unary(); } if (peek() === '+') { next(); return unary(); } return power(); }
-    function power() { var b = atom(); if (peek() === '^') { next(); return Math.pow(b, unary()); } return b; }
-    function atom() {
-      var tok = next();
-      if (tok === undefined) throw new Error('fim');
-      if (/^[\d.]/.test(tok)) return parseFloat(tok);
-      if (tok === '(') { var v = expr(); if (next() !== ')') throw new Error('parenteses'); return v; }
-      if (CONSTS.hasOwnProperty(tok)) return CONSTS[tok];
-      if (FUNCS.hasOwnProperty(tok)) {
-        if (peek() === '(') { next(); var a = expr(); if (next() !== ')') throw new Error('parenteses'); return FUNCS[tok](a); }
-        if (peek() === '*') next(); // "sqrt*2" gerado pela multiplicação implícita: sqrt 2
-        return FUNCS[tok](power());
-      }
-      throw new Error('nome');
-    }
-    var value = expr();
-    if (pos !== t.length || !isFinite(value)) throw new Error('fim');
+    var value = AulaExpr.compile(String(input), [], 'quiz').fn();
+    if (!Number.isFinite(value)) throw new Error('O resultado precisa ser finito.');
     return value;
   }
   window.AulaQuizEvaluate = evaluate;
@@ -177,7 +146,10 @@
       return;
     }
     document.title = 'Quiz: ' + info[0] + ' · Aula Interativa';
-    var back = el('a', 'quiz-back', '← Voltar à atividade'); back.href = '../' + slug + '/';
+    var back = el('a', 'quiz-back', '← Voltar à atividade');
+    var version = new URLSearchParams(location.search).get('versao');
+    back.href = (version === 'aulagraph' ? '/versao-teste/' : '/') + slug + '/'
+      + (version === 'original' ? 'index-original.html' : '');
     var h1 = el('h1', 'quiz-title', 'Quiz: ' + info[0]);
     var fromBook = questions.some(function (q) { return /^Livro/.test(q.source); });
     var nGen = questions.filter(function (q) { return q.generated; }).length;
@@ -276,7 +248,7 @@
     var actions = el('div', 'quiz-actions');
     var redo = el('button', 'quiz-btn quiz-btn-ghost', 'Nova rodada com outras questões'); redo.type = 'button';
     redo.addEventListener('click', function () { render(); window.scrollTo(0, 0); });
-    var back2 = el('a', 'quiz-btn', 'Voltar à atividade'); back2.href = '../' + slug + '/';
+    var back2 = el('a', 'quiz-btn', 'Voltar à atividade'); back2.href = back.href;
     actions.append(redo, back2);
     root.append(actions);
     typeset(root);

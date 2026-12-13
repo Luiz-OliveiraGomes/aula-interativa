@@ -1,0 +1,20 @@
+.contas-calculo{margin:20px 0;padding:20px;text-align:left;border:1px solid #dfcbed;border-radius:14px;background:#fcf9ff;color:#391449;min-width:0;max-width:100%;clear:both}
+.contas-calculo>summary{font-size:16px;font-weight:600;cursor:pointer;line-height:1.5}
+.contas-calculo[open]>summary{margin-bottom:18px}
+.contas-calculo:not([open])::before{display:none}
+.contas-calculo h2{font-size:22px;margin:0 0 18px}.contas-calculo h3{font-size:16px;line-height:1.5;margin:20px 0 8px;font-weight:600}.contas-calculo p{font-size:14px;line-height:1.7}
+.contas-equacao{max-width:100%;overflow-x:auto;padding:6px 2px;white-space:normal;overflow-wrap:anywhere}.contas-dados{display:grid;grid-template-columns:minmax(90px,auto) minmax(0,1fr);gap:6px 16px;font-size:14px}.contas-dados dt,.contas-dados dd{margin:0;overflow-wrap:anywhere}.contas-dados dd{font-family:ui-monospace,monospace}.contas-nota,.contas-substituicao{padding:12px;border-left:3px solid #8117cb;background:#f1e8f8}.contas-calculo[data-pending=true]::before{content:'Aplique os campos editados para atualizar as contas abaixo.';display:block;padding:10px;margin-bottom:12px;background:#fff2d3;color:#624000;font-size:14px}
+html[data-tema="escuro"] .contas-calculo{background:#251c2d;color:#f1e5f8;border-color:#513b60}html[data-tema="escuro"] .contas-calculo :is(.contas-nota,.contas-substituicao){background:#382443}
+@media(max-width:600px){.contas-calculo{padding:14px}.contas-calculo h2{font-size:20px}.contas-dados{grid-template-columns:minmax(0,1fr)}.contas-dados dd{margin-bottom:8px}}
+/* Leitura dos dados e das etapas em todas as atividades de Cálculo. */
+.contas-calculo{--conta-line:#e0d0ec;--conta-soft:#f4edf9;--conta-value:#fff;padding:22px;font-size:16px;line-height:1.65}
+.contas-calculo[open]>summary{padding-bottom:16px;border-bottom:1px solid var(--conta-line);margin-bottom:20px}
+.contas-calculo h3{font-size:17px;line-height:1.5;margin:26px 0 12px}.contas-calculo p{font-size:15px;max-width:85ch;line-height:1.75}
+.contas-calculo .contas-dados{display:block;margin:0 0 24px;border:1px solid var(--conta-line);border-radius:10px;overflow:hidden;background:var(--conta-value)}
+.contas-dado{display:grid;grid-template-columns:minmax(130px,28%) minmax(0,1fr);border-bottom:1px solid var(--conta-line)}.contas-dado:last-child{border-bottom:0}
+.contas-calculo .contas-dado dt,.contas-calculo .contas-dado dd{margin:0;padding:12px 16px;line-height:1.6;min-width:0;font-size:15px;overflow-wrap:anywhere}
+.contas-dado dt{background:var(--conta-soft);font-weight:600}.contas-calculo .contas-dado dd{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-variant-numeric:tabular-nums;white-space:pre-wrap}
+.contas-equacao{box-sizing:border-box;padding:14px 18px;margin:8px 0 14px;border:1px solid var(--conta-line);border-radius:10px;background:var(--conta-value);overflow-x:auto;overflow-wrap:normal}
+.contas-equacao .MathJax_Display{margin:8px 0!important}.contas-calculo .contas-nota,.contas-calculo .contas-substituicao{padding:14px 18px;border-radius:0 8px 8px 0}
+html[data-tema=escuro] .contas-calculo{--conta-line:#594365;--conta-soft:#35253f;--conta-value:#2c2034}
+@media(max-width:600px){.contas-calculo{padding:14px}.contas-dado{grid-template-columns:1fr}.contas-calculo .contas-dado dt{padding:9px 12px 3px}.contas-calculo .contas-dado dd{padding:5px 12px 12px}.contas-equacao{padding:10px}.contas-calculo h3{font-size:16px}}

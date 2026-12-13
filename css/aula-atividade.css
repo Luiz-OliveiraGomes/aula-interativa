@@ -1,0 +1,56 @@
+/* Aula Interativa: atividades 2D de Cálculo I e EDT (mesmo padrão visual das integrais múltiplas). */
+.act-workspace{display:grid;grid-template-columns:minmax(270px,340px) minmax(0,1fr);gap:24px;align-items:start;margin:24px 0}
+.act-workspace>*{min-width:0}
+.act-controls{padding:20px;border:1px solid #e2d1ed;border-radius:14px;background:#fcf9ff}
+.act-controls h2{font-size:22px;margin:0 0 14px}
+.act-controls h3{font-size:15px;margin:18px 0 6px;color:#68169d}
+.act-controls label{display:block;font-size:14px;margin:14px 0 6px}
+.act-controls input[type=text],.act-controls input[type=number],.act-controls select{display:block;width:100%;padding:9px 10px;border:1px solid #d9c3e8;background:#fff;border-radius:8px;color:#351045;font-size:15px}
+.act-controls input::placeholder{color:#8d8197;opacity:1}
+.act-controls input[type=range]{width:100%;accent-color:#831bd0}
+.act-controls button{padding:8px 12px;border:1px solid #d6b7e8;border-radius:8px;background:#fff;color:#7013a5;font-weight:600;cursor:pointer}
+.act-controls button[aria-pressed=true]{background:#8117cb;color:#fff}
+.act-controls .act-primary{width:100%;margin-top:14px;background:#8117cb;color:#fff;border-color:#8117cb}
+.act-row{display:flex;gap:8px;align-items:center}
+.act-row>*{flex:1;min-width:0}
+.act-row label{margin-top:10px}
+.act-pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
+.act-pair label{margin-top:10px}
+.act-slider{display:grid;grid-template-columns:minmax(0,1fr) 6.5em;gap:8px;align-items:center}
+.act-slider input[type=text]{text-align:right}
+.act-check{display:flex!important;align-items:center;gap:8px;margin:10px 0 0!important;font-size:14px}
+.act-check input{width:auto!important;margin:0}
+.act-buttons{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0}
+.act-help{font-size:13px;line-height:1.6;color:#725980;margin:6px 0}
+.act-error{font-size:14px;color:#a02040;min-height:1em;margin:8px 0 0}
+.act-stage .local-graph-panel{width:100%;max-width:100%!important;box-sizing:border-box}
+.act-stage #canvas-container{width:100%;min-height:0;overflow:hidden;touch-action:none}
+.act-stage .aula-plot-canvas{display:block;border-radius:10px;border:1px solid #eee3f5;touch-action:none;cursor:grab}
+.act-stage .aula-plot-canvas:active{cursor:grabbing}
+.act-stage .aula-plot-canvas:focus-visible{outline:3px solid #a842f2;outline-offset:2px}
+.act-stage .act-plot+.act-plot{margin-top:10px}
+.act-plot-title{font-size:13px;font-weight:600;color:#68169d;margin:0 0 4px}
+.act-equation{padding:14px 18px;border:1px solid #e2d1ed;border-radius:12px;margin-bottom:14px;background:#faf7fe;overflow-x:auto}
+.act-equation p{font-size:14px;line-height:1.7;margin:0 0 6px}
+.act-formula{font-size:17px;min-height:30px}
+.act-result{border-radius:12px;background:#f3eafb;padding:16px 18px;margin:14px 0}
+.act-result>span{font-size:14px}
+.act-result output{display:block;font-size:24px;font-weight:700;color:#661398;margin:4px 0;word-break:break-word}
+.act-result p{font-size:14px;line-height:1.6;margin:4px 0 0}
+.act-table{border-collapse:collapse;font-size:14px;margin:8px 0;width:100%}
+.act-table th,.act-table td{border-bottom:1px solid #eadcf3;padding:4px 8px;text-align:right}
+.act-table th:first-child,.act-table td:first-child{text-align:left}
+.act-table-wrap{overflow-x:auto}
+.act-meaning{margin-top:20px}
+.act-meaning h2{margin-top:0}
+.act-badge{display:inline-block;font-size:12px;font-weight:700;border-radius:6px;padding:1px 8px;background:#fff3dc;color:#7a4d00;margin-left:6px;vertical-align:middle}
+.act-legend-note{font-size:13px;color:#725980;margin:6px 0 0}
+.act-stage .local-graph-panel:fullscreen,.act-stage .local-graph-panel.local-graph-expanded{max-width:none!important}
+.local-graph-panel:fullscreen #canvas-container,.local-graph-expanded #canvas-container{display:flex;flex-direction:column;gap:8px}
+.local-graph-panel:fullscreen .act-plot,.local-graph-expanded .act-plot{flex:1 1 0;min-height:0}
+.fullscreen-parameter-drawer .act-controls{border:0;background:#fff;padding:0}
+@media(max-width:900px){.act-workspace{grid-template-columns:minmax(0,1fr)}.activity-page h1{font-size:28px}}
+.act-plot{display:flex;flex-direction:column}
+.act-plot-area{width:100%}
+.local-graph-panel:fullscreen .act-plot,.local-graph-expanded .act-plot{flex:1 1 0;min-height:0}
+.local-graph-panel:fullscreen .act-plot-area,.local-graph-expanded .act-plot-area{flex:1 1 0;min-height:0;overflow:hidden}

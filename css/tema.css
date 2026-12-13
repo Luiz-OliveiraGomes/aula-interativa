@@ -1,0 +1,87 @@
+/* Aula Interativa: modo claro e escuro.
+   As cores de cada componente no modo escuro estão em css/tema-escuro.css (gerado por tools/gerar-tema-escuro.py).
+   Aqui ficam o botão de troca e os ajustes gerais. Áreas de gráfico continuam claras de propósito. */
+.tema-toggle{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;flex:0 0 40px;padding:0;margin-left:4px;border:1px solid #ffffff38;border-radius:10px;background:#ffffff14;color:#fff;cursor:pointer;transition:background .2s,border-color .2s}
+.tema-toggle:hover{background:#ffffff26;border-color:#ffffff66}
+.tema-toggle:focus-visible{outline:3px solid #e4b7ff;outline-offset:3px}
+.tema-toggle svg{width:20px;height:20px;display:block}
+.tema-toggle .tema-sol{display:none}
+html[data-tema="escuro"] .tema-toggle .tema-sol{display:block}
+html[data-tema="escuro"] .tema-toggle .tema-lua{display:none}
+.tema-flutuante{position:fixed;right:16px;bottom:16px;z-index:60;background:#351045;box-shadow:0 4px 14px #0000003d}
+@media (max-width:991px){.header-inner .tema-toggle{margin-left:auto;margin-right:8px}}
+
+html[data-tema="escuro"]{color-scheme:dark;background-color:#1e1722}
+html[data-tema="escuro"] body{background-color:#1e1722;color:#e6dfec}
+html[data-tema="escuro"] a:not([class]){color:#d3a8f5}
+html[data-tema="escuro"] input:not([type=range]):not([type=checkbox]):not([type=radio]):not([type=color]):not([type=button]):not([type=submit]),
+html[data-tema="escuro"] select,html[data-tema="escuro"] textarea{background-color:#1f1927;color:#efe8f4;border-color:#4b3f57}
+html[data-tema="escuro"] input::placeholder,html[data-tema="escuro"] textarea::placeholder{color:#9c8fa8}
+html[data-tema="escuro"] table{color:inherit}
+html[data-tema="escuro"] hr{border-color:#3a3044}
+html[data-tema="escuro"] code,html[data-tema="escuro"] pre{background-color:#221b2a;color:#f0d9ff}
+html[data-tema="escuro"] details summary{color:inherit}
+/* Bootstrap (só nas páginas de atividade) */
+html[data-tema="escuro"] .card,html[data-tema="escuro"] .modal-content,html[data-tema="escuro"] .list-group-item,html[data-tema="escuro"] .dropdown-menu{background-color:#1c1623;color:#e6dfec;border-color:#3a3044}
+html[data-tema="escuro"] .table{color:#e6dfec}
+html[data-tema="escuro"] .text-muted{color:#a99db4!important}
+html[data-tema="escuro"] .bg-white,html[data-tema="escuro"] .bg-light{background-color:#1c1623!important}
+/* Imagens com fundo branco (figuras das listas, miniaturas) ganham uma moldura suave para não "estourar" */
+html[data-tema="escuro"] .quiz-figure img,html[data-tema="escuro"] .guide-figure img{border-color:#3a3044}
+/* Gráficos: mantêm o quadro claro e ganham borda para destacar do fundo escuro */
+html[data-tema="escuro"] .jxgbox{border-color:#3a3044}
+@media (prefers-reduced-motion:no-preference){html[data-tema-transicao] body,html[data-tema-transicao] body *{transition:background-color .25s,color .25s,border-color .25s!important}}
+/* Gráficos e applets: fundo branco como no modo claro (GeoGebra, JSXGraph, canvas e iframes 3D são transparentes) */
+html[data-tema="escuro"] .jxgbox,html[data-tema="escuro"] iframe,
+html[data-tema="escuro"] .GeoGebraFrame,html[data-tema="escuro"] .EuclidianPanel,html[data-tema="escuro"] .applet_scaler,
+html[data-tema="escuro"] [id^="ggb"],html[data-tema="escuro"] .ggb-element{background-color:#fff}
+/* Imagens soltas no conteúdo com transparência: um fundo claro discreto */
+html[data-tema="escuro"] main img:not([src$=".jpg"]):not([src$=".jpeg"]),html[data-tema="escuro"] .quiz-figure img,html[data-tema="escuro"] .guide img{background-color:#fff}
+
+@view-transition { navigation: auto; }
+@media (prefers-reduced-motion: no-preference) {
+  ::view-transition-old(root) { animation: previa-sair 240ms ease-in both; }
+  ::view-transition-new(root) { animation: previa-entrar 420ms cubic-bezier(.22, 1, .36, 1) both; }
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(root), ::view-transition-new(root) { animation: none; }
+}
+@keyframes previa-sair { to { opacity: 0; transform: translateY(-16px); } }
+@keyframes previa-entrar {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Indicador único para todos os controles que abrem e recolhem conteúdo. */
+html body details > summary,
+html body [aria-expanded]:not(summary):not(.menu-toggle) {
+  position: relative;
+  padding-inline-end: 2.6em !important;
+  cursor: pointer;
+}
+html body details > summary { display: block; list-style: none; }
+html body details > summary::marker { content: ""; }
+html body details > summary::-webkit-details-marker { display: none; }
+html body details > summary::after,
+html body [aria-expanded]:not(summary):not(.menu-toggle)::after {
+  content: "";
+  display: block;
+  position: absolute;
+  inset-inline-end: 1em;
+  top: 50%;
+  width: .55em;
+  height: .55em;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: translateY(-70%) rotate(45deg);
+  transition: transform .18s ease;
+  pointer-events: none;
+}
+html body details[open] > summary::after,
+html body [aria-expanded="true"]:not(summary):not(.menu-toggle)::after {
+  transform: translateY(-20%) rotate(225deg);
+}
+@media (prefers-reduced-motion: reduce) {
+  html body details > summary::after,
+  html body [aria-expanded]:not(summary):not(.menu-toggle)::after { transition: none; }
+}

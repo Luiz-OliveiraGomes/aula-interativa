@@ -1,5 +1,12 @@
 <?php
 $activities = [
+ ['superficies-quadricas/', '_previa/quadricas/miniatura.svg', 'Superfícies quádricas', 'calculo', 'Compare as superfícies quádricas e seus cortes nos planos coordenados.'],
+ ['curvas-de-nivel/', '_previa/quadricas/curvas-de-nivel.svg', 'Curvas de nível', 'calculo', 'Varie a altura do corte e acompanhe a curva e sua projeção no plano xy.'],
+ ['superficies-de-nivel/', '_previa/quadricas/superficies-de-nivel.svg', 'Superfícies de nível', 'calculo', 'Explore superfícies dadas por F(x, y, z) = k e seus cortes.'],
+ ['derivadas-parciais/', '_previa/quadricas/derivadas-parciais.svg', 'Derivadas parciais', 'calculo', 'Mova o ponto e compare as tangentes nas direções x e y.'],
+ ['teorema-da-divergencia/', '_previa/quadricas/teorema-da-divergencia.svg', 'Teorema da Divergência', 'calculo', 'Compare o fluxo pela superfície com a integral da divergência no sólido.'],
+ ['calc1-derivada/', 'imagens/inicio/catalogo/calc1-derivada.svg', 'Derivada: da reta secante à reta tangente', 'calculo', 'Mova os pontos da curva para observar a inclinação da secante se aproximar da inclinação da tangente.'],
+ ['calc1-area-entre-curvas/', 'imagens/inicio/catalogo/calc1-area-entre-curvas.svg', 'Área entre curvas e centroide', 'calculo', 'Escolha duas funções e visualize a região entre as curvas, sua área e seu centroide.'],
  ['integral-dupla/', 'imagens/inicio/catalogo/integral-dupla.svg', 'Integrais duplas: regiões dos tipos I e II', 'calculo', 'Compare faixas verticais e horizontais, entenda os limites e visualize a mesma integral em duas ordens.'],
  ['integral-tripla/', 'imagens/inicio/catalogo/integral-tripla.svg', 'Integrais triplas', 'calculo', 'Explore cortes de caixas, tetraedros e cilindros para entender a integração de dentro para fora.'],
  ['coordenadas-cilindricas/', 'imagens/inicio/catalogo/coordenadas-cilindricas.svg', 'Coordenadas Cilíndricas', 'calculo', 'Explore a distância ao eixo, o ângulo e a altura com um ponto interativo no espaço.'],
@@ -35,7 +42,7 @@ $activities = [
     ['PlanoTangente/', 'imagens/inicio/catalogo/PlanoTangente.png', 'Plano Tangente', 'calculo', 'Mova o ponto sobre a superfície e observe a posição e a inclinação do plano tangente.'],
     ['limite-duas-var/', 'imagens/inicio/catalogo/limite-duas-var.png', 'Limite de Duas Variáveis', 'calculo', 'Compare caminhos de aproximação para investigar o limite de uma função de duas variáveis.'],
     ['cinematica/', 'imagens/inicio/catalogo/cinematica.png', 'Cinemática de partícula no R³', 'calculo', 'Defina uma trajetória no espaço e acompanhe posição, velocidade e aceleração da partícula.'],
-    ['conchas-raup/', 'imagens/icon-conchas-raup.png', 'Conchas de Raup', 'calculo', 'Explore a família de superfícies de Raup e veja como D, T e W controlam a forma da concha.'],
+    ['conchas-raup/', 'imagens/inicio/catalogo/conchas-raup.svg', 'Conchas de Raup', 'calculo', 'Explore a família de superfícies de Raup e veja como D, T e W controlam a forma da concha.'],
 ];
 $prerequisites = [
  'independencia-linear/' => 'vetores no plano, múltiplo escalar',
@@ -150,7 +157,7 @@ $prerequisites = [
       <div class="featured-grid" id="featured-activities" aria-label="Atividades em destaque">
 
         <a class="featured-card" href="conchas-raup/">
-          <div class="featured-image"><img src="imagens/icon-conchas-raup.png" alt="" width="560" height="340"></div>
+          <div class="featured-image"><img src="imagens/inicio/catalogo/conchas-raup.svg" alt="" width="560" height="340"></div>
           <div class="featured-content">
             <span class="subject-label">Cálculo</span>
             <h3>Conchas de Raup</h3>

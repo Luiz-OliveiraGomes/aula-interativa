@@ -2,10 +2,9 @@
 <html lang="pt-br">
 <head>
   <meta charset='UTF-8'/>
-  <title>Soma de Riemann em três dimensões</title>
-  <link rel="icon" href="../icon/favicon.ico" />
-  <link rel="stylesheet" type="text/css" href="../css/estilo.css">
-  <link rel="stylesheet" type="text/css" href="riemann-3d.css">
+  <title>Soma de Riemann 3D · AulaGraph</title>
+  <link rel="icon" href="/icon/favicon.ico" />
+  <link rel="stylesheet" type="text/css" href="/css/estilo.css">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="stylesheet" href="/vendor/bootstrap/css/bootstrap.min.css">
   <script type="text/javascript" async
@@ -13,14 +12,9 @@
   </script>
   <script src="/vendor/jquery/jquery.min.js"></script>
   <script src="/vendor/bootstrap/js/bootstrap.min.js"></script>
-  <script src="/vendor/geogebra/GeoGebra/deployggb.js"></script><script src="/js/geogebra-local.js?v=20261126-6"></script>
-  <script src="riemann-3d.js"></script>
   <link href="https://fonts.googleapis.com/css?family=Montserrat" rel="stylesheet" type="text/css">
     <link href="https://fonts.googleapis.com/css?family=Lato" rel="stylesheet" type="text/css">
-    <link rel="stylesheet" type="text/css" href="../css/template.css">
-    <style type="text/css">
-
-  </style>
+    <link rel="stylesheet" type="text/css" href="/css/template.css">
 <link rel="stylesheet" href="/css/local.css?v=20261126-6">
 <script src="/js/local-ui.js?v=20261126-11" defer></script>
 <script src="/js/visits.js" defer></script>
@@ -30,125 +24,133 @@
   <script src="/js/navigation.js" defer></script>
   <script src="/js/activity-ui.js" defer></script>
 <link rel="stylesheet" href="/css/learning.css?v=20261126-3">
-<script src="/js/learning-ui.js?v=20261126-11" defer></script>
 <link rel="stylesheet" href="/css/responsive-graphs.css?v=20261126-6">
 <link rel="stylesheet" href="/css/coordinate-controls.css?v=20261126-11">
 <script src="/js/fullscreen-parameters.js?v=20261126-11" defer></script>
 <link rel="stylesheet" href="/css/activity-extras.css?v=20261201-1">
 <script src="/js/activity-extras.js?v=20261201-1" defer></script>
+
+<link rel="stylesheet" href="/css/aula-atividade.css">
+<link rel="stylesheet" href="/css/aulagraph-2d.css">
+<link rel="stylesheet" href="/riemann-3d/aulagraph.css">
+<script src="/js/three/three.min.js" defer></script>
+<script src="/js/canvas-renderer.js" defer></script>
+<script src="/js/aula-graph/expr.js" defer></script>
+<script src="/js/aula-graph/curvas-nivel.js" defer></script>
+<script src="/js/aula-graph/atividade-2d.js" defer></script>
+<script src="/js/aula-graph/riemann-model.js" defer></script>
+<script src="/js/aula-graph/malha-implicita.js" defer></script>
+<script src="/js/aula-graph/espaco.js" defer></script>
+<script src="/riemann-3d/atividade-aulagraph.js" defer></script>
 </head>
-<body class="activity-page calculus-page">
+<body class="activity-page calculus-page act2d-page" data-activity="riemann-3d" data-aulagraph-pilot="true">
   <header class="home-header">
     <div class="home-container header-inner">
-      <a class="home-brand" href="../index.php#myPage"><span class="brand-orbit" aria-hidden="true"></span>Aula Interativa</a>
+      <a class="home-brand" href="/index.php#myPage"><span class="brand-orbit" aria-hidden="true"></span>Aula Interativa</a>
       <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="home-navigation" aria-label="Abrir menu"><span></span><span></span><span></span></button>
       <nav id="home-navigation" aria-label="Navegação principal">
-        <a href="../index.php#sobre">Sobre</a>
-        <a href="../index.php#algebra-linear">Álgebra Linear</a>
-        <a href="../index.php#calculo">Cálculo</a>
-        <a href="../index.php#contato">Contato</a>
+        <a href="/index.php#sobre">Sobre</a>
+        <a href="/index.php#algebra-linear">Álgebra Linear</a>
+        <a href="/index.php#calculo">Cálculo</a>
+        <a href="/index.php#contato">Contato</a>
       </nav>
     </div>
   </header>
-  <div class="container">
+  <main class="container riemann3d-app">
     <h1>Integração dupla por Soma de Riemann</h1>
-    <h3>Exemplo</h3>
-    <div id="exemplo" class="row" align="middle">
-      <div class="col-sm-6">
-        <br><br>
-        Seja `z=f(x,y)` uma função de duas variáveis.
-        <br><br><b>Tipo de integração</b>(*)<br><br>
-        <input type="radio" name="tipoInt1" id="inf1" checked><abbr title="Em relação ao vértice da partição com menor valor f(x,y)"> Integração por soma inferior</abbr><br>
-        <input type="radio" name="tipoInt1" id="sup1"><abbr title="Em relação ao vértice da partição com maior valor f(x,y)"> Integração por soma superior</abbr><br><br><br>
-        <b>Partições</b><br><br>
-        Partições em x:<br>`n=`
-        <div class="inline-block"><input type="range" id='n1' min="1" max="10" value="1" oninput="setValorN1()"></div><span id="valorN1"> 1</span>
-        <br><br>Partições em y:<br>`m=`
-        <div class="inline-block"><input type="range" id='m1' min="1" max="10" value="1" oninput="setValorM1()"></div><span id="valorM1"> 1</span><br><br>
-        <button onclick="setParticoes1()">OK</button><br><br>
-      </div>
-      <div class="col-sm-6">
-        <div id="geogebra1"></div>
-        <img alt="" src="../imagens/mouse-click-right.png"/><b class="fonte8"> Visualização</b>
-      </div>
-    </div>
-    <h3>Calculando a Soma de Riemann</h3><br>
-    <div class="row" align="middle">
-      <div class="col-sm-6">
-        `f(x,y)=`
-        <input id="funcao" type="text" value='1-x^2/16-y^2/16'/>
-        <div class="row">
-          <br>
-          <div class="col-sm-6">
-            <b>Domínio</b>
-            <br><br>`x_min=`
-            <input type="text" id="xmin" size="3" value="0">
-            <br><br>`x_max=`
-            <input type="text" id="xmax" size="3" value="1.5">
-            <br><br>`y_min=`
-            <input type="text" id="ymin" size="3" value="0">
-            <br><br>`y_max=`
-            <input type="text" id="ymax" size="3" value="1.5">
+    <p class="aulagraph-point-help"><a href="/riemann-3d/index-original.html">Abrir versão original</a> · <a href="/riemann/">Soma de Riemann em 2D</a></p>
+    <section id="exemplo" aria-labelledby="riemann3d-titulo-1">
+      <h2 id="riemann3d-titulo-1">Exemplo</h2>
+      <div class="act-workspace">
+        <form id="riemann3d-form-1" class="act-controls activity-controls" data-fullscreen-controls="riemann3d-cena-1" aria-label="Parâmetros do exemplo">
+        <p class="act-help" id="exemplo-fixo">\(f(x,y)=4-x^2/16-y^2/16\) em \([0,4]\times[0,4]\).</p>
+          <label for="tipo1">Tipo de integração</label>
+          <select id="tipo1">
+            <option value="menor-vertice">Soma inferior</option>
+            <option value="maior-vertice">Soma superior</option>
+          </select>
+          <label for="n1">Partições em x (n) <output id="valorN1" for="n1">1</output></label>
+          <input type="range" id="n1" min="1" max="10" value="1">
+          <label for="m1">Partições em y (m) <output id="valorM1" for="m1">1</output></label>
+          <input type="range" id="m1" min="1" max="10" value="1">
+          <button class="act-primary" type="submit">Aplicar partições</button>
+          <p class="act-error" id="act-error-1" role="alert"></p>
+        </form>
+        <div class="riemann3d-stage">
+          <div class="riemann3d-actions">
+            <p class="act-help">Arraste para girar. Use a roda para ampliar.</p>
+            <button class="btn btn-default" id="riemann3d-orbit-1" type="button" aria-pressed="false">Girar automaticamente</button>
+            <button class="btn btn-default" id="riemann3d-reset-1" type="button">Restaurar vista</button>
           </div>
-          <div class="col-sm-6">
-            <b>Tipo de integração</b>(*)<br><br>
-            <input type="radio" name="tipoInt2" id="inf2" checked><abbr title="Em relação ao vértice da partição com menor valor f(x,y)"> Integração por soma inferior</abbr><br>
-            <input type="radio" name="tipoInt2" id="sup2"><abbr title="Em relação ao vértice da partição com maior valor f(x,y)"> Integração por soma superior</abbr><br><br>
-            <b>Partições</b>
-            <br><br>Partições em x:<br>`n=`
-            <div class="inline-block"><input type="range" id='n2' min="1" max="10" value="1" oninput="setValorN2()"></div><span id="valorN2"> 1</span>
-            <br><br>Partições em y:<br>`m=`
-            <div class="inline-block"><input type="range" id='m2' min="1" max="10" value="1" oninput="setValorM2()"></div><span id="valorM2"> 1</span><br><br>
+          <div>
+            <div id="riemann3d-cena-1" class="riemann3d-canvas" data-aula-graph="3d" data-rotulo="Gráfico 3D do exemplo fixo e dos prismas"
+                 data-aula-graph-hint="Arraste para girar. Use a roda ou os botões para ampliar."></div>
+            <div class="riemann3d-readout">
+              <output id="riemann3d-soma-1" role="status"></output>
+              <span id="riemann3d-celula-1"></span>
+            </div>
           </div>
-          <button onclick="setParticoes2()">CALCULAR</button><br><br>
-        </div><br>
-        <table>
-          <tr>
-            <td class="padding-5">&nbsp;&nbsp;n&nbsp;&nbsp;</td>
-            <td class="padding-5">&nbsp;&nbsp;m&nbsp;&nbsp;</td>
-            <td class="padding-5">Soma inferior</td>
-            <td class="padding-5">Valor exato</td>
-            <td class="padding-5">Soma superior</td>
-          </tr>
-          <tr>
-            <td class="padding-5" id="np1">--</td>
-            <td class="padding-5" id="mp1">--</td>
-            <td class="padding-5" id="vi1">--</td>
-            <td rowspan="3" class="padding-5" id="valorExato">2.04</td>
-            <td class="padding-5" id="vs1">--</td>
-          </tr>
-          <tr>
-            <td class="padding-5" id="np2">--</td>
-            <td class="padding-5" id="mp2">--</td>
-            <td class="padding-5" id="vi2">--</td>
-            <td class="padding-5" id="vs2">--</td>
-          </tr>
-          <tr>
-            <td class="padding-5" id="np3">--</td>
-            <td class="padding-5" id="mp3">--</td>
-            <td class="padding-5" id="vi3">--</td>
-            <td class="padding-5" id="vs3">--</td>
-          </tr>
-        </table>
+          <p class="act-legend-note">As alturas usam os valores de f nos quatro vértices de cada célula.</p>
+        </div>
       </div>
-      <div class="col-sm-6">
-        <div id="geogebra2"></div>
-        <img alt="" src="../imagens/mouse-click.png"/><b class="fonte8">Visualização </b>
-        <img alt="" src="../imagens/mouse-scroll.png"><b class="fonte8"> Zoom</b>
-        <br><br>
-        (*)Em relação aos valores f(x,y) dos vértices das células.
+    </section>
+
+    <section id="calcular-riemann" aria-labelledby="riemann3d-titulo-2">
+      <h2 id="riemann3d-titulo-2">Calculando a Soma de Riemann</h2>
+      <div class="act-workspace">
+        <form id="riemann3d-form-2" class="act-controls activity-controls" data-fullscreen-controls="riemann3d-cena-2" aria-label="Parâmetros do cálculo">
+        <label for="funcao">Função f(x, y)</label>
+        <input id="funcao" type="text" value="1-x^2/16-y^2/16" spellcheck="false" autocomplete="off" maxlength="220" required>
+        <div class="act-pair">
+          <label>Limite inferior de x <input type="text" id="xmin" value="0" required></label>
+          <label>Limite superior de x <input type="text" id="xmax" value="1.5" required></label>
+          <label>Limite inferior de y <input type="text" id="ymin" value="0" required></label>
+          <label>Limite superior de y <input type="text" id="ymax" value="1.5" required></label>
+        </div>
+          <label for="tipo2">Tipo de integração</label>
+          <select id="tipo2">
+            <option value="menor-vertice">Soma inferior</option>
+            <option value="maior-vertice">Soma superior</option>
+          </select>
+          <label for="n2">Partições em x (n) <output id="valorN2" for="n2">1</output></label>
+          <input type="range" id="n2" min="1" max="10" value="1">
+          <label for="m2">Partições em y (m) <output id="valorM2" for="m2">1</output></label>
+          <input type="range" id="m2" min="1" max="10" value="1">
+          <button class="act-primary" type="submit">Calcular</button>
+          <p class="act-error" id="act-error-2" role="alert"></p>
+        </form>
+        <div class="riemann3d-stage">
+          <div class="riemann3d-actions">
+            <p class="act-help">Arraste para girar. Use a roda para ampliar.</p>
+            <button class="btn btn-default" id="riemann3d-orbit-2" type="button" aria-pressed="false">Girar automaticamente</button>
+            <button class="btn btn-default" id="riemann3d-reset-2" type="button">Restaurar vista</button>
+          </div>
+          <div>
+            <div id="riemann3d-cena-2" class="riemann3d-canvas" data-aula-graph="3d" data-rotulo="Gráfico 3D da função digitada e dos prismas"
+                 data-aula-graph-hint="Arraste para girar. Use a roda ou os botões para ampliar."></div>
+            <div class="riemann3d-readout">
+              <output id="riemann3d-soma-2" role="status"></output>
+              <span id="riemann3d-celula-2"></span>
+            </div>
+          </div>
+        <div class="act-table-wrap">
+          <table class="act-table">
+            <caption>Últimas três partições calculadas</caption>
+            <thead><tr><th scope="col">n</th><th scope="col">m</th><th scope="col">Soma inferior</th><th scope="col">Integral (aprox.)</th><th scope="col">Soma superior</th></tr></thead>
+            <tbody id="somas-3d-corpo"></tbody>
+          </table>
+        </div>
+          <p class="act-legend-note">As alturas usam os valores de f nos quatro vértices de cada célula.</p>
+        </div>
       </div>
-    </div>
-    <br>
-    <div class="row">
-      <div class="col-sm-2"></div>
-      <div class="col-sm-8" align="middle">
-        <h3>Método do cálculo</h3>
-        <br>
-        <p class="recuo">Considere a função `f = RR^2rarrRR//z=f(x,y)`. Queremos calcular a integral dupla `intint_D f(x,y)dxdy` no retângulo `[x_min,x_max]xx[y_min,y_max]`.</p><br>
+    </section>
+
+    <section class="learning-intro" aria-label="Método do cálculo">
+      <h2>Método do cálculo</h2>
+<p class="recuo">Considere a função `f = RR^2rarrRR//z=f(x,y)`. Queremos calcular a integral dupla `intint_D f(x,y)dxdy` no retângulo `[x_min,x_max]xx[y_min,y_max]`.</p><br>
         <p class="recuo"><ins>O procedimento</ins>: considere que a função seja contínua pelo menos no domínio `D`. O retângulo `D` é particionado de acordo com a seguinte figura:</p>
         <figure>
-          <img alt="Domínio retangular dividido em uma grade, com o ponto (xi*, yj*) em um retângulo e o prisma de volume ΔVij de altura f(xi*, yj*)" src="../imagens/dominio.png" width="75%">
+          <img alt="Domínio retangular dividido em uma grade, com o ponto (xi*, yj*) em um retângulo e o prisma de volume ΔVij de altura f(xi*, yj*)" src="/imagens/dominio.png" width="75%">
           <figcaption>Domínio `D` particionado e o respectivo `DeltaV_(ij)`.</figcaption>
         </figure>
         <br>
@@ -156,22 +158,20 @@
         <p class="recuo">Para facilitar os cálculos, optamos por particionar o domínio homogeneamente, com `n` partições em `x` e `m` em `y`, formando células de dimensão `[Deltax]xx[Deltay]`, tal que `Deltax=(x_max-x_min)/n` e `Deltay=(y_max-y_min)/m`.</p>
         <p class="recuo">Em seguida, é calculado a altura `f(x_i^**,y_j^**)` de cada prisma `DeltaV_(ij)`, de acordo com o tipo de integração escolhido:</p>
         <ul>
-          <li><p><b>Integração por soma inferior</b>: a altura do prisma é o <ins>menor</ins> valor da função entre os vértices da célula;<p></li>
+          <li><p><b>Integração por soma inferior</b>: a altura do prisma é o <ins>menor</ins> valor da função entre os vértices da célula;</p></li>
           <li><p><b>Integração por soma superior</b>: a altura do prisma é o <ins>maior</ins> valor da função entre os vértices da célula;</p></li>
         </ul>
         <div align="middle">
-          <img alt="Prismas da soma inferior (altura menor nos vértices) e da soma superior (altura maior nos vértices) sobre o mesmo retângulo da partição" width="60%" src="../imagens/tipos-soma.png">
+          <img alt="Prismas da soma inferior (altura menor nos vértices) e da soma superior (altura maior nos vértices) sobre o mesmo retângulo da partição" width="60%" src="/imagens/tipos-soma.png">
         </div>
         <br>
         <p>OBS.: O caso específico escolhido não afeta o resultado final da integral, pois quando o número de partições tendem ao infinito não importa como o domínio foi particionado ou qual ponto foi utilizado para obter a altura de cada prisma. O método escolhido pode apenas interferir na velocidade em que a soma converge para o valor real.</p>
-      </div>
-      <div class="col-sm-2"></div>
-    </div>
-  </div>
+    </section>
+  </main>
   <footer class="text-center rodape">
-    <img alt="ECT" src="../imagens/ect-logo.png">
+    <img alt="ECT" src="/imagens/ect-logo.png">
     Escola de Ciências e Tecnologia - UFRN
-    <img alt="UFRN" src="../imagens/ufrn-logo.png">
+    <img alt="UFRN" src="/imagens/ufrn-logo.png">
   </footer>
 </body>
 </html>

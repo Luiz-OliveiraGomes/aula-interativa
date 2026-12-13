@@ -1,0 +1,952 @@
+/* Gerado por tools/gerar-tema-escuro.py: não edite à mão. Ajustes finos ficam em css/tema.css. */
+
+/* ---- layout.css ---- */
+html[data-tema="escuro"] .navbar li a:hover {
+  background-color: #18121c !important;
+  color: #d2eaee !important;
+}
+
+/* ---- template.css ---- */
+html[data-tema="escuro"] #myPage body {
+  color: #a8a8a8;
+}
+html[data-tema="escuro"] #myPage h2 {
+  color: #d6d6d6;
+}
+html[data-tema="escuro"] #myPage h4 {
+  color: #d6d6d6;
+}
+html[data-tema="escuro"] .bg-grey {
+  background-color: #1e1621;
+}
+html[data-tema="escuro"] .logo-small {
+  color: #d2eaee;
+}
+html[data-tema="escuro"] .logo {
+  color: #d2eaee;
+}
+html[data-tema="escuro"] .carousel-control.right,
+html[data-tema="escuro"] .carousel-control.left {
+  color: #d2eaee;
+}
+html[data-tema="escuro"] .carousel-indicators li {
+  border-color: #3593a2;
+}
+html[data-tema="escuro"] .panel {
+  border: 1px solid #3593a2;
+}
+html[data-tema="escuro"] .panel-footer .btn:hover {
+  border: 1px solid #3593a2;
+  background-color: #18121c !important;
+  color: #d2eaee;
+}
+html[data-tema="escuro"] .panel-footer {
+  background-color: #18121c !important;
+}
+html[data-tema="escuro"] .navbar-nav li a:hover,
+html[data-tema="escuro"] .navbar-nav li.active a {
+  color: #d2eaee !important;
+  background-color: #18121c !important;
+}
+html[data-tema="escuro"] footer .glyphicon {
+  color: #d2eaee;
+}
+
+/* ---- local.css ---- */
+html[data-tema="escuro"] .local-graph-error {
+  border: 1px solid #7b653d;
+  background: #1f1723;
+  color: #e7d8c0;
+}
+html[data-tema="escuro"] .local-graph-error a {
+  color: #94b8d7;
+}
+html[data-tema="escuro"] .local-home-link {
+  color: #94b8d7;
+}
+html[data-tema="escuro"] .local-graph-hint {
+  color: #a2afb9;
+}
+html[data-tema="escuro"] .local-fullscreen-button {
+  color: #94b8d7;
+}
+html[data-tema="escuro"] .local-graph-panel:fullscreen,
+html[data-tema="escuro"] .local-graph-panel.local-graph-expanded {
+  background: #18121c;
+}
+html[data-tema="escuro"] .visitor-counter {
+  background: #18121c;
+  color: #d4d4d4;
+}
+html[data-tema="escuro"] .geo-counter-frame {
+  border: 1px solid #473a4e;
+  background: #1e1621;
+}
+html[data-tema="escuro"] .geo-map {
+  border: 1px solid #624f6c;
+  background: #251c2a;
+}
+html[data-tema="escuro"] .geo-map svg {
+  background: #251c2a;
+}
+html[data-tema="escuro"] .geo-map-grid path {
+  stroke: #495b60;
+}
+html[data-tema="escuro"] .geo-map-land path {
+  stroke: #362b3b;
+}
+html[data-tema="escuro"] .geo-map-message {
+  background: rgba(24, 18, 28, 0.92);
+}
+html[data-tema="escuro"] .geo-dot-history {
+  background: #623140;
+}
+html[data-tema="escuro"] .geo-counter-totals > span:last-child strong {
+  color: #94d7ad;
+}
+html[data-tema="escuro"] .geo-country-table th {
+  border-bottom: 1px solid #473a4e;
+  color: #a8a8a8;
+}
+html[data-tema="escuro"] .geo-country-button,
+html[data-tema="escuro"] .geo-city-button {
+  color: #8cd3c7;
+}
+html[data-tema="escuro"] .geo-local-icon {
+  color: #a8a8a8;
+}
+html[data-tema="escuro"] .geo-history-number {
+  color: #cd849d;
+}
+html[data-tema="escuro"] .geo-online-number {
+  color: #94d7ad;
+}
+html[data-tema="escuro"] .geo-city-button {
+  color: #a8a8a8;
+}
+html[data-tema="escuro"] .geo-list-help {
+  color: #a8a8a8;
+}
+html[data-tema="escuro"] .visitor-status {
+  color: #a8a8a8;
+}
+html[data-tema="escuro"] .visitor-notice {
+  color: #a8a8a8;
+}
+html[data-tema="escuro"] .visitor-notice a {
+  color: #81abcf;
+}
+
+/* ---- home.css ---- */
+html[data-tema="escuro"] .homepage {
+  --ink: #e3cbeb;
+  --muted: #a5a1af;
+  --line: #43364a;
+  background: #1e1722;
+}
+html[data-tema="escuro"] .skip-link {
+  background: #18121c;
+}
+html[data-tema="escuro"] .homepage .text-link {
+  color: #b084d0;
+}
+html[data-tema="escuro"] .hero {
+  background: #311a0e;
+}
+html[data-tema="escuro"] .hero h1 span {
+  color: #b381cf;
+}
+html[data-tema="escuro"] .project > div {
+  border-left: 2px solid #593e69;
+}
+html[data-tema="escuro"] .project .project-credit {
+  color: #b587d1;
+}
+html[data-tema="escuro"] .activity-search {
+  border: 1px solid #4b3c52;
+  background: rgba(24, 18, 28, 0.749);
+}
+html[data-tema="escuro"] .activity-search > span[aria-hidden] {
+  color: #a9a1b4;
+}
+html[data-tema="escuro"] .category-filters {
+  border: 1px solid #483a4f;
+}
+html[data-tema="escuro"] .featured-card {
+  background: #18121c;
+  border: 1px solid #362b3b;
+}
+html[data-tema="escuro"] .subject-label {
+  color: #a7ded7;
+  background: #241b29;
+}
+html[data-tema="escuro"] .featured-content p {
+  color: #beafc9;
+}
+html[data-tema="escuro"] .explore-link {
+  color: #b381cf;
+}
+html[data-tema="escuro"] .catalog-section h2::after {
+  background: #533464;
+}
+html[data-tema="escuro"] .activity-card {
+  background: #18121c;
+  border: 1px solid #362b3b;
+}
+html[data-tema="escuro"] .activity-content p {
+  color: #aa9fb2;
+}
+html[data-tema="escuro"] .contact {
+  background: #18121c;
+}
+html[data-tema="escuro"] .contact-form label {
+  color: #b1a2b8;
+}
+html[data-tema="escuro"] .contact-form input,
+html[data-tema="escuro"] .contact-form textarea {
+  border: 1px solid #46394d;
+  background: #1a141e;
+}
+html[data-tema="escuro"] .homepage .visitor-counter {
+  background: #18121c;
+}
+html[data-tema="escuro"] .homepage .geo-counter-frame {
+  background: #1b151f;
+}
+html[data-tema="escuro"] .homepage .geo-map {
+  border-color: #433649;
+  background: #251c2a;
+}
+html[data-tema="escuro"] .homepage .geo-map-land path {
+  stroke: #362b3b;
+}
+html[data-tema="escuro"] .homepage .geo-map-grid path {
+  stroke: #45374f;
+}
+html[data-tema="escuro"] .homepage .geo-map-message {
+  background: rgba(24, 18, 28, 0.863);
+}
+html[data-tema="escuro"] .homepage .geo-country-button,
+html[data-tema="escuro"] .homepage .geo-city-button {
+  color: #bb8cd3;
+}
+html[data-tema="escuro"] .homepage .visitor-status,
+html[data-tema="escuro"] .homepage .visitor-notice {
+  color: #aa9fb1;
+}
+html[data-tema="escuro"] .homepage .geo-map-toolbar button,
+html[data-tema="escuro"] .homepage .geo-counter-filters .btn {
+  color: #bb9acf;
+  border-color: #483a4e;
+  background: #18121c;
+}
+html[data-tema="escuro"] .homepage .geo-counter-filters .active {
+  background: #231a27;
+}
+html[data-tema="escuro"] .card-prereq {
+  color: var(--muted, #a5a1af);
+}
+html[data-tema="escuro"] .card-prereq span {
+  color: #bd98d8;
+}
+html[data-tema="escuro"] .materials-teaser {
+  background: #18121c;
+  border: 1px solid #43364a;
+}
+html[data-tema="escuro"] .materials-teaser p {
+  color: var(--muted, #a5a1af);
+}
+
+/* ---- activity.css ---- */
+html[data-tema="escuro"] .activity-page {
+  --ink: #e3cbeb;
+  background: #1e1722;
+  color: #cdc2d4;
+}
+html[data-tema="escuro"] .activity-page > .container {
+  background: #18121c;
+}
+html[data-tema="escuro"] .activity-page .local-graph-toolbar .btn {
+  border-color: #483b52;
+  color: #b88cd4;
+  background: #18121c;
+}
+html[data-tema="escuro"] .activity-page .activity-controls {
+  border: 1px solid #45374b;
+  background: #1a131d;
+  color: #c5b2d1;
+}
+html[data-tema="escuro"] .activity-controls legend {
+  color: #d3b1e2;
+}
+html[data-tema="escuro"] .activity-page .activity-controls input:not([type=checkbox]):not([type=range]),
+html[data-tema="escuro"] .activity-page .activity-controls select {
+  border: 1px solid #483c51;
+  color: #c9addb;
+  background: #18121c;
+}
+html[data-tema="escuro"] .activity-page .activity-controls input:focus {
+  outline: 2px solid #4f3461;
+}
+html[data-tema="escuro"] .parameter-interval > span {
+  color: #be99d4;
+}
+html[data-tema="escuro"] .parameter-interval > label {
+  color: #ab9fb2;
+}
+html[data-tema="escuro"] .activity-page .reset-surface {
+  border: 1px solid #4d355e;
+  color: #b081cf;
+}
+html[data-tema="escuro"] .surface-explanation #area {
+  border: 1px solid #43374a;
+  color: #be93d5;
+  background: #1c1520;
+}
+html[data-tema="escuro"] .activity-page #fullScreenTarget > .btn-group {
+  border: 1px solid #43334f;
+  background: #1e1722;
+}
+html[data-tema="escuro"] .activity-page #fullScreenTarget > .btn-group .btn {
+  color: #b784d0;
+  background: #1e1722;
+}
+html[data-tema="escuro"] .activity-page .raup-heading > p {
+  color: #ac9db3;
+}
+html[data-tema="escuro"] .activity-page .raup-equations {
+  border: 1px solid #423548;
+  background: #1a131d;
+}
+html[data-tema="escuro"] .activity-page .raup-equation-note {
+  color: #aa9fb2;
+}
+html[data-tema="escuro"] .raup-model-tabs {
+  border: 1px solid #453451;
+  background: #1d1520;
+}
+html[data-tema="escuro"] .raup-model-tabs button {
+  color: #bf93cf;
+}
+html[data-tema="escuro"] .activity-page .raup-shape-inputs span {
+  color: #c69ad9;
+}
+html[data-tema="escuro"] .activity-page .raup-interval label {
+  color: #aba0b0;
+}
+html[data-tema="escuro"] .activity-page .raup-settings .raup-field-help {
+  color: #ac9fb1;
+}
+html[data-tema="escuro"] .activity-page .raup-help {
+  color: #ad95bc;
+}
+html[data-tema="escuro"] .activity-page .raup-help summary {
+  color: #b381cf;
+}
+html[data-tema="escuro"] .activity-page #raup-reset {
+  color: #b081cf;
+  border: 1px solid #4d365c;
+  background: #18121c;
+}
+html[data-tema="escuro"] .activity-page .raup-plot {
+  border: 1px solid #44374a;
+  background: #18121c;
+}
+html[data-tema="escuro"] .activity-page .raup-plot-heading {
+  color: #ad9bb6;
+}
+html[data-tema="escuro"] .activity-page .raup-plot-heading button {
+  border-color: #463650;
+  color: #b581cf;
+  background: #1b151f;
+}
+html[data-tema="escuro"] .activity-page .raup-example {
+  background: #1b141e;
+  border: 1px solid #423649;
+}
+html[data-tema="escuro"] .activity-page .raup-example h3 {
+  color: #c096d7;
+}
+html[data-tema="escuro"] .activity-page .raup-example p {
+  color: #ac9eb2;
+}
+
+/* ---- learning.css ---- */
+html[data-tema="escuro"] .learning-intro {
+  background: #1b141f;
+  color: #e2cbeb;
+}
+html[data-tema="escuro"] .learning-intro .try-example {
+  background: #18121c;
+  border: 1px solid #473257;
+}
+html[data-tema="escuro"] .activity-page input.learning-entry {
+  border: 1px solid #48335a;
+  background: #18121c;
+  color: #e2cbeb;
+}
+html[data-tema="escuro"] .learning-entry::placeholder {
+  color: #aa9fb1;
+}
+html[data-tema="escuro"] .learning-entry:focus {
+  outline: 2px solid #6d3992;
+}
+html[data-tema="escuro"] .learning-input-note {
+  color: #ad9cb8;
+}
+html[data-tema="escuro"] .graph-live-controls {
+  background: #1b141f;
+  border: 1px solid #422d53;
+}
+html[data-tema="escuro"] .learning-result {
+  border: 1px solid #4e3261;
+  background: #1b141e;
+}
+html[data-tema="escuro"] .spherical-readout {
+  border: 1px solid #453154;
+}
+html[data-tema="escuro"] .coordinate-pair input,
+html[data-tema="escuro"] .learning-matrix input,
+html[data-tema="escuro"] .graph-live-controls input[type=number] {
+  border: 1px solid #48335a;
+  background: #18121c;
+  color: #e2cbeb;
+}
+html[data-tema="escuro"] .learning-tools button,
+html[data-tema="escuro"] .graph-live-controls button,
+html[data-tema="escuro"] .local-graph-toolbar button:not(.btn),
+html[data-tema="escuro"] #polar3d-form button,
+html[data-tema="escuro"] .activity-page > .container button[onclick] {
+  border: 1px solid #4d335f;
+  background: #1b151f;
+  color: #b68ad3;
+}
+html[data-tema="escuro"] .learning-tools button:hover,
+html[data-tema="escuro"] .graph-live-controls button:hover,
+html[data-tema="escuro"] .local-graph-toolbar button:not(.btn):hover,
+html[data-tema="escuro"] #polar3d-form button:hover {
+  background: #21142d;
+}
+
+/* ---- coordinate-controls.css ---- */
+html[data-tema="escuro"] .fullscreen-parameter-drawer {
+  border: 1px solid #483654;
+  background: #18121c;
+}
+html[data-tema="escuro"] .fullscreen-parameter-drawer>h2 {
+  color: #e1cbeb;
+}
+html[data-tema="escuro"] .coordinate-settings {
+  border: 1px solid #463452;
+  background: #1a141e;
+}
+html[data-tema="escuro"] .coordinate-settings h2 {
+  color: #e1cbeb;
+}
+html[data-tema="escuro"] .coordinate-modes button,
+html[data-tema="escuro"] .coordinate-actions button {
+  border: 1px solid #4e345f;
+  background: #18121c;
+  color: #b889d2;
+}
+html[data-tema="escuro"] .coordinate-control-row input[type=number] {
+  border: 1px solid #4b3859;
+  background: #18121c;
+}
+html[data-tema="escuro"] .coordinate-readout>div {
+  background: #201824;
+}
+html[data-tema="escuro"] .coordinate-readout output {
+  color: #cfaee0;
+}
+html[data-tema="escuro"] .coordinate-status {
+  color: #b6a1c1;
+}
+html[data-tema="escuro"] .coordinate-live-note {
+  color: #ad99b7;
+}
+
+/* ---- multiple-integrals.css ---- */
+html[data-tema="escuro"] .integral-controls {
+  border: 1px solid #463452;
+  background: #1a141e;
+}
+html[data-tema="escuro"] .integral-controls input[type=text],
+html[data-tema="escuro"] .integral-controls select {
+  border: 1px solid #4b3858;
+  background: #18121c;
+  color: #e1cbeb;
+}
+html[data-tema="escuro"] .integral-controls button {
+  border: 1px solid #50375e;
+  background: #18121c;
+  color: #ba8ed4;
+}
+html[data-tema="escuro"] .integral-help,
+html[data-tema="escuro"] #integral-status {
+  color: #ad99b8;
+}
+html[data-tema="escuro"] .integral-equation {
+  border: 1px solid #463452;
+  background: #1b141f;
+}
+html[data-tema="escuro"] .integral-result {
+  background: #201824;
+}
+html[data-tema="escuro"] .integral-result output {
+  color: #be96d7;
+}
+html[data-tema="escuro"] #integral-error {
+  color: #d2899b;
+}
+html[data-tema="escuro"] .fullscreen-parameter-drawer .integral-controls {
+  background: #18121c;
+}
+html[data-tema="escuro"] .integral-custom-fields {
+  border-top: 1px solid #45374b;
+}
+html[data-tema="escuro"] .integral-custom-fields summary {
+  color: #ba91d5;
+}
+html[data-tema="escuro"] .integral-controls #integral-function {
+  border: 1px solid #4b3858;
+  background: #18121c;
+  color: #e1cbeb;
+}
+html[data-tema="escuro"] .integral-controls input::placeholder {
+  color: #a9a0b1;
+}
+html[data-tema="escuro"] .integral-controls input:disabled {
+  background: #201824;
+  color: #a9a1b0;
+}
+
+/* ---- activity-extras.css ---- */
+html[data-tema="escuro"] .aula-trail-top {
+  background: #1b141f;
+  border-bottom: 1px solid #422d53;
+  color: #cdb1db;
+}
+html[data-tema="escuro"] .aula-trail-pos {
+  color: #bd98d8;
+}
+html[data-tema="escuro"] .aula-trail-req {
+  color: #ad9cb8;
+}
+html[data-tema="escuro"] .aula-extras {
+  color: #e2cbeb;
+}
+html[data-tema="escuro"] .aula-quiz {
+  border: 1px solid #453056;
+  background: #18121c;
+}
+html[data-tema="escuro"] .aula-quiz h2 {
+  color: #e3cbeb;
+}
+html[data-tema="escuro"] .aula-quiz-lead {
+  color: #ad9cb8;
+}
+html[data-tema="escuro"] .aula-quiz-item {
+  background: #1b141f;
+}
+html[data-tema="escuro"] .aula-quiz-item legend {
+  color: #e2cbeb;
+}
+html[data-tema="escuro"] .aula-quiz-feedback {
+  background: #18121c;
+  border: 1px solid #453056;
+}
+html[data-tema="escuro"] .aula-quiz-feedback.is-right {
+  background: #211925;
+  color: #b5e3d7;
+}
+html[data-tema="escuro"] .aula-quiz-feedback.is-wrong {
+  border-color: #856642;
+  background: #1e1722;
+  color: #e3cfb6;
+}
+html[data-tema="escuro"] .aula-trail-nav a {
+  border: 1px solid #453056;
+  background: #18121c;
+  color: #e3cbeb;
+}
+html[data-tema="escuro"] .aula-trail-nav a:hover,
+html[data-tema="escuro"] .aula-trail-nav a:focus-visible {
+  color: #e3cbeb;
+}
+html[data-tema="escuro"] .aula-trail-dir {
+  color: #af81cf;
+}
+html[data-tema="escuro"] .aula-trail-nav .aula-trail-catalog {
+  color: #bd98d8;
+  background: #1b141f;
+}
+html[data-tema="escuro"] .aula-quiz-card {
+  background: linear-gradient(135deg,#18121c 0%,#1b141f 100%);
+}
+html[data-tema="escuro"] .aula-materials {
+  color: #cdb1db;
+}
+html[data-tema="escuro"] .aula-materials a {
+  color: #bd98d8;
+}
+
+/* ---- aula-atividade.css ---- */
+html[data-tema="escuro"] .act-controls {
+  border: 1px solid #463452;
+  background: #1a141e;
+}
+html[data-tema="escuro"] .act-controls h3 {
+  color: #ba91d5;
+}
+html[data-tema="escuro"] .act-controls input[type=text],
+html[data-tema="escuro"] .act-controls input[type=number],
+html[data-tema="escuro"] .act-controls select {
+  border: 1px solid #4b3858;
+  background: #18121c;
+  color: #e1cbeb;
+}
+html[data-tema="escuro"] .act-controls input::placeholder {
+  color: #a9a0b1;
+}
+html[data-tema="escuro"] .act-controls button {
+  border: 1px solid #50375e;
+  background: #18121c;
+  color: #ba8ed4;
+}
+html[data-tema="escuro"] .act-help {
+  color: #ad99b8;
+}
+html[data-tema="escuro"] .act-error {
+  color: #d2899b;
+}
+html[data-tema="escuro"] .act-plot-title {
+  color: #ba91d5;
+}
+html[data-tema="escuro"] .act-equation {
+  border: 1px solid #463452;
+  background: #1b141f;
+}
+html[data-tema="escuro"] .act-result {
+  background: #201824;
+}
+html[data-tema="escuro"] .act-result output {
+  color: #be96d7;
+}
+html[data-tema="escuro"] .act-table th,
+html[data-tema="escuro"] .act-table td {
+  border-bottom: 1px solid #422f4e;
+}
+html[data-tema="escuro"] .act-badge {
+  background: #32260f;
+  color: #e2d1b4;
+}
+html[data-tema="escuro"] .act-legend-note {
+  color: #ad99b8;
+}
+html[data-tema="escuro"] .fullscreen-parameter-drawer .act-controls {
+  background: #18121c;
+}
+
+/* ---- quiz.css ---- */
+html[data-tema="escuro"] .quiz-page {
+  background: #1e1722;
+  color: #e3cbeb;
+}
+html[data-tema="escuro"] .quiz-back {
+  color: #bd98d8;
+}
+html[data-tema="escuro"] .quiz-lead {
+  color: #b3a8bd;
+}
+html[data-tema="escuro"] .quiz-book {
+  background: #1b141f;
+  color: #cdb1db;
+}
+html[data-tema="escuro"] .quiz-card {
+  background: #18121c;
+  border: 1px solid #453056;
+}
+html[data-tema="escuro"] .quiz-num {
+  color: #af81cf;
+}
+html[data-tema="escuro"] .quiz-source {
+  color: #ad9cb8;
+  background: #1f1723;
+}
+html[data-tema="escuro"] .quiz-source.is-book {
+  background: #241b29;
+  color: #b5e3d7;
+}
+html[data-tema="escuro"] .quiz-option {
+  border: 1px solid #413547;
+}
+html[data-tema="escuro"] .quiz-option:hover {
+  background: #1b141f;
+}
+html[data-tema="escuro"] .quiz-numeric input {
+  border: 1px solid #48335a;
+}
+html[data-tema="escuro"] .quiz-numeric input:focus {
+  outline: 2px solid #6d3992;
+}
+html[data-tema="escuro"] .quiz-hint {
+  color: #ad9cb8;
+}
+html[data-tema="escuro"] .quiz-btn-ghost {
+  background: #18121c;
+  color: #bd98d8 !important;
+  border: 1px solid #523966;
+}
+html[data-tema="escuro"] .quiz-btn-ghost:hover {
+  background: #1b141f;
+}
+html[data-tema="escuro"] .quiz-feedback {
+  border: 1px solid #453056;
+}
+html[data-tema="escuro"] .quiz-feedback.is-right {
+  background: #211925;
+  color: #b5e3d7;
+}
+html[data-tema="escuro"] .quiz-feedback.is-wrong {
+  border-color: #856642;
+  background: #1e1722;
+  color: #e3cfb6;
+}
+html[data-tema="escuro"] .quiz-solution {
+  border-top: 1px dashed #453056;
+}
+html[data-tema="escuro"] .quiz-solution summary {
+  color: #bd98d8;
+}
+html[data-tema="escuro"] .quiz-bankinfo {
+  color: #ad9cb8;
+}
+html[data-tema="escuro"] .quiz-source.is-gen {
+  background: #31250e;
+  color: #e3d4b6;
+}
+html[data-tema="escuro"] .quiz-finished {
+  background: #211925;
+  color: #b5e3d7;
+}
+html[data-tema="escuro"] .quiz-source.is-list {
+  background: #201824;
+  color: #92a3d6;
+}
+html[data-tema="escuro"] .quiz-study .quiz-hint {
+  color: #c1b5cb;
+  background: #1d1621;
+}
+html[data-tema="escuro"] .quiz-origin {
+  color: #ad9cb8;
+}
+html[data-tema="escuro"] .quiz-obs {
+  background: #31250e;
+}
+
+/* ---- materiais.css ---- */
+html[data-tema="escuro"] .materials-page {
+  background: #1e1722;
+  color: #e3cbeb;
+}
+html[data-tema="escuro"] .mat-lead {
+  color: #c2b5cc;
+}
+html[data-tema="escuro"] .mat-tip {
+  background: #1b141f;
+}
+html[data-tema="escuro"] .mat-card {
+  background: #18121c;
+  border: 1px solid #453056;
+}
+html[data-tema="escuro"] .mat-card.is-book {
+  background: linear-gradient(135deg,#18121c 0%,#1b141f 100%);
+}
+html[data-tema="escuro"] .mat-meta {
+  color: #ad9cb8;
+}
+html[data-tema="escuro"] .mat-kind {
+  background: #241b29;
+  color: #b5e3d7;
+}
+html[data-tema="escuro"] .mat-author {
+  color: #ad9cb8;
+}
+html[data-tema="escuro"] .mat-topics li {
+  background: #1f1723;
+  color: #cdb1db;
+}
+html[data-tema="escuro"] .mat-btn-ghost {
+  background: #18121c;
+  color: #bd98d8;
+  border: 1px solid #523966;
+}
+html[data-tema="escuro"] .mat-btn-ghost:hover,
+html[data-tema="escuro"] .mat-btn-ghost:focus-visible {
+  background: #1b141f;
+  color: #bd98d8;
+}
+html[data-tema="escuro"] .mat-related summary {
+  color: #bd98d8;
+}
+html[data-tema="escuro"] .mat-related a {
+  color: #e3cbeb;
+}
+html[data-tema="escuro"] .mat-related .mat-quiz {
+  color: #af81cf;
+}
+html[data-tema="escuro"] .mat-note {
+  color: #ad9cb8;
+}
+html[data-tema="escuro"] .mat-index a {
+  background: #18121c;
+  border: 1px solid #453056;
+  color: #bd98d8;
+}
+html[data-tema="escuro"] .mat-index a:hover {
+  background: #1b141f;
+}
+html[data-tema="escuro"] .mat-subtitle {
+  color: #cdb1db;
+}
+html[data-tema="escuro"] .mat-filter button {
+  border: 1px solid #523966;
+  background: #18121c;
+  color: #bd98d8;
+}
+html[data-tema="escuro"] .exam-sem {
+  background: #18121c;
+  border: 1px solid #453056;
+}
+html[data-tema="escuro"] .exam-row {
+  border-top: 1px solid #3e3244;
+}
+html[data-tema="escuro"] .exam-row p {
+  color: #ad9cb8;
+}
+html[data-tema="escuro"] .mat-size {
+  color: #aa9fb2;
+}
+html[data-tema="escuro"] .mat-study a {
+  color: #af81cf;
+}
+html[data-tema="escuro"] .edt-acts a {
+  color: #e3cbeb;
+}
+html[data-tema="escuro"] .edt-acts .mat-quiz {
+  color: #af81cf;
+}
+html[data-tema="escuro"] .guide-back a {
+  color: #bd98d8;
+}
+html[data-tema="escuro"] .guide-notice {
+  background: #18121c;
+  border: 1px solid #453056;
+}
+html[data-tema="escuro"] .guide-topic {
+  background: #18121c;
+  border: 1px solid #453056;
+}
+html[data-tema="escuro"] .guide-topic h3 {
+  color: #cdb1db;
+}
+html[data-tema="escuro"] .guide-topic a {
+  color: #af81cf;
+}
+html[data-tema="escuro"] .guide-ref {
+  color: #ad9cb8;
+}
+html[data-tema="escuro"] .guide-table caption {
+  color: #cdb1db;
+}
+html[data-tema="escuro"] .guide-table th,
+html[data-tema="escuro"] .guide-table td {
+  border-bottom: 1px solid #3e3244;
+}
+html[data-tema="escuro"] .guide-table th {
+  color: #cdb1db;
+  background: #1c151f;
+}
+html[data-tema="escuro"] .guide-table tbody tr:nth-child(even) {
+  background: #1a141e;
+}
+html[data-tema="escuro"] .guide-glossary dt {
+  color: #cdb1db;
+}
+
+/* ---- listas.css ---- */
+html[data-tema="escuro"] .lista-tabs a {
+  background: #18121c;
+  border: 1px solid #453056;
+  color: #bd98d8;
+}
+html[data-tema="escuro"] .lista-tabs a span {
+  background: #1f1723;
+}
+html[data-tema="escuro"] .lista-doc {
+  background: #18121c;
+  border: 1px solid #453056;
+}
+html[data-tema="escuro"] .lista-autor {
+  color: #ad9cb8;
+}
+html[data-tema="escuro"] .lista-tag {
+  background: #241b29;
+  color: #b5e3d7;
+}
+html[data-tema="escuro"] .lista-fonte {
+  color: #ad99b8;
+}
+html[data-tema="escuro"] .lista-ref a,
+html[data-tema="escuro"] .lista-links a {
+  color: #af81cf;
+}
+html[data-tema="escuro"] .lista-fig figcaption {
+  color: #ad9cb8;
+}
+html[data-tema="escuro"] .lista-origem {
+  color: #b5e3d7;
+  background: #211925;
+}
+html[data-tema="escuro"] .lista-obs {
+  background: #1f1723;
+}
+html[data-tema="escuro"] .listas-page .mat-filter button {
+  border: 1px solid #523966;
+  background: #18121c;
+  color: #bd98d8;
+}
+html[data-tema="escuro"] .lista-gab {
+  color: #cdb1db;
+}
+html[data-tema="escuro"] .lista-gab.is-diverge {
+  background: #2e1e0d;
+  color: #eadbc8;
+}
+html[data-tema="escuro"] .lista-estudo {
+  color: #ad9cb8;
+}
+html[data-tema="escuro"] .lista-tag.is-warn {
+  background: #32230f;
+  color: #dfc7aa;
+}
+html[data-tema="escuro"] .lista-fonte a {
+  color: #af81cf;
+}
+
+/* ---- assistant-experimental.css ---- */
+html[data-tema="escuro"] #aula-assistant-launcher {
+  border: 1px solid #553b66;
+}
+html[data-tema="escuro"] #aula-assistant-panel {
+  background: #18121c;
+  border: 1px solid #483855;
+}
+html[data-tema="escuro"] #aula-assistant-panel>div {
+  background: #201824;
+  color: #e2cbeb;
+}
+html[data-tema="escuro"] #aula-assistant-panel>div>button {
+  color: #e2cbeb;
+}

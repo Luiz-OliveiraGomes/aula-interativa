@@ -1,0 +1,12 @@
+main { max-width: 76rem; }
+nav, .lab-controls { display: flex; flex-wrap: wrap; align-items: center; gap: .65rem 1rem; }
+header { margin-bottom: 1.3rem; }
+header h1 { margin-block: .6rem; }
+.lab-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 27rem), 1fr)); gap: 1rem; }
+.panel { min-width: 0; }
+.panel > p { margin-bottom: .75rem; }
+.panel canvas { display: block; width: 100%; height: auto; aspect-ratio: 26 / 19; margin-bottom: .75rem; background: white; border: 1px solid #e2e8f0; border-radius: .65rem; }
+#plano, #nivel, #calor { cursor: crosshair; }
+.lab-controls > label { display: inline-flex; align-items: center; flex-wrap: wrap; gap: .4rem; }
+select { border: 1px solid #c4ccda; border-radius: .4rem; padding: .3rem .5rem; background: white; color: #182338; }
+.panel > output { display: block; color: #354463; font-variant-numeric: tabular-nums; margin-top: .65rem; }

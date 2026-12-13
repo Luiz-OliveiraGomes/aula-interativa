@@ -4,6 +4,7 @@
  */
 (function () {
   'use strict';
+  var AULAGRAPH_PREVIEW = new Set(["IntersecaoPlano", "LILD", "PlanoTangente", "SomaDiretaR2", "SomaDiretaR3", "calc1-area-entre-curvas", "calc1-derivada", "campo-eletrico", "campo-vetorial", "coordenadas-cilindricas", "coordenadas-esfericas", "fluxo", "funcoes-vetoriais", "independencia-linear", "integral-dupla", "integral-linha", "integral-tripla", "intersecao-quadricas", "interseçao-hiperboloide2", "limite-duas-var", "operadores-lineares", "polares-3d", "projecao", "riemann", "riemann-3d", "rotacao-de-vetores", "secoes-conicas", "serie-potencia", "stokes", "superficie-de-revolucao"]);
 
   // Trilha sugerida (ordem didática). [pasta, título curto, pré-requisitos]
   var TRAILS = {
@@ -21,6 +22,13 @@
         ['IntersecaoPlano', 'Interseção de cone duplo com plano', 'seções cônicas, equação do plano'],
         ['intersecao-quadricas', 'Interseção de planos com quádricas', 'seções cônicas, superfícies quádricas'],
         ['interseçao-hiperboloide2', 'Interseção com hiperboloide de duas folhas', 'interseção com quádricas']
+      ]
+    },
+    calc1: {
+      name: 'Cálculo I',
+      items: [
+        ['calc1-derivada', 'Derivada: da secante à tangente', 'limites, inclinação de uma reta'],
+        ['calc1-area-entre-curvas', 'Área entre curvas e centroide', 'integral definida, Teorema Fundamental']
       ]
     },
     calculo: {
@@ -50,6 +58,11 @@
         ['fluxo', 'Fluxo através de um plano', 'produto escalar, vetor normal'],
         ['fluxo-parametrico', 'Fluxo em Superfícies Paramétricas', 'fluxo em um plano, superfícies paramétricas'],
         ['stokes', 'Teorema de Stokes', 'integral de linha, fluxo, rotacional'],
+        ['superficies-quadricas', 'Superfícies quádricas', 'Compare as superfícies quádricas e seus cortes nos planos coordenados.'],
+        ['curvas-de-nivel', 'Curvas de nível', 'Varie a altura do corte e acompanhe a curva e sua projeção no plano xy.'],
+        ['superficies-de-nivel', 'Superfícies de nível', 'Explore superfícies dadas por F(x, y, z) = k e seus cortes.'],
+        ['derivadas-parciais', 'Derivadas parciais', 'Mova o ponto e compare as tangentes nas direções x e y.'],
+        ['teorema-da-divergencia', 'Teorema da Divergência', 'Compare o fluxo pela superfície com a integral da divergência no sólido.'],
         ['conchas-raup', 'Conchas de Raup', 'superfícies paramétricas, crescimento exponencial']
       ]
     }
@@ -79,9 +92,16 @@
     return null;
   }
 
+  function activityVersion() {
+    if (location.pathname.startsWith('/versao-teste/')) return 'aulagraph';
+    return location.pathname.endsWith('/index-original.html') ? 'original' : '';
+  }
+
   function link(item, label, cls) {
     var a = el('a', cls);
-    a.href = '../' + item[0] + '/';
+    var version = AULAGRAPH_PREVIEW.has(item[0]) ? activityVersion() : '';
+    a.href = (version === 'aulagraph' ? '/versao-teste/' : '/') + item[0] + '/'
+      + (version === 'original' ? 'index-original.html' : '');
     var small = el('span', 'aula-trail-dir', label);
     var title = el('span', 'aula-trail-title', item[1]);
     a.append(small, title);
@@ -105,7 +125,7 @@
     if (found.index > 0) nav.append(link(items[found.index - 1], '← Anterior', 'aula-trail-prev'));
     else nav.append(el('span', 'aula-trail-spacer'));
     var catalog = el('a', 'aula-trail-catalog', 'Ver todas as atividades');
-    catalog.href = '../index.php#' + (found.key === 'algebra' ? 'algebra-linear' : 'calculo');
+    catalog.href = '/index.php#' + (found.key === 'algebra' ? 'algebra-linear' : 'calculo');
     nav.append(catalog);
     if (found.index < items.length - 1) nav.append(link(items[found.index + 1], 'Próxima →', 'aula-trail-next'));
     else nav.append(el('span', 'aula-trail-spacer'));
@@ -141,7 +161,7 @@
   function addMenuLink() {
     var nav = document.getElementById('home-navigation');
     if (!nav || nav.querySelector('a[href*="materiais"]')) return;
-    var a = el('a', '', 'Materiais'); a.href = '../materiais/';
+    var a = el('a', '', 'Materiais'); a.href = '/materiais/';
     var contato = nav.querySelector('a[href*="contato"]');
     if (contato) nav.insertBefore(a, contato); else nav.append(a);
   }
@@ -153,18 +173,20 @@
     h.id = 'aula-quiz-title';
     var p = el('p', 'aula-quiz-lead', 'Questões sobre esta atividade, com resposta conferida na hora e resolução passo a passo. Nas atividades de Cálculo III, há exercícios do livro do professor.');
     var a = el('a', 'aula-quiz-go', 'Fazer o quiz →');
-    a.href = '../quiz/?atividade=' + encodeURIComponent(slug);
+    var version = activityVersion();
+    a.href = '/quiz/?atividade=' + encodeURIComponent(slug)
+      + (version ? '&versao=' + version : '');
     section.append(h, p, a);
     var mats = MAT[slug];
     if (mats) {
       var box = el('div', 'aula-materials');
       box.append(el('strong', '', 'Material de apoio: '));
       mats.forEach(function (m, i) {
-        var link = el('a', '', m[1]); link.href = '../materiais/' + m[0]; link.target = '_blank'; link.rel = 'noopener';
+        var link = el('a', '', m[1]); link.href = '/materiais/' + m[0]; link.target = '_blank'; link.rel = 'noopener';
         if (i) box.append(document.createTextNode(' · '));
         box.append(link);
       });
-      var all = el('a', 'aula-materials-all', 'todos os materiais'); all.href = '../materiais/';
+      var all = el('a', 'aula-materials-all', 'todos os materiais'); all.href = '/materiais/';
       box.append(document.createTextNode(' · '), all);
       section.append(box);
     }

@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AulaGraph | Núcleo comum</title>
+  <link rel="stylesheet" href="/css/local.css">
+  <link rel="stylesheet" href="estilo.css">
+  <script async src="/vendor/mathjax/MathJax.js?config=TeX-MML-AM_CHTML"></script>
+  <script defer src="/js/local-ui.js"></script>
+  <script defer src="/js/fullscreen-parameters.js"></script>
+  <script defer src="/js/aula-graph/expr.js"></script>
+  <script defer src="/js/aula-graph/painel-objetos.js"></script>
+  <script defer src="/js/aula-graph/controles.js"></script>
+  <script defer src="demo.js"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <p class="eyebrow">AULA INTERATIVA · VERSÃO DE TESTE</p>
+      <h1>AulaGraph</h1>
+      <p><a href="../migracao-aulagraph/">Abrir todas as atividades migradas</a></p>
+      <p>Experimente o leitor de expressões, os parâmetros e a lista de objetos.</p>
+      <p><a href="2d/">Laboratório 2D</a> · <a href="3d/">Laboratório 3D</a> · <a href="avancado/">3D avançado</a> · <a href="../calc1-derivada/">Derivada</a> · <a href="../calc1-area-entre-curvas/">Área entre curvas</a> · <a href="../riemann/">Soma de Riemann</a> · <a href="../riemann-3d/">Soma de Riemann 3D</a></p>
+    </header>
+    <div class="workspace">
+      <section class="panel" aria-labelledby="objects-title">
+        <h2 id="objects-title">Objetos</h2>
+        <div id="objects"></div>
+        <button type="button" id="add">Adicionar função</button>
+        <div id="sliders" data-fullscreen-controls="canvas-container"></div>
+        <div class="actions">
+          <button type="button" id="animate" aria-pressed="false">Animar ponto</button>
+          <button type="button" id="share">Gerar link da cena</button>
+        </div>
+        <label id="share-label" hidden>Link da cena<input id="share-url" readonly></label>
+        <p id="error" role="status"></p>
+      </section>
+      <section class="panel graph" aria-labelledby="graph-title">
+        <div class="graph-heading">
+          <div><h2 id="graph-title">Funções no plano</h2><p>Arraste no gráfico para posicionar o ponto.</p></div>
+          <div class="math-label"><div id="formula"></div><div id="derivative"></div></div>
+        </div>
+        <div id="canvas-container" data-aula-graph-hint="Arraste para posicionar o ponto. Use a roda do mouse para ampliar."><canvas id="graph" aria-label="Gráfico interativo das funções"></canvas></div>
+        <p id="readout"></p>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

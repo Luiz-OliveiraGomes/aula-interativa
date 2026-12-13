@@ -1,0 +1,73 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Derivada: da reta secante à reta tangente · Aula Interativa</title>
+<meta name="description" content="Veja a reta secante virar tangente quando h tende a zero, compare a inclinação com f′(a), trace a linearização e o gráfico da derivada.">
+<link rel="icon" href="/icon/favicon.ico?v=20261201-modern" sizes="any"><link rel="stylesheet" href="/vendor/bootstrap/css/bootstrap.min.css"><link rel="stylesheet" href="/css/local.css?v=20261128-integrais"><link rel="stylesheet" href="/css/home.css?v=20261213-cartoes"><link rel="stylesheet" href="/css/activity.css"><link rel="stylesheet" href="/css/learning.css"><link rel="stylesheet" href="/css/coordinate-controls.css"><link rel="stylesheet" href="/css/aula-atividade.css?v=20261201-2">
+<link rel="stylesheet" href="/css/activity-extras.css?v=20261201-2">
+<script type="text/x-mathjax-config">MathJax.Hub.Config({showMathMenu:false,messageStyle:'none',tex2jax:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']],processEscapes:true},CommonHTML:{linebreaks:{automatic:true}}});</script>
+<script src="/vendor/mathjax/MathJax.js?config=TeX-MML-AM_CHTML" async></script>
+<script src="/js/local-ui.js?v=20261128-integrais" defer></script><script src="/js/navigation.js?v=20261204-aba" defer></script><script src="/js/visits.js?v=20261128-integrais" defer></script><script src="/js/fullscreen-parameters.js" defer></script>
+<script src="/js/aula-graph/expr.js" defer></script>
+<script src="/js/aula-graph/plano.js" defer></script>
+<script src="/js/aula-graph/controles.js" defer></script>
+<script src="/js/parametro-digitado.js" defer></script>
+<script src="/js/aula-graph/atividade-2d.js" defer></script>
+<script src="/calc1-derivada/atividade-aulagraph.js" defer></script>
+<script src="/js/activity-extras.js?v=20261201-2" defer></script>
+
+<link rel="stylesheet" href="/css/aulagraph-2d.css">
+</head><body class="activity-page calculus-page act2d-page" data-activity="calc1-derivada" data-nav-section="calc1"><header class="home-header">
+    <div class="home-container header-inner">
+      <a class="home-brand" href="/index.php#myPage"><span class="brand-orbit" aria-hidden="true"></span>Aula Interativa</a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="home-navigation" aria-label="Abrir menu"><span></span><span></span><span></span></button>
+      <nav id="home-navigation" aria-label="Navegação principal" data-menu-agrupado>
+        <a href="/sobre-o-projeto/">Sobre</a>
+        <details class="previa-menu-grupo">
+          <summary>Disciplinas</summary>
+          <div>
+            <a href="/index.php#calculo-1">Cálculo I</a>
+            <a href="/index.php#calculo">Cálculo II e III</a>
+            <a href="/index.php#edt">EDT</a>
+            <a href="/index.php#algebra-linear">Álgebra Linear</a>
+          </div>
+        </details>
+        <details class="previa-menu-grupo">
+          <summary>Materiais</summary>
+          <div>
+            <a href="/materiais/">Materiais de estudo</a>
+            <a href="/materiais/#provas">Provas e gabaritos</a>
+            <a href="/listas/">Listas resolvidas</a>
+          </div>
+        </details>
+        <a href="/index.php#contato">Contato</a>
+        <a class="button button-small" href="/index.php#atividades">Explorar atividades</a>
+      </nav>
+    </div>
+  </header>
+<main class="container"><h1>Derivada: da reta secante à reta tangente</h1>
+<p class="aulagraph-point-help"><a href="/calc1-derivada/index-original.html">Abrir versão original</a></p>
+<section class="learning-intro"><h2>Inclinação em um ponto</h2><p>A inclinação da reta secante que passa por \((a, f(a))\) e \((a+h, f(a+h))\) é o quociente de Newton \(\dfrac{f(a+h) - f(a)}{h}\). A <strong>derivada</strong> é o limite desse quociente:</p>
+<p>\[f'(a) = \lim_{h \to 0} \frac{f(a+h) - f(a)}{h}.\]</p>
+<p>Quando ele existe, a reta tangente é \(y = f(a) + f'(a)(x - a)\), que também é a <strong>linearização</strong> \(L(x)\): a melhor aproximação de \(f\) por uma reta perto de \(a\).</p>
+<p class="try-example">Diminua \(h\) e veja a secante girar até coincidir com a tangente. Ligue o gráfico de \(f'\) e compare: onde \(f\) cresce, \(f' > 0\); nos máximos e mínimos, \(f' = 0\).</p></section>
+<div class="act-workspace"><aside id="act-controls" class="act-controls activity-controls" data-fullscreen-controls="canvas-container"><h2>Explore</h2>
+<label for="ex">Exemplo</label><select id="ex"></select>
+<label for="f">\(f(x) =\)</label><input id="f" type="text" spellcheck="false" autocomplete="off">
+<p class="act-help">Use x. Funções: sen, cos, tg, exp, ln, raiz, arctg, abs.</p>
+<label for="a">Ponto \(a\)</label><div class="act-slider"><input id="ar" type="range" min="-5" max="5" step="0.01" aria-label="a (controle deslizante)"><input id="a" type="text" inputmode="decimal" aria-label="Ponto a"></div>
+<label for="h">Incremento \(h\)</label><div class="act-slider"><input id="hr" type="range" min="-3" max="3" step="0.01" aria-label="h (controle deslizante)"><input id="h" type="text" inputmode="decimal" aria-label="Incremento h"></div>
+<label class="act-check"><input id="showd" type="checkbox"> Mostrar o gráfico de \(f'(x)\)</label>
+<label class="act-check"><input id="shown" type="checkbox"> Mostrar a reta normal</label>
+<button type="button" class="act-primary" id="apply">Atualizar</button>
+<p id="act-error" class="act-error" role="alert"></p></aside>
+<section class="act-stage"><div class="act-equation"><div id="act-formula" class="act-formula"></div><p id="act-description"></p></div>
+<p class="aulagraph-point-help">Arraste <strong>A</strong> para mudar \(a\) e <strong>B</strong> para mudar \(h\).</p>
+<div class="act-graph-panel"><div id="canvas-container" data-aula-graph-hint="Arraste A para mudar a e B para mudar h. Fora dos pontos, arraste o plano. Use a roda para ampliar."><div class="act-plot"><div id="plot" class="act-plot-area"></div></div></div></div>
+<div class="act-result"><span id="act-result-label">Inclinações</span><output id="act-result"></output><p id="act-meaning"></p></div></section></div>
+<section class="learning-intro act-meaning"><h2>Como a derivada é calculada aqui</h2><p>O valor de \(f'(a)\) mostrado não vem de uma aproximação por diferenças: a atividade aplica as regras de derivação à expressão de \(f\) e avalia a derivada simbólica em \(a\). Assim você pode comparar o quociente de Newton com o valor exato.</p>
+<p>Em pontos onde \(f\) não é derivável, como \(|x|\) em 0, a atividade avisa. A reta normal é perpendicular à tangente: inclinação \(-1/f'(a)\).</p>
+<p>Material de apoio: slides <a href="/materiais/calc1/limites-e-continuidade.pdf" target="_blank" rel="noopener">Limites e Derivadas</a> (definição e regras) e <a href="/materiais/calc1/aplicacoes-da-derivada-e-antiderivacao.pdf" target="_blank" rel="noopener">Aplicações da Derivada</a> (reta tangente e normal, linearização); Stewart, seções 2.7, 2.8 e 3.10.</p></section>
+<p class="act-legend-note">Atividade da categoria Cálculo I. Desenvolvida para a plataforma Aula Interativa.</p>
+</main><footer class="text-center rodape">
+        <img alt="ECT" src="/imagens/ect-logo.png">
+        Escola de Ciências e Tecnologia - UFRN
+        <img alt="UFRN" src="/imagens/ufrn-logo.png">
+    </footer></body></html>

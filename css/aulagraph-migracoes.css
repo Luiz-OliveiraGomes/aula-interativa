@@ -1,0 +1,19 @@
+.migracao-app { box-sizing: border-box; padding-bottom: 1.5rem; }
+.migracao-app .act-workspace { margin-top: .75rem; }
+.migracao-campos :is(input, select, textarea) { box-sizing: border-box; max-width: 100%; }
+.migracao-campos > label:first-child { margin-top: 0; }
+.migracao-campos .migracao-range { display: flex; justify-content: space-between; gap: .5rem; }
+.migracao-campos textarea { width: 100%; padding: .65rem; border: 1px solid #d9c3e8; border-radius: 8px; resize: vertical; font: inherit; }
+.migracao-stage { min-width: 0; }
+.migracao-palco { position: relative; height: clamp(19rem, 48vw, 32rem); width: 100%; border: 1px solid #e3e1ea; border-radius: .65rem; overflow: hidden; background: #f5f8fb; }
+.migracao-canvas { display: block; width: 100%; height: 100%; touch-action: none; cursor: grab; }
+.migracao-acoes, .migracao-saida { display: flex; flex-wrap: wrap; align-items: baseline; gap: .45rem .8rem; margin: .55rem 0; }
+.migracao-acoes p { flex: 1 1 10rem; margin: 0; }
+.migracao-resultado { display: block; padding: .7rem .15rem; color: inherit; font-weight: 650; font-variant-numeric: tabular-nums; white-space: pre-line; }
+.migracao-stage .local-graph-panel { max-width: 100%; }
+.migracao-app [role=alert]:empty { display: none; }
+.migracao-app [hidden] { display: none !important; }
+.migracao-referencia img { max-width: 100%; height: auto; }
+.migracao-referencia > summary { cursor: pointer; font-weight: 650; }
+.migracao-app .local-graph-panel:fullscreen .migracao-palco,
+.migracao-app .local-graph-expanded .migracao-palco { flex: 1 1 0; min-height: 0; }

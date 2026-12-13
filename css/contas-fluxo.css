@@ -1,0 +1,23 @@
+.fluxo-contas{margin:20px 0;padding:20px;border:1px solid #dfcbed;border-radius:14px;background:#fcf9ff;color:#391449;text-align:left}
+.fluxo-contas>summary{font-size:16px;font-weight:600;cursor:pointer;line-height:1.5}
+.fluxo-contas[open]>summary{margin-bottom:18px}
+#fluxo-resumo{margin:14px 0;text-align:left}#fluxo-resumo h3{font-size:16px}#fluxo-resumo #fluxo{border-radius:10px;padding:16px;background:#eee0f8;color:#391449;font-size:22px}
+html[data-tema="escuro"] #fluxo-resumo #fluxo{background:#382443;color:#f1e5f8}
+.fluxo-contas h2{font-size:22px;margin:0 0 18px}
+.fluxo-contas h3{font-size:16px;margin:22px 0 8px;font-weight:600}
+.fluxo-contas p{font-size:14px;line-height:1.7}
+.fluxo-conta-formula{overflow-x:auto;padding:8px 4px;max-width:100%}
+.fluxo-conta-formula .MathJax_Display{margin:8px 0!important}
+.fluxo-conta-nota{padding:12px;border-left:3px solid #8117cb;background:#f1e8f8;margin-top:16px}
+.fluxo-contas #fluxo{background:#eee0f8;border-radius:10px;padding:16px;font-size:22px}
+html[data-tema="escuro"] .fluxo-contas{background:#251c2d;border-color:#513b60;color:#f1e5f8}
+html[data-tema="escuro"] .fluxo-conta-nota,html[data-tema="escuro"] .fluxo-contas #fluxo{background:#382443}
+@media(max-width:600px){.fluxo-contas{padding:14px}.fluxo-contas h2{font-size:20px}}
+/* Mesma hierarquia visual para os cálculos de fluxo. */
+.fluxo-contas{--fluxo-line:#e0d0ec;--fluxo-value:#fff;min-width:0;max-width:100%;box-sizing:border-box;line-height:1.65}
+.fluxo-contas[open]>summary{padding-bottom:16px;border-bottom:1px solid var(--fluxo-line);margin-bottom:20px}
+.fluxo-contas h3{font-size:17px;line-height:1.5;margin:26px 0 12px}.fluxo-contas p{font-size:15px;line-height:1.75;max-width:85ch}
+.fluxo-conta-formula{box-sizing:border-box;padding:14px 18px;margin:8px 0 14px;border:1px solid var(--fluxo-line);border-radius:10px;background:var(--fluxo-value);overflow-x:auto}
+.fluxo-conta-nota{padding:14px 18px;border-radius:0 8px 8px 0}
+html[data-tema=escuro] .fluxo-contas{--fluxo-line:#594365;--fluxo-value:#2c2034}
+@media(max-width:600px){.fluxo-conta-formula{padding:10px}.fluxo-contas h3{font-size:16px}}

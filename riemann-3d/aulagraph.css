@@ -1,0 +1,19 @@
+.riemann3d-app { padding-bottom: 1.75rem; }
+.riemann3d-app > section { margin-block: 1.25rem 2rem; }
+.riemann3d-app h2 { margin-block: 1.1rem .5rem; }
+.riemann3d-app .act-workspace { margin-block: .75rem; }
+.riemann3d-stage { min-width: 0; }
+.riemann3d-stage .local-graph-panel { box-sizing: border-box; max-width: 100%; }
+.riemann3d-canvas { width: 100%; height: clamp(18rem, 44vw, 30rem); overflow: hidden; border: 1px solid #e2d1ed; border-radius: .65rem; background: #f5f8fb; }
+.riemann3d-actions, .riemann3d-readout { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: .5rem; }
+.riemann3d-actions { margin-bottom: .65rem; }
+.riemann3d-actions p { margin: 0; flex: 1 1 10rem; }
+.riemann3d-readout { margin-block: .65rem; font-variant-numeric: tabular-nums; }
+.riemann3d-readout output { color: inherit; font-weight: 700; }
+.riemann3d-app .act-table caption { caption-side: top; }
+.riemann3d-app .act-table td { font-variant-numeric: tabular-nums; }
+.riemann3d-app .act-controls h3 { margin-block-start: 0; }
+.riemann3d-app .act-error:empty { display: none; }
+.riemann3d-app .act-controls label:has(output) { display: flex; justify-content: space-between; gap: .5rem; }
+.riemann3d-app .aulagraph-espaco-canvas:focus-visible { outline: 2px solid #8151bb; outline-offset: -3px; }
+.riemann3d-app .aulagraph-espaco-canvas { max-width: none; }

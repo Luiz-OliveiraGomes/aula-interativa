@@ -1,0 +1,73 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Área entre curvas e centroide · Aula Interativa</title>
+<meta name="description" content="Calcule a área entre dois gráficos, encontre os pontos de interseção, compare com a integral com sinal e localize o centroide da região.">
+<link rel="icon" href="/icon/favicon.ico?v=20261201-modern" sizes="any"><link rel="stylesheet" href="/vendor/bootstrap/css/bootstrap.min.css"><link rel="stylesheet" href="/css/local.css?v=20261128-integrais"><link rel="stylesheet" href="/css/home.css?v=20261213-cartoes"><link rel="stylesheet" href="/css/activity.css"><link rel="stylesheet" href="/css/learning.css"><link rel="stylesheet" href="/css/coordinate-controls.css"><link rel="stylesheet" href="/css/aula-atividade.css?v=20261201-2">
+<link rel="stylesheet" href="/css/activity-extras.css?v=20261201-2">
+<script type="text/x-mathjax-config">MathJax.Hub.Config({showMathMenu:false,messageStyle:'none',tex2jax:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']],processEscapes:true},CommonHTML:{linebreaks:{automatic:true}}});</script>
+<script src="/vendor/mathjax/MathJax.js?config=TeX-MML-AM_CHTML" async></script>
+<script src="/js/local-ui.js?v=20261128-integrais" defer></script><script src="/js/navigation.js?v=20261204-aba" defer></script><script src="/js/visits.js?v=20261128-integrais" defer></script><script src="/js/fullscreen-parameters.js" defer></script>
+<script src="/js/aula-graph/expr.js" defer></script>
+<script src="/js/aula-graph/plano.js" defer></script>
+<script src="/js/aula-graph/controles.js" defer></script>
+<script src="/js/parametro-digitado.js" defer></script>
+<script src="/js/aula-graph/atividade-2d.js" defer></script>
+<script src="/calc1-area-entre-curvas/atividade-aulagraph.js" defer></script>
+<script src="/js/activity-extras.js?v=20261201-2" defer></script>
+
+<link rel="stylesheet" href="/css/aulagraph-2d.css">
+</head><body class="activity-page calculus-page act2d-page" data-activity="calc1-area-entre-curvas" data-nav-section="calc1"><header class="home-header">
+    <div class="home-container header-inner">
+      <a class="home-brand" href="/index.php#myPage"><span class="brand-orbit" aria-hidden="true"></span>Aula Interativa</a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="home-navigation" aria-label="Abrir menu"><span></span><span></span><span></span></button>
+      <nav id="home-navigation" aria-label="Navegação principal" data-menu-agrupado>
+        <a href="/sobre-o-projeto/">Sobre</a>
+        <details class="previa-menu-grupo">
+          <summary>Disciplinas</summary>
+          <div>
+            <a href="/index.php#calculo-1">Cálculo I</a>
+            <a href="/index.php#calculo">Cálculo II e III</a>
+            <a href="/index.php#edt">EDT</a>
+            <a href="/index.php#algebra-linear">Álgebra Linear</a>
+          </div>
+        </details>
+        <details class="previa-menu-grupo">
+          <summary>Materiais</summary>
+          <div>
+            <a href="/materiais/">Materiais de estudo</a>
+            <a href="/materiais/#provas">Provas e gabaritos</a>
+            <a href="/listas/">Listas resolvidas</a>
+          </div>
+        </details>
+        <a href="/index.php#contato">Contato</a>
+        <a class="button button-small" href="/index.php#atividades">Explorar atividades</a>
+      </nav>
+    </div>
+  </header>
+<main class="container"><h1>Área entre curvas e centroide</h1>
+<p class="aulagraph-point-help"><a href="/calc1-area-entre-curvas/index-original.html">Abrir versão original</a></p>
+<section class="learning-intro"><h2>Área como integral da diferença</h2><p>Se \(f(x) \ge g(x)\) em \([a, b]\), a área da região entre os gráficos é</p>
+<p>\[A = \int_a^b \big(f(x) - g(x)\big)\,dx.\]</p>
+<p>Quando as curvas se cruzam, a "de cima" muda: dividimos o intervalo nos pontos de interseção ou, de forma equivalente, integramos \(|f(x) - g(x)|\). A integral sem o módulo dá a <strong>área com sinal</strong>, em que as partes com \(g\) acima de \(f\) contam negativamente.</p>
+<p>O <strong>centroide</strong> \((\bar x, \bar y)\) é o ponto de equilíbrio de uma placa fina e homogênea com a forma da região: \(\bar x = \frac{1}{A}\int_a^b x\,(f - g)\,dx\) e \(\bar y = \frac{1}{A}\int_a^b \frac{f^2 - g^2}{2}\,dx\), com \(f\) a curva de cima.</p>
+<p class="try-example">Escolha um exemplo da lista ou da prova e use "Ajustar aos cruzamentos" para limitar a região entre os pontos em que as curvas se encontram.</p></section>
+<div class="act-workspace"><aside id="act-controls" class="act-controls activity-controls" data-fullscreen-controls="canvas-container"><h2>Explore</h2>
+<label for="ex">Exemplo</label><select id="ex"></select>
+<label for="f">\(f(x) =\)</label><input id="f" type="text" spellcheck="false" autocomplete="off">
+<label for="g">\(g(x) =\)</label><input id="g" type="text" spellcheck="false" autocomplete="off">
+<div class="act-pair"><label for="a">\(a\)<input id="a" type="text" inputmode="decimal"></label><label for="b">\(b\)<input id="b" type="text" inputmode="decimal"></label></div>
+<p class="act-help">Aceita pi: por exemplo, 3pi/4.</p>
+<div class="act-buttons"><button type="button" id="cross">Ajustar aos cruzamentos</button><button type="button" id="apply">Atualizar</button></div>
+<label class="act-check"><input id="cent" type="checkbox"> Mostrar o centroide</label>
+<p id="act-error" class="act-error" role="alert"></p></aside>
+<section class="act-stage"><div class="act-equation"><div id="act-formula" class="act-formula"></div><p id="act-description"></p></div>
+<p class="aulagraph-point-help">As interseções aparecem como <strong>I1</strong>, <strong>I2</strong> etc. Marque <strong>Mostrar o centroide</strong> para ver <strong>C</strong>.</p>
+<div class="act-graph-panel"><div id="canvas-container" data-aula-graph-hint="Os pontos I marcam as interseções no intervalo. Ative Mostrar o centroide para ver C. Arraste o plano ou use a roda para ampliar."><div class="act-plot"><div id="plot" class="act-plot-area"></div></div></div></div>
+<div class="act-result"><span id="act-result-label">Área da região</span><output id="act-result"></output><p id="act-meaning"></p></div></section></div>
+<section class="learning-intro act-meaning"><h2>Como os valores são obtidos</h2><p>As integrais são calculadas numericamente (regra de Simpson adaptativa, dividindo o intervalo nos cruzamentos), por isso aparecem com \(\approx\). Os pontos de interseção são encontrados procurando trocas de sinal de \(f - g\) e refinando por bissecção.</p>
+<p>A região é pintada de violeta onde \(f \ge g\) e de laranja onde \(g > f\). O centroide é calculado com a curva de cima em cada trecho; para uma placa homogênea, ele não depende da densidade.</p>
+<p>Material de apoio: slides <a href="/materiais/calc1/027-calculo-de-areas.pdf" target="_blank" rel="noopener">Cálculo de Áreas</a> e <a href="/materiais/calc1/030-centro-de-massa.pdf" target="_blank" rel="noopener">Centro de Massa</a> (Prof. Neto), e a <a href="/listas/?doc=lista-vi">Lista VI resolvida</a>.</p></section>
+<p class="act-legend-note">Atividade da categoria Cálculo I. Desenvolvida para a plataforma Aula Interativa.</p>
+</main><footer class="text-center rodape">
+        <img alt="ECT" src="/imagens/ect-logo.png">
+        Escola de Ciências e Tecnologia - UFRN
+        <img alt="UFRN" src="/imagens/ufrn-logo.png">
+    </footer></body></html>

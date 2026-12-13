@@ -1,0 +1,11 @@
+.lab-controls form > label:not(:first-child) { margin-top: .7rem; }
+.lab-controls form button { margin-top: .65rem; background: var(--accent); border-color: var(--accent); color: #fff; }
+.lab-controls input[type="number"] { width: 100%; padding: .35rem .5rem; }
+#section-controls { margin-top: .65rem; }
+.revolution-limits { display: flex; gap: .5rem; margin-top: .6rem; }
+.revolution-limits label { flex: 1; min-width: 0; }
+.advanced-key { display: flex; flex-wrap: wrap; align-items: baseline; gap: .5rem .9rem; margin-top: .65rem; color: #496073; font-size: .86rem; }
+.advanced-key b { margin-right: .2rem; }
+.advanced-key i { display: inline-block; width: .7rem; height: .2rem; vertical-align: middle; border-radius: 2px; background: #b04f14; }
+.advanced-key output { flex: 1 1 17rem; font-variant-numeric: tabular-nums; }
+.graph-frame .fullscreen-parameter-drawer { max-height: calc(100% - 5rem); }

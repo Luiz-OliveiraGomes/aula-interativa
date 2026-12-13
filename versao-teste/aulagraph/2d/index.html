@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Laboratório 2D · AulaGraph</title>
+  <link rel="stylesheet" href="../estilo.css">
+  <link rel="stylesheet" href="lab.css">
+  <script defer src="/js/aula-graph/expr.js"></script>
+  <script defer src="/js/aula-graph/controles.js"></script>
+  <script defer src="/js/aula-graph/plano.js"></script>
+  <script defer src="/js/aula-graph/curvas-nivel.js"></script>
+  <script defer src="/js/aula-graph/campo-vetorial.js"></script>
+  <script defer src="/js/aula-graph/calor-1d.js"></script>
+  <script defer src="lab.js"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <nav aria-label="Prévia AulaGraph">
+        <a href="../">AulaGraph</a>
+        <a href="../../calc1-derivada/">Derivada</a>
+        <a href="../../calc1-area-entre-curvas/">Área entre curvas</a>
+      </nav>
+      <h1>Laboratório 2D</h1>
+    </header>
+    <div class="lab-grid">
+      <section class="panel">
+        <h2>Plano cartesiano</h2>
+        <p>Arraste P sobre a parábola. Role para ampliar.</p>
+        <canvas id="plano" role="img" aria-label="Parábola, tangente em P, elipse e soma de Riemann"></canvas>
+        <div id="params" class="lab-controls"></div>
+        <div class="lab-controls">
+          <label>Regra de Riemann
+            <select id="regra">
+              <option value="esquerda">Esquerda</option>
+              <option value="direita">Direita</option>
+              <option value="meio" selected>Ponto médio</option>
+              <option value="trapezio">Trapézio</option>
+            </select>
+          </label>
+          <label><input id="elipse" type="checkbox" checked> Mostrar elipse</label>
+        </div>
+        <output id="plano-dados"></output>
+      </section>
+      <section class="panel">
+        <h2>Curvas de nível</h2>
+        <p>Selecione um ponto para ver a direção do gradiente.</p>
+        <canvas id="nivel" width="520" height="380" role="img" aria-label="Curvas de nível e seta do gradiente"></canvas>
+        <label>Função
+          <select id="nivel-f">
+            <option value="radial">x² + y²</option>
+            <option value="sela">x² − y²</option>
+          </select>
+        </label>
+        <output id="nivel-dados"></output>
+      </section>
+      <section class="panel">
+        <h2>Campo vetorial</h2>
+        <p>Partículas seguem as trajetórias do campo, calculadas com RK4.</p>
+        <canvas id="campo" width="520" height="380" role="img" aria-label="Setas e partículas do campo vetorial"></canvas>
+        <div class="lab-controls">
+          <label>Campo
+            <select id="campo-f">
+              <option value="rotacao">(−y, x) · Rotação</option>
+              <option value="expansao">(x, y) · Expansão</option>
+            </select>
+          </label>
+          <button id="campo-play" type="button">Animar partículas</button>
+        </div>
+        <output id="campo-dados"></output>
+      </section>
+      <section class="panel">
+        <h2>Equação do calor em 1D</h2>
+        <p>Desenhe a temperatura inicial arrastando sobre o gráfico e inicie a difusão.</p>
+        <canvas id="calor" width="520" height="380" role="img" aria-label="Temperatura ao longo da barra"></canvas>
+        <div class="lab-controls">
+          <label>Extremidades
+            <select id="contorno">
+              <option value="dirichlet">A zero (Dirichlet)</option>
+              <option value="neumann">Isoladas (Neumann)</option>
+            </select>
+          </label>
+          <button id="calor-play" type="button">Iniciar</button>
+          <button id="calor-reset" type="button">Limpar perfil</button>
+        </div>
+        <output id="calor-dados"></output>
+      </section>
+    </div>
+  </main>
+</body>
+</html>
