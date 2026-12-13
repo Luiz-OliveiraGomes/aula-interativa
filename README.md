@@ -2,9 +2,16 @@
 
 Plataforma educacional para explorar **Álgebra Linear e Cálculo** com gráficos, animações e atividades interativas.
 
-O site reúne atividades de Cálculo e Álgebra Linear, trilhas de estudo, quizzes com resolução e materiais em PDF. As atividades migradas usam a [biblioteca AulaGraph](https://github.com/Luiz-OliveiraGomes/aulagraph). A [lista de migração](docs/aulagraph-migracao.md) descreve os gráficos atualizados e como abrir a versão original de cada atividade.
+O catálogo desta versão reúne **43 atividades** de Cálculo e Álgebra Linear, com trilhas de estudo, quizzes com resolução e materiais em PDF.
 
-**Atualização de 01/12/2026:** 190 questões fixas, 79 geradores de exercícios e 22 PDFs de apoio. Veja o [registro completo das mudanças](docs/ATUALIZACOES-2026-12-01.md).
+## Atualização de 13/12/2026
+
+- A AulaGraph passou a desenhar os gráficos das atividades migradas. O link **Abrir versão original** dá acesso à construção anterior nas páginas que têm uma versão arquivada. [Guia da migração](docs/aulagraph-migracao.md)
+- Os gráficos 3D usam uma grade XY que deixa visíveis as partes da figura abaixo do plano. Na integral dupla, o corte e as setas mostram a ordem de integração dos Tipos I e II.
+- Entraram no catálogo **Superfícies Quádricas, Curvas de Nível, Superfícies de Nível, Derivadas Parciais e Teorema da Divergência**, com questões próprias nos quizzes.
+- O catálogo e os quizzes foram ajustados para telas pequenas. Os controles e o gráfico de Curvas Planas se reorganizam em uma coluna no celular.
+
+O código da biblioteca, a demonstração e os testes próprios ficam no [repositório AulaGraph](https://github.com/Luiz-OliveiraGomes/aulagraph).
 
 ## O que já está disponível
 
@@ -139,7 +146,7 @@ Este projeto utiliza PHP: o GitHub armazena o código, mas o GitHub Pages, sozin
 
 ## Verificação dos modelos matemáticos
 
-Com Node.js instalado, os testes existentes das superfícies podem ser executados assim:
+Com Node.js instalado, execute os testes do site e da integração com a AulaGraph. Por exemplo:
 
 ```sh
 node tests/check-surface.cjs
@@ -149,6 +156,8 @@ node tests/check-coordinates.cjs
 node tests/check-multiple-integrals.cjs
 node tests/check-custom-integrals.cjs
 node tests/check-quiz.cjs
+node tests/check-aulagraph-core.cjs
+node tests/check-aulagraph-migracoes.cjs
 ```
 
 ## Organização

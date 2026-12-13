@@ -1,10 +1,10 @@
 # Migração para AulaGraph
 
-A AulaGraph é a versão principal de 30 atividades. A lista completa está em `/versao-teste/migracao-aulagraph/`. Ela inclui as duas primeiras atividades de Cálculo I e as 28 que usavam GeoGebra.
+A primeira rodada colocou a AulaGraph como padrão em 30 atividades, incluindo duas de Cálculo I e as 28 que usavam GeoGebra. Essas páginas estão listadas em `/versao-teste/migracao-aulagraph/`.
 
 Cada atividade usa `index.html` como fonte para o endereço principal e para a rota em `/versao-teste/`. O endereço anterior `index-aulagraph.html` redireciona para a atividade principal. O gráfico usa Canvas 2D ou Three.js r88 com alternativa em Canvas. O quiz retorna à versão pela qual foi aberto.
 
-## Diferenças da prévia
+## Construções atualizadas
 
 | Atividades | Interface e cálculo na AulaGraph |
 | --- | --- |
@@ -16,4 +16,6 @@ Cada atividade usa `index.html` como fonte para o endereço principal e para a r
 | Integrais e Stokes | Os cortes e as superfícies são desenhados na AulaGraph. As integrais dupla e tripla preservam seus modelos e controles. Integrais de linha, fluxo de rotacional e alguns valores de referência exibem aproximações numéricas. |
 | Riemann 2D e 3D | A tabela registra as últimas três partições. Em 2D os extremos são buscados numericamente. Em 3D a altura segue os valores dos quatro vértices de cada célula, como no original. |
 
-O link **Abrir versão original** leva ao `index-original.html` da atividade, salvo antes da troca. As construções e dependências do GeoGebra estão disponíveis para essas páginas. A cópia integral do 8081 anterior à troca está em `backup-aulagraph-20261213/site-original-8081.tar.gz`, fora da pasta servida pelo PHP.
+A atualização também levou a AulaGraph a Curvas de Nível, Superfícies de Nível, Derivadas Parciais e Teorema da Divergência. Em Superfícies Quádricas, a grade XY está disponível no painel **Visualização**.
+
+O link **Abrir versão original** leva à cópia arquivada da atividade em `index-original.html`. As construções e dependências do GeoGebra estão disponíveis para essas páginas.
