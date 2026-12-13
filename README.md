@@ -2,14 +2,14 @@
 
 Plataforma educacional para explorar **Álgebra Linear e Cálculo** com gráficos, animações e atividades interativas.
 
-Esta versão reúne **36 atividades** (11 de Álgebra Linear e 25 de Cálculo), trilhas de estudo, quizzes com resolução e uma biblioteca de materiais em PDF. O projeto continua em desenvolvimento.
+O site reúne atividades de Cálculo e Álgebra Linear, trilhas de estudo, quizzes com resolução e materiais em PDF. As atividades migradas usam a [biblioteca AulaGraph](https://github.com/Luiz-OliveiraGomes/aulagraph). A [lista de migração](docs/aulagraph-migracao.md) descreve os gráficos atualizados e como abrir a versão original de cada atividade.
 
 **Atualização de 01/12/2026:** 190 questões fixas, 79 geradores de exercícios e 22 PDFs de apoio. Veja o [registro completo das mudanças](docs/ATUALIZACOES-2026-12-01.md).
 
 ## O que já está disponível
 
 - Catálogo de atividades organizado em Álgebra Linear e Cálculo, com busca por assunto.
-- Gráficos e construções interativas com GeoGebra, Three.js e Canvas, conforme a atividade.
+- Gráficos interativos com AulaGraph, Canvas e Three.js. As construções anteriores do GeoGebra estão disponíveis nas versões originais das atividades.
 - Textos introdutórios, exemplos e equações para acompanhar as explorações.
 - Controles de zoom e tela cheia, com ajustes de tamanho nas atividades de Cálculo.
 - Painel de parâmetros acessível na tela cheia, preservando os campos e controles das atividades.
