@@ -1,0 +1,311 @@
+/* Tipografia, contraste e espaçamento compartilhados pelo Aula Interativa. */
+:root {
+  --leitura-texto: #141414;
+  --leitura-secundario: #292929;
+  --leitura-erro: #971835;
+  --leitura-base: 16px;
+  --leitura-auxiliar: 15px;
+}
+
+html[data-tema="escuro"] {
+  --leitura-texto: #f5f1f7;
+  --leitura-secundario: #e0d6e6;
+  --leitura-erro: #ffb1c2;
+}
+
+body:is(.homepage, .activity-page, .materials-page, .quiz-page, .leitura-guia, .leitura-relato) {
+  color: var(--leitura-texto);
+  font-size: var(--leitura-base);
+  line-height: 1.6;
+}
+
+body :is(.home-header nav, .category-filters button, .activity-search input, .activity-links, .enxuta-atalhos a) {
+  font-size: var(--leitura-auxiliar);
+}
+
+body :is(.hero p, .project p, .capa-texto p, .mat-lead, .quiz-lead, .mat-leitura-corpo, .sobre-lead) {
+  color: var(--leitura-texto);
+  font-size: 17px;
+  line-height: 1.6;
+}
+
+body :is(.activity-card, .capa-cartao, .mat-card, .mat-leitura, .mat-documento, .guide-topic, .lista-doc, .lista-q,
+  .quiz-card, .act-controls, .activity-controls, .integral-controls, .act-equation, .integral-equation, .act-result,
+  .integral-result, .learning-result, .learning-intro, .enxuta-conteudo, .manual-content, .contas-calculo, .fluxo-contas) {
+  color: var(--leitura-texto);
+}
+
+body :is(.learning-intro, .enxuta-conteudo, .manual-content, .contas-calculo, .fluxo-contas,
+  .activity-controls, .act-equation, .integral-equation, .act-result, .integral-result, .learning-result,
+  .mat-card, .mat-leitura, .mat-documento, .guide-topic, .lista-doc, .lista-q, .quiz-card) :is(p, li) {
+  font-size: var(--leitura-base);
+  line-height: 1.6;
+}
+
+body :is(.activity-card h3, .capa-cartao-titulo, .act-controls h3, .manual-content h3, .manual-atividade > summary,
+  .enxuta-detalhes > summary, .contas-calculo > summary, .fluxo-contas > summary, .integral-custom-fields summary,
+  .mat-related summary, .mat-card h3, .quiz-solution summary, .local-graph-toolbar button) {
+  font-weight: 700;
+}
+
+body :is(.activity-card h3, .capa-cartao-titulo, .act-controls h3, .manual-content h3) {
+  font-size: 17px;
+  line-height: 1.35;
+}
+
+body :is(.activity-controls h2, .act-controls h2, .integral-controls h2, .fullscreen-parameter-drawer > h2) {
+  color: var(--leitura-texto);
+  font-size: 23px;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+body :is(.manual-atividade > summary, .enxuta-detalhes > summary, .contas-calculo > summary,
+  .fluxo-contas > summary, .integral-custom-fields summary) {
+  color: var(--leitura-texto);
+  font-size: 17px;
+  line-height: 1.4;
+}
+
+body .quiz-card .quiz-stmt {
+  font-size: 17px;
+  font-weight: 400;
+  line-height: 1.65;
+}
+
+body :is(.act-controls, .activity-controls, .integral-controls, .coordinate-settings, .nivel-controles,
+  .raup-settings, .leitura-relato main) :is(label, legend),
+body :is(.act-result, .integral-result) > span {
+  color: var(--leitura-texto);
+  font-size: var(--leitura-base);
+  font-weight: 650;
+  line-height: 1.35;
+}
+
+body :is(.act-controls, .activity-controls, .integral-controls, .coordinate-settings, .nivel-controles,
+  .raup-settings, .quiz-main, .leitura-relato main) :is(input:not([type]), input[type="text"], input[type="number"], select, textarea) {
+  min-height: 42px;
+  color: var(--leitura-texto);
+  font-size: var(--leitura-base);
+  font-weight: 400;
+  line-height: 1.3;
+}
+
+body :is(main, .fullscreen-parameter-drawer, .assistente) :is(input, textarea)::placeholder {
+  color: var(--leitura-secundario);
+  opacity: 1;
+}
+
+body :is(.act-controls, .activity-controls, .integral-controls, .coordinate-settings, .nivel-controles,
+  .raup-settings, .local-graph-toolbar) button,
+body :is(.mat-btn, .quiz-btn, .lista-tabs a, .mat-index a, .mat-filter button, .leitura-relato main button) {
+  min-height: 40px;
+  font-size: var(--leitura-auxiliar);
+  font-weight: 650;
+  line-height: 1.35;
+}
+
+body :is(.act-plot-title, .aulagraph-legend, .aulagraph-plot-bar label) {
+  color: var(--leitura-texto);
+  font-size: var(--leitura-base);
+}
+
+body .aulagraph-plot-bar select {
+  min-height: 36px;
+  padding: 4px 8px;
+  color: var(--leitura-texto);
+  font-size: var(--leitura-base);
+  font-weight: 400;
+}
+
+body :is(.sobre-linha, .sobre-bloco, .ajuda-surface) p {
+  color: var(--leitura-texto);
+  font-size: var(--leitura-base);
+  line-height: 1.6;
+}
+
+body .local-graph-toolbar {
+  flex-wrap: wrap;
+}
+
+html body :is(.act-help, .act-legend-note, .integral-help, #integral-status, .learning-input-note,
+  .raup-field-help, .raup-help, .activity-controls p.recuo, .local-graph-hint, .aulagraph-point-help,
+  .parameter-interval > label, .aula-quiz-lead, .aula-materials, .mat-meta, .mat-author, .mat-note,
+  .mat-size, .exam-row p, .mat-doc-descricao, .mat-related, .guide-ref, .quiz-source, .quiz-bankinfo,
+  .quiz-origin, .quiz-figure figcaption, .lista-fonte, .lista-autor, .lista-estudo, .lista-fig figcaption) {
+  color: var(--leitura-secundario);
+  font-size: var(--leitura-auxiliar);
+  line-height: 1.55;
+}
+
+html body :is(.act-error, #integral-error, .typed-parameter-error) {
+  color: var(--leitura-erro);
+  font-size: var(--leitura-auxiliar);
+}
+
+html body :is(.act-result, .integral-result) output {
+  color: var(--leitura-texto);
+  font-size: clamp(26px, 2.3vw, 34px);
+  line-height: 1.25;
+  font-weight: 700;
+}
+
+body :is(.act-equation, .integral-equation, .act-result, .integral-result) p {
+  max-inline-size: 76ch;
+}
+
+body :is(.act-table, .guide-table, .quiz-option) {
+  font-size: var(--leitura-base);
+}
+
+body .assistente {
+  --as-texto: var(--leitura-texto);
+  --as-suave: var(--leitura-secundario);
+}
+
+body .ajuda-surface {
+  --aj-ink: var(--leitura-texto);
+}
+
+body :is(.assistente .assistente-msg, .assistente textarea, .ajuda-surface button, .ajuda-surface a) {
+  font-size: var(--leitura-base);
+}
+
+body :is(.assistente-aviso, .assistente-meta, .assistente-revisao, .assistente-meta .assistente-notas,
+  .assistente-fontes, .assistente-notas, .assistente-sem-fonte, .assistente-rodape, .assistente-sugestoes button) {
+  font-size: var(--leitura-auxiliar);
+}
+
+body:is(.leitura-guia, .leitura-relato) main {
+  width: min(1060px, calc(100% - 32px));
+  max-width: none;
+  margin-inline: auto;
+}
+
+body.leitura-relato main form {
+  display: grid;
+  gap: 10px;
+  width: min(100%, 640px);
+}
+
+@media (min-width: 901px) {
+  body .act-workspace,
+  body .integral-workspace {
+    grid-template-columns: clamp(320px, 30%, 420px) minmax(0, 1fr);
+    gap: clamp(18px, 2vw, 30px);
+  }
+
+  body .field-workspace {
+    grid-template-columns: clamp(300px, 30%, 410px) minmax(0, 1fr);
+  }
+}
+
+@media (min-width: 1000px) {
+  body .local-graph-panel.has-fullscreen-parameters:is(:fullscreen, .local-graph-expanded) {
+    --fullscreen-parameter-width: clamp(345px, 26vw, 445px);
+  }
+}
+
+@media (min-width: 1100px) {
+  :root {
+    --aula-wide-width: min(1680px, calc(100% - clamp(40px, 5vw, 96px)));
+    --aula-wide-practice: min(1280px, calc(100% - 48px));
+    --aula-wide-article: 1280px;
+    --aula-wide-guide: 1120px;
+    --aula-wide-graph-max: min(100%, 1240px);
+  }
+}
+
+body.activity-page > main.container {
+  padding-inline: clamp(14px, 2vw, 30px);
+}
+
+body :is(.learning-intro, .manual-content, .enxuta-conteudo, .mat-leitura-corpo) :is(p, li) {
+  max-inline-size: 78ch;
+}
+
+@media (max-width: 600px) {
+  body.activity-page > main.container {
+    width: calc(100% - 24px);
+  }
+
+  body .act-row {
+    flex-wrap: wrap;
+  }
+
+  body :is(.category-filters button, .act-buttons button, .integral-actions button) {
+    white-space: normal;
+  }
+}
+
+/* Exemplos ligados aos campos das atividades de dependência linear. */
+body .dependencia-licao {
+  margin-block: 20px;
+  padding: clamp(16px, 2vw, 24px);
+  border: 1px solid var(--act-edge, #d5c3e2);
+  border-inline-start: 4px solid var(--act-accent, #694589);
+  border-radius: 10px;
+  background: var(--act-tint, #faf6fc);
+  color: var(--leitura-texto);
+}
+
+html[data-tema="escuro"] body .dependencia-licao {
+  background: var(--act-tint, #2b2133);
+}
+
+body .dependencia-licao :is(h2, h3, summary),
+body .dependencia-resultado-titulo {
+  color: var(--leitura-texto);
+  font-weight: 700;
+}
+
+body .dependencia-licao h2,
+body .dependencia-resultado-titulo {
+  margin: 0 0 12px;
+  font-size: 22px;
+  line-height: 1.25;
+}
+
+body .dependencia-licao h3 {
+  font-size: 18px;
+}
+
+body .dependencia-licao summary {
+  font-size: 17px;
+}
+
+body .dependencia-licao :is(p, li) {
+  max-inline-size: 78ch;
+}
+
+body .dependencia-licao ol,
+body .dependencia-licao ul {
+  padding-inline-start: 24px;
+}
+
+body .dependencia-licao li + li {
+  margin-block-start: 5px;
+}
+
+body .dependencia-licao > :last-child {
+  margin-block-end: 0;
+}
+
+body .dependencia-exemplos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-block: 14px 6px;
+}
+
+body :is([data-aula-migracao="LILD"], [data-aula-migracao="independencia-linear"]) .migracao-resultado {
+  padding: 14px 16px;
+  background: var(--act-tint, #faf6fc);
+  border: 1px solid var(--act-edge, #d5c3e2);
+  border-radius: 8px;
+  overflow-wrap: anywhere;
+}
+
+html[data-tema="escuro"] body :is([data-aula-migracao="LILD"], [data-aula-migracao="independencia-linear"]) .migracao-resultado {
+  background: var(--act-tint, #2b2133);
+}

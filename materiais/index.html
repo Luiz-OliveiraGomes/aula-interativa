@@ -4,17 +4,21 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Materiais de estudo · Aula Interativa</title>
-  <meta name="description" content="Livro, notas de aula, slides e provas anteriores com gabarito de Cálculo II e III da ECT/UFRN, gratuitos para estudar ou revisar.">
+  <meta name="description" content="Slides, listas e provas resolvidas de Cálculo I, notas e provas de Cálculo II e guias de EDT da ECT/UFRN, gratuitos para estudar ou revisar.">
   <meta property="og:title" content="Materiais de estudo · Aula Interativa">
-  <meta property="og:description" content="Livro, notas de aula, slides e provas anteriores com gabarito de Cálculo II e III da ECT/UFRN.">
+  <meta property="og:description" content="Slides, listas e provas resolvidas de Cálculo I, materiais de Cálculo II e III e guias de EDT da ECT/UFRN.">
   <meta property="og:image" content="https://aulainterativa.ect.ufrn.br/imagens/inicio/matematica.png">
-  <link rel="icon" href="/icon/favicon.ico">
+  <link rel="icon" href="/icon/favicon.ico?v=20261201-modern" sizes="any"><link rel="icon" type="image/svg+xml" href="/icon/favicon.svg?v=20261201-modern"><link rel="icon" type="image/png" sizes="96x96" href="/icon/favicon-96.png?v=20261201-modern"><link rel="apple-touch-icon" sizes="180x180" href="/icon/apple-touch-icon.png?v=20261201-modern">
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/css/home.css?v=20261201-trilha">
-  <link rel="stylesheet" href="/css/materiais.css?v=20261201-2">
-  <script src="/js/navigation.js" defer></script>
-  <script src="/js/materiais.js?v=20261201-1" defer></script>
-<link rel="stylesheet" href="/css/assistente.css?v=20261214d">
+  <link rel="stylesheet" href="/css/home.css?v=20261213-cartoes">
+  <link rel="stylesheet" href="/css/materiais.css?v=20261214-prof">
+  <link rel="stylesheet" href="/css/artigos.css?v=20261204-catalogo">
+  <script src="/js/navigation.js?v=20261214-login" defer></script>
+  <script src="/js/materiais.js?v=20261214-prof" defer></script><script src="/js/materiais-professor.js?v=20261214-site" defer></script>
+  <!-- tema claro/escuro --><script>(function(){try{var t=localStorage.getItem("aula-tema");if(t!=="claro"&&t!=="escuro")t=window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"escuro":"claro";document.documentElement.setAttribute("data-tema",t)}catch(e){}})();</script><link rel="stylesheet" href="/css/tema-escuro.css?v=20261201-tema"><link rel="stylesheet" href="/css/tema.css?v=20261201-tema"><script src="/js/tema.js?v=20261201-tema" defer></script><!-- /tema -->
+<link rel="stylesheet" href="/css/ajuda.css"><script src="/js/ajuda-dados.js" defer></script><script src="/js/ajuda-interface.js?v=20261213a" defer></script><script src="/js/ajuda-quiz.js" defer></script><script src="/js/ajuda.js" defer></script><link rel="stylesheet" href="/css/movimento.css?v=20261204-cabecalho2"><script src="/js/movimento.js?v=20261204-cabecalho2" defer></script><link rel="stylesheet" href="/css/assistente.css?v=20261214d">
+<link rel="stylesheet" href="/css/cabin-calculo.css?v=20261213">
+<link rel="stylesheet" href="/css/leitura.css?v=20261213c">
 </head>
 <body class="materials-page">
   <header class="home-header">
@@ -31,11 +35,227 @@
     </div>
   </header>
   <main class="mat-main">
+    <span id="materiais-nova-aba" class="mat-artigo-sr">Abre em uma nova aba.</span>
     <h1>Materiais de estudo</h1>
-    <p class="mat-lead">Livro, notas de aula, slides e provas anteriores de Cálculo II e III da ECT/UFRN, livres para quem quer estudar antes de cursar a disciplina ou revisar o que já viu. Cada material leva às atividades interativas e aos quizzes do mesmo tema.</p>
+    <p class="mat-lead">Slides, notas de aula, listas e avaliações resolvidas por disciplina.</p>
     <nav class="mat-index" aria-label="Seções desta página">
-      <a href="#livro">Livro</a><a href="#notas">Notas de aula e slides</a><a href="#provas">Provas anteriores</a>
+      <a href="#calculo-1">Cálculo I</a><a href="#livro">Livro de Cálculo III</a><a href="#notas">Cálculo II e III: notas e slides</a><a href="#provas">Cálculo II e III: provas</a><a href="#edt">Equações Diferenciais e Transformadas</a><a href="#seminarios">Seminários</a>
+      <a href="#resolucoes-hector">Resoluções do livro</a>
+      <a href="#algebra-linear">Álgebra Linear</a>
     </nav>
+
+    <section id="calculo-1" class="mat-section" aria-labelledby="calc1-title">
+      <h2 id="calc1-title">Cálculo I</h2>
+      <p class="mat-tip"><strong>Sugestão de ordem:</strong> limites → derivadas e aplicações → integral definida → aplicações da integral (áreas, volumes, comprimento de arco, centro de massa, trabalho) → integrais impróprias.</p>
+      <h3 class="mat-subtitle">Slides e notas de aula</h3>
+      <div class="mat-grid">
+        <a class="mat-card mat-doc-card" data-disc="calc1" href="documento/?id=limites-e-continuidade" target="_blank" rel="noopener"
+           aria-labelledby="mat-doc-limites-e-continuidade" aria-describedby="materiais-nova-aba">
+          <div class="mat-doc-capa">
+            <img src="capas/limites-e-continuidade.jpg" width="640" height="400" loading="lazy" alt="">
+          </div>
+          <div class="mat-doc-resumo">
+            <div class="mat-meta"><span class="mat-kind">Cálculo I</span><span>Slides</span></div>
+            <h3 id="mat-doc-limites-e-continuidade">Limites e Continuidade (Limites e Derivadas)</h3>
+            <p class="mat-author">Prof. Darlan (ECT/UFRN)</p>
+            <p class="mat-doc-descricao">Do limite intuitivo à derivada: limites laterais e infinitos, assíntotas, propriedades, Teorema do Confronto, continuidade e TVI, limites no infinito, definição de derivada, regras de derivação e derivação implícita.</p>
+            <span class="mat-artigo-acao">Ver material <span aria-hidden="true">↗</span></span>
+          </div>
+        </a>
+        <a class="mat-card mat-doc-card" data-disc="calc1" href="documento/?id=aplicacoes-da-derivada-e-antiderivacao" target="_blank" rel="noopener"
+           aria-labelledby="mat-doc-aplicacoes-da-derivada-e-antiderivacao" aria-describedby="materiais-nova-aba">
+          <div class="mat-doc-capa">
+            <img src="capas/aplicacoes-da-derivada-e-antiderivacao.jpg" width="640" height="400" loading="lazy" alt="">
+          </div>
+          <div class="mat-doc-resumo">
+            <div class="mat-meta"><span class="mat-kind">Cálculo I</span><span>Slides</span></div>
+            <h3 id="mat-doc-aplicacoes-da-derivada-e-antiderivacao">Aplicações da Derivada e Regras de Antiderivação</h3>
+            <p class="mat-author">Material da disciplina (autoria não indicada no arquivo)</p>
+            <p class="mat-doc-descricao">L&#x27;Hôpital, reta tangente e normal, taxas de variação, linearização e diferenciais, taxas relacionadas, extremos, concavidade, esboço de curvas, Rolle e Valor Médio, primitivas, substituição, partes, série de Taylor, substituições trigonométricas e frações parciais.</p>
+            <span class="mat-artigo-acao">Ver material <span aria-hidden="true">↗</span></span>
+          </div>
+        </a>
+        <a class="mat-card mat-doc-card" data-disc="calc1" href="documento/?id=026-integral-definida-e-teorema-fundamental" target="_blank" rel="noopener"
+           aria-labelledby="mat-doc-026-integral-definida-e-teorema-fundamental" aria-describedby="materiais-nova-aba">
+          <div class="mat-doc-capa">
+            <img src="capas/026-integral-definida-e-teorema-fundamental.jpg" width="640" height="400" loading="lazy" alt="">
+          </div>
+          <div class="mat-doc-resumo">
+            <div class="mat-meta"><span class="mat-kind">Cálculo I</span><span>Slides</span></div>
+            <h3 id="mat-doc-026-integral-definida-e-teorema-fundamental">Integral Definida e Teorema Fundamental do Cálculo</h3>
+            <p class="mat-author">Prof. Sebastião G. de A. Neto (ECT/UFRN)</p>
+            <p class="mat-doc-descricao">Partição de um intervalo, somas de Riemann, definição da integral definida, propriedades e o Teorema Fundamental do Cálculo.</p>
+            <span class="mat-artigo-acao">Ver material <span aria-hidden="true">↗</span></span>
+          </div>
+        </a>
+        <a class="mat-card mat-doc-card" data-disc="calc1" href="documento/?id=027-calculo-de-areas" target="_blank" rel="noopener"
+           aria-labelledby="mat-doc-027-calculo-de-areas" aria-describedby="materiais-nova-aba">
+          <div class="mat-doc-capa">
+            <img src="capas/027-calculo-de-areas.jpg" width="640" height="400" loading="lazy" alt="">
+          </div>
+          <div class="mat-doc-resumo">
+            <div class="mat-meta"><span class="mat-kind">Cálculo I</span><span>Slides</span></div>
+            <h3 id="mat-doc-027-calculo-de-areas">Aplicação: Cálculo de Áreas</h3>
+            <p class="mat-author">Prof. Sebastião G. de A. Neto (ECT/UFRN)</p>
+            <p class="mat-doc-descricao">Área sob o gráfico e área entre curvas, com exemplos de regiões limitadas por retas e funções.</p>
+            <span class="mat-artigo-acao">Ver material <span aria-hidden="true">↗</span></span>
+          </div>
+        </a>
+        <a class="mat-card mat-doc-card" data-disc="calc1" href="documento/?id=028-solidos-de-revolucao" target="_blank" rel="noopener"
+           aria-labelledby="mat-doc-028-solidos-de-revolucao" aria-describedby="materiais-nova-aba">
+          <div class="mat-doc-capa">
+            <img src="capas/028-solidos-de-revolucao.jpg" width="640" height="400" loading="lazy" alt="">
+          </div>
+          <div class="mat-doc-resumo">
+            <div class="mat-meta"><span class="mat-kind">Cálculo I</span><span>Slides</span></div>
+            <h3 id="mat-doc-028-solidos-de-revolucao">Aplicação: Sólidos de Revolução</h3>
+            <p class="mat-author">Prof. Sebastião G. de A. Neto (ECT/UFRN)</p>
+            <p class="mat-doc-descricao">Volume de sólidos obtidos pela rotação de regiões planas: método dos discos e das arruelas.</p>
+            <span class="mat-artigo-acao">Ver material <span aria-hidden="true">↗</span></span>
+          </div>
+        </a>
+        <a class="mat-card mat-doc-card" data-disc="calc1" href="documento/?id=029-comprimento-de-arco" target="_blank" rel="noopener"
+           aria-labelledby="mat-doc-029-comprimento-de-arco" aria-describedby="materiais-nova-aba">
+          <div class="mat-doc-capa">
+            <img src="capas/029-comprimento-de-arco.jpg" width="640" height="400" loading="lazy" alt="">
+          </div>
+          <div class="mat-doc-resumo">
+            <div class="mat-meta"><span class="mat-kind">Cálculo I</span><span>Slides</span></div>
+            <h3 id="mat-doc-029-comprimento-de-arco">Aplicação: Comprimento de Arco</h3>
+            <p class="mat-author">Prof. Sebastião G. de A. Neto (ECT/UFRN)</p>
+            <p class="mat-doc-descricao">Comprimento de uma curva pela soma de segmentos e a fórmula integral do comprimento de arco.</p>
+            <span class="mat-artigo-acao">Ver material <span aria-hidden="true">↗</span></span>
+          </div>
+        </a>
+        <a class="mat-card mat-doc-card" data-disc="calc1" href="documento/?id=030-centro-de-massa" target="_blank" rel="noopener"
+           aria-labelledby="mat-doc-030-centro-de-massa" aria-describedby="materiais-nova-aba">
+          <div class="mat-doc-capa">
+            <img src="capas/030-centro-de-massa.jpg" width="640" height="400" loading="lazy" alt="">
+          </div>
+          <div class="mat-doc-resumo">
+            <div class="mat-meta"><span class="mat-kind">Cálculo I</span><span>Slides</span></div>
+            <h3 id="mat-doc-030-centro-de-massa">Aplicação: Centro de Massa</h3>
+            <p class="mat-author">Prof. Sebastião G. de A. Neto (ECT/UFRN)</p>
+            <p class="mat-doc-descricao">Momentos e centro de massa de sistemas de partículas e de placas planas (centroide).</p>
+            <span class="mat-artigo-acao">Ver material <span aria-hidden="true">↗</span></span>
+          </div>
+        </a>
+        <a class="mat-card mat-doc-card" data-disc="calc1" href="documento/?id=031-trabalho-de-uma-forca" target="_blank" rel="noopener"
+           aria-labelledby="mat-doc-031-trabalho-de-uma-forca" aria-describedby="materiais-nova-aba">
+          <div class="mat-doc-capa">
+            <img src="capas/031-trabalho-de-uma-forca.jpg" width="640" height="400" loading="lazy" alt="">
+          </div>
+          <div class="mat-doc-resumo">
+            <div class="mat-meta"><span class="mat-kind">Cálculo I</span><span>Slides</span></div>
+            <h3 id="mat-doc-031-trabalho-de-uma-forca">Aplicação: Trabalho Realizado por uma Força</h3>
+            <p class="mat-author">Prof. Sebastião G. de A. Neto (ECT/UFRN)</p>
+            <p class="mat-doc-descricao">Trabalho de forças variáveis, com aplicações a molas (Lei de Hooke), cabos e bombeamento de líquidos.</p>
+            <span class="mat-artigo-acao">Ver material <span aria-hidden="true">↗</span></span>
+          </div>
+        </a>
+        <a class="mat-card mat-doc-card" data-disc="calc1" href="documento/?id=030-edo-lineares-de-primeira-ordem" target="_blank" rel="noopener"
+           aria-labelledby="mat-doc-030-edo-lineares-de-primeira-ordem" aria-describedby="materiais-nova-aba">
+          <div class="mat-doc-capa">
+            <img src="capas/030-edo-lineares-de-primeira-ordem.jpg" width="640" height="400" loading="lazy" alt="">
+          </div>
+          <div class="mat-doc-resumo">
+            <div class="mat-meta"><span class="mat-kind">Cálculo I</span><span>Slides</span></div>
+            <h3 id="mat-doc-030-edo-lineares-de-primeira-ordem">Aplicações da Integral: EDOs Lineares de 1ª Ordem</h3>
+            <p class="mat-author">Prof. Sebastião G. de A. Neto (ECT/UFRN)</p>
+            <p class="mat-doc-descricao">Equações diferenciais ordinárias lineares de primeira ordem resolvidas pelo fator integrante, com problemas de valor inicial. Faz a ponte com Equações Diferenciais.</p>
+            <span class="mat-artigo-acao">Ver material <span aria-hidden="true">↗</span></span>
+          </div>
+        </a>
+      </div>
+      <h3 class="mat-subtitle">Folhas de consulta</h3>
+      <div class="mat-grid">
+        <a class="mat-card mat-doc-card" data-disc="calc1" href="documento/?id=tabela-derivadas-e-integrais" target="_blank" rel="noopener"
+           aria-labelledby="mat-doc-tabela-derivadas-e-integrais" aria-describedby="materiais-nova-aba">
+          <div class="mat-doc-capa"><img src="capas/tabela-derivadas-e-integrais.jpg" width="640" height="400" loading="lazy" alt=""></div>
+          <div class="mat-doc-resumo">
+            <div class="mat-meta"><span class="mat-kind">Cálculo I</span><span>Consulta</span></div>
+            <h3 id="mat-doc-tabela-derivadas-e-integrais">Tabela de Derivadas e Integrais Imediatas</h3>
+            <p class="mat-author">Prof. Sebastião G. de A. Neto (ECT/UFRN)</p>
+            <p class="mat-doc-descricao">Folha de consulta com derivadas, integrais imediatas e identidades trigonométricas.</p>
+            <span class="mat-artigo-acao">Ver material <span aria-hidden="true">↗</span></span>
+          </div>
+        </a>
+        <a class="mat-card mat-doc-card" data-disc="calc1" href="documento/?id=circulo-trigonometrico" target="_blank" rel="noopener"
+           aria-labelledby="mat-doc-circulo-trigonometrico" aria-describedby="materiais-nova-aba">
+          <div class="mat-doc-capa"><img src="capas/circulo-trigonometrico.jpg" width="640" height="400" loading="lazy" alt=""></div>
+          <div class="mat-doc-resumo">
+            <div class="mat-meta"><span class="mat-kind">Cálculo I</span><span>Consulta</span></div>
+            <h3 id="mat-doc-circulo-trigonometrico">Círculo Trigonométrico</h3>
+            <p class="mat-author">Sebastião Neto (ECT/UFRN)</p>
+            <p class="mat-doc-descricao">Círculo trigonométrico com os ângulos notáveis e os valores de seno e cosseno.</p>
+            <span class="mat-artigo-acao">Ver material <span aria-hidden="true">↗</span></span>
+          </div>
+        </a>
+      </div>
+      <h3 class="mat-subtitle">Listas de exercícios</h3>
+      <div class="mat-grid">
+        <a class="mat-card mat-doc-card" data-disc="calc1" href="documento/?id=lista-vi-integrais-e-aplicacoes" target="_blank" rel="noopener"
+           aria-labelledby="mat-doc-lista-vi-integrais-e-aplicacoes" aria-describedby="materiais-nova-aba">
+          <div class="mat-doc-capa"><img src="capas/lista-vi-integrais-e-aplicacoes.jpg" width="640" height="400" loading="lazy" alt=""></div>
+          <div class="mat-doc-resumo">
+            <div class="mat-meta"><span class="mat-kind">Cálculo I</span><span>Lista</span></div>
+            <h3 id="mat-doc-lista-vi-integrais-e-aplicacoes">Lista de Exercícios – Unidade III: Integrais Definidas e Aplicações</h3>
+            <p class="mat-author">Prof. Sebastião G. de A. Neto (ECT/UFRN)</p>
+            <p class="mat-doc-descricao">95 itens: integrais definidas, técnicas de integração, áreas, volumes de revolução, comprimento de arco e EDOs separáveis. O arquivo traz gabarito só com as respostas; na plataforma cada item tem resolução passo a passo e as divergências com o gabarito estão sinalizadas.</p>
+            <span class="mat-artigo-acao">Ver material <span aria-hidden="true">↗</span></span>
+          </div>
+        </a>
+        <a class="mat-card mat-doc-card" data-disc="calc1" href="documento/?id=lista-exercicios-calculo-1-stewart" target="_blank" rel="noopener"
+           aria-labelledby="mat-doc-lista-exercicios-calculo-1-stewart" aria-describedby="materiais-nova-aba">
+          <div class="mat-doc-capa"><img src="capas/lista-exercicios-calculo-1-stewart.jpg" width="640" height="400" loading="lazy" alt=""></div>
+          <div class="mat-doc-resumo">
+            <div class="mat-meta"><span class="mat-kind">Cálculo I</span><span>Lista</span></div>
+            <h3 id="mat-doc-lista-exercicios-calculo-1-stewart">Lista de Exercícios de Cálculo 1</h3>
+            <p class="mat-author">Prof. Darlan (ECT/UFRN), exercícios do Stewart, Cálculo, 8ª ed.</p>
+            <p class="mat-doc-descricao">Exercícios das seções 2.1 a 4.7 do livro adotado: limites, continuidade, derivadas e suas aplicações. As resoluções da plataforma indicam seção, número e página da lista.</p>
+            <span class="mat-artigo-acao">Ver material <span aria-hidden="true">↗</span></span>
+          </div>
+        </a>
+      </div>
+      <h3 class="mat-subtitle">Provas e exercícios resolvidos</h3>
+      <div class="mat-grid">
+        <a class="mat-card mat-doc-card" data-disc="calc1" href="documento/?id=2025-provas-estrela-e-hexagono-gabarito" target="_blank" rel="noopener"
+           aria-labelledby="mat-doc-2025-provas-estrela-e-hexagono-gabarito" aria-describedby="materiais-nova-aba">
+          <div class="mat-doc-capa"><img src="capas/2025-provas-estrela-e-hexagono-gabarito.jpg" width="640" height="400" loading="lazy" alt=""></div>
+          <div class="mat-doc-resumo">
+            <div class="mat-meta"><span class="mat-kind">Cálculo I</span><span>Enunciado e gabarito</span></div>
+            <h3 id="mat-doc-2025-provas-estrela-e-hexagono-gabarito">Provas Estrela e Hexágono (09/06/2025)</h3>
+            <p class="mat-author">Prof. Darlan (ECT/UFRN)</p>
+            <p class="mat-doc-descricao">Duas versões da mesma prova, resolvidas à mão: limite com L&#x27;Hôpital, crescimento e concavidade, otimização de uma caixa, polinômio de Taylor e antiderivada por substituição trigonométrica.</p>
+            <span class="mat-artigo-acao">Ver material <span aria-hidden="true">↗</span></span>
+          </div>
+        </a>
+        <a class="mat-card mat-doc-card" data-disc="calc1" href="documento/?id=avaliacao-unidade-iii-gabarito" target="_blank" rel="noopener"
+           aria-labelledby="mat-doc-avaliacao-unidade-iii-gabarito" aria-describedby="materiais-nova-aba">
+          <div class="mat-doc-capa"><img src="capas/avaliacao-unidade-iii-gabarito.jpg" width="640" height="400" loading="lazy" alt=""></div>
+          <div class="mat-doc-resumo">
+            <div class="mat-meta"><span class="mat-kind">Cálculo I</span><span>Enunciado e gabarito</span></div>
+            <h3 id="mat-doc-avaliacao-unidade-iii-gabarito">Avaliação – Unidade III</h3>
+            <p class="mat-author">Prof. Sebastião G. de A. Neto (ECT/UFRN)</p>
+            <p class="mat-doc-descricao">Integral por partes, integral de cos², frações parciais, área entre curvas e uma integral imprópria, com resolução do professor.</p>
+            <span class="mat-artigo-acao">Ver material <span aria-hidden="true">↗</span></span>
+          </div>
+        </a>
+        <a class="mat-card mat-doc-card" data-disc="calc1" href="documento/?id=fracoes-parciais-exercicio-resolvido" target="_blank" rel="noopener"
+           aria-labelledby="mat-doc-fracoes-parciais-exercicio-resolvido" aria-describedby="materiais-nova-aba">
+          <div class="mat-doc-capa"><img src="capas/fracoes-parciais-exercicio-resolvido.jpg" width="640" height="400" loading="lazy" alt=""></div>
+          <div class="mat-doc-resumo">
+            <div class="mat-meta"><span class="mat-kind">Cálculo I</span><span>Exercício resolvido</span></div>
+            <h3 id="mat-doc-fracoes-parciais-exercicio-resolvido">Frações Parciais – Exercício Resolvido</h3>
+            <p class="mat-author">Resolução manuscrita (autoria não indicada no arquivo)</p>
+            <p class="mat-doc-descricao">Integral de uma função racional resolvida por decomposição em frações parciais.</p>
+            <span class="mat-artigo-acao">Ver material <span aria-hidden="true">↗</span></span>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    
 
     <section id="livro" class="mat-section" aria-labelledby="livro-title">
       <h2 id="livro-title">Livro</h2>
@@ -60,127 +280,203 @@
         <button type="button" data-filter="calc3" aria-pressed="false">Cálculo III</button>
       </div>
       <h3 class="mat-subtitle" data-disc="calc2">Cálculo II (ECT3302)</h3>
+      <p class="mat-tip" data-disc="calc2"><strong>Sugestão de ordem:</strong> sequências numéricas → séries infinitas e alternadas → séries de potências → sistemas de coordenadas, curvas e regiões → funções de várias variáveis.</p>
       <div class="mat-grid" data-disc="calc2">
-        <article class="mat-card" data-disc="calc2">
-          <div class="mat-meta"><span class="mat-kind">Notas de aula</span><span>55 páginas · PDF · 3,0 MB</span></div>
-          <h3>Sequências Numéricas</h3>
-          <p class="mat-author">Prof. Hector L. Carrion Salazar (ECT/UFRN)</p>
-          <p>Definição de sequência, convergência e divergência, sequências limitadas e monótonas e cálculo de limites de sequências.</p>
-          <ul class="mat-topics"><li>Sequências</li><li>Convergência</li><li>Sequências monótonas e limitadas</li><li>Limites</li></ul>
-          <div class="mat-actions"><a class="mat-btn" href="cdi2-sequencias.pdf" target="_blank" rel="noopener">Abrir no navegador</a><a class="mat-btn mat-btn-ghost" href="cdi2-sequencias.pdf" download>Baixar PDF</a></div>
-          <details class="mat-related"><summary>Atividades e quizzes relacionados</summary><ul><li><a href="../serie-geometrica/">Séries Geométricas</a> · <a class="mat-quiz" href="../quiz/?atividade=serie-geometrica">quiz</a></li></ul></details>
-        </article>
-        <article class="mat-card" data-disc="calc2">
-          <div class="mat-meta"><span class="mat-kind">Notas de aula</span><span>18 páginas · PDF · 1,5 MB</span></div>
-          <h3>Séries Infinitas</h3>
-          <p class="mat-author">Prof. Hector L. Carrion Salazar (ECT/UFRN)</p>
-          <p>Soma dos termos de uma sequência infinita: somas parciais, série geométrica, teste do n-ésimo termo e os primeiros critérios de convergência.</p>
-          <ul class="mat-topics"><li>Somas parciais</li><li>Série geométrica</li><li>Teste do n-ésimo termo</li><li>Critérios de convergência</li></ul>
-          <div class="mat-actions"><a class="mat-btn" href="cdi2-series-infinitas.pdf" target="_blank" rel="noopener">Abrir no navegador</a><a class="mat-btn mat-btn-ghost" href="cdi2-series-infinitas.pdf" download>Baixar PDF</a></div>
-          <details class="mat-related"><summary>Atividades e quizzes relacionados</summary><ul><li><a href="../serie-geometrica/">Séries Geométricas</a> · <a class="mat-quiz" href="../quiz/?atividade=serie-geometrica">quiz</a></li></ul></details>
-        </article>
-        <article class="mat-card" data-disc="calc2">
-          <div class="mat-meta"><span class="mat-kind">Notas de aula</span><span>17 páginas · PDF · 206 KB</span></div>
-          <h3>Séries Alternadas</h3>
-          <p class="mat-author">Prof. Hector L. Carrion Salazar (ECT/UFRN)</p>
-          <p>Critério de Leibniz, estimativa do erro, convergência absoluta e condicional.</p>
-          <ul class="mat-topics"><li>Critério de Leibniz</li><li>Estimativa do erro</li><li>Convergência absoluta e condicional</li></ul>
-          <div class="mat-actions"><a class="mat-btn" href="cdi2-series-alternadas.pdf" target="_blank" rel="noopener">Abrir no navegador</a><a class="mat-btn mat-btn-ghost" href="cdi2-series-alternadas.pdf" download>Baixar PDF</a></div>
-          <details class="mat-related"><summary>Atividades e quizzes relacionados</summary><ul><li><a href="../serie-geometrica/">Séries Geométricas</a> · <a class="mat-quiz" href="../quiz/?atividade=serie-geometrica">quiz</a></li><li><a href="../serie-potencia/">Série de Potência</a> · <a class="mat-quiz" href="../quiz/?atividade=serie-potencia">quiz</a></li></ul></details>
-        </article>
-        <article class="mat-card" data-disc="calc2">
-          <div class="mat-meta"><span class="mat-kind">Notas de aula</span><span>29 páginas · PDF · 1,7 MB</span></div>
-          <h3>Séries de Potências</h3>
-          <p class="mat-author">Prof. Hector L. Carrion Salazar (ECT/UFRN)</p>
-          <p>Raio e intervalo de convergência, representação de funções, derivação e integração termo a termo, séries de Taylor e Maclaurin.</p>
-          <ul class="mat-topics"><li>Raio e intervalo de convergência</li><li>Representação de funções</li><li>Derivação e integração termo a termo</li><li>Taylor e Maclaurin</li></ul>
-          <div class="mat-actions"><a class="mat-btn" href="cdi2-serie-de-potencia.pdf" target="_blank" rel="noopener">Abrir no navegador</a><a class="mat-btn mat-btn-ghost" href="cdi2-serie-de-potencia.pdf" download>Baixar PDF</a></div>
-          <details class="mat-related"><summary>Atividades e quizzes relacionados</summary><ul><li><a href="../serie-potencia/">Série de Potência</a> · <a class="mat-quiz" href="../quiz/?atividade=serie-potencia">quiz</a></li></ul></details>
-        </article>
-        <article class="mat-card" data-disc="calc2">
-          <div class="mat-meta"><span class="mat-kind">Notas de aula</span><span>56 páginas · PDF · 2,7 MB</span></div>
-          <h3>Sistemas de Coordenadas, Curvas e Regiões</h3>
-          <p class="mat-author">Prof. Hector L. Carrion Salazar (ECT/UFRN)</p>
-          <p>Coordenadas cartesianas, curvas, regiões planas e superfícies descritas por equações e desigualdades; base para coordenadas polares, cilíndricas e esféricas.</p>
-          <ul class="mat-topics"><li>Coordenadas cartesianas</li><li>Curvas e retas</li><li>Regiões planas</li><li>Superfícies</li></ul>
-          <div class="mat-actions"><a class="mat-btn" href="cdi2-sistemas-de-coordenadas.pdf" target="_blank" rel="noopener">Abrir no navegador</a><a class="mat-btn mat-btn-ghost" href="cdi2-sistemas-de-coordenadas.pdf" download>Baixar PDF</a></div>
-          <details class="mat-related"><summary>Atividades e quizzes relacionados</summary><ul><li><a href="../curvasPlanas/">Curvas polares</a> · <a class="mat-quiz" href="../quiz/?atividade=curvasPlanas">quiz</a></li><li><a href="../polares-3d/">Curvas polares em 3D</a> · <a class="mat-quiz" href="../quiz/?atividade=polares-3d">quiz</a></li><li><a href="../coordenadas-cilindricas/">Coordenadas Cilíndricas</a> · <a class="mat-quiz" href="../quiz/?atividade=coordenadas-cilindricas">quiz</a></li><li><a href="../coordenadas-esfericas/">Coordenadas Esféricas</a> · <a class="mat-quiz" href="../quiz/?atividade=coordenadas-esfericas">quiz</a></li></ul></details>
-        </article>
-        <article class="mat-card" data-disc="calc2">
-          <div class="mat-meta"><span class="mat-kind">Notas de aula</span><span>62 páginas · PDF · 2,6 MB</span></div>
-          <h3>Funções de Várias Variáveis</h3>
-          <p class="mat-author">Prof. Hector L. Carrion Salazar (ECT/UFRN)</p>
-          <p>Domínio e imagem, gráficos, curvas e superfícies de nível, com exemplos geométricos e aplicações.</p>
-          <ul class="mat-topics"><li>Domínio e imagem</li><li>Gráficos</li><li>Curvas de nível</li><li>Superfícies de nível</li></ul>
-          <div class="mat-actions"><a class="mat-btn" href="cdi2-funcoes-de-varias-variaveis.pdf" target="_blank" rel="noopener">Abrir no navegador</a><a class="mat-btn mat-btn-ghost" href="cdi2-funcoes-de-varias-variaveis.pdf" download>Baixar PDF</a></div>
-          <details class="mat-related"><summary>Atividades e quizzes relacionados</summary><ul><li><a href="../limite-duas-var/">Limite de Duas Variáveis</a> · <a class="mat-quiz" href="../quiz/?atividade=limite-duas-var">quiz</a></li><li><a href="../PlanoTangente/">Plano Tangente</a> · <a class="mat-quiz" href="../quiz/?atividade=PlanoTangente">quiz</a></li><li><a href="../intersecao-quadricas/">Interseção com quádricas</a> · <a class="mat-quiz" href="../quiz/?atividade=intersecao-quadricas">quiz</a></li></ul></details>
-        </article>
+        <a class="mat-card mat-doc-card" data-disc="calc2" href="documento/?id=cdi2-sequencias" target="_blank" rel="noopener"
+           aria-labelledby="mat-doc-cdi2-sequencias" aria-describedby="materiais-nova-aba">
+          <div class="mat-doc-capa">
+            <img src="capas/cdi2-sequencias.jpg" width="640" height="400" loading="lazy" alt="">
+          </div>
+          <div class="mat-doc-resumo">
+            <div class="mat-meta"><span class="mat-kind">Cálculo II</span><span>Notas de aula</span></div>
+            <h3 id="mat-doc-cdi2-sequencias">Sequências Numéricas</h3>
+            <p class="mat-author">Prof. Hector L. Carrion Salazar (ECT/UFRN)</p>
+            <p class="mat-doc-descricao">Definição de sequência, convergência e divergência, sequências limitadas e monótonas e cálculo de limites de sequências.</p>
+            <span class="mat-artigo-acao">Ver material <span aria-hidden="true">↗</span></span>
+          </div>
+        </a>
+        <a class="mat-card mat-doc-card" data-disc="calc2" href="documento/?id=cdi2-series-infinitas" target="_blank" rel="noopener"
+           aria-labelledby="mat-doc-cdi2-series-infinitas" aria-describedby="materiais-nova-aba">
+          <div class="mat-doc-capa">
+            <img src="capas/cdi2-series-infinitas.jpg" width="640" height="400" loading="lazy" alt="">
+          </div>
+          <div class="mat-doc-resumo">
+            <div class="mat-meta"><span class="mat-kind">Cálculo II</span><span>Notas de aula</span></div>
+            <h3 id="mat-doc-cdi2-series-infinitas">Séries Infinitas</h3>
+            <p class="mat-author">Prof. Hector L. Carrion Salazar (ECT/UFRN)</p>
+            <p class="mat-doc-descricao">Soma dos termos de uma sequência infinita: somas parciais, série geométrica, teste do n-ésimo termo e os primeiros critérios de convergência.</p>
+            <span class="mat-artigo-acao">Ver material <span aria-hidden="true">↗</span></span>
+          </div>
+        </a>
+        <a class="mat-card mat-doc-card" data-disc="calc2" href="documento/?id=cdi2-series-alternadas" target="_blank" rel="noopener"
+           aria-labelledby="mat-doc-cdi2-series-alternadas" aria-describedby="materiais-nova-aba">
+          <div class="mat-doc-capa">
+            <img src="capas/cdi2-series-alternadas.jpg" width="640" height="400" loading="lazy" alt="">
+          </div>
+          <div class="mat-doc-resumo">
+            <div class="mat-meta"><span class="mat-kind">Cálculo II</span><span>Notas de aula</span></div>
+            <h3 id="mat-doc-cdi2-series-alternadas">Séries Alternadas</h3>
+            <p class="mat-author">Prof. Hector L. Carrion Salazar (ECT/UFRN)</p>
+            <p class="mat-doc-descricao">Critério de Leibniz, estimativa do erro, convergência absoluta e condicional.</p>
+            <span class="mat-artigo-acao">Ver material <span aria-hidden="true">↗</span></span>
+          </div>
+        </a>
+        <a class="mat-card mat-doc-card" data-disc="calc2" href="documento/?id=cdi2-serie-de-potencia" target="_blank" rel="noopener"
+           aria-labelledby="mat-doc-cdi2-serie-de-potencia" aria-describedby="materiais-nova-aba">
+          <div class="mat-doc-capa">
+            <img src="capas/cdi2-serie-de-potencia.jpg" width="640" height="400" loading="lazy" alt="">
+          </div>
+          <div class="mat-doc-resumo">
+            <div class="mat-meta"><span class="mat-kind">Cálculo II</span><span>Notas de aula</span></div>
+            <h3 id="mat-doc-cdi2-serie-de-potencia">Séries de Potências</h3>
+            <p class="mat-author">Prof. Hector L. Carrion Salazar (ECT/UFRN)</p>
+            <p class="mat-doc-descricao">Raio e intervalo de convergência, representação de funções, derivação e integração termo a termo, séries de Taylor e Maclaurin.</p>
+            <span class="mat-artigo-acao">Ver material <span aria-hidden="true">↗</span></span>
+          </div>
+        </a>
+        <a class="mat-card mat-doc-card" data-disc="calc2" href="documento/?id=cdi2-sistemas-de-coordenadas" target="_blank" rel="noopener"
+           aria-labelledby="mat-doc-cdi2-sistemas-de-coordenadas" aria-describedby="materiais-nova-aba">
+          <div class="mat-doc-capa">
+            <img src="capas/cdi2-sistemas-de-coordenadas.jpg" width="640" height="400" loading="lazy" alt="">
+          </div>
+          <div class="mat-doc-resumo">
+            <div class="mat-meta"><span class="mat-kind">Cálculo II</span><span>Notas de aula</span></div>
+            <h3 id="mat-doc-cdi2-sistemas-de-coordenadas">Sistemas de Coordenadas, Curvas e Regiões</h3>
+            <p class="mat-author">Prof. Hector L. Carrion Salazar (ECT/UFRN)</p>
+            <p class="mat-doc-descricao">Coordenadas cartesianas, curvas, regiões planas e superfícies descritas por equações e desigualdades; base para coordenadas polares, cilíndricas e esféricas.</p>
+            <span class="mat-artigo-acao">Ver material <span aria-hidden="true">↗</span></span>
+          </div>
+        </a>
+        <a class="mat-card mat-doc-card" data-disc="calc2" href="documento/?id=cdi2-funcoes-de-varias-variaveis" target="_blank" rel="noopener"
+           aria-labelledby="mat-doc-cdi2-funcoes-de-varias-variaveis" aria-describedby="materiais-nova-aba">
+          <div class="mat-doc-capa">
+            <img src="capas/cdi2-funcoes-de-varias-variaveis.jpg" width="640" height="400" loading="lazy" alt="">
+          </div>
+          <div class="mat-doc-resumo">
+            <div class="mat-meta"><span class="mat-kind">Cálculo II</span><span>Notas de aula</span></div>
+            <h3 id="mat-doc-cdi2-funcoes-de-varias-variaveis">Funções de Várias Variáveis</h3>
+            <p class="mat-author">Prof. Hector L. Carrion Salazar (ECT/UFRN)</p>
+            <p class="mat-doc-descricao">Domínio e imagem, gráficos, curvas e superfícies de nível, com exemplos geométricos e aplicações.</p>
+            <span class="mat-artigo-acao">Ver material <span aria-hidden="true">↗</span></span>
+          </div>
+        </a>
+        <a class="mat-card mat-doc-card" data-disc="calc2" href="documento/?id=lista-ii-unidade-iii-integrais-improprias" target="_blank" rel="noopener"
+           aria-labelledby="mat-doc-lista-ii-unidade-iii-integrais-improprias" aria-describedby="materiais-nova-aba">
+          <div class="mat-doc-capa"><img src="capas/lista-ii-unidade-iii-integrais-improprias.jpg" width="640" height="400" loading="lazy" alt=""></div>
+          <div class="mat-doc-resumo">
+            <div class="mat-meta"><span class="mat-kind">Cálculo II</span><span>Lista</span></div>
+            <h3 id="mat-doc-lista-ii-unidade-iii-integrais-improprias">Lista de Exercícios II – Unidade III: Integrais Impróprias (Cálculo II)</h3>
+            <p class="mat-author">Prof. Neto (ECT/UFRN), exercícios do Anton, Cálculo vol. 1, seção 8.8</p>
+            <p class="mat-doc-descricao">Integrais impróprias com intervalo infinito e com descontinuidade no integrando. O arquivo traz as respostas.</p>
+            <span class="mat-artigo-acao">Ver material <span aria-hidden="true">↗</span></span>
+          </div>
+        </a>
       </div>
       <h3 class="mat-subtitle" data-disc="calc3">Cálculo III</h3>
-      <p class="mat-tip" data-disc="calc3"><strong>Sugestão de ordem:</strong> integral dupla → mudança de coordenadas → integral tripla → campos vetoriais (módulos 1, 2 e 3) → superfícies parametrizadas. O livro acompanha todo o percurso.</p>
+      <p class="mat-tip" data-disc="calc3"><strong>Sugestão de ordem:</strong> integral dupla → mudança de coordenadas → integral tripla → campos vetoriais (módulos 1, 2 e 3) → superfícies parametrizadas.</p>
       <div class="mat-grid" data-disc="calc3">
-        <article class="mat-card" data-disc="calc3">
-          <div class="mat-meta"><span class="mat-kind">Slides</span><span>71 páginas · PDF · 3,3 MB</span></div>
-          <h3>Integral Dupla</h3>
-          <p class="mat-author">Prof. Hector L. Carrion Salazar (ECT/UFRN)</p>
-          <p>Da ideia de volume à integral dupla: somas de Riemann, Teorema de Fubini em retângulos e em regiões arbitrárias, propriedades e o caso de funções descontínuas.</p>
-          <ul class="mat-topics"><li>Volume de um sólido</li><li>Soma de Riemann e integral dupla</li><li>Fubini em retângulos</li><li>Fubini em regiões arbitrárias</li><li>Propriedades</li><li>Funções descontínuas</li></ul>
-          <div class="mat-actions"><a class="mat-btn" href="integral-dupla.pdf" target="_blank" rel="noopener">Abrir no navegador</a><a class="mat-btn mat-btn-ghost" href="integral-dupla.pdf" download>Baixar PDF</a></div>
-          <details class="mat-related"><summary>Atividades e quizzes relacionados</summary><ul><li><a href="../riemann-3d/">Soma de Riemann dupla</a> · <a class="mat-quiz" href="../quiz/?atividade=riemann-3d">quiz</a></li><li><a href="../integral-dupla/">Integrais duplas</a> · <a class="mat-quiz" href="../quiz/?atividade=integral-dupla">quiz</a></li></ul></details>
-        </article>
-        <article class="mat-card" data-disc="calc3">
-          <div class="mat-meta"><span class="mat-kind">Slides</span><span>65 páginas · PDF · 1,1 MB</span></div>
-          <h3>Mudança de Coordenadas em Integrais Duplas</h3>
-          <p class="mat-author">Prof. Hector L. Carrion Salazar (ECT/UFRN)</p>
-          <p>Transformações do plano, a fórmula da mudança de variáveis com o jacobiano, coordenadas polares e aplicações em Física.</p>
-          <ul class="mat-topics"><li>Transformação geral</li><li>Fórmula da mudança de variáveis</li><li>Coordenadas polares</li><li>Aplicações em Física</li></ul>
-          <div class="mat-actions"><a class="mat-btn" href="mudanca-de-coordenadas-integrais-duplas.pdf" target="_blank" rel="noopener">Abrir no navegador</a><a class="mat-btn mat-btn-ghost" href="mudanca-de-coordenadas-integrais-duplas.pdf" download>Baixar PDF</a></div>
-          <details class="mat-related"><summary>Atividades e quizzes relacionados</summary><ul><li><a href="../integral-dupla/">Integrais duplas</a> · <a class="mat-quiz" href="../quiz/?atividade=integral-dupla">quiz</a></li><li><a href="../curvasPlanas/">Curvas polares</a> · <a class="mat-quiz" href="../quiz/?atividade=curvasPlanas">quiz</a></li><li><a href="../coordenadas-cilindricas/">Coordenadas Cilíndricas</a> · <a class="mat-quiz" href="../quiz/?atividade=coordenadas-cilindricas">quiz</a></li></ul></details>
-        </article>
-        <article class="mat-card" data-disc="calc3">
-          <div class="mat-meta"><span class="mat-kind">Slides</span><span>63 páginas · PDF · 2,3 MB</span></div>
-          <h3>Integral Tripla: Conceitos, Definição e Aplicações</h3>
-          <p class="mat-author">Prof. Hector L. Carrion Salazar (ECT/UFRN)</p>
-          <p>Motivação física e geométrica, definição por somas de Riemann, Fubini em paralelepípedos, regiões elementares pelo método das projeções e uma aplicação à estrutura da Terra.</p>
-          <ul class="mat-topics"><li>Motivação física e geométrica</li><li>Definição via soma de Riemann</li><li>Fubini em paralelepípedos</li><li>Regiões elementares e projeções</li><li>Aplicação à geometria terrestre</li></ul>
-          <div class="mat-actions"><a class="mat-btn" href="integral-tripla.pdf" target="_blank" rel="noopener">Abrir no navegador</a><a class="mat-btn mat-btn-ghost" href="integral-tripla.pdf" download>Baixar PDF</a></div>
-          <details class="mat-related"><summary>Atividades e quizzes relacionados</summary><ul><li><a href="../integral-tripla/">Integrais triplas</a> · <a class="mat-quiz" href="../quiz/?atividade=integral-tripla">quiz</a></li><li><a href="../projecao/">Projeção de sólidos</a> · <a class="mat-quiz" href="../quiz/?atividade=projecao">quiz</a></li><li><a href="../coordenadas-cilindricas/">Coordenadas Cilíndricas</a> · <a class="mat-quiz" href="../quiz/?atividade=coordenadas-cilindricas">quiz</a></li><li><a href="../coordenadas-esfericas/">Coordenadas Esféricas</a> · <a class="mat-quiz" href="../quiz/?atividade=coordenadas-esfericas">quiz</a></li></ul></details>
-        </article>
-        <article class="mat-card" data-disc="calc3">
-          <div class="mat-meta"><span class="mat-kind">Slides</span><span>76 páginas · PDF · 6,2 MB</span></div>
-          <h3>Campos Vetoriais, Módulo 1: Operadores Diferenciais</h3>
-          <p class="mat-author">Material da disciplina (ECT/UFRN)</p>
-          <p>Campos escalares e vetoriais, rotacional e divergente, identidades vetoriais, operadores de segunda ordem e aplicações da equação de Laplace (capacitor e condução térmica).</p>
-          <ul class="mat-topics"><li>Campos escalares</li><li>Campos vetoriais</li><li>Rotacional e divergente</li><li>Identidades vetoriais</li><li>Operadores de 2ª ordem</li><li>Equação de Laplace</li></ul>
-          <div class="mat-actions"><a class="mat-btn" href="campos-vetoriais-modulo-1.pdf" target="_blank" rel="noopener">Abrir no navegador</a><a class="mat-btn mat-btn-ghost" href="campos-vetoriais-modulo-1.pdf" download>Baixar PDF</a></div>
-          <details class="mat-related"><summary>Atividades e quizzes relacionados</summary><ul><li><a href="../campo-vetorial/">Campo vetorial</a> · <a class="mat-quiz" href="../quiz/?atividade=campo-vetorial">quiz</a></li><li><a href="../campo-eletrico/">Campo elétrico</a> · <a class="mat-quiz" href="../quiz/?atividade=campo-eletrico">quiz</a></li></ul></details>
-        </article>
-        <article class="mat-card" data-disc="calc3">
-          <div class="mat-meta"><span class="mat-kind">Slides</span><span>59 páginas · PDF · 810 KB</span></div>
-          <h3>Campos Vetoriais, Módulo 2: Integrais de Linha e Campos Conservativos</h3>
-          <p class="mat-author">Material da disciplina (ECT/UFRN)</p>
-          <p>Integrais de linha de campos escalares e vetoriais, suas propriedades, as equivalências que caracterizam campos conservativos e as consequências em Física.</p>
-          <ul class="mat-topics"><li>Integrais de linha</li><li>Propriedades</li><li>Campos conservativos: equivalências</li><li>Campos conservativos e Física</li></ul>
-          <div class="mat-actions"><a class="mat-btn" href="campos-vetoriais-modulo-2.pdf" target="_blank" rel="noopener">Abrir no navegador</a><a class="mat-btn mat-btn-ghost" href="campos-vetoriais-modulo-2.pdf" download>Baixar PDF</a></div>
-          <details class="mat-related"><summary>Atividades e quizzes relacionados</summary><ul><li><a href="../integral-linha/">Integral de linha</a> · <a class="mat-quiz" href="../quiz/?atividade=integral-linha">quiz</a></li><li><a href="../campo-vetorial/">Campo vetorial</a> · <a class="mat-quiz" href="../quiz/?atividade=campo-vetorial">quiz</a></li><li><a href="../campo-eletrico/">Campo elétrico</a> · <a class="mat-quiz" href="../quiz/?atividade=campo-eletrico">quiz</a></li></ul></details>
-        </article>
-        <article class="mat-card" data-disc="calc3">
-          <div class="mat-meta"><span class="mat-kind">Slides</span><span>32 páginas · PDF · 433 KB</span></div>
-          <h3>Campos Vetoriais, Módulo 3: Green, Fluxo, Stokes e Gauss</h3>
-          <p class="mat-author">Material da disciplina (ECT/UFRN)</p>
-          <p>Teorema de Green, integrais de superfície, fluxo e os grandes teoremas do espaço: Stokes e Gauss (divergência).</p>
-          <ul class="mat-topics"><li>Teorema de Green</li><li>Integrais de superfície</li><li>Fluxo</li><li>Teoremas de Stokes e Gauss</li></ul>
-          <div class="mat-actions"><a class="mat-btn" href="campos-vetoriais-modulo-3.pdf" target="_blank" rel="noopener">Abrir no navegador</a><a class="mat-btn mat-btn-ghost" href="campos-vetoriais-modulo-3.pdf" download>Baixar PDF</a></div>
-          <details class="mat-related"><summary>Atividades e quizzes relacionados</summary><ul><li><a href="../fluxo/">Fluxo em um plano</a> · <a class="mat-quiz" href="../quiz/?atividade=fluxo">quiz</a></li><li><a href="../fluxo-parametrico/">Fluxo em superfícies</a> · <a class="mat-quiz" href="../quiz/?atividade=fluxo-parametrico">quiz</a></li><li><a href="../stokes/">Teorema de Stokes</a> · <a class="mat-quiz" href="../quiz/?atividade=stokes">quiz</a></li></ul></details>
-        </article>
-        <article class="mat-card" data-disc="calc3">
-          <div class="mat-meta"><span class="mat-kind">Slides</span><span>74 páginas · PDF · 1,9 MB</span></div>
-          <h3>Superfícies Parametrizadas em R³ e Grandes Teoremas</h3>
-          <p class="mat-author">Prof. Hector L. Carrion Salazar (ECT/UFRN)</p>
-          <p>Da intuição geométrica à parametrização de superfícies, integrais de superfície, fluxo, Teorema da Divergência e Teorema de Stokes.</p>
-          <ul class="mat-topics"><li>Parametrização de superfícies</li><li>Integrais de superfície</li><li>Fluxo</li><li>Teorema da Divergência</li><li>Teorema de Stokes</li></ul>
-          <div class="mat-actions"><a class="mat-btn" href="superficies-parametrizadas.pdf" target="_blank" rel="noopener">Abrir no navegador</a><a class="mat-btn mat-btn-ghost" href="superficies-parametrizadas.pdf" download>Baixar PDF</a></div>
-          <details class="mat-related"><summary>Atividades e quizzes relacionados</summary><ul><li><a href="../super-parametrica/">Superfícies Paramétricas</a> · <a class="mat-quiz" href="../quiz/?atividade=super-parametrica">quiz</a></li><li><a href="../superficie-de-revolucao/">Superfície de Revolução</a> · <a class="mat-quiz" href="../quiz/?atividade=superficie-de-revolucao">quiz</a></li><li><a href="../PlanoTangente/">Plano Tangente</a> · <a class="mat-quiz" href="../quiz/?atividade=PlanoTangente">quiz</a></li><li><a href="../fluxo-parametrico/">Fluxo em superfícies</a> · <a class="mat-quiz" href="../quiz/?atividade=fluxo-parametrico">quiz</a></li><li><a href="../stokes/">Teorema de Stokes</a> · <a class="mat-quiz" href="../quiz/?atividade=stokes">quiz</a></li></ul></details>
+        <a class="mat-card mat-doc-card" data-disc="calc3" href="documento/?id=integral-dupla" target="_blank" rel="noopener"
+           aria-labelledby="mat-doc-integral-dupla" aria-describedby="materiais-nova-aba">
+          <div class="mat-doc-capa">
+            <img src="capas/integral-dupla.jpg" width="640" height="400" loading="lazy" alt="">
+          </div>
+          <div class="mat-doc-resumo">
+            <div class="mat-meta"><span class="mat-kind">Cálculo III</span><span>Slides</span></div>
+            <h3 id="mat-doc-integral-dupla">Integral Dupla</h3>
+            <p class="mat-author">Prof. Hector L. Carrion Salazar (ECT/UFRN)</p>
+            <p class="mat-doc-descricao">Da ideia de volume à integral dupla: somas de Riemann, Teorema de Fubini em retângulos e em regiões arbitrárias, propriedades e o caso de funções descontínuas.</p>
+            <span class="mat-artigo-acao">Ver material <span aria-hidden="true">↗</span></span>
+          </div>
+        </a>
+        <a class="mat-card mat-doc-card" data-disc="calc3" href="documento/?id=mudanca-de-coordenadas-integrais-duplas" target="_blank" rel="noopener"
+           aria-labelledby="mat-doc-mudanca-de-coordenadas-integrais-duplas" aria-describedby="materiais-nova-aba">
+          <div class="mat-doc-capa">
+            <img src="capas/mudanca-de-coordenadas-integrais-duplas.jpg" width="640" height="400" loading="lazy" alt="">
+          </div>
+          <div class="mat-doc-resumo">
+            <div class="mat-meta"><span class="mat-kind">Cálculo III</span><span>Slides</span></div>
+            <h3 id="mat-doc-mudanca-de-coordenadas-integrais-duplas">Mudança de Coordenadas em Integrais Duplas</h3>
+            <p class="mat-author">Prof. Hector L. Carrion Salazar (ECT/UFRN)</p>
+            <p class="mat-doc-descricao">Transformações do plano, a fórmula da mudança de variáveis com o jacobiano, coordenadas polares e aplicações em Física.</p>
+            <span class="mat-artigo-acao">Ver material <span aria-hidden="true">↗</span></span>
+          </div>
+        </a>
+        <a class="mat-card mat-doc-card" data-disc="calc3" href="documento/?id=integral-tripla" target="_blank" rel="noopener"
+           aria-labelledby="mat-doc-integral-tripla" aria-describedby="materiais-nova-aba">
+          <div class="mat-doc-capa">
+            <img src="capas/integral-tripla.jpg" width="640" height="400" loading="lazy" alt="">
+          </div>
+          <div class="mat-doc-resumo">
+            <div class="mat-meta"><span class="mat-kind">Cálculo III</span><span>Slides</span></div>
+            <h3 id="mat-doc-integral-tripla">Integral Tripla: Conceitos, Definição e Aplicações</h3>
+            <p class="mat-author">Prof. Hector L. Carrion Salazar (ECT/UFRN)</p>
+            <p class="mat-doc-descricao">Motivação física e geométrica, definição por somas de Riemann, Fubini em paralelepípedos, regiões elementares pelo método das projeções e uma aplicação à estrutura da Terra.</p>
+            <span class="mat-artigo-acao">Ver material <span aria-hidden="true">↗</span></span>
+          </div>
+        </a>
+        <a class="mat-card mat-doc-card" data-disc="calc3" href="documento/?id=campos-vetoriais-modulo-1" target="_blank" rel="noopener"
+           aria-labelledby="mat-doc-campos-vetoriais-modulo-1" aria-describedby="materiais-nova-aba">
+          <div class="mat-doc-capa">
+            <img src="capas/campos-vetoriais-modulo-1.jpg" width="640" height="400" loading="lazy" alt="">
+          </div>
+          <div class="mat-doc-resumo">
+            <div class="mat-meta"><span class="mat-kind">Cálculo III</span><span>Slides</span></div>
+            <h3 id="mat-doc-campos-vetoriais-modulo-1">Campos Vetoriais, Módulo 1: Operadores Diferenciais</h3>
+            <p class="mat-author">Material da disciplina (ECT/UFRN)</p>
+            <p class="mat-doc-descricao">Campos escalares e vetoriais, rotacional e divergente, identidades vetoriais, operadores de segunda ordem e aplicações da equação de Laplace (capacitor e condução térmica).</p>
+            <span class="mat-artigo-acao">Ver material <span aria-hidden="true">↗</span></span>
+          </div>
+        </a>
+        <a class="mat-card mat-doc-card" data-disc="calc3" href="documento/?id=campos-vetoriais-modulo-2" target="_blank" rel="noopener"
+           aria-labelledby="mat-doc-campos-vetoriais-modulo-2" aria-describedby="materiais-nova-aba">
+          <div class="mat-doc-capa">
+            <img src="capas/campos-vetoriais-modulo-2.jpg" width="640" height="400" loading="lazy" alt="">
+          </div>
+          <div class="mat-doc-resumo">
+            <div class="mat-meta"><span class="mat-kind">Cálculo III</span><span>Slides</span></div>
+            <h3 id="mat-doc-campos-vetoriais-modulo-2">Campos Vetoriais, Módulo 2: Integrais de Linha e Campos Conservativos</h3>
+            <p class="mat-author">Material da disciplina (ECT/UFRN)</p>
+            <p class="mat-doc-descricao">Integrais de linha de campos escalares e vetoriais, suas propriedades, as equivalências que caracterizam campos conservativos e as consequências em Física.</p>
+            <span class="mat-artigo-acao">Ver material <span aria-hidden="true">↗</span></span>
+          </div>
+        </a>
+        <a class="mat-card mat-doc-card" data-disc="calc3" href="documento/?id=campos-vetoriais-modulo-3" target="_blank" rel="noopener"
+           aria-labelledby="mat-doc-campos-vetoriais-modulo-3" aria-describedby="materiais-nova-aba">
+          <div class="mat-doc-capa">
+            <img src="capas/campos-vetoriais-modulo-3.jpg" width="640" height="400" loading="lazy" alt="">
+          </div>
+          <div class="mat-doc-resumo">
+            <div class="mat-meta"><span class="mat-kind">Cálculo III</span><span>Slides</span></div>
+            <h3 id="mat-doc-campos-vetoriais-modulo-3">Campos Vetoriais, Módulo 3: Green, Fluxo, Stokes e Gauss</h3>
+            <p class="mat-author">Material da disciplina (ECT/UFRN)</p>
+            <p class="mat-doc-descricao">Teorema de Green, integrais de superfície, fluxo e os grandes teoremas do espaço: Stokes e Gauss (divergência).</p>
+            <span class="mat-artigo-acao">Ver material <span aria-hidden="true">↗</span></span>
+          </div>
+        </a>
+        <a class="mat-card mat-doc-card" data-disc="calc3" href="documento/?id=superficies-parametrizadas" target="_blank" rel="noopener"
+           aria-labelledby="mat-doc-superficies-parametrizadas" aria-describedby="materiais-nova-aba">
+          <div class="mat-doc-capa">
+            <img src="capas/superficies-parametrizadas.jpg" width="640" height="400" loading="lazy" alt="">
+          </div>
+          <div class="mat-doc-resumo">
+            <div class="mat-meta"><span class="mat-kind">Cálculo III</span><span>Slides</span></div>
+            <h3 id="mat-doc-superficies-parametrizadas">Superfícies Parametrizadas em R³ e Grandes Teoremas</h3>
+            <p class="mat-author">Prof. Hector L. Carrion Salazar (ECT/UFRN)</p>
+            <p class="mat-doc-descricao">Da intuição geométrica à parametrização de superfícies, integrais de superfície, fluxo, Teorema da Divergência e Teorema de Stokes.</p>
+            <span class="mat-artigo-acao">Ver material <span aria-hidden="true">↗</span></span>
+          </div>
+        </a>
+
+        <article class="mat-card" id="resolucoes-hector" data-disc="calc3">
+          <div class="mat-meta"><span class="mat-kind">Cálculo III</span><span>Resoluções e anotações</span></div>
+          <h3>Teoria de Superfícies</h3>
+          <p class="mat-author">Material complementar ao capítulo 8 do livro de Zavaleta e Carrion</p>
+          <p>Exercícios resolvidos de integrais de superfície, fluxo e teoremas de Stokes e da Divergência.</p>
+          <span class="mat-size">38 páginas · PDF</span>
+          <div class="mat-actions">
+            <a class="mat-btn" href="calculo-3/teoria-de-superficies-resolucoes.pdf" target="_blank" rel="noopener" aria-label="Abrir PDF das resoluções de Teoria de Superfícies">Abrir PDF</a>
+            <a class="mat-btn mat-btn-ghost" href="calculo-3/teoria-de-superficies-resolucoes.pdf" download aria-label="Baixar resoluções de Teoria de Superfícies">Baixar PDF</a>
+          </div>
         </article>
       </div>
     </section>
@@ -188,24 +484,279 @@
     <section id="provas" class="mat-section" aria-labelledby="provas-title">
       <h2 id="provas-title">Provas anteriores e gabaritos</h2>
       <p class="mat-tip"><strong>Como usar:</strong> resolva a prova primeiro, com tempo marcado, e só depois confira o gabarito. Os gabaritos são as resoluções manuscritas do professor.</p>
+      <h3 class="mat-subtitle" id="sem-2024-2">Cálculo II · 2024.2</h3>
+      <div class="mat-grid">
+        <a class="mat-card mat-doc-card" href="documento/?id=cdi2-2024-2-p1" target="_blank" rel="noopener"
+           aria-labelledby="mat-doc-cdi2-2024-2-p1" aria-describedby="materiais-nova-aba">
+          <div class="mat-doc-capa"><img src="capas/cdi2-2024-2-p1.jpg" width="640" height="400" loading="lazy" alt=""></div>
+          <div class="mat-doc-resumo">
+            <div class="mat-meta"><span class="mat-kind">Cálculo II · 2024.2</span><span>Enunciado</span></div>
+            <h3 id="mat-doc-cdi2-2024-2-p1">P1 · Cálculo II · 2024.2</h3>
+            <p class="mat-doc-descricao">Curvas parametrizadas, velocidade e aceleração, curvatura, coordenadas polares.</p>
+            <span class="mat-artigo-acao">Ver material <span aria-hidden="true">↗</span></span>
+          </div>
+        </a>
+        <a class="mat-card mat-doc-card" href="documento/?id=cdi2-2024-2-p2" target="_blank" rel="noopener"
+           aria-labelledby="mat-doc-cdi2-2024-2-p2" aria-describedby="materiais-nova-aba">
+          <div class="mat-doc-capa"><img src="capas/cdi2-2024-2-p2.jpg" width="640" height="400" loading="lazy" alt=""></div>
+          <div class="mat-doc-resumo">
+            <div class="mat-meta"><span class="mat-kind">Cálculo II · 2024.2</span><span>Enunciado e Gabarito</span></div>
+            <h3 id="mat-doc-cdi2-2024-2-p2">P2 · Cálculo II · 2024.2</h3>
+            <p class="mat-doc-descricao">Funções de várias variáveis, curvas de nível, derivada direcional, plano tangente, máximos, mínimos e pontos de sela.</p>
+            <span class="mat-artigo-acao">Ver material <span aria-hidden="true">↗</span></span>
+          </div>
+        </a>
+        <a class="mat-card mat-doc-card" href="documento/?id=cdi2-2024-2-p3" target="_blank" rel="noopener"
+           aria-labelledby="mat-doc-cdi2-2024-2-p3" aria-describedby="materiais-nova-aba">
+          <div class="mat-doc-capa"><img src="capas/cdi2-2024-2-p3.jpg" width="640" height="400" loading="lazy" alt=""></div>
+          <div class="mat-doc-resumo">
+            <div class="mat-meta"><span class="mat-kind">Cálculo II · 2024.2</span><span>Enunciado e gabarito</span></div>
+            <h3 id="mat-doc-cdi2-2024-2-p3">P3 · Cálculo II · 2024.2</h3>
+            <p class="mat-doc-descricao">Sequências e séries: convergência, critérios e séries de potências.</p>
+            <span class="mat-artigo-acao">Ver material <span aria-hidden="true">↗</span></span>
+          </div>
+        </a>
+        <a class="mat-card mat-doc-card" href="documento/?id=cdi2-2024-2-pf" target="_blank" rel="noopener"
+           aria-labelledby="mat-doc-cdi2-2024-2-pf" aria-describedby="materiais-nova-aba">
+          <div class="mat-doc-capa"><img src="capas/cdi2-2024-2-pf.jpg" width="640" height="400" loading="lazy" alt=""></div>
+          <div class="mat-doc-resumo">
+            <div class="mat-meta"><span class="mat-kind">Cálculo II · 2024.2</span><span>Enunciado e gabarito</span></div>
+            <h3 id="mat-doc-cdi2-2024-2-pf">Prova final · Cálculo II · 2024.2</h3>
+            <p class="mat-doc-descricao">Curvas, funções de várias variáveis e séries de potências e de Taylor.</p>
+            <span class="mat-artigo-acao">Ver material <span aria-hidden="true">↗</span></span>
+          </div>
+        </a>
+      </div>
+      <h3 class="mat-subtitle" id="sem-2025-2">Cálculo II · 2025.2</h3>
+      <div class="mat-grid">
+        <a class="mat-card mat-doc-card" href="documento/?id=cdi2-2025-2-p2" target="_blank" rel="noopener"
+           aria-labelledby="mat-doc-cdi2-2025-2-p2" aria-describedby="materiais-nova-aba">
+          <div class="mat-doc-capa"><img src="capas/cdi2-2025-2-p2.jpg" width="640" height="400" loading="lazy" alt=""></div>
+          <div class="mat-doc-resumo">
+            <div class="mat-meta"><span class="mat-kind">Cálculo II · 2025.2</span><span>Enunciado parcial e gabarito</span></div>
+            <h3 id="mat-doc-cdi2-2025-2-p2">P2 · Cálculo II · 2025.2</h3>
+            <p class="mat-doc-descricao">Domínio e imagem, limites, diferenciabilidade, plano tangente, máximos e multiplicadores de Lagrange.</p>
+            <span class="mat-artigo-acao">Ver material <span aria-hidden="true">↗</span></span>
+          </div>
+        </a>
+        <a class="mat-card mat-doc-card" href="documento/?id=cdi2-2025-2-p3" target="_blank" rel="noopener"
+           aria-labelledby="mat-doc-cdi2-2025-2-p3" aria-describedby="materiais-nova-aba">
+          <div class="mat-doc-capa"><img src="capas/cdi2-2025-2-p3.jpg" width="640" height="400" loading="lazy" alt=""></div>
+          <div class="mat-doc-resumo">
+            <div class="mat-meta"><span class="mat-kind">Cálculo II · 2025.2</span><span>Enunciado e gabarito</span></div>
+            <h3 id="mat-doc-cdi2-2025-2-p3">P3 · Cálculo II · 2025.2</h3>
+            <p class="mat-doc-descricao">Sequências e séries, séries de potências, Taylor e solução de EDO por séries.</p>
+            <span class="mat-artigo-acao">Ver material <span aria-hidden="true">↗</span></span>
+          </div>
+        </a>
+        <a class="mat-card mat-doc-card" href="documento/?id=cdi2-2025-2-pf" target="_blank" rel="noopener"
+           aria-labelledby="mat-doc-cdi2-2025-2-pf" aria-describedby="materiais-nova-aba">
+          <div class="mat-doc-capa"><img src="capas/cdi2-2025-2-pf.jpg" width="640" height="400" loading="lazy" alt=""></div>
+          <div class="mat-doc-resumo">
+            <div class="mat-meta"><span class="mat-kind">Cálculo II · 2025.2</span><span>Enunciado e gabarito</span></div>
+            <h3 id="mat-doc-cdi2-2025-2-pf">Prova final · Cálculo II · 2025.2</h3>
+            <p class="mat-doc-descricao">Séries de potências, funções de várias variáveis, gradiente e derivada direcional.</p>
+            <span class="mat-artigo-acao">Ver material <span aria-hidden="true">↗</span></span>
+          </div>
+        </a>
+      </div>
+      <h3 class="mat-subtitle" id="provas-calculo-3">Cálculo III</h3>
+      <div class="mat-grid">
+        <a class="mat-card mat-doc-card" href="documento/?id=cdi3-2020-6-p2-monitoria" target="_blank" rel="noopener"
+           aria-labelledby="mat-doc-cdi3-2020-6-p2-monitoria" aria-describedby="materiais-nova-aba">
+          <div class="mat-doc-capa"><img src="capas/cdi3-2020-6-p2-monitoria.jpg" width="640" height="400" loading="lazy" alt=""></div>
+          <div class="mat-doc-resumo">
+            <div class="mat-meta"><span class="mat-kind">Cálculo III · 2020.6</span><span>Enunciado</span></div>
+            <h3 id="mat-doc-cdi3-2020-6-p2-monitoria">P2 de monitoria · Cálculo III · 2020.6</h3>
+            <p class="mat-author">Prof. Hector Carrion</p>
+            <p class="mat-doc-descricao">Prova de monitoria de 7 de novembro de 2020. O PDF enviado já contém o enunciado sem respostas.</p>
+            <span class="mat-artigo-acao">Ver material <span aria-hidden="true">↗</span></span>
+          </div>
+        </a>
+        <a class="mat-card mat-doc-card" href="documento/?id=cdi3-2025-2-p1" target="_blank" rel="noopener"
+           aria-labelledby="mat-doc-cdi3-2025-2-p1" aria-describedby="materiais-nova-aba">
+          <div class="mat-doc-capa"><img src="capas/cdi3-2025-2-p1.jpg" width="640" height="400" loading="lazy" alt=""></div>
+          <div class="mat-doc-resumo">
+            <div class="mat-meta"><span class="mat-kind">Cálculo III · 2025.2</span><span>Enunciado parcial e gabarito</span></div>
+            <h3 id="mat-doc-cdi3-2025-2-p1">P1 · Cálculo III · 2025.2</h3>
+            <p class="mat-doc-descricao">Versão de estudo com os enunciados impressos no gabarito. O enunciado do item c da questão 1 não aparece no arquivo fornecido.</p>
+            <span class="mat-artigo-acao">Ver material <span aria-hidden="true">↗</span></span>
+          </div>
+        </a>
+        <a class="mat-card mat-doc-card" href="documento/?id=cdi3-2026-2-p1" target="_blank" rel="noopener"
+           aria-labelledby="mat-doc-cdi3-2026-2-p1" aria-describedby="materiais-nova-aba">
+          <div class="mat-doc-capa"><img src="capas/cdi3-2026-2-p1.jpg" width="640" height="400" loading="lazy" alt=""></div>
+          <div class="mat-doc-resumo">
+            <div class="mat-meta"><span class="mat-kind">Cálculo III · 2026.2</span><span>Enunciado parcial e gabarito</span></div>
+            <h3 id="mat-doc-cdi3-2026-2-p1">P1 · Cálculo III · 2026.2</h3>
+            <p class="mat-doc-descricao">Versão de estudo com os enunciados impressos no gabarito. O enunciado da questão 2 não aparece no arquivo fornecido.</p>
+            <span class="mat-artigo-acao">Ver material <span aria-hidden="true">↗</span></span>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <section id="edt" class="mat-section" aria-labelledby="edt-title">
+      <h2 id="edt-title">Equações Diferenciais e Transformadas (EDT)</h2>
+      <div class="mat-grid">
+        <a class="mat-card mat-doc-card" href="documento/?id=guia-de-conteudos-edt" target="_blank" rel="noopener"
+           aria-labelledby="mat-doc-guia-de-conteudos-edt" aria-describedby="materiais-nova-aba">
+          <div class="mat-doc-capa"><img src="capas/guia-de-conteudos-edt.jpg" width="640" height="400" loading="lazy" alt=""></div>
+          <div class="mat-doc-resumo">
+            <div class="mat-meta"><span class="mat-kind">EDT</span><span>Guia de conteúdos</span></div>
+            <h3 id="mat-doc-guia-de-conteudos-edt">Guia de conteúdos de EDT</h3>
+            <p class="mat-doc-descricao">Conteúdos mais utilizados na disciplina, com o período de cada tópico</p>
+            <span class="mat-artigo-acao">Ver material <span aria-hidden="true">↗</span></span>
+          </div>
+        </a>
+        <a class="mat-card mat-doc-card" href="edt/guias.html" target="_blank" rel="noopener"
+           aria-labelledby="mat-doc-guias" aria-describedby="materiais-nova-aba">
+          <div class="mat-doc-capa mat-doc-capa-editorial" aria-hidden="true"><span>EDT</span><strong>Nove roteiros de estudo</strong></div>
+          <div class="mat-doc-resumo">
+            <div class="mat-meta"><span class="mat-kind">EDT</span><span>Guias de estudo</span></div>
+            <h3 id="mat-doc-guias">Guias de estudo de EDT em português</h3>
+            <p class="mat-author">Elaborados para a plataforma Aula Interativa</p>
+            <p class="mat-doc-descricao">Um roteiro para cada um dos 9 tópicos do guia de conteúdos, com as fórmulas centrais, os métodos passo a passo, as seções correspondentes do livro de referência e um glossário inglês → português. Não é uma tradução do livro.</p>
+            <span class="mat-artigo-acao">Ver material <span aria-hidden="true">↗</span></span>
+          </div>
+        </a>
+        <a class="mat-card mat-doc-card" href="documento/?id=livro-referencia-edt" target="_blank" rel="noopener"
+           aria-labelledby="mat-doc-livro-referencia-edt" aria-describedby="materiais-nova-aba">
+          <div class="mat-doc-capa mat-doc-capa-editorial" aria-hidden="true"><span>EDT</span><strong>Boyce · DiPrima · Meade</strong></div>
+          <div class="mat-doc-resumo">
+            <div class="mat-meta"><span class="mat-kind">EDT</span><span>Livro de referência</span></div>
+            <h3 id="mat-doc-livro-referencia-edt">Elementary Differential Equations and Boundary Value Problems</h3>
+            <p class="mat-author">William E. Boyce, Richard C. DiPrima e Douglas B. Meade · 11ª ed. · Wiley, 2017 · em inglês</p>
+            <p class="mat-doc-descricao">Livro-texto de referência dos tópicos de EDT. Por ser uma obra comercial, o PDF não é distribuído aqui. Consulte a biblioteca da UFRN ou a edição em português (Equações Diferenciais Elementares e Problemas de Valores de Contorno, LTC).</p>
+            <span class="mat-artigo-acao">Ver material <span aria-hidden="true">↗</span></span>
+          </div>
+        </a>
+        <a class="mat-card mat-doc-card" href="documento/?id=030-edo-lineares-de-primeira-ordem&amp;origem=edt" target="_blank" rel="noopener"
+           aria-labelledby="mat-doc-030-edo-lineares-de-primeira-ordem-edt" aria-describedby="materiais-nova-aba">
+          <div class="mat-doc-capa">
+            <img src="capas/030-edo-lineares-de-primeira-ordem.jpg" width="640" height="400" loading="lazy" alt="">
+          </div>
+          <div class="mat-doc-resumo">
+            <div class="mat-meta"><span class="mat-kind">EDT</span><span>Slides</span></div>
+            <h3 id="mat-doc-030-edo-lineares-de-primeira-ordem-edt">EDOs lineares de 1ª ordem (Prof. Neto)</h3>
+            <p class="mat-author">Prof. Sebastião G. de A. Neto (ECT/UFRN)</p>
+            <p class="mat-doc-descricao">Os slides sobre fator integrante ajudam a estudar o tópico 3 do guia de conteúdos de EDT.</p>
+            <span class="mat-artigo-acao">Ver material <span aria-hidden="true">↗</span></span>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <section id="algebra-linear" class="mat-section" aria-labelledby="algebra-materiais-titulo">
+      <h2 id="algebra-materiais-titulo">Álgebra Linear</h2>
       <div class="exam-grid">
-        <section class="exam-sem" aria-labelledby="sem-2024-2">
-          <h4 id="sem-2024-2">Cálculo II · 2024.2</h4>
+        <article class="exam-sem">
+          <h4>Espaços vetoriais e transformações</h4>
           <ul class="exam-list">
-          <li class="exam-row"><div><strong>P1</strong><p>Curvas parametrizadas, velocidade e aceleração, curvatura, coordenadas polares.</p></div><div class="exam-actions"><span class="exam-doc"><a class="mat-btn" href="provas/cdi2-2024-2-p1.pdf" target="_blank" rel="noopener">Enunciado</a><span class="mat-size">4 p. · 37 KB</span></span></div></li>
-          <li class="exam-row"><div><strong>P2</strong><p>Funções de várias variáveis, curvas de nível, derivada direcional, plano tangente, máximos, mínimos e pontos de sela.</p></div><div class="exam-actions"><span class="exam-doc"><a class="mat-btn" href="provas/cdi2-2024-2-p2.pdf" target="_blank" rel="noopener">Enunciado</a><span class="mat-size">4 p. · 108 KB</span></span><span class="exam-doc"><a class="mat-btn mat-btn-ghost" href="provas/cdi2-2024-2-p2-gabarito.pdf" target="_blank" rel="noopener">Gabarito</a><span class="mat-size">14 p. · 10,5 MB</span></span></div></li>
-          <li class="exam-row"><div><strong>P3</strong><p>Sequências e séries: convergência, critérios e séries de potências.</p></div><div class="exam-actions"><span class="exam-doc"><a class="mat-btn" href="provas/cdi2-2024-2-p3-gabarito.pdf" target="_blank" rel="noopener">Gabarito</a><span class="mat-size">11 p. · 8,9 MB</span></span></div></li>
-          <li class="exam-row"><div><strong>Prova final</strong><p>Curvas, funções de várias variáveis e séries de potências e de Taylor.</p></div><div class="exam-actions"><span class="exam-doc"><a class="mat-btn" href="provas/cdi2-2024-2-pf-gabarito.pdf" target="_blank" rel="noopener">Gabarito</a><span class="mat-size">9 p. · 10,0 MB</span></span></div></li>
+            <li class="exam-row">
+              <div><strong>Espaços vetoriais</strong><p>Capítulo 4 · Subespaços, bases, dimensão, soma direta e mudança de base.</p><span class="mat-size">8 páginas</span></div>
+              <div class="exam-actions"><a class="mat-btn" href="algebra-linear/espacos-vetoriais.pdf" target="_blank" rel="noopener" aria-label="Abrir PDF de Espaços vetoriais">Abrir PDF</a><a class="mat-btn mat-btn-ghost" href="algebra-linear/espacos-vetoriais.pdf" download aria-label="Baixar Espaços vetoriais">Baixar</a></div>
+            </li>
+            <li class="exam-row">
+              <div><strong>Exercícios do capítulo 4</strong><p>Subespaços, combinação linear, bases e mudança de coordenadas.</p><span class="mat-size">4 páginas</span></div>
+              <div class="exam-actions"><a class="mat-btn" href="algebra-linear/exercicios-capitulo-4.pdf" target="_blank" rel="noopener" aria-label="Abrir PDF de Exercícios do capítulo 4">Abrir PDF</a><a class="mat-btn mat-btn-ghost" href="algebra-linear/exercicios-capitulo-4.pdf" download aria-label="Baixar Exercícios do capítulo 4">Baixar</a></div>
+            </li>
+            <li class="exam-row">
+              <div><strong>Transformações lineares</strong><p>Capítulo 5 · Núcleo, imagem, representação matricial e mudança de base.</p><span class="mat-size">9 páginas</span></div>
+              <div class="exam-actions"><a class="mat-btn" href="algebra-linear/transformacoes-lineares.pdf" target="_blank" rel="noopener" aria-label="Abrir PDF de Transformações lineares">Abrir PDF</a><a class="mat-btn mat-btn-ghost" href="algebra-linear/transformacoes-lineares.pdf" download aria-label="Baixar Transformações lineares">Baixar</a></div>
+            </li>
+            <li class="exam-row">
+              <div><strong>Exercícios do capítulo 5</strong><p>Linearidade, composição, núcleo, imagem e transformações no plano.</p><span class="mat-size">6 páginas</span></div>
+              <div class="exam-actions"><a class="mat-btn" href="algebra-linear/exercicios-capitulo-5.pdf" target="_blank" rel="noopener" aria-label="Abrir PDF de Exercícios do capítulo 5">Abrir PDF</a><a class="mat-btn mat-btn-ghost" href="algebra-linear/exercicios-capitulo-5.pdf" download aria-label="Baixar Exercícios do capítulo 5">Baixar</a></div>
+            </li>
           </ul>
-        </section>
-        <section class="exam-sem" aria-labelledby="sem-2025-2">
-          <h4 id="sem-2025-2">Cálculo II · 2025.2</h4>
+        </article>
+        <article class="exam-sem">
+          <h4>Produto interno e ortogonalidade</h4>
           <ul class="exam-list">
-          <li class="exam-row"><div><strong>P2</strong><p>Domínio e imagem, limites, diferenciabilidade, plano tangente, máximos e multiplicadores de Lagrange.</p></div><div class="exam-actions"><span class="exam-doc"><a class="mat-btn" href="provas/cdi2-2025-2-p2-gabarito.pdf" target="_blank" rel="noopener">Gabarito</a><span class="mat-size">11 p. · 1,7 MB</span></span></div></li>
-          <li class="exam-row"><div><strong>P3</strong><p>Sequências e séries, séries de potências, Taylor e solução de EDO por séries.</p></div><div class="exam-actions"><span class="exam-doc"><a class="mat-btn" href="provas/cdi2-2025-2-p3-gabarito.pdf" target="_blank" rel="noopener">Gabarito</a><span class="mat-size">13 p. · 1,6 MB</span></span></div></li>
-          <li class="exam-row"><div><strong>Prova final</strong><p>Séries de potências, funções de várias variáveis, gradiente e derivada direcional.</p></div><div class="exam-actions"><span class="exam-doc"><a class="mat-btn" href="provas/cdi2-2025-2-pf-gabarito.pdf" target="_blank" rel="noopener">Gabarito</a><span class="mat-size">11 p. · 4,3 MB</span></span></div></li>
+            <li class="exam-row">
+              <div><strong>Produtos internos</strong><p>Seção 6.1 · Definição, norma e produtos internos definidos por matrizes.</p><span class="mat-size">13 páginas</span></div>
+              <div class="exam-actions"><a class="mat-btn" href="algebra-linear/produtos-internos.pdf" target="_blank" rel="noopener" aria-label="Abrir PDF de Produtos internos">Abrir PDF</a><a class="mat-btn mat-btn-ghost" href="algebra-linear/produtos-internos.pdf" download aria-label="Baixar Produtos internos">Baixar</a></div>
+            </li>
+            <li class="exam-row">
+              <div><strong>Ângulo e ortogonalidade</strong><p>Seção 6.2 · Cauchy–Schwarz, distância e complemento ortogonal.</p><span class="mat-size">17 páginas</span></div>
+              <div class="exam-actions"><a class="mat-btn" href="algebra-linear/angulo-e-ortogonalidade.pdf" target="_blank" rel="noopener" aria-label="Abrir PDF de Ângulo e ortogonalidade">Abrir PDF</a><a class="mat-btn mat-btn-ghost" href="algebra-linear/angulo-e-ortogonalidade.pdf" download aria-label="Baixar Ângulo e ortogonalidade">Baixar</a></div>
+            </li>
+            <li class="exam-row">
+              <div><strong>Bases ortogonais e Gram–Schmidt</strong><p>Seção 6.3 · Coordenadas, projeção ortogonal e ortonormalização.</p><span class="mat-size">21 páginas</span></div>
+              <div class="exam-actions"><a class="mat-btn" href="algebra-linear/gram-schmidt.pdf" target="_blank" rel="noopener" aria-label="Abrir PDF de Bases ortogonais e Gram–Schmidt">Abrir PDF</a><a class="mat-btn mat-btn-ghost" href="algebra-linear/gram-schmidt.pdf" download aria-label="Baixar Bases ortogonais e Gram–Schmidt">Baixar</a></div>
+            </li>
           </ul>
-        </section>
+        </article>
+        <article class="exam-sem">
+          <h4>Autovalores, diagonalização e formas quadráticas</h4>
+          <ul class="exam-list">
+            <li class="exam-row">
+              <div><strong>Autovalores e autovetores</strong><p>Seção 7.1 · Polinômio característico, autoespaços e autovalores complexos.</p><span class="mat-size">15 páginas</span></div>
+              <div class="exam-actions"><a class="mat-btn" href="algebra-linear/autovalores-e-autovetores.pdf" target="_blank" rel="noopener" aria-label="Abrir PDF de Autovalores e autovetores">Abrir PDF</a><a class="mat-btn mat-btn-ghost" href="algebra-linear/autovalores-e-autovetores.pdf" download aria-label="Baixar Autovalores e autovetores">Baixar</a></div>
+            </li>
+            <li class="exam-row">
+              <div><strong>Diagonalização</strong><p>Seção 7.2 · Base de autovetores e critérios de diagonalização.</p><span class="mat-size">14 páginas</span></div>
+              <div class="exam-actions"><a class="mat-btn" href="algebra-linear/diagonalizacao.pdf" target="_blank" rel="noopener" aria-label="Abrir PDF de Diagonalização">Abrir PDF</a><a class="mat-btn mat-btn-ghost" href="algebra-linear/diagonalizacao.pdf" download aria-label="Baixar Diagonalização">Baixar</a></div>
+            </li>
+            <li class="exam-row">
+              <div><strong>Diagonalização ortogonal</strong><p>Seção 7.3 · Matrizes simétricas, autovetores ortonormais e aplicações.</p><span class="mat-size">15 páginas</span></div>
+              <div class="exam-actions"><a class="mat-btn" href="algebra-linear/diagonalizacao-ortogonal.pdf" target="_blank" rel="noopener" aria-label="Abrir PDF de Diagonalização ortogonal">Abrir PDF</a><a class="mat-btn mat-btn-ghost" href="algebra-linear/diagonalizacao-ortogonal.pdf" download aria-label="Baixar Diagonalização ortogonal">Baixar</a></div>
+            </li>
+            <li class="exam-row">
+              <div><strong>Semelhança</strong><p>Seção 8.5 · Matrizes do mesmo operador em bases diferentes.</p><span class="mat-size">9 páginas</span></div>
+              <div class="exam-actions"><a class="mat-btn" href="algebra-linear/semelhanca.pdf" target="_blank" rel="noopener" aria-label="Abrir PDF de Semelhança">Abrir PDF</a><a class="mat-btn mat-btn-ghost" href="algebra-linear/semelhanca.pdf" download aria-label="Baixar Semelhança">Baixar</a></div>
+            </li>
+            <li class="exam-row">
+              <div><strong>Formas quadráticas e seções cônicas</strong><p>Seções 9.5 e 9.6 · Classificação por autovalores e rotação de eixos.</p><span class="mat-size">15 páginas</span></div>
+              <div class="exam-actions"><a class="mat-btn" href="algebra-linear/formas-quadraticas.pdf" target="_blank" rel="noopener" aria-label="Abrir PDF de Formas quadráticas e seções cônicas">Abrir PDF</a><a class="mat-btn mat-btn-ghost" href="algebra-linear/formas-quadraticas.pdf" download aria-label="Baixar Formas quadráticas e seções cônicas">Baixar</a></div>
+            </li>
+          </ul>
+        </article>
+        <article class="exam-sem">
+          <h4>Listas e resoluções de avaliações</h4>
+          <ul class="exam-list">
+            <li class="exam-row">
+              <div><strong>Lista 3 · Produto interno e autovalores</strong><p>Produtos internos, projeções, Gram–Schmidt e diagonalização, com gabarito.</p><span class="mat-size">4 páginas</span></div>
+              <div class="exam-actions"><a class="mat-btn" href="algebra-linear/lista-3.pdf" target="_blank" rel="noopener" aria-label="Abrir PDF de Lista 3 · Produto interno e autovalores">Abrir PDF</a><a class="mat-btn mat-btn-ghost" href="algebra-linear/lista-3.pdf" download aria-label="Baixar Lista 3 · Produto interno e autovalores">Baixar</a></div>
+            </li>
+            <li class="exam-row">
+              <div><strong>Lista 4 · Diagonalização e cônicas</strong><p>Diagonalização ortogonal, semelhança e formas quadráticas, com gabarito. O cabeçalho do PDF diz Lista 3.</p><span class="mat-size">4 páginas</span></div>
+              <div class="exam-actions"><a class="mat-btn" href="algebra-linear/lista-4.pdf" target="_blank" rel="noopener" aria-label="Abrir PDF de Lista 4 · Diagonalização e cônicas">Abrir PDF</a><a class="mat-btn mat-btn-ghost" href="algebra-linear/lista-4.pdf" download aria-label="Baixar Lista 4 · Diagonalização e cônicas">Baixar</a></div>
+            </li>
+            <li class="exam-row">
+              <div><strong>Solução da Avaliação 1</strong><p>Base de subespaço, mudanças de coordenadas e transformações lineares.</p><span class="mat-size">3 páginas</span></div>
+              <div class="exam-actions"><a class="mat-btn" href="algebra-linear/solucao-avaliacao-1.pdf" target="_blank" rel="noopener" aria-label="Abrir PDF de Solução da Avaliação 1">Abrir PDF</a><a class="mat-btn mat-btn-ghost" href="algebra-linear/solucao-avaliacao-1.pdf" download aria-label="Baixar Solução da Avaliação 1">Baixar</a></div>
+            </li>
+            <li class="exam-row">
+              <div><strong>Solução da Avaliação 2</strong><p>Matrizes em bases distintas, complemento ortogonal e autovalores.</p><span class="mat-size">4 páginas</span></div>
+              <div class="exam-actions"><a class="mat-btn" href="algebra-linear/solucao-avaliacao-2.pdf" target="_blank" rel="noopener" aria-label="Abrir PDF de Solução da Avaliação 2">Abrir PDF</a><a class="mat-btn mat-btn-ghost" href="algebra-linear/solucao-avaliacao-2.pdf" download aria-label="Baixar Solução da Avaliação 2">Baixar</a></div>
+            </li>
+            <li class="exam-row">
+              <div><strong>Solução da Avaliação 3</strong><p>Diagonalização, forma quadrática e mudança de eixos de uma cônica.</p><span class="mat-size">5 páginas</span></div>
+              <div class="exam-actions"><a class="mat-btn" href="algebra-linear/solucao-avaliacao-3.pdf" target="_blank" rel="noopener" aria-label="Abrir PDF de Solução da Avaliação 3">Abrir PDF</a><a class="mat-btn mat-btn-ghost" href="algebra-linear/solucao-avaliacao-3.pdf" download aria-label="Baixar Solução da Avaliação 3">Baixar</a></div>
+            </li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section id="seminarios" class="mat-section" aria-labelledby="seminarios-title">
+      <h2 id="seminarios-title">Seminários</h2>
+      <div class="mat-grid">
+        <a class="mat-card mat-doc-card" href="documento/?id=dos-numeros-reais-aos-octonions-2026" target="_blank" rel="noopener"
+           aria-labelledby="mat-doc-dos-numeros-reais-aos-octonions-2026" aria-describedby="materiais-nova-aba">
+          <div class="mat-doc-capa">
+            <img src="capas/dos-numeros-reais-aos-octonions-2026.jpg" width="640" height="400" loading="lazy" alt="">
+          </div>
+          <div class="mat-doc-resumo">
+            <div class="mat-meta"><span class="mat-kind">Seminários</span><span>Slides de seminário</span></div>
+            <h3 id="mat-doc-dos-numeros-reais-aos-octonions-2026">Seminário dos números reais aos octonions (slides) — 2026 — ECT</h3>
+            <p class="mat-author">Prof. Hector L. Carrion Salazar (ECT/UFRN)</p>
+
+            <span class="mat-artigo-acao">Ver material <span aria-hidden="true">↗</span></span>
+          </div>
+        </a>
       </div>
     </section>
 

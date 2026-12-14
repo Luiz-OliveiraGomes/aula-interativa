@@ -157,10 +157,12 @@
         const dark = canvas.ownerDocument?.documentElement.getAttribute('data-tema') === 'escuro';
         ctx.fillStyle = dark ? '#18212f' : '#fff'; ctx.fillRect(0, 0, W, H);
         ctx.lineWidth = 1; ctx.strokeStyle = dark ? '#344357' : '#e5e7eb';
-        ctx.beginPath();
-        mx.valores.forEach(function (x) { ctx.moveTo(T.px(x), 0); ctx.lineTo(T.px(x), H); });
-        my.valores.forEach(function (y) { ctx.moveTo(0, T.py(y)); ctx.lineTo(W, T.py(y)); });
-        ctx.stroke();
+        if (!estado.semGrade) {
+          ctx.beginPath();
+          mx.valores.forEach(function (x) { ctx.moveTo(T.px(x), 0); ctx.lineTo(T.px(x), H); });
+          my.valores.forEach(function (y) { ctx.moveTo(0, T.py(y)); ctx.lineTo(W, T.py(y)); });
+          ctx.stroke();
+        }
         // eixos, presos à borda quando a origem sai da tela
         var ox = Math.min(Math.max(T.px(0), 0), W), oy = Math.min(Math.max(T.py(0), 0), H);
         ctx.strokeStyle = dark ? '#9aacc1' : '#374151'; ctx.lineWidth = 1.5;
@@ -321,6 +323,10 @@
           ctx.fillStyle = o.cor; ctx.font = (o.tamanho || 14) + 'px sans-serif';
           ctx.textAlign = 'left'; ctx.textBaseline = 'bottom';
           ctx.fillText(valor(o.texto), T.px(p[0]) + 6, T.py(p[1]) - 6);
+        },
+        // Desenho livre em coordenadas de tela: desenhar(ctx, { px, py, x, y, W, H, vista }).
+        desenho: function (o) {
+          o.desenhar(ctx, { px: T.px, py: T.py, x: T.x, y: T.y, W: W, H: H, vista: estado.vista });
         }
       };
       function desenhar() {
@@ -427,6 +433,8 @@
         },
         avaliar: function (f, x) { return prepararFuncao(f)(x); },
         vista: function (x, y) { if (x) { estado.vista.x = x.slice(); estado.vista.y = y.slice(); agendar(); } return estado.vista; },
+        // grade(false) esconde as linhas da grade; os eixos e as marcas continuam.
+        grade: function (v) { if (arguments.length) { estado.semGrade = !v; agendar(); } return !estado.semGrade; },
         zoom: zoom, desenhar: desenhar, redimensionar: redimensionar, objetos: estado.objetos
       };
       // Ganchos que o site já usa (fullscreen-parameters.js e local-ui.js).

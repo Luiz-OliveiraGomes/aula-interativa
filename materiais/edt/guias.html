@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Guias de estudo de EDT · Aula Interativa</title>
+  <meta name="description" content="Guias de estudo em português de Equações Diferenciais e Transformadas, organizados pelos tópicos da disciplina e relacionados às seções do livro de Boyce, DiPrima e Meade.">
+  <link rel="icon" href="/icon/favicon.ico?v=20261201-modern" sizes="any">
+  <link rel="icon" type="image/svg+xml" href="/icon/favicon.svg?v=20261201-modern">
+  <link rel="icon" type="image/png" sizes="96x96" href="/icon/favicon-96.png?v=20261201-modern">
+  <link rel="apple-touch-icon" sizes="180x180" href="/icon/apple-touch-icon.png?v=20261201-modern">
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/home.css?v=20261213-cartoes">
+  <link rel="stylesheet" href="/css/materiais.css?v=20261201-3">
+  <script src="/js/navigation.js?v=20261214-login" defer></script>
+  <script type="text/x-mathjax-config">MathJax.Hub.Config({tex2jax:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},"HTML-CSS":{linebreaks:{automatic:false}},CommonHTML:{linebreaks:{automatic:false}}});</script>
+  <script src="/vendor/mathjax/MathJax.js?config=TeX-MML-AM_CHTML" async></script>
+  <!-- tema claro/escuro --><script>(function(){try{var t=localStorage.getItem("aula-tema");if(t!=="claro"&&t!=="escuro")t=window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"escuro":"claro";document.documentElement.setAttribute("data-tema",t)}catch(e){}})();</script><link rel="stylesheet" href="/css/tema-escuro.css?v=20261201-tema"><link rel="stylesheet" href="/css/tema.css?v=20261201-tema"><script src="/js/tema.js?v=20261201-tema" defer></script><!-- /tema -->
+<link rel="stylesheet" href="/css/ajuda.css"><script src="/js/ajuda-dados.js" defer></script><script src="/js/ajuda-interface.js?v=20261213a" defer></script><script src="/js/ajuda-quiz.js" defer></script><script src="/js/ajuda.js" defer></script><link rel="stylesheet" href="/css/movimento.css?v=20261204-cabecalho2"><script src="/js/movimento.js?v=20261204-cabecalho2" defer></script><link rel="stylesheet" href="/css/assistente.css?v=20261214d">
+<link rel="stylesheet" href="/css/leitura.css?v=20261213c">
+</head>
+<body class="materials-page guide-page">
+  <header class="home-header">
+    <div class="home-container header-inner">
+      <a class="home-brand" href="../../index.php#myPage"><span class="brand-orbit" aria-hidden="true"></span>Aula Interativa</a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="home-navigation" aria-label="Abrir menu"><span></span><span></span><span></span></button>
+      <nav id="home-navigation" aria-label="Navegação principal">
+        <a href="../../index.php#sobre">Sobre</a>
+        <a href="../../index.php#algebra-linear">Álgebra Linear</a>
+        <a href="../../index.php#calculo">Cálculo</a>
+        <a href="../" aria-current="page">Materiais</a>
+        <a href="../../index.php#contato">Contato</a>
+      </nav>
+    </div>
+  </header>
+  <main class="mat-main guide-main">
+    <p class="guide-back"><a href="../#edt">← Materiais de EDT</a></p>
+    <h1>Guias de estudo: Equações Diferenciais e Transformadas</h1>
+    <div class="guide-notice">
+      <p><strong>Sobre este material.</strong> Estes guias foram escritos para a plataforma Aula Interativa como roteiro de estudo em português. <strong>Não são uma tradução</strong> do livro de Boyce, DiPrima e Meade, nem foram revisados pelos autores. Para cada tópico indicamos as seções correspondentes da 11ª edição de <em>Elementary Differential Equations and Boundary Value Problems</em> (Wiley, 2017), que continua sendo a referência completa.</p>
+      <p>A ordem segue o <a href="guia-de-conteudos-edt.png" target="_blank" rel="noopener">guia de conteúdos da disciplina</a>.</p>
+    </div>
+    <nav class="mat-index guide-index" aria-label="Tópicos">
+      <a href="#t1">1. Modelos básicos</a><a href="#t2">2. Classificação</a><a href="#t3">3. 1ª ordem</a><a href="#t4">4. 2ª ordem</a><a href="#t5">5. Ordens superiores</a><a href="#t6">6. Séries</a><a href="#t7">7. Laplace</a><a href="#t8">8. Fourier</a><a href="#t9">9. EDPs</a><a href="#glossario">Glossário</a>
+    </nav>
+
+    <section id="t1" class="guide-topic">
+      <h2>1. Alguns modelos matemáticos básicos</h2>
+      <p class="guide-ref">Boyce, DiPrima e Meade: seções 1.1 e 1.2 · Atividade: <a href="../../edt-campo-direcoes/">Campo de direções</a></p>
+      <p>Uma equação diferencial relaciona uma função desconhecida com suas derivadas. Muitos modelos nascem de um princípio simples: <em>taxa de variação = entrada − saída</em>. Dois exemplos clássicos:</p>
+      <ul>
+        <li><strong>Queda com resistência do ar:</strong> \(m\,\dfrac{dv}{dt} = mg - \gamma v\). A velocidade tende ao valor limite \(v_L = mg/\gamma\), em que a resistência equilibra o peso.</li>
+        <li><strong>População com predação constante:</strong> \(\dfrac{dp}{dt} = r\,p - k\). O valor \(p = k/r\) é uma <em>solução de equilíbrio</em>: acima dele a população cresce; abaixo, decresce.</li>
+      </ul>
+      <p>O <strong>campo de direções</strong> desenha, em cada ponto \((t, y)\), um pequeno segmento com inclinação \(f(t, y)\) da equação \(y' = f(t, y)\). As soluções são as curvas que seguem esses segmentos. Mesmo sem resolver a equação, o campo mostra equilíbrios e o comportamento a longo prazo.</p>
+      <p>Para equações do tipo \(y' = a y - b\) (com \(a \ne 0\)), a solução geral é \(y = \dfrac{b}{a} + C e^{a t}\), obtida separando as variáveis.</p>
+    </section>
+
+    <section id="t2" class="guide-topic">
+      <h2>2. Classificação de equações diferenciais</h2>
+      <p class="guide-ref">Boyce, DiPrima e Meade: seção 1.3</p>
+      <ul>
+        <li><strong>Ordinária (EDO) ou parcial (EDP):</strong> a EDO tem uma única variável independente; a EDP envolve derivadas parciais, como a equação do calor \(\alpha^2 u_{xx} = u_t\).</li>
+        <li><strong>Ordem:</strong> a ordem da maior derivada presente. \(y''' + 2 e^{t} y'' + y y' = t^4\) tem ordem 3.</li>
+        <li><strong>Linear ou não linear:</strong> a EDO \(F(t, y, y', \dots, y^{(n)}) = 0\) é linear quando é da forma \(a_0(t) y^{(n)} + \dots + a_n(t) y = g(t)\), isto é, quando a incógnita e suas derivadas aparecem só no primeiro grau e sem produtos entre si. \(y'' + \sin y = 0\) (pêndulo) é não linear.</li>
+        <li><strong>Sistemas:</strong> quando há duas ou mais funções incógnitas acopladas.</li>
+      </ul>
+      <p>Uma <strong>solução</strong> em um intervalo é uma função que, substituída na equação, a satisfaz identicamente nesse intervalo. Para conferir uma solução proposta, basta derivá-la e substituir.</p>
+      <p>Questões centrais da teoria: <em>existência</em> (há solução?), <em>unicidade</em> (é única para dadas condições iniciais?) e <em>intervalo</em> em que ela está definida.</p>
+    </section>
+
+    <section id="t3" class="guide-topic">
+      <h2>3. Equações diferenciais ordinárias de primeira ordem</h2>
+      <p class="guide-ref">Boyce, DiPrima e Meade: capítulo 2 (2.1 a 2.8) · Material: <a href="../calc1/030-edo-lineares-de-primeira-ordem.pdf" target="_blank" rel="noopener">EDO lineares de 1ª ordem (Prof. Neto)</a> · Atividade: <a href="../../edt-campo-direcoes/">Campo de direções</a></p>
+      <h3>Lineares: fator integrante</h3>
+      <p>Para \(y' + p(t)\,y = g(t)\), multiplique pela função \(\mu(t) = e^{\int p(t)\,dt}\). O lado esquerdo vira \((\mu y)'\), e então</p>
+      <p class="guide-formula">\[ y(t) = \frac{1}{\mu(t)}\left( \int \mu(t)\, g(t)\, dt + C \right). \]</p>
+      <h3>Separáveis</h3>
+      <p>Se \(\dfrac{dy}{dx} = \dfrac{M(x)}{N(y)}\), escreva \(N(y)\,dy = M(x)\,dx\) e integre os dois lados. Cuidado: divisões podem perder soluções constantes (verifique-as à parte).</p>
+      <h3>Exatas</h3>
+      <p>\(M(x,y) + N(x,y)\,y' = 0\) é exata quando \(M_y = N_x\). Nesse caso existe \(\psi\) com \(\psi_x = M\) e \(\psi_y = N\), e as soluções são dadas implicitamente por \(\psi(x, y) = C\).</p>
+      <h3>Existência e unicidade</h3>
+      <ul>
+        <li><strong>Linear:</strong> se \(p\) e \(g\) são contínuas em um intervalo aberto que contém \(t_0\), o problema de valor inicial tem solução única em todo esse intervalo.</li>
+        <li><strong>Não linear:</strong> se \(f\) e \(\partial f/\partial y\) são contínuas num retângulo que contém \((t_0, y_0)\), há solução única em algum intervalo em torno de \(t_0\). Esse intervalo pode ser pequeno e depender de \(y_0\).</li>
+      </ul>
+      <h3>Autônomas e dinâmica populacional</h3>
+      <p>Em \(y' = f(y)\), os zeros de \(f\) são equilíbrios. O sinal de \(f\) entre eles diz se as soluções sobem ou descem. Exemplo: o modelo logístico \(y' = r\left(1 - \dfrac{y}{K}\right)y\) tem equilíbrios \(0\) (instável) e \(K\) (assintoticamente estável).</p>
+      <h3>Método de Euler</h3>
+      <p>Aproximação numérica: \(y_{n+1} = y_n + h\, f(t_n, y_n)\). Diminuir o passo \(h\) reduz o erro, que é proporcional a \(h\) no método de Euler.</p>
+    </section>
+
+    <section id="t4" class="guide-topic">
+      <h2>4. Equações diferenciais ordinárias de segunda ordem</h2>
+      <p class="guide-ref">Boyce, DiPrima e Meade: capítulo 3 (3.1 a 3.8) · Atividade: <a href="../../edt-segunda-ordem/">Oscilador de 2ª ordem</a></p>
+      <h3>Homogêneas com coeficientes constantes</h3>
+      <p>Para \(a y'' + b y' + c y = 0\), tente \(y = e^{r t}\): obtém-se a equação característica \(a r^2 + b r + c = 0\).</p>
+      <ul>
+        <li><strong>Raízes reais distintas</strong> \(r_1 \ne r_2\): \(y = c_1 e^{r_1 t} + c_2 e^{r_2 t}\).</li>
+        <li><strong>Raiz repetida</strong> \(r\): \(y = (c_1 + c_2 t)\, e^{r t}\).</li>
+        <li><strong>Raízes complexas</strong> \(\lambda \pm i\mu\): \(y = e^{\lambda t}\left(c_1 \cos \mu t + c_2 \sin \mu t\right)\).</li>
+      </ul>
+      <p>Duas soluções \(y_1, y_2\) formam um <strong>conjunto fundamental</strong> quando o wronskiano \(W = y_1 y_2' - y_1' y_2\) não se anula. Nesse caso, toda solução é \(c_1 y_1 + c_2 y_2\).</p>
+      <h3>Não homogêneas</h3>
+      <p>A solução geral é \(y = y_h + Y\), em que \(Y\) é uma solução particular qualquer. Dois métodos:</p>
+      <ul>
+        <li><strong>Coeficientes indeterminados:</strong> para \(g(t)\) formada por polinômios, exponenciais, senos e cossenos, proponha \(Y\) do mesmo tipo. Multiplique por \(t\) (ou \(t^2\)) se a proposta já resolver a equação homogênea.</li>
+        <li><strong>Variação dos parâmetros:</strong> para \(y'' + p y' + q y = g\), \(Y = -y_1 \int \dfrac{y_2 g}{W}\,dt + y_2 \int \dfrac{y_1 g}{W}\,dt\).</li>
+      </ul>
+      <h3>Vibrações mecânicas</h3>
+      <p>Massa-mola: \(m u'' + \gamma u' + k u = F(t)\). Sem amortecimento, a frequência natural é \(\omega_0 = \sqrt{k/m}\). Com amortecimento, compare \(\gamma^2\) com \(4 k m\):</p>
+      <ul>
+        <li>\(\gamma^2 < 4km\): subamortecido, com oscilação que decai;</li>
+        <li>\(\gamma^2 = 4km\): amortecimento crítico;</li>
+        <li>\(\gamma^2 > 4km\): superamortecido.</li>
+      </ul>
+      <p>Com força \(F_0 \cos \omega t\) e pouco amortecimento, a amplitude fica grande quando \(\omega\) se aproxima de \(\omega_0\) (<strong>ressonância</strong>). Sem amortecimento e com \(\omega \ne \omega_0\), aparecem os <strong>batimentos</strong>.</p>
+    </section>
+
+    <section id="t5" class="guide-topic">
+      <h2>5. Equações de ordens superiores</h2>
+      <p class="guide-ref">Boyce, DiPrima e Meade: capítulo 4 (4.1 a 4.4)</p>
+      <p>As ideias da 2ª ordem se estendem para a ordem \(n\): \(a_0 y^{(n)} + a_1 y^{(n-1)} + \dots + a_n y = g(t)\).</p>
+      <ul>
+        <li>O problema de valor inicial precisa de \(n\) condições: \(y(t_0), y'(t_0), \dots, y^{(n-1)}(t_0)\).</li>
+        <li>A solução geral da homogênea combina \(n\) soluções linearmente independentes; o wronskiano agora é um determinante \(n \times n\).</li>
+        <li>Coeficientes constantes: a equação característica tem grau \(n\). Uma raiz de multiplicidade \(s\) gera \(e^{r t}, t e^{r t}, \dots, t^{s-1} e^{r t}\). Pares complexos geram senos e cossenos multiplicados por \(e^{\lambda t}\).</li>
+        <li>Para encontrar raízes de \(r^4 + 1 = 0\) e similares, escreva o número complexo na forma polar e use a fórmula de De Moivre.</li>
+      </ul>
+      <p>Coeficientes indeterminados e variação dos parâmetros continuam valendo, com as mesmas regras de correção por potências de \(t\).</p>
+    </section>
+
+    <section id="t6" class="guide-topic">
+      <h2>6. Soluções de EDOs por séries</h2>
+      <p class="guide-ref">Boyce, DiPrima e Meade: capítulo 5 (5.1 a 5.3 para pontos ordinários; 5.4 a 5.7 para pontos singulares) · Atividades: <a href="../../edt-serie-solucao/">Solução por séries</a>, <a href="../../serie-potencia/">Série de Potência</a></p>
+      <p>Em \(P(x) y'' + Q(x) y' + R(x) y = 0\), um ponto \(x_0\) é <strong>ordinário</strong> quando \(P(x_0) \ne 0\) (com \(Q/P\) e \(R/P\) analíticas). Ali existe solução \(y = \sum_{n \ge 0} a_n (x - x_0)^n\).</p>
+      <ol>
+        <li>Substitua a série e suas derivadas na equação.</li>
+        <li>Reindexe as somas para que todas tenham a mesma potência \(x^n\).</li>
+        <li>Iguale a zero os coeficientes de cada potência e obtenha uma <strong>relação de recorrência</strong>.</li>
+        <li>\(a_0 = y(x_0)\) e \(a_1 = y'(x_0)\) são livres; geram as duas soluções independentes.</li>
+      </ol>
+      <p>Exemplo: para a equação de Airy \(y'' - x y = 0\), a recorrência é \((n+2)(n+1)\,a_{n+2} = a_{n-1}\), com \(a_2 = 0\).</p>
+      <p>O raio de convergência é pelo menos a distância de \(x_0\) até a singularidade mais próxima de \(Q/P\) e \(R/P\), <em>inclusive singularidades complexas</em>.</p>
+      <p>Em pontos singulares regulares (como na equação de Euler \(x^2 y'' + \alpha x y' + \beta y = 0\)) usa-se \(y = x^r \sum a_n x^n\) (método de Frobenius), com a equação indicial determinando \(r\).</p>
+    </section>
+
+    <section id="t7" class="guide-topic">
+      <h2>7. Transformada de Laplace</h2>
+      <p class="guide-ref">Boyce, DiPrima e Meade: capítulo 6 (6.1 a 6.6) · Atividade: <a href="../../edt-laplace/">Transformada de Laplace</a></p>
+      <p class="guide-formula">\[ \mathcal{L}\{f(t)\} = F(s) = \int_0^{\infty} e^{-s t} f(t)\, dt, \]</p>
+      <p>definida para \(s\) grande o suficiente quando \(f\) é contínua por partes e de ordem exponencial (\(|f(t)| \le K e^{a t}\) para \(t\) grande; então a integral converge para \(s > a\)).</p>
+      <div class="guide-table-wrap"><table class="guide-table">
+        <caption>Transformadas básicas</caption>
+        <thead><tr><th scope="col">\(f(t)\)</th><th scope="col">\(F(s) = \mathcal{L}\{f(t)\}\)</th><th scope="col">Observação</th></tr></thead>
+        <tbody>
+          <tr><td>\(1\)</td><td>\(\dfrac{1}{s}\)</td><td>\(s > 0\)</td></tr>
+          <tr><td>\(e^{at}\)</td><td>\(\dfrac{1}{s-a}\)</td><td>\(s > a\)</td></tr>
+          <tr><td>\(t^n\ (n = 1, 2, \dots)\)</td><td>\(\dfrac{n!}{s^{n+1}}\)</td><td>\(s > 0\)</td></tr>
+          <tr><td>\(\operatorname{sen}(at)\)</td><td>\(\dfrac{a}{s^2 + a^2}\)</td><td>\(s > 0\)</td></tr>
+          <tr><td>\(\cos(at)\)</td><td>\(\dfrac{s}{s^2 + a^2}\)</td><td>\(s > 0\)</td></tr>
+          <tr><td>\(e^{ct} f(t)\)</td><td>\(F(s - c)\)</td><td>deslocamento em \(s\)</td></tr>
+          <tr><td>\(u_c(t)\, f(t - c)\)</td><td>\(e^{-cs}\, F(s)\)</td><td>deslocamento em \(t\)</td></tr>
+          <tr><td>\(\delta(t - c)\)</td><td>\(e^{-cs}\)</td><td>impulso unitário</td></tr>
+          <tr><td>\((f * g)(t)\)</td><td>\(F(s)\, G(s)\)</td><td>convolução</td></tr>
+        </tbody>
+      </table></div>
+      <p><strong>Derivadas:</strong> \(\mathcal{L}\{f'\} = s F(s) - f(0)\) e \(\mathcal{L}\{f''\} = s^2 F(s) - s f(0) - f'(0)\). Por isso a transformada converte um PVI linear com coeficientes constantes em uma equação <em>algébrica</em> para \(Y(s)\).</p>
+      <p><strong>Roteiro:</strong> transforme a equação; isole \(Y(s)\); decomponha em frações parciais; use a tabela (ao contrário) para obter \(y(t)\).</p>
+      <p>A função degrau \(u_c(t)\) (vale 0 antes de \(c\) e 1 depois) descreve forças que ligam e desligam. O impulso \(\delta(t - c)\) modela golpes instantâneos.</p>
+    </section>
+
+    <section id="t8" class="guide-topic">
+      <h2>8. Séries de Fourier</h2>
+      <p class="guide-ref">Boyce, DiPrima e Meade: seções 10.2 a 10.4 · Atividade: <a href="../../edt-fourier/">Séries de Fourier</a></p>
+      <p>Uma função periódica de período \(2L\) pode ser representada por</p>
+      <p class="guide-formula">\[ f(x) \sim \frac{a_0}{2} + \sum_{m=1}^{\infty} \left( a_m \cos \frac{m \pi x}{L} + b_m \sin \frac{m \pi x}{L} \right), \]</p>
+      <p class="guide-formula">\[ a_m = \frac{1}{L} \int_{-L}^{L} f(x) \cos \frac{m \pi x}{L}\, dx, \qquad b_m = \frac{1}{L} \int_{-L}^{L} f(x) \sin \frac{m \pi x}{L}\, dx. \]</p>
+      <ul>
+        <li><strong>Ortogonalidade:</strong> senos e cossenos de frequências diferentes têm integral do produto igual a zero em \([-L, L]\). É isso que permite calcular cada coeficiente isoladamente.</li>
+        <li><strong>Teorema de convergência:</strong> se \(f\) e \(f'\) são contínuas por partes, a série converge para \(f(x)\) onde \(f\) é contínua, e para a média \(\tfrac{1}{2}\left[f(x^+) + f(x^-)\right]\) nos saltos.</li>
+        <li><strong>Gibbs:</strong> perto de um salto, as somas parciais ultrapassam o valor da função em cerca de 9% do salto, por mais termos que se usem.</li>
+        <li><strong>Funções pares e ímpares:</strong> função par só tem cossenos (\(b_m = 0\)); função ímpar só tem senos (\(a_m = 0\)). Uma função definida em \([0, L]\) pode ser estendida de forma par ou ímpar, gerando séries só de cossenos ou só de senos.</li>
+      </ul>
+    </section>
+
+    <section id="t9" class="guide-topic">
+      <h2>9. Equações diferenciais parciais</h2>
+      <p class="guide-ref">Boyce, DiPrima e Meade: seções 10.1 e 10.5 a 10.8 · Atividade: <a href="../../edt-equacao-calor/">Equação do calor</a></p>
+      <h3>Problemas de contorno</h3>
+      <p>Diferente do PVI, as condições são dadas em dois pontos. \(y'' + \lambda y = 0\), \(y(0) = y(L) = 0\) só tem solução não nula para os <strong>autovalores</strong> \(\lambda_n = (n\pi/L)^2\), com autofunções \(\sin(n\pi x/L)\).</p>
+      <h3>Separação de variáveis: equação do calor</h3>
+      <p>Para \(\alpha^2 u_{xx} = u_t\), \(0 < x < L\), com \(u(0, t) = u(L, t) = 0\) e \(u(x, 0) = f(x)\):</p>
+      <ol>
+        <li>Suponha \(u = X(x)\, T(t)\) e separe: \(X'' + \lambda X = 0\) e \(T' + \alpha^2 \lambda T = 0\).</li>
+        <li>As condições de contorno dão \(\lambda_n = (n\pi/L)^2\) e \(X_n = \sin(n\pi x/L)\).</li>
+        <li>Superponha: \(u(x, t) = \sum c_n\, e^{-n^2 \pi^2 \alpha^2 t / L^2} \sin(n\pi x/L)\), com \(c_n = \dfrac{2}{L} \int_0^L f(x) \sin\dfrac{n\pi x}{L}\, dx\) (série de senos de \(f\)).</li>
+      </ol>
+      <p>Os termos de frequência alta decaem mais rápido: a temperatura se suaviza com o tempo.</p>
+      <h3>Outras equações</h3>
+      <ul>
+        <li><strong>Extremidades com temperatura fixa não nula:</strong> some a solução estacionária (linear em \(x\)) e resolva o restante com extremidades nulas.</li>
+        <li><strong>Equação da onda</strong> \(a^2 u_{xx} = u_{tt}\): os modos oscilam no tempo com \(\cos(n\pi a t/L)\) e \(\sin(n\pi a t/L)\), sem decair.</li>
+        <li><strong>Equação de Laplace</strong> \(u_{xx} + u_{yy} = 0\): estados estacionários; separa-se do mesmo modo, com senos em uma variável e senos/cossenos hiperbólicos na outra.</li>
+      </ul>
+    </section>
+
+    <section id="glossario" class="guide-topic">
+      <h2>Glossário inglês → português</h2>
+      <dl class="guide-glossary">
+        <dt>direction field</dt><dd>campo de direções</dd>
+        <dt>initial value problem (IVP)</dt><dd>problema de valor inicial (PVI)</dd>
+        <dt>boundary value problem</dt><dd>problema de valor de contorno (de fronteira)</dd>
+        <dt>integrating factor</dt><dd>fator integrante</dd>
+        <dt>separable / exact equation</dt><dd>equação separável / exata</dd>
+        <dt>equilibrium solution</dt><dd>solução de equilíbrio</dd>
+        <dt>fundamental set of solutions</dt><dd>conjunto fundamental de soluções</dd>
+        <dt>Wronskian</dt><dd>wronskiano</dd>
+        <dt>undetermined coefficients</dt><dd>coeficientes indeterminados (a determinar)</dd>
+        <dt>variation of parameters</dt><dd>variação dos parâmetros</dd>
+        <dt>damping / damped</dt><dd>amortecimento / amortecido</dd>
+        <dt>beats / resonance</dt><dd>batimentos / ressonância</dd>
+        <dt>ordinary / regular singular point</dt><dd>ponto ordinário / singular regular</dd>
+        <dt>recurrence relation</dt><dd>relação de recorrência</dd>
+        <dt>step function / unit impulse</dt><dd>função degrau / impulso unitário</dd>
+        <dt>convolution integral</dt><dd>integral de convolução</dd>
+        <dt>piecewise continuous</dt><dd>contínua por partes</dd>
+        <dt>eigenvalue / eigenfunction</dt><dd>autovalor / autofunção</dd>
+        <dt>heat conduction / wave equation</dt><dd>condução de calor / equação da onda</dd>
+        <dt>steady-state solution</dt><dd>solução estacionária (de regime permanente)</dd>
+      </dl>
+    </section>
+    <p class="mat-note">Guias elaborados para a plataforma Aula Interativa. Referência principal: W. E. Boyce, R. C. DiPrima e D. B. Meade, <em>Elementary Differential Equations and Boundary Value Problems</em>, 11ª ed., Wiley, 2017.</p>
+  </main>
+  <footer class="mat-footer">
+    <img src="/imagens/ect-logo.png" alt="ECT" height="38">
+    <span>Escola de Ciências e Tecnologia · UFRN</span>
+    <img src="/imagens/ufrn-logo.png" alt="UFRN" height="38">
+  </footer>
+<script src="/js/assistente.js?v=20261214c" data-atividade="site" data-modo="flutuante" defer></script>
+</body>
+</html>

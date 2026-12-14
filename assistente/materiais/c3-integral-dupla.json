@@ -1,0 +1,164 @@
+{
+  "id": "c3-integral-dupla",
+  "titulo": "Cálculo III · Integral dupla: anotações (regiões gerais, volumes, coordenadas polares)",
+  "disciplina": "Cálculo III",
+  "origem": "Anotações de aula sobre integral dupla (arquivo \"Integral dupla\", 11 páginas)",
+  "selo": "anotações de aula, transcrição não revisada",
+  "aviso": "Transcrição para o assistente. Revisar antes de marcar como revisado.",
+  "itens": [
+    {
+      "id": "c3-id-regioes-gerais",
+      "tipo": "explicacao",
+      "assunto": "integral dupla, regiões do tipo 1 e do tipo 2, volume, coordenadas polares, área",
+      "titulo": "Classificação em regiões gerais: regiões do tipo 1 e do tipo 2",
+      "enunciado": "Classificação em regiões gerais: regiões do tipo 1 e do tipo 2",
+      "resolucao": "Classificação em regiões gerais. (Exemplo de região simples: o retângulo \\(R: [0,2]\\times[1,3]\\).)\nRegião do tipo 1:\n\\[D = \\{(x,y)\\ |\\ a\\le x\\le b,\\ g(x)\\le y\\le h(x)\\}\\]\n[Gráfico: a região \\(R\\) entre as curvas \\(y = g(x)\\) (embaixo) e \\(y = h(x)\\) (em cima), com \\(x\\) entre \\(a\\) e \\(b\\).]\n\\[\\iint_R f(x,y)\\,dA = \\int_a^b\\int_{g(x)}^{h(x)} f(x,y)\\,dy\\,dx\\]\nRegião do tipo 2:\n\\[D = \\{(x,y)\\ |\\ a\\le y\\le b,\\ g(y)\\le x\\le h(y)\\}\\]\nQuando temos uma região do tipo 2, precisamos fazer \\(x\\) em função de \\(y\\), então \\(x = g(y)\\) e \\(x = h(y)\\).\n[Gráfico: a região entre as curvas \\(x = g(y)\\) (à esquerda) e \\(x = h(y)\\) (à direita), com \\(y\\) entre \\(a\\) e \\(b\\).]\n\\[\\iint_R f(x,y)\\,dx\\,dy = \\int_a^b\\int_{g(y)}^{h(y)} f(x,y)\\,dx\\,dy\\]\n\n**Complemento (passo a passo)**\n\n**Exemplo resolvido.** No triângulo \\(x,y\\ge0,\\ x+y\\le1\\), a ordem \\(dy\\,dx\\) tem \\(0\\le x\\le1\\) e \\(0\\le y\\le1-x\\). A ordem \\(dx\\,dy\\) tem \\(0\\le y\\le1\\) e \\(0\\le x\\le1-y\\). Integrando \\(1\\) pela primeira ordem, \\([x-x^2/2]_0^1=1/2\\); pela segunda, o mesmo valor aparece com \\(y\\) no lugar de \\(x\\).",
+      "palavras": "integral dupla região tipo 1 tipo 2 regiões gerais limites de integração ordem dy dx dx dy x em função de y curvas g h",
+      "revisado": false,
+      "paginas": "1-2"
+    },
+    {
+      "id": "c3-id-x-mais-y-parabolas",
+      "tipo": "exercicio",
+      "assunto": "integral dupla, regiões do tipo 1 e do tipo 2, volume, coordenadas polares, área",
+      "titulo": "Integral de x + y entre as curvas y = x² + 1 e y = 2x²",
+      "enunciado": "Calcule a integral \\(\\iint_R (x+y)\\,dA\\), onde \\(R\\) é a região compreendida entre as curvas \\(x^2+1\\) e \\(2x^2\\).",
+      "resolucao": "**Complemento (passo a passo)**\n\n**Estratégia** — Use fatias verticais entre as duas parábolas, que se cruzam em \\(x=\\pm1\\).\n\n**Passo 1 — Desenvolvimento da transcrição**\n\nPrimeiro, precisamos saber que tipo de região é. [Esboço: as parábolas \\(y = 2x^2\\) (vermelha, mais fechada) e \\(y = x^2+1\\) (azul); a região hachurada fica entre elas, entre \\(x = a\\) e \\(x = b\\).]\nLogo, por esse esboço dá para perceber que \\(g(x) = 2x^2\\) e \\(h(x) = x^2+1\\); então quem serão os meus limites em \\(x\\)?\nDá para analisar que os pontos \\([a,b]\\) são pontos de interseção entre \\(g(x)\\) e \\(h(x)\\), logo:\n\\[g(x) = h(x)\\ \\Rightarrow\\ 2x^2 = x^2+1\\ \\Rightarrow\\ x^2 = 1\\ \\Rightarrow\\ x = \\pm1\\]\nEntão:\n\\[\\iint_R (x+y)\\,dA = \\int_{-1}^{1}\\int_{2x^2}^{x^2+1}(x+y)\\,dy\\,dx = \\int_{-1}^{1}\\left(x\\int_{2x^2}^{x^2+1}1\\,dy + \\int_{2x^2}^{x^2+1}y\\,dy\\right)dx = \\int_{-1}^{1}\\left(xy + \\frac{y^2}{2}\\Big|_{2x^2}^{x^2+1}\\right)dx\\]\n\\[= \\int_{-1}^{1}\\left[\\left(x(x^2+1) + \\frac{(x^2+1)^2}{2}\\right) - \\left(x\\cdot2x^2 + \\frac{(2x^2)^2}{2}\\right)\\right]dx = \\int_{-1}^{1}\\left(x - x^3 + \\frac{-3x^4+2x^2+1}{2}\\right)dx\\]\nOs termos \\(x\\) e \\(-x^3\\) são ímpares e somem no intervalo simétrico \\([-1,1]\\):\n\\[\\frac{1}{2}\\int_{-1}^{1}(-3x^4+2x^2+1)\\,dx = \\frac{1}{2}\\left[-\\frac{3x^5}{5} + \\frac{2x^3}{3} + x\\right]_{-1}^{1} = \\frac{1}{2}\\left[-\\frac{6}{5} + \\frac{4}{3} + 2\\right] = -\\frac{6}{10} + \\frac{4}{6} + 1 = \\frac{-18+20+30}{30} = \\frac{32}{30} = \\frac{16}{15}\\ \\text{u.v.}\\]\n[Nota da transcrição: no manuscrito o integrando simplificado aparece como \\(\\frac{-3x^4+2x^2+1-2x^3}{2}\\), sem o termo \\(x\\), e a primitiva traz \\(-\\frac{x^4}{2}\\); como as partes ímpares se anulam entre \\(-1\\) e \\(1\\), o resultado \\(\\frac{16}{15}\\) não muda.]\n\n**Passo 2 —** Integrando em \\(y\\), a parte de \\(x\\) dá \\(x[(x^2+1)-2x^2]=x-x^3\\). A parte de \\(y\\) dá \\(((x^2+1)^2-(2x^2)^2)/2=(-3x^4+2x^2+1)/2\\).\n\n**Verificação:** A primeira parte é ímpar e zera em \\([-1,1]\\). A segunda é par, então a integral é \\(-3/5+2/3+1=16/15\\).\n\n**Resposta:** \\(I=16/15\\).",
+      "palavras": "integral dupla x+y entre parábolas x^2+1 e 2x^2 região tipo 1 interseção x=±1 16/15 funções ímpares intervalo simétrico",
+      "revisado": false,
+      "paginas": "2"
+    },
+    {
+      "id": "c3-id-xy-reta-parabola",
+      "tipo": "exercicio",
+      "assunto": "integral dupla, regiões do tipo 1 e do tipo 2, volume, coordenadas polares, área",
+      "titulo": "Integral de xy entre y = x e y = x² (tipo 1 e tipo 2)",
+      "enunciado": "Calcule a integral \\(\\iint_R xy\\,dA\\), onde \\(R\\) é a região compreendida entre as curvas \\(y = x\\) e \\(y = x^2\\).",
+      "resolucao": "**Complemento (passo a passo)**\n\n**Estratégia** — Use a ordem em que a fatia tem apenas duas fronteiras e confira trocando a ordem.\n\n**Passo 1 — Desenvolvimento da transcrição**\n\n[Gráfico: a reta \\(y = x\\) e a parábola \\(y = x^2\\), que se cortam em \\((0,0)\\) e \\((1,1)\\); a região fica entre elas, com \\(h(x) = x\\) em cima e \\(g(x) = x^2\\) embaixo.]\nEsse gráfico compreende região do tipo 1 e 2:\nTipo I: \\(x^2 = x \\Rightarrow x^2 - x = 0 \\Rightarrow x(x-1) = 0\\), \\(x = 0\\) ou \\(x = 1\\); \\(0\\le x\\le1\\), \\(g(x) = x^2\\) e \\(h(x) = x\\).\nTipo II: \\(0\\le y\\le1\\), \\(x = y\\) (\\(g(y)\\)) e \\(x^2 = y \\Rightarrow x = \\sqrt y\\) (\\(h(y)\\)).\nResolvendo pelo tipo 2:\n\\[\\iint_R xy\\,dA = \\int_0^1\\int_y^{\\sqrt y}xy\\,dx\\,dy = \\int_0^1\\left[\\frac{x^2}{2}y\\right]_y^{\\sqrt y}dy = \\frac{1}{2}\\int_0^1(y\\cdot y - y^3)\\,dy = \\frac{1}{2}\\int_0^1(y^2-y^3)\\,dy = \\frac{1}{2}\\left[\\frac{y^3}{3} - \\frac{y^4}{4}\\right]_0^1 = \\frac{1}{2}\\left(\\frac{1}{3} - \\frac{1}{4}\\right) = \\frac{1}{2}\\cdot\\frac{4-3}{12} = \\frac{1}{24}\\ \\text{u.v.}\\]\nComplemento (pelo tipo 1): \\(\\int_0^1\\int_{x^2}^{x}xy\\,dy\\,dx = \\int_0^1 x\\,\\frac{x^2-x^4}{2}\\,dx = \\frac{1}{2}\\left(\\frac{1}{4} - \\frac{1}{6}\\right) = \\frac{1}{24}\\), o mesmo valor.\n\n**Passo 2 —** Em \\(0\\le x\\le1\\), \\(x^2\\le y\\le x\\). Fixando \\(y\\), a reta dá \\(x\\ge y\\) e a condição \\(y\\ge x^2\\) dá \\(x\\le\\sqrt y\\); a raiz negativa não pertence ao primeiro quadrante.\n\n**Verificação:** A conta vertical dá \\((1/2)(1/4-1/6)=1/24\\) e a horizontal dá \\((1/2)(1/3-1/4)=1/24\\).\n\n**Resposta:** \\(I=1/24\\) nas duas ordens.",
+      "palavras": "integral dupla xy entre y=x e y=x^2 tipo 1 tipo 2 trocar ordem raiz de y 1/24",
+      "revisado": false,
+      "paginas": "3"
+    },
+    {
+      "id": "c3-id-x-mais-y-parabola-reta",
+      "tipo": "exercicio",
+      "assunto": "integral dupla, regiões do tipo 1 e do tipo 2, volume, coordenadas polares, área",
+      "titulo": "Integral de x + y entre x = y² e x = y + 2",
+      "enunciado": "Calcule \\(\\iint_R (x+y)\\,dA\\), onde \\(R\\) é a região compreendida entre \\(x = y^2\\) e \\(x = y+2\\).",
+      "resolucao": "**Complemento (passo a passo)**\n\n**Estratégia** — Descreva a região com fatias horizontais, já que ambas as curvas dão \\(x\\) em função de \\(y\\).\n\n**Passo 1 — Desenvolvimento da transcrição**\n\n[Gráfico: a parábola deitada \\(x = y^2\\) e a reta \\(x = y+2\\) (que corta o eixo \\(x\\) em \\(2\\) e o eixo \\(y\\) em \\(-2\\)); a região hachurada fica entre elas.]\n\\(y^2 = y+2 \\Rightarrow y^2 - y - 2 = 0 \\Rightarrow y = \\dfrac{1\\pm\\sqrt{1+8}}{2} = \\dfrac{1\\pm3}{2} = 2\\) e \\(-1\\).\n\\[-1\\le y\\le 2,\\qquad y^2\\le x\\le y+2\\]\n\\[\\iint_R (x+y)\\,dA = \\int_{-1}^{2}\\int_{y^2}^{y+2}(x+y)\\,dx\\,dy = \\int_{-1}^{2}\\left[\\frac{x^2}{2} + xy\\right]_{y^2}^{y+2}dy = \\int_{-1}^{2}\\left[\\left(\\frac{(y+2)^2}{2} + (y+2)y\\right) - \\left(\\frac{y^4}{2} + y^3\\right)\\right]dy\\]\nComplemento (o manuscrito para aqui): o integrando é \\(-\\frac{y^4}{2} - y^3 + \\frac{3y^2}{2} + 4y + 2\\), então\n\\[\\int_{-1}^{2}\\left(-\\frac{y^4}{2} - y^3 + \\frac{3y^2}{2} + 4y + 2\\right)dy = \\left[-\\frac{y^5}{10} - \\frac{y^4}{4} + \\frac{y^3}{2} + 2y^2 + 2y\\right]_{-1}^{2} = -\\frac{33}{10} - \\frac{15}{4} + \\frac{9}{2} + 6 + 6 = \\frac{189}{20}\\]\n[Nota da transcrição: o manuscrito chama a região de \"Tipo 1\", mas como \\(x\\) varia entre funções de \\(y\\) ela é do tipo 2 na classificação da página 1; e a primitiva aparece como \\([x^2 + xy]\\), sem o \\(\\frac{1}{2}\\) em \\(x^2\\) (a linha seguinte também segue sem ele).]\n\n**Passo 2 —** Iguale \\(y^2=y+2\\) para obter \\(y=-1,2\\). De \\(x=y^2\\) a \\(x=y+2\\), a integral interna é \\([x^2/2+xy]_{y^2}^{y+2}\\). A diferença dos quadrados produz \\(((y+2)^2-y^4)/2\\), e a parcela linear dá \\(y(y+2-y^2)\\).\n\n**Verificação:** A região tem largura nula em \\(y=-1,2\\), então a expressão interna se anula nas duas pontas, como deve ocorrer. A primitiva externa avaliada nos limites dá \\(189/20\\).\n\n**Resposta:** \\(I=189/20\\).",
+      "palavras": "integral dupla x+y parábola x=y^2 reta x=y+2 região tipo 2 -1<=y<=2 189/20",
+      "revisado": false,
+      "paginas": "3-4"
+    },
+    {
+      "id": "c3-id-2x-mais-y-triangulo",
+      "tipo": "exercicio",
+      "assunto": "integral dupla, regiões do tipo 1 e do tipo 2, volume, coordenadas polares, área",
+      "titulo": "Integral de 2x + y no triângulo entre y = 2, y = x + 1 e y = −x + 1",
+      "enunciado": "Calcule a integral \\(\\iint_R (2x+y)\\,dA\\), onde \\(R\\) é a região compreendida pelas retas \\(y = 2\\), \\(y = x+1\\) e \\(y = -x+1\\).",
+      "resolucao": "**Complemento (passo a passo)**\n\n**Estratégia** — Faça fatias horizontais simétricas em \\(x=0\\) e aproveite a paridade.\n\n**Passo 1 — Desenvolvimento da transcrição**\n\n[Gráfico: as retas \\(y = x+1\\) e \\(y = -x+1\\) se cortam em \\((0,1)\\); com a reta \\(y = 2\\) formam o triângulo hachurado de vértices \\((0,1)\\), \\((-1,2)\\) e \\((1,2)\\).]\nTipo 2: \\(1\\le y\\le 2\\).\nComplemento (o manuscrito para aqui): de \\(y = x+1\\), \\(x = y-1\\); de \\(y = -x+1\\), \\(x = 1-y\\). Logo \\(1-y\\le x\\le y-1\\):\n\\[\\int_1^2\\int_{1-y}^{y-1}(2x+y)\\,dx\\,dy = \\int_1^2\\left[x^2 + xy\\right]_{1-y}^{y-1}dy = \\int_1^2\\left(0 + y(2y-2)\\right)dy = \\int_1^2(2y^2-2y)\\,dy = \\left[\\frac{2y^3}{3} - y^2\\right]_1^2 = \\frac{4}{3} + \\frac{1}{3} = \\frac{5}{3}\\]\n\n**Passo 2 —** Em \\(1\\le y\\le2\\), os limites de \\(x\\) são \\(\\pm(y-1)\\). A integral de \\(2x\\) é zero nesse intervalo e a constante \\(y\\) contribui \\(2y(y-1)\\).\n\n**Verificação:** Integrando, \\([2y^3/3-y^2]_1^2=4/3-(-1/3)=5/3\\). Como o triângulo tem área \\(1\\) e o centroide tem \\(y=(1+2+2)/3=5/3\\), a média de \\(y\\) confirma.\n\n**Resposta:** \\(I=5/3\\).",
+      "palavras": "integral dupla 2x+y triângulo retas y=2 y=x+1 y=-x+1 região tipo 2 5/3",
+      "revisado": false,
+      "paginas": "4"
+    },
+    {
+      "id": "c3-id-volume-plano",
+      "tipo": "exercicio",
+      "assunto": "integral dupla, regiões do tipo 1 e do tipo 2, volume, coordenadas polares, área",
+      "titulo": "Volume do sólido sob o plano 3x + 2y + 4z = 12 no primeiro octante",
+      "enunciado": "Use integração dupla para calcular o volume do sólido limitado pelo plano \\(3x+2y+4z = 12\\) e pelos planos coordenados (figura: o tetraedro com vértices em \\((4,0,0)\\), \\((0,6,0)\\) e \\((0,0,3)\\)).",
+      "resolucao": "**Complemento (passo a passo)**\n\n**Estratégia** — Isole \\(z\\) no plano e projete o tetraedro sobre o plano \\(xy\\).\n\n**Passo 1 — Desenvolvimento da transcrição**\n\nProjeção no plano \\(xy\\): a reta por \\((0,6)\\) e \\((4,0)\\). \\(m = \\dfrac{\\Delta y}{\\Delta x} = \\dfrac{0-6}{4-0} = -\\dfrac{6}{4} = -\\dfrac{3}{2}\\); \\((y - y_0) = m(x - x_0) \\Rightarrow (y-0) = -\\frac{3}{2}(x-4) \\Rightarrow y = -\\frac{3}{2}x + 6\\) (equação da reta).\n\\[D:\\ 0\\le x\\le 4,\\qquad 0\\le y\\le -\\frac{3}{2}x + 6\\]\nEm cima temos uma função delimitando o sólido e embaixo temos um plano:\n\\[\\iint_D \\text{Plano}(x,y)\\,dA = \\int_0^4\\int_0^{-\\frac{3}{2}x+6}\\frac{12-3x-2y}{4}\\,dy\\,dx\\]\n(esse plano é dado por \\(z = \\frac{12-3x-2y}{4}\\)).\nComplemento (o manuscrito para aqui): a integral interna dá \\(\\frac{1}{4}\\left[(12-3x)y - y^2\\right]_0^{6-\\frac{3x}{2}} = \\frac{1}{4}\\cdot\\frac{(12-3x)^2}{4}\\), e\n\\[V = \\int_0^4\\frac{(12-3x)^2}{16}\\,dx = \\frac{1}{16}\\left[-\\frac{(12-3x)^3}{9}\\right]_0^4 = \\frac{1}{16}\\cdot\\frac{1728}{9} = 12\\]\nConfere com o volume do tetraedro: \\(\\frac{1}{6}\\cdot4\\cdot6\\cdot3 = 12\\).\n\n**Passo 2 —** Para \\(x\\in[0,4]\\), ponha \\(L=12-3x\\). Integre \\((L-2y)/4\\) até \\(y=L/2\\): \\(\\frac14[Ly-y^2]_0^{L/2}=L^2/16\\).\n\n**Verificação:** Os interceptos são \\(4,6,3\\); o volume de um tetraedro com esses interceptos é o produto dividido por \\(6\\).\n\n**Resposta:** \\(V=12\\).",
+      "palavras": "volume integral dupla plano 3x+2y+4z=12 tetraedro primeiro octante projeção triângulo reta y=-3/2x+6 volume 12",
+      "revisado": false,
+      "paginas": "5"
+    },
+    {
+      "id": "c3-id-volume-cilindros",
+      "tipo": "exercicio",
+      "assunto": "integral dupla, regiões do tipo 1 e do tipo 2, volume, coordenadas polares, área",
+      "titulo": "Volume do sólido limitado por x² + y² = 4 e x² + z² = 4 (primeiro octante)",
+      "enunciado": "Use integração dupla para calcular o volume do sólido limitado pelos cilindros \\(x^2+y^2 = 4\\) e \\(x^2+z^2 = 4\\) (figura: a parte no primeiro octante).",
+      "resolucao": "**Complemento (passo a passo)**\n\n**Estratégia** — Fixe \\(x\\); no primeiro octante, as restrições sobre \\(y\\) e \\(z\\) ficam separadas.\n\n**Passo 1 — Desenvolvimento da transcrição**\n\nPrimeiro, pegando a função que limita o teto: \\(z^2 = 4-x^2 \\Rightarrow z = \\pm\\sqrt{4-x^2} \\to z = \\sqrt{4-x^2}\\).\nSegundo, pegamos a função que limita o chão: \\(x^2+y^2 = 4 \\Rightarrow y^2 = 4-x^2 \\Rightarrow y = \\pm\\sqrt{4-x^2} \\to \\sqrt{4-x^2}\\). [Gráfico: o quarto de disco de raio 2 no primeiro quadrante.]\n\\[0\\le x\\le 2,\\qquad 0\\le y\\le\\sqrt{4-x^2}\\]\n\\[\\iint_D f(x,y)\\,dA = \\int_0^2\\int_0^{\\sqrt{4-x^2}}\\sqrt{4-x^2}\\,dy\\,dx\\]\nComplemento (o manuscrito para aqui): \\(\\int_0^2\\sqrt{4-x^2}\\cdot\\sqrt{4-x^2}\\,dx = \\int_0^2(4-x^2)\\,dx = 8 - \\frac{8}{3} = \\frac{16}{3}\\). (O sólido inteiro, nos oito octantes, tem volume \\(8\\cdot\\frac{16}{3} = \\frac{128}{3}\\).)\n\n**Passo 2 —** Para \\(0\\le x\\le2\\), \\(y,z\\in[0,\\sqrt{4-x^2}]\\). A seção perpendicular a \\(x\\) é um quadrado de área \\((\\sqrt{4-x^2})^2=4-x^2\\).\n\n**Verificação:** A integral da área da seção é \\([4x-x^3/3]_0^2=16/3\\). Os oito octantes têm o mesmo volume pela simetria nos sinais.\n\n**Resposta:** \\(V=16/3\\) no primeiro octante e \\(128/3\\) no sólido inteiro.",
+      "palavras": "volume interseção de dois cilindros x^2+y^2=4 x^2+z^2=4 teto chão quarto de disco 16/3 integral dupla",
+      "revisado": false,
+      "paginas": "5-6"
+    },
+    {
+      "id": "c3-id-polares-intro",
+      "tipo": "explicacao",
+      "assunto": "integral dupla, regiões do tipo 1 e do tipo 2, volume, coordenadas polares, área",
+      "titulo": "Integrais duplas com coordenadas polares: dA = r dr dθ",
+      "enunciado": "Integrais duplas com coordenadas polares: dA = r dr dθ",
+      "resolucao": "Integrais duplas com coordenadas polares.\nCoordenadas polares: \\(x = r\\cos\\theta\\), \\(y = r\\operatorname{sen}\\theta\\), \\(r = \\sqrt{x^2+y^2}\\).\nImagine que queremos calcular a integral da função \\(\\sqrt{x^2+y^2}\\) na região \\(R\\) (o semicírculo superior de raio 2, com \\(\\theta\\) de \\(0\\) a \\(\\pi\\)). Podemos trabalhar com os parâmetros \\(r\\) e \\(\\theta\\):\n\\[\\iint_R\\sqrt{x^2+y^2}\\,dA = \\iint_R r\\,\\underbrace{dA}_{r\\,dr\\,d\\theta} = \\iint_R r(r\\,dr\\,d\\theta) = \\iint_R r^2\\,dr\\,d\\theta = \\int_0^{\\pi}\\int_0^2 r^2\\,dr\\,d\\theta\\]\nComplemento: \\(\\int_0^{\\pi}\\frac{8}{3}\\,d\\theta = \\frac{8\\pi}{3}\\).",
+      "palavras": "coordenadas polares integral dupla dA = r dr dtheta jacobiano x=r cos y=r sen semicírculo raiz de x^2+y^2 8pi/3",
+      "revisado": false,
+      "paginas": "6"
+    },
+    {
+      "id": "c3-id-ln-anel",
+      "tipo": "exercicio",
+      "assunto": "integral dupla, regiões do tipo 1 e do tipo 2, volume, coordenadas polares, área",
+      "titulo": "Integral de ln(x² + y²) no anel 1 ≤ r ≤ 2 do 1º quadrante",
+      "enunciado": "Calcule \\(\\iint_R\\ln(x^2+y^2)\\,dx\\,dy\\), onde \\(R\\) é a região do 1º quadrante limitada pelas circunferências \\(x^2+y^2 = 1\\) e \\(x^2+y^2 = 4\\).",
+      "resolucao": "**Complemento (passo a passo)**\n\n**Estratégia** — Use polares e trate \\(\\ln(r^2)=2\\ln r\\) com integração por partes.\n\n**Passo 1 — Desenvolvimento da transcrição**\n\n\\[\\iint_R\\ln(r^2)\\,r\\,dr\\,d\\theta = \\int_0^{\\pi/2}\\int_1^2 2r\\ln(r)\\,dr\\,d\\theta\\]\nGráfico: [o quarto de anel entre as circunferências de raio 1 e 2 no 1º quadrante] \\(1\\le r\\le 2\\), \\(0\\le\\theta\\le\\frac{\\pi}{2}\\).\nComplemento (o manuscrito para aqui): por partes, \\(\\int 2r\\ln r\\,dr = r^2\\ln r - \\frac{r^2}{2}\\). Então \\(\\int_1^2 2r\\ln r\\,dr = (4\\ln2 - 2) - \\left(0 - \\frac{1}{2}\\right) = 4\\ln2 - \\frac{3}{2}\\), e\n\\[\\iint_R\\ln(x^2+y^2)\\,dA = \\frac{\\pi}{2}\\left(4\\ln2 - \\frac{3}{2}\\right) = 2\\pi\\ln2 - \\frac{3\\pi}{4}\\]\n\n**Passo 2 —** Em \\(\\int2r\\ln r\\,dr\\), tome \\(u=\\ln r\\), \\(dv=2r\\,dr\\); daí \\(du=dr/r\\), \\(v=r^2\\). Resta \\(r^2\\ln r-\\int r\\,dr\\).\n\n**Verificação:** No anel, \\(r\\ge1\\), então o integrando original é não negativo. O setor tem amplitude \\(\\pi/2\\), multiplicando a integral radial.\n\n**Resposta:** \\(I=(\\pi/2)(4\\ln2-3/2)=2\\pi\\ln2-3\\pi/4\\).",
+      "palavras": "coordenadas polares ln(x^2+y^2) anel primeiro quadrante circunferências raio 1 e 2 integração por partes 2pi ln2 - 3pi/4",
+      "revisado": false,
+      "paginas": "6"
+    },
+    {
+      "id": "c3-id-y-circulo-deslocado",
+      "tipo": "exercicio",
+      "assunto": "integral dupla, regiões do tipo 1 e do tipo 2, volume, coordenadas polares, área",
+      "titulo": "Integral de y na região do 1º quadrante limitada por x² + y² = 2x (r = 2 cos θ)",
+      "enunciado": "Calcule \\(\\iint_R y\\,dA\\), onde \\(R\\) é a região do 1º quadrante limitada por \\(x^2+y^2 = 2x\\).",
+      "resolucao": "**Complemento (passo a passo)**\n\n**Estratégia** — Converta o círculo deslocado para polares, mantendo o setor do primeiro quadrante.\n\n**Passo 1 — Desenvolvimento da transcrição**\n\n\\[\\iint_R y\\,dA = \\iint_R r\\operatorname{sen}\\theta\\cdot r\\,dr\\,d\\theta = \\int_0^{\\pi/2}\\int_0^{2\\cos\\theta}r^2\\operatorname{sen}\\theta\\,dr\\,d\\theta\\]\nGráfico: \\(x^2+y^2 = 2x \\Rightarrow x^2-2x+y^2 = 0 \\Rightarrow (x-1)^2 - 1 + y^2 = 0 \\Rightarrow (x-1)^2+y^2 = 1\\). [Circunferência de centro \\((1,0)\\) e raio 1; a metade de cima está hachurada.]\n\\[(r\\cos\\theta - 1)^2 + (r\\operatorname{sen}\\theta)^2 = 1 \\Rightarrow r^2\\cos^2\\theta - 2r\\cos\\theta + 1 + r^2\\operatorname{sen}^2\\theta = 1 \\Rightarrow r^2(\\cos^2\\theta+\\operatorname{sen}^2\\theta) - 2r\\cos\\theta = 0 \\Rightarrow r^2 = 2r\\cos\\theta \\Rightarrow r = 2\\cos\\theta\\]\nComplemento (o manuscrito para aqui):\n\\[\\int_0^{\\pi/2}\\frac{(2\\cos\\theta)^3}{3}\\operatorname{sen}\\theta\\,d\\theta = \\frac{8}{3}\\int_0^{\\pi/2}\\cos^3\\theta\\operatorname{sen}\\theta\\,d\\theta = \\frac{8}{3}\\left[-\\frac{\\cos^4\\theta}{4}\\right]_0^{\\pi/2} = \\frac{8}{3}\\cdot\\frac{1}{4} = \\frac{2}{3}\\]\n\n**Passo 2 —** No interior, \\(r^2\\le2r\\cos\\theta\\) dá \\(0\\le r\\le2\\cos\\theta\\). O integrando \\(y=r\\sin\\theta\\) fica \\(r^2\\sin\\theta\\) ao incluir o jacobiano. Integrar em \\(r\\) deixa \\((8/3)\\sin\\theta\\cos^3\\theta\\).\n\n**Verificação:** Com \\(u=\\cos\\theta\\), a integral angular é \\((8/3)\\int_0^1u^3\\,du=2/3\\). O resultado positivo combina com \\(y\\ge0\\).\n\n**Resposta:** \\(I=2/3\\).",
+      "palavras": "coordenadas polares x^2+y^2=2x circunferência deslocada centro (1,0) r = 2 cos theta integral de y primeiro quadrante 2/3",
+      "revisado": false,
+      "paginas": "7"
+    },
+    {
+      "id": "c3-id-exp-anel",
+      "tipo": "exercicio",
+      "assunto": "integral dupla, regiões do tipo 1 e do tipo 2, volume, coordenadas polares, área",
+      "titulo": "Integral de e^(x² + y²) entre as circunferências x² + y² = 1 e x² + y² = 9",
+      "enunciado": "Calcule \\(\\iint_E e^{x^2+y^2}\\,dA\\), onde \\(E\\) é a região localizada entre as circunferências \\(x^2+y^2 = 1\\) e \\(x^2+y^2 = 9\\).",
+      "resolucao": "**Complemento (passo a passo)**\n\n**Estratégia** — Use polares para fixar os raios \\(1\\) e \\(3\\) e para deixar o expoente igual a \\(r^2\\).\n\n**Passo 1 — Desenvolvimento da transcrição**\n\n\\[\\iint_E e^{r^2}\\,r\\,dr\\,d\\theta = \\int_0^{2\\pi}\\int_1^3 r e^{r^2}\\,dr\\,d\\theta\\]\nGráfico: [o anel entre os raios 1 e 3] \\(1\\le r\\le 3\\), \\(0\\le\\theta\\le 2\\pi\\).\nComplemento (o manuscrito para aqui): com \\(u = r^2\\), \\(\\int_1^3 r e^{r^2}dr = \\frac{1}{2}(e^9 - e)\\), e o resultado é \\(2\\pi\\cdot\\frac{e^9-e}{2} = \\pi(e^9 - e)\\).\n\n**Passo 2 —** Ponha \\(u=r^2\\), então \\(r\\,dr=du/2\\); os limites radiais tornam-se \\(1\\) e \\(9\\). A integral radial dá \\((e^9-e)/2\\).\n\n**Verificação:** O anel é completo e a integral angular fornece \\(2\\pi\\). O fator \\(1/2\\) vem da substituição e não de um semicírculo.\n\n**Resposta:** \\(I=\\pi(e^9-e)\\).",
+      "palavras": "coordenadas polares e^(x^2+y^2) anel raios 1 e 3 substituição u=r^2 pi(e^9 - e)",
+      "revisado": false,
+      "paginas": "7"
+    },
+    {
+      "id": "c3-id-r2-acima-reta",
+      "tipo": "exercicio",
+      "assunto": "integral dupla, regiões do tipo 1 e do tipo 2, volume, coordenadas polares, área",
+      "titulo": "Integral de x² + y² no disco x² + y² ≤ 4 acima da reta y = x",
+      "enunciado": "Resolva \\(\\iint_E (x^2+y^2)\\,dA\\), onde \\(E\\) é a região limitada pela circunferência \\(x^2+y^2 = 4\\) e acima da reta \\(y = x\\).",
+      "resolucao": "**Complemento (passo a passo)**\n\n**Estratégia** — Acima de \\(y=x\\), tome o semidisco cuja faixa polar vai de \\(\\pi/4\\) a \\(5\\pi/4\\).\n\n**Passo 1 — Desenvolvimento da transcrição**\n\n\\[\\iint_E (x^2+y^2)\\,dA = \\iint_E r^2\\cdot r\\,dr\\,d\\theta = \\int_{\\pi/4}^{5\\pi/4}\\int_0^2 r^3\\,dr\\,d\\theta\\]\nGráfico: [o disco de raio 2 cortado pela reta \\(y = x\\); a metade de cima está hachurada; a reta faz \\(\\frac{\\pi}{4}\\) e \\(180^\\circ + 45^\\circ = 225^\\circ = \\frac{5\\pi}{4}\\).] \\(0\\le r\\le 2\\), \\(\\frac{\\pi}{4}\\le\\theta\\le\\frac{5\\pi}{4}\\).\nComplemento (o manuscrito para aqui): \\(\\int_0^2 r^3dr = 4\\), e \\(\\int_{\\pi/4}^{5\\pi/4}4\\,d\\theta = 4\\pi\\).\n\n**Passo 2 —** Ao substituir \\(x^2+y^2=r^2\\), inclua \\(r\\) no elemento de área, dando \\(r^3\\,dr\\,d\\theta\\). O radial é \\([r^4/4]_0^2=4\\), multiplicado pela largura angular \\(\\pi\\).\n\n**Verificação:** Refletir no diâmetro \\(y=x\\) preserva o integrando radial. Tomar metade da integral do disco inteiro \\(8\\pi\\) dá \\(4\\pi\\).\n\n**Resposta:** \\(I=4\\pi\\).",
+      "palavras": "coordenadas polares x^2+y^2 meio disco acima da reta y=x theta de pi/4 a 5pi/4 r^3 4pi",
+      "revisado": false,
+      "paginas": "8"
+    },
+    {
+      "id": "c3-id-area-polar-lemniscata",
+      "tipo": "explicacao",
+      "assunto": "integral dupla, regiões do tipo 1 e do tipo 2, volume, coordenadas polares, área",
+      "titulo": "Área com integral dupla, em coordenadas polares, e a lemniscata ρ² = a² cos(2φ)",
+      "enunciado": "Área com integral dupla, em coordenadas polares, e a lemniscata ρ² = a² cos(2φ)",
+      "resolucao": "1. Como calcular áreas com integral dupla. A área de uma região \\(D\\) é dada por:\n\\[A = \\iint_D 1\\,dA\\]\nO nº 1 aparece porque estamos apenas somando pequenos elementos de área; em coordenadas cartesianas, \\(dA = dx\\,dy\\) e, portanto,\n\\[A = \\iint_D 1\\,dx\\,dy\\]\nEntretanto, para círculos, setores, rosas polares e lemniscatas, coordenadas polares costumam simplificar bastante.\n2. Substituição para coordenadas polares. As relações são: \\(x = \\rho\\cos(\\varphi)\\) e \\(y = \\rho\\operatorname{sen}(\\varphi)\\), \\(x^2+y^2 = \\rho^2\\). Então, a integral dupla fica:\n\\[A = \\iint_R\\rho\\,d\\rho\\,d\\varphi\\]\n3. Encontrando os limites da lemniscata. A curva é:\n\\[\\rho^2 = a^2\\cos(2\\varphi)\\]\nComplemento (o manuscrito para aqui): \\(\\rho^2\\ge0\\) exige \\(\\cos2\\varphi\\ge0\\); um laço corresponde a \\(-\\frac{\\pi}{4}\\le\\varphi\\le\\frac{\\pi}{4}\\), \\(0\\le\\rho\\le a\\sqrt{\\cos2\\varphi}\\). Área de um laço:\n\\[\\int_{-\\pi/4}^{\\pi/4}\\int_0^{a\\sqrt{\\cos2\\varphi}}\\rho\\,d\\rho\\,d\\varphi = \\int_{-\\pi/4}^{\\pi/4}\\frac{a^2\\cos2\\varphi}{2}\\,d\\varphi = \\frac{a^2}{2}\\left[\\frac{\\operatorname{sen}2\\varphi}{2}\\right]_{-\\pi/4}^{\\pi/4} = \\frac{a^2}{2}\\]\nCom os dois laços, a área total da lemniscata é \\(a^2\\).",
+      "palavras": "área integral dupla A = integral de 1 dA coordenadas polares rho drho dphi lemniscata rho^2 = a^2 cos(2phi) área a^2 rosas polares setores",
+      "revisado": false,
+      "paginas": "8-9"
+    },
+    {
+      "id": "c3-id-abs-cos-y",
+      "tipo": "exercicio",
+      "assunto": "integral dupla, regiões do tipo 1 e do tipo 2, volume, coordenadas polares, área",
+      "titulo": "Integral de | cos(x) · y | no retângulo [−1, 1] × [−2, 2]",
+      "enunciado": "Calcule \\(\\iint_D|\\cos(x)\\cdot y|\\,dy\\,dx\\), com \\(D = [-1,1]\\times[-2,2]\\).",
+      "resolucao": "**Complemento (passo a passo)**\n\n**Estratégia** — Separe os fatores do integrando porque o domínio é um retângulo e \\(|ab|=|a||b|\\).\n\n**Passo 1 — Desenvolvimento da transcrição**\n\n[Gráfico: o retângulo \\([-1,1]\\times[-2,2]\\) hachurado.]\nSeparando (o integrando é produto de uma função de \\(x\\) por uma de \\(y\\), e a região é um retângulo):\n\\[\\underbrace{\\int_{-1}^{1}|\\cos(x)|\\,dx}_{I_1}\\ \\cdot\\ \\underbrace{\\int_{-2}^{2}|y|\\,dy}_{I_2}\\]\n\\[I_2 = \\int_{-2}^{2}|y|\\,dy = \\int_{-2}^{0}|y|\\,dy + \\int_0^2|y|\\,dy = \\int_{-2}^{0}(-y)\\,dy + \\int_0^2 y\\,dy = -\\frac{y^2}{2}\\Big|_{-2}^{0} + \\frac{y^2}{2}\\Big|_0^2 = 0 - \\left(-\\frac{(-2)^2}{2}\\right) + 2 - 0 = 0 + 2 + 2 = 4\\]\nGráfico do \\(|\\cos(x)|\\): [o cosseno é positivo entre \\(-\\frac{\\pi}{2}\\) e \\(\\frac{\\pi}{2}\\); o intervalo \\([-1,1]\\) está dentro dele.] \\(\\forall x\\in[-1,1]\\), \\(|\\cos(x)| = \\cos(x)\\):\n\\[I_1 = \\int_{-1}^{1}|\\cos(x)|\\,dx = \\int_{-1}^{1}\\cos(x)\\,dx = \\operatorname{sen}(x)\\Big|_{-1}^{1} = \\operatorname{sen}(1) - \\operatorname{sen}(-1) = \\operatorname{sen}(1) - (-\\operatorname{sen}(1)) = 2\\operatorname{sen}(1)\\]\n\\[I = 2\\operatorname{sen}(1)\\cdot4 = 8\\operatorname{sen}(1)\\]\n\n**Passo 2 —** Em \\([-1,1]\\subset[-\\pi/2,\\pi/2]\\), \\(\\cos x\\ge0\\), logo \\(\\int|\\cos x|\\,dx=2\\sin1\\) nesse intervalo. Em \\([-2,2]\\), \\(\\int|y|\\,dy=2\\int_0^2y\\,dy=4\\).\n\n**Verificação:** As duas funções são pares nos intervalos e não negativas. Integrar no primeiro quadrante do retângulo e multiplicar por \\(4\\) dá \\(4(\\sin1)(2)\\).\n\n**Resposta:** \\(I=8\\sin1\\).",
+      "palavras": "integral dupla valor absoluto |cos x y| retângulo separar variáveis produto de integrais |y| dividir em y<0 e y>0 8 sen(1)",
+      "revisado": false,
+      "paginas": "10-11"
+    }
+  ]
+}

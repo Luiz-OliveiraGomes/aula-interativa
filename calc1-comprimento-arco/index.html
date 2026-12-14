@@ -1,0 +1,67 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Comprimento de arco · Aula Interativa</title>
+<meta name="description" content="Aproxime o comprimento de uma curva por uma poligonal com n segmentos e compare com a integral do comprimento de arco.">
+<link rel="icon" href="/icon/favicon.ico?v=20261201-modern" sizes="any"><link rel="icon" type="image/svg+xml" href="/icon/favicon.svg?v=20261201-modern"><link rel="icon" type="image/png" sizes="96x96" href="/icon/favicon-96.png?v=20261201-modern"><link rel="apple-touch-icon" sizes="180x180" href="/icon/apple-touch-icon.png?v=20261201-modern"><link rel="stylesheet" href="/vendor/bootstrap/css/bootstrap.min.css"><link rel="stylesheet" href="/css/local.css?v=20261128-integrais"><link rel="stylesheet" href="/css/home.css?v=20261213-cartoes"><link rel="stylesheet" href="/css/activity.css"><link rel="stylesheet" href="/css/learning.css"><link rel="stylesheet" href="/css/coordinate-controls.css"><link rel="stylesheet" href="/css/aula-atividade.css?v=20261201-2">
+<link rel="stylesheet" href="/css/aulagraph-2d.css?v=20261213j">
+<link rel="stylesheet" href="/css/activity-extras.css?v=20261201-2">
+<script type="text/x-mathjax-config">MathJax.Hub.Config({showMathMenu:false,messageStyle:'none',tex2jax:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']],processEscapes:true},CommonHTML:{linebreaks:{automatic:true}}});</script>
+<script src="/vendor/mathjax/MathJax.js?config=TeX-MML-AM_CHTML" async></script>
+<script src="/js/local-ui.js?v=20261128-integrais" defer></script><script src="/js/navigation.js?v=20261204-aba" defer></script><script src="/js/visits.js?v=20261128-integrais" defer></script><script src="/js/fullscreen-parameters.js" defer></script>
+<script src="/js/aula-graph/expr.js?v=20261213i" defer></script>
+<script src="/js/aula-graph/plano.js?v=20261213i" defer></script>
+<script src="/js/aula-expr.js?v=20261201-2" defer></script><script src="/js/aula-graph/aula-plot-aulagraph.js?v=20261213j" defer></script><script src="/js/parametro-digitado.js?v=20261201-1" defer></script><script src="/js/aula-atividade.js?v=20261201-2" defer></script><script src="/calc1-comprimento-arco/atividade.js?v=20261201-2" defer></script>
+<script src="/js/activity-extras.js?v=20261201-2" defer></script>
+  <!-- tema claro/escuro --><script>(function(){try{var t=localStorage.getItem("aula-tema");if(t!=="claro"&&t!=="escuro")t=window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"escuro":"claro";document.documentElement.setAttribute("data-tema",t)}catch(e){}})();</script><link rel="stylesheet" href="/css/tema-escuro.css?v=20261201-tema"><link rel="stylesheet" href="/css/tema.css?v=20261201-tema"><script src="/js/tema.js?v=20261201-tema" defer></script><!-- /tema -->
+<link rel="stylesheet" href="/css/pagina-enxuta.css?v=1"><script src="/js/pagina-enxuta.js?v=1" defer></script><link rel="stylesheet" href="/css/contas-calculo.css"><script src="/js/contas-calculo.js" defer></script><link rel="stylesheet" href="/css/manual-atividade.css"><script src="/js/manual-atividade.js?v=20261204" defer></script><link rel="stylesheet" href="/css/ajuda.css"><script src="/js/ajuda-dados.js" defer></script><script src="/js/ajuda-interface.js?v=20261204" defer></script><script src="/js/ajuda-quiz.js" defer></script><script src="/js/ajuda.js" defer></script><link rel="stylesheet" href="/css/movimento.css?v=20261204-cabecalho2"><script src="/js/movimento.js?v=20261204-cabecalho2" defer></script><link rel="stylesheet" href="/css/assistente.css?v=20261214d">
+<link rel="stylesheet" href="/css/leitura.css?v=20261213c">
+</head><body class="activity-page calculus-page act2d-page" data-activity="calc1-comprimento-arco" data-nav-section="calc1"><header class="home-header">
+    <div class="home-container header-inner">
+      <a class="home-brand" href="/index.php#myPage"><span class="brand-orbit" aria-hidden="true"></span>Aula Interativa</a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="home-navigation" aria-label="Abrir menu"><span></span><span></span><span></span></button>
+      <nav id="home-navigation" aria-label="Navegação principal" data-menu-agrupado>
+        <a href="/sobre-o-projeto/">Sobre</a>
+        <details class="previa-menu-grupo">
+          <summary>Disciplinas</summary>
+          <div>
+            <a href="/index.php#calculo-1">Cálculo I</a>
+            <a href="/index.php#calculo">Cálculo II e III</a>
+            <a href="/index.php#edt">EDT</a>
+            <a href="/index.php#algebra-linear">Álgebra Linear</a>
+          </div>
+        </details>
+        <details class="previa-menu-grupo">
+          <summary>Materiais</summary>
+          <div>
+            <a href="/materiais/">Materiais de estudo</a>
+            <a href="/materiais/#provas">Provas e gabaritos</a>
+            <a href="/listas/">Listas resolvidas</a>
+          </div>
+        </details>
+        <a href="/index.php#contato">Contato</a>
+        <a class="button button-small" href="/index.php#atividades">Explorar atividades</a>
+      </nav>
+    </div>
+  </header>
+<main class="container"><h1>Comprimento de arco</h1>
+<p class="aulagraph-point-help"><a href="/calc1-comprimento-arco/index-original.html">Abrir versão original</a></p>
+<section class="learning-intro"><h2>Medir uma curva com segmentos de reta</h2><p>Dividimos \([a, b]\) em \(n\) partes e ligamos os pontos \((x_i, f(x_i))\) por segmentos. Cada segmento mede \(\sqrt{\Delta x^2 + \Delta y^2}\); pelo Teorema do Valor Médio, \(\Delta y = f'(x_i^*)\Delta x\). No limite:</p>
+<p>\[L = \int_a^b \sqrt{1 + \big(f'(x)\big)^2}\,dx.\]</p>
+<p class="try-example">Aumente \(n\) e veja a poligonal (laranja) colar na curva. O comprimento da poligonal nunca passa do comprimento da curva: por quê?</p></section>
+<div class="act-workspace"><aside id="act-controls" class="act-controls activity-controls" data-fullscreen-controls="canvas-container"><h2>Explore</h2>
+<label for="ex">Exemplo</label><select id="ex"></select>
+<label for="f">\(f(x) =\)</label><input id="f" type="text" spellcheck="false" autocomplete="off">
+<div class="act-pair"><label for="a">\(a\)<input id="a" type="text" inputmode="decimal"></label><label for="b">\(b\)<input id="b" type="text" inputmode="decimal"></label></div>
+<label for="n">Segmentos \(n\)</label><div class="act-slider"><input id="nr" type="range" min="1" max="60" step="1" aria-label="n (controle deslizante)"><input id="n" type="text" inputmode="numeric" aria-label="Segmentos n"></div>
+<button type="button" class="act-primary" id="apply">Atualizar</button>
+<p id="act-error" class="act-error" role="alert"></p></aside>
+<section class="act-stage"><div class="act-equation"><div id="act-formula" class="act-formula"></div><p id="act-description"></p></div>
+<div class="act-graph-panel"><div id="canvas-container"><div class="act-plot"><div id="plot" class="act-plot-area"></div></div></div></div>
+<div class="act-result"><span id="act-result-label">Comprimento</span><output id="act-result"></output><p id="act-meaning"></p></div></section></div>
+<section class="learning-intro act-meaning"><h2>Por que a fórmula raramente tem primitiva simples</h2><p>A raiz \(\sqrt{1 + f'(x)^2}\) quase nunca tem primitiva elementar; os exercícios usam funções escolhidas para que ela simplifique, como \(y = x^{3/2}\) ou \(y = \cosh x\). Aqui a integral é calculada numericamente, e a derivada \(f'\) é obtida com aritmética exata de séries.</p>
+<p>Material de apoio: slides <a href="/materiais/calc1/029-comprimento-de-arco.pdf" target="_blank" rel="noopener">Comprimento de Arco</a> (Prof. Neto).</p></section>
+<p class="act-legend-note">Atividade da categoria Cálculo I. Desenvolvida para a plataforma Aula Interativa.</p>
+</main><footer class="text-center rodape">
+        <img alt="ECT" src="/imagens/ect-logo.png">
+        Escola de Ciências e Tecnologia - UFRN
+        <img alt="UFRN" src="/imagens/ufrn-logo.png">
+    </footer><script src="/js/assistente.js?v=20261214c" data-atividade="calc1-comprimento-arco" data-modo="flutuante" defer></script>
+</body></html>

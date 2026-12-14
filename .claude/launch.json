@@ -1,0 +1,17 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "aula-interativa-8082",
+      "runtimeExecutable": "C:\\Users\\luizf\\Documents\\Codex\\2026-11-18\\https-aulainterativa-ect-ufrn-br-sobre-2\\work\\php\\php.exe",
+      "runtimeArgs": ["-S", "127.0.0.1:8082", "-t", ".", "tools/router.php"],
+      "port": 8082
+    },
+    {
+      "name": "previa-8081",
+      "runtimeExecutable": "C:\\Users\\luizf\\Documents\\Codex\\2026-11-18\\https-aulainterativa-ect-ufrn-br-sobre-2\\work\\php\\php.exe",
+      "runtimeArgs": ["-S", "127.0.0.1:8081", "-t", "C:\\Users\\luizf\\Documents\\Codex\\2026-12-02\\https-chatgpt-com-share-6b1099a0-3808\\work\\previa-otimizada", "C:\\Users\\luizf\\Documents\\Codex\\2026-12-02\\https-chatgpt-com-share-6b1099a0-3808\\work\\preview-router.php"],
+      "port": 8081
+    }
+  ]
+}

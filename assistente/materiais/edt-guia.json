@@ -14,6 +14,7 @@
       "enunciado": "Como interpretar o campo de \\(y'=y\\) e achar a solução com \\(y(0)=2\\)?",
       "resolucao": "No ponto \\((t,y)\\), o segmento tem inclinação \\(y\\). Acima de \\(y=0\\) as soluções crescem, e \\(y=0\\) é uma solução de equilíbrio. A equação separável dá \\(y=Ce^t\\) para os dados positivos. Pela condição inicial, \\(y(t)=2e^t\\).",
       "palavras": "campo de direções inclinação EDO primeira ordem condição inicial separável equilíbrio solução exponencial",
+      "url": "/edt-campo-direcoes/",
       "revisado": false
     },
     {
@@ -24,6 +25,7 @@
       "enunciado": "Como evolui \\(u(x,0)=\\sin(\\pi x/L)\\) em uma barra com \\(u(0,t)=u(L,t)=0\\)?",
       "resolucao": "Para \\(u_t=\\kappa u_{xx}\\), com \\(\\kappa>0\\), o modo \\(\\sin(n\\pi x/L)\\) decai como \\(e^{-\\kappa(n\\pi/L)^2t}\\). O perfil inicial contém apenas \\(n=1\\), então \\(u(x,t)=e^{-\\kappa(\\pi/L)^2t}\\sin(\\pi x/L)\\). Modos mais altos decaem mais rápido.",
       "palavras": "equação do calor barra difusão temperatura separação de variáveis contorno Dirichlet modos senoidais",
+      "url": "/edt-equacao-calor/",
       "revisado": false
     },
     {
@@ -34,6 +36,7 @@
       "enunciado": "Por que a soma parcial da série de Fourier de uma onda quadrada passa da altura do salto?",
       "resolucao": "Perto de uma descontinuidade, os modos truncados produzem oscilações. O excesso máximo se aproxima de \\(0{,}0895\\) vezes a altura do salto, e a faixa onde ocorre se estreita quando entram mais modos. No ponto do salto, a série converge para a média dos limites laterais sob as hipóteses usuais.",
       "palavras": "Fourier Gibbs onda quadrada excesso overshoot salto descontinuidade soma parcial harmônicos",
+      "url": "/edt-fourier/",
       "revisado": false
     },
     {
@@ -44,6 +47,7 @@
       "enunciado": "Resolva \\(y'+2y=0\\) com \\(y(0)=3\\) pela transformada de Laplace.",
       "resolucao": "Com \\(Y(s)=\\mathcal L\\{y\\}(s)\\), vale \\(\\mathcal L\\{y'\\}=sY(s)-y(0)\\). Assim \\((s+2)Y(s)=3\\), logo \\(Y(s)=3/(s+2)\\). Como \\(\\mathcal L\\{e^{-2t}\\}=1/(s+2)\\) para \\(s>-2\\), a solução é \\(y(t)=3e^{-2t}\\).",
       "palavras": "Laplace transformada inversa PVI condição inicial derivada domínio s exponencial",
+      "url": "/edt-laplace/",
       "revisado": false
     },
     {
@@ -54,6 +58,7 @@
       "enunciado": "O que acontece no oscilador \\(x''+4x=\\cos(2t)\\) sem amortecimento?",
       "resolucao": "A frequência natural é \\(2\\) e coincide com a frequência da força. Uma solução particular é \\(x_p(t)=\\frac{t}{4}\\sin(2t)\\), válida por substituição. O fator \\(t\\) faz a amplitude do termo ressonante crescer. Com amortecimento positivo, a resposta permanente à mesma força harmônica permanece limitada.",
       "palavras": "EDO segunda ordem oscilador amortecimento ressonância frequência natural regime forçado massa mola",
+      "url": "/edt-segunda-ordem/",
       "revisado": false
     },
     {
@@ -64,6 +69,7 @@
       "enunciado": "Que recorrência vem de \\(y'=y\\) se eu escrever \\(y(x)=\\sum_{n=0}^\\infty a_nx^n\\) e \\(y(0)=1\\)?",
       "resolucao": "Derive termo a termo e alinhe os índices: \\(y'=\\sum_{n=0}^\\infty(n+1)a_{n+1}x^n\\). Ao igualar coeficientes, \\((n+1)a_{n+1}=a_n\\). A condição inicial dá \\(a_0=1\\). Assim \\(a_n=1/n!\\) e a série é a de \\(e^x\\).",
       "palavras": "EDO método da série de potências recorrência coeficientes solução em série ponto ordinário condição inicial",
+      "url": "/edt-serie-solucao/",
       "revisado": false
     }
   ]

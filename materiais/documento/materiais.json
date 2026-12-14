@@ -1,0 +1,1787 @@
+{
+  "limites-e-continuidade": {
+    "id": "limites-e-continuidade",
+    "titulo": "Limites e Continuidade (Limites e Derivadas)",
+    "disciplina": "Cálculo I",
+    "tipo": "Slides",
+    "autor": "Prof. Darlan (ECT/UFRN)",
+    "resumo": "Do limite intuitivo à derivada: limites laterais e infinitos, assíntotas, propriedades, Teorema do Confronto, continuidade e TVI, limites no infinito, definição de derivada, regras de derivação e derivação implícita.",
+    "metadados": "169 páginas · PDF · 3,5 MB",
+    "topicos": [
+      "Limites e limites laterais",
+      "Limites infinitos e assíntotas",
+      "Propriedades e Confronto",
+      "Continuidade e TVI",
+      "Limites no infinito",
+      "Definição de derivada",
+      "Regras de derivação"
+    ],
+    "relacionados": [
+      [
+        {
+          "rotulo": "Limites e continuidade",
+          "url": "../calc1-limites/"
+        },
+        {
+          "rotulo": "quiz",
+          "url": "../quiz/?atividade=calc1-limites"
+        }
+      ],
+      [
+        {
+          "rotulo": "Derivada e reta tangente",
+          "url": "../calc1-derivada/"
+        },
+        {
+          "rotulo": "quiz",
+          "url": "../quiz/?atividade=calc1-derivada"
+        }
+      ]
+    ],
+    "secao": "calculo-1",
+    "arquivos": [
+      {
+        "url": "calc1/limites-e-continuidade.pdf",
+        "formato": "pdf",
+        "rotulo": "PDF original"
+      }
+    ]
+  },
+  "aplicacoes-da-derivada-e-antiderivacao": {
+    "id": "aplicacoes-da-derivada-e-antiderivacao",
+    "titulo": "Aplicações da Derivada e Regras de Antiderivação",
+    "disciplina": "Cálculo I",
+    "tipo": "Slides",
+    "autor": "Material da disciplina (autoria não indicada no arquivo)",
+    "resumo": "L'Hôpital, reta tangente e normal, taxas de variação, linearização e diferenciais, taxas relacionadas, extremos, concavidade, esboço de curvas, Rolle e Valor Médio, primitivas, substituição, partes, série de Taylor, substituições trigonométricas e frações parciais.",
+    "metadados": "231 páginas · PDF · 6,1 MB",
+    "topicos": [
+      "L'Hôpital",
+      "Reta tangente e linearização",
+      "Taxas relacionadas",
+      "Máximos e mínimos",
+      "Esboço de curvas",
+      "Rolle e TVM",
+      "Técnicas de integração",
+      "Série de Taylor"
+    ],
+    "relacionados": [
+      [
+        {
+          "rotulo": "Limites e continuidade",
+          "url": "../calc1-limites/"
+        },
+        {
+          "rotulo": "quiz",
+          "url": "../quiz/?atividade=calc1-limites"
+        }
+      ],
+      [
+        {
+          "rotulo": "Derivada e reta tangente",
+          "url": "../calc1-derivada/"
+        },
+        {
+          "rotulo": "quiz",
+          "url": "../quiz/?atividade=calc1-derivada"
+        }
+      ],
+      [
+        {
+          "rotulo": "Otimização: caixa de volume fixo",
+          "url": "../calc1-otimizacao/"
+        },
+        {
+          "rotulo": "quiz",
+          "url": "../quiz/?atividade=calc1-otimizacao"
+        }
+      ],
+      [
+        {
+          "rotulo": "Polinômios de Taylor",
+          "url": "../calc1-taylor/"
+        },
+        {
+          "rotulo": "quiz",
+          "url": "../quiz/?atividade=calc1-taylor"
+        }
+      ]
+    ],
+    "secao": "calculo-1",
+    "arquivos": [
+      {
+        "url": "calc1/aplicacoes-da-derivada-e-antiderivacao.pdf",
+        "formato": "pdf",
+        "rotulo": "PDF original"
+      }
+    ]
+  },
+  "026-integral-definida-e-teorema-fundamental": {
+    "id": "026-integral-definida-e-teorema-fundamental",
+    "titulo": "Integral Definida e Teorema Fundamental do Cálculo",
+    "disciplina": "Cálculo I",
+    "tipo": "Slides",
+    "autor": "Prof. Sebastião G. de A. Neto (ECT/UFRN)",
+    "resumo": "Partição de um intervalo, somas de Riemann, definição da integral definida, propriedades e o Teorema Fundamental do Cálculo.",
+    "metadados": "18 páginas · PDF · 588 KB",
+    "topicos": [
+      "Partição",
+      "Somas de Riemann",
+      "Integral definida",
+      "TFC"
+    ],
+    "relacionados": [
+      [
+        {
+          "rotulo": "Soma de Riemann",
+          "url": "../riemann/"
+        },
+        {
+          "rotulo": "quiz",
+          "url": "../quiz/?atividade=riemann"
+        }
+      ],
+      [
+        {
+          "rotulo": "Área entre curvas",
+          "url": "../calc1-area-entre-curvas/"
+        },
+        {
+          "rotulo": "quiz",
+          "url": "../quiz/?atividade=calc1-area-entre-curvas"
+        }
+      ]
+    ],
+    "secao": "calculo-1",
+    "arquivos": [
+      {
+        "url": "calc1/026-integral-definida-e-teorema-fundamental.pdf",
+        "formato": "pdf",
+        "rotulo": "PDF original"
+      }
+    ]
+  },
+  "027-calculo-de-areas": {
+    "id": "027-calculo-de-areas",
+    "titulo": "Aplicação: Cálculo de Áreas",
+    "disciplina": "Cálculo I",
+    "tipo": "Slides",
+    "autor": "Prof. Sebastião G. de A. Neto (ECT/UFRN)",
+    "resumo": "Área sob o gráfico e área entre curvas, com exemplos de regiões limitadas por retas e funções.",
+    "metadados": "19 páginas · PDF · 687 KB",
+    "topicos": [
+      "Área sob uma curva",
+      "Área entre curvas",
+      "Pontos de interseção"
+    ],
+    "relacionados": [
+      [
+        {
+          "rotulo": "Área entre curvas",
+          "url": "../calc1-area-entre-curvas/"
+        },
+        {
+          "rotulo": "quiz",
+          "url": "../quiz/?atividade=calc1-area-entre-curvas"
+        }
+      ],
+      [
+        {
+          "rotulo": "Soma de Riemann",
+          "url": "../riemann/"
+        },
+        {
+          "rotulo": "quiz",
+          "url": "../quiz/?atividade=riemann"
+        }
+      ]
+    ],
+    "secao": "calculo-1",
+    "arquivos": [
+      {
+        "url": "calc1/027-calculo-de-areas.pdf",
+        "formato": "pdf",
+        "rotulo": "PDF original"
+      }
+    ]
+  },
+  "028-solidos-de-revolucao": {
+    "id": "028-solidos-de-revolucao",
+    "titulo": "Aplicação: Sólidos de Revolução",
+    "disciplina": "Cálculo I",
+    "tipo": "Slides",
+    "autor": "Prof. Sebastião G. de A. Neto (ECT/UFRN)",
+    "resumo": "Volume de sólidos obtidos pela rotação de regiões planas: método dos discos e das arruelas.",
+    "metadados": "9 páginas · PDF · 323 KB",
+    "topicos": [
+      "Discos",
+      "Arruelas",
+      "Rotação em torno dos eixos"
+    ],
+    "relacionados": [
+      [
+        {
+          "rotulo": "Volume de sólidos de revolução",
+          "url": "../calc1-volume-revolucao/"
+        },
+        {
+          "rotulo": "quiz",
+          "url": "../quiz/?atividade=calc1-volume-revolucao"
+        }
+      ],
+      [
+        {
+          "rotulo": "Superfície de Revolução",
+          "url": "../superficie-de-revolucao/"
+        },
+        {
+          "rotulo": "quiz",
+          "url": "../quiz/?atividade=superficie-de-revolucao"
+        }
+      ]
+    ],
+    "secao": "calculo-1",
+    "arquivos": [
+      {
+        "url": "calc1/028-solidos-de-revolucao.pdf",
+        "formato": "pdf",
+        "rotulo": "PDF original"
+      }
+    ]
+  },
+  "029-comprimento-de-arco": {
+    "id": "029-comprimento-de-arco",
+    "titulo": "Aplicação: Comprimento de Arco",
+    "disciplina": "Cálculo I",
+    "tipo": "Slides",
+    "autor": "Prof. Sebastião G. de A. Neto (ECT/UFRN)",
+    "resumo": "Comprimento de uma curva pela soma de segmentos e a fórmula integral do comprimento de arco.",
+    "metadados": "10 páginas · PDF · 491 KB",
+    "topicos": [
+      "Aproximação poligonal",
+      "Fórmula do comprimento"
+    ],
+    "relacionados": [
+      [
+        {
+          "rotulo": "Comprimento de arco",
+          "url": "../calc1-comprimento-arco/"
+        },
+        {
+          "rotulo": "quiz",
+          "url": "../quiz/?atividade=calc1-comprimento-arco"
+        }
+      ]
+    ],
+    "secao": "calculo-1",
+    "arquivos": [
+      {
+        "url": "calc1/029-comprimento-de-arco.pdf",
+        "formato": "pdf",
+        "rotulo": "PDF original"
+      }
+    ]
+  },
+  "030-centro-de-massa": {
+    "id": "030-centro-de-massa",
+    "titulo": "Aplicação: Centro de Massa",
+    "disciplina": "Cálculo I",
+    "tipo": "Slides",
+    "autor": "Prof. Sebastião G. de A. Neto (ECT/UFRN)",
+    "resumo": "Momentos e centro de massa de sistemas de partículas e de placas planas (centroide).",
+    "metadados": "10 páginas · PDF · 374 KB",
+    "topicos": [
+      "Momentos",
+      "Centro de massa",
+      "Centroide de regiões"
+    ],
+    "relacionados": [
+      [
+        {
+          "rotulo": "Área entre curvas",
+          "url": "../calc1-area-entre-curvas/"
+        },
+        {
+          "rotulo": "quiz",
+          "url": "../quiz/?atividade=calc1-area-entre-curvas"
+        }
+      ]
+    ],
+    "secao": "calculo-1",
+    "arquivos": [
+      {
+        "url": "calc1/030-centro-de-massa.pdf",
+        "formato": "pdf",
+        "rotulo": "PDF original"
+      }
+    ]
+  },
+  "031-trabalho-de-uma-forca": {
+    "id": "031-trabalho-de-uma-forca",
+    "titulo": "Aplicação: Trabalho Realizado por uma Força",
+    "disciplina": "Cálculo I",
+    "tipo": "Slides",
+    "autor": "Prof. Sebastião G. de A. Neto (ECT/UFRN)",
+    "resumo": "Trabalho de forças variáveis, com aplicações a molas (Lei de Hooke), cabos e bombeamento de líquidos.",
+    "metadados": "13 páginas · PDF · 926 KB",
+    "topicos": [
+      "Força variável",
+      "Lei de Hooke",
+      "Bombeamento"
+    ],
+    "relacionados": [
+      [
+        {
+          "rotulo": "Área entre curvas",
+          "url": "../calc1-area-entre-curvas/"
+        },
+        {
+          "rotulo": "quiz",
+          "url": "../quiz/?atividade=calc1-area-entre-curvas"
+        }
+      ]
+    ],
+    "secao": "calculo-1",
+    "arquivos": [
+      {
+        "url": "calc1/031-trabalho-de-uma-forca.pdf",
+        "formato": "pdf",
+        "rotulo": "PDF original"
+      }
+    ]
+  },
+  "030-edo-lineares-de-primeira-ordem": {
+    "id": "030-edo-lineares-de-primeira-ordem",
+    "titulo": "Aplicações da Integral: EDOs Lineares de 1ª Ordem",
+    "disciplina": "Cálculo I",
+    "tipo": "Slides",
+    "autor": "Prof. Sebastião G. de A. Neto (ECT/UFRN)",
+    "resumo": "Equações diferenciais ordinárias lineares de primeira ordem resolvidas pelo fator integrante, com problemas de valor inicial. Faz a ponte com Equações Diferenciais.",
+    "metadados": "11 páginas · PDF · 397 KB",
+    "topicos": [
+      "EDO linear de 1ª ordem",
+      "Fator integrante",
+      "Problema de valor inicial"
+    ],
+    "relacionados": [
+      [
+        {
+          "rotulo": "Campo de direções e EDOs de 1ª ordem",
+          "url": "../edt-campo-direcoes/"
+        },
+        {
+          "rotulo": "quiz",
+          "url": "../quiz/?atividade=edt-campo-direcoes"
+        }
+      ]
+    ],
+    "secao": "calculo-1",
+    "arquivos": [
+      {
+        "url": "calc1/030-edo-lineares-de-primeira-ordem.pdf",
+        "formato": "pdf",
+        "rotulo": "PDF original"
+      }
+    ]
+  },
+  "cdi2-sequencias": {
+    "id": "cdi2-sequencias",
+    "titulo": "Sequências Numéricas",
+    "disciplina": "Cálculo II",
+    "tipo": "Notas de aula",
+    "autor": "Prof. Hector L. Carrion Salazar (ECT/UFRN)",
+    "resumo": "Definição de sequência, convergência e divergência, sequências limitadas e monótonas e cálculo de limites de sequências.",
+    "metadados": "55 páginas · PDF · 3,0 MB",
+    "topicos": [
+      "Sequências",
+      "Convergência",
+      "Sequências monótonas e limitadas",
+      "Limites"
+    ],
+    "relacionados": [
+      [
+        {
+          "rotulo": "Séries Geométricas",
+          "url": "../serie-geometrica/"
+        },
+        {
+          "rotulo": "quiz",
+          "url": "../quiz/?atividade=serie-geometrica"
+        }
+      ]
+    ],
+    "secao": "notas",
+    "arquivos": [
+      {
+        "url": "cdi2-sequencias.pdf",
+        "formato": "pdf",
+        "rotulo": "PDF original"
+      }
+    ]
+  },
+  "cdi2-series-infinitas": {
+    "id": "cdi2-series-infinitas",
+    "titulo": "Séries Infinitas",
+    "disciplina": "Cálculo II",
+    "tipo": "Notas de aula",
+    "autor": "Prof. Hector L. Carrion Salazar (ECT/UFRN)",
+    "resumo": "Soma dos termos de uma sequência infinita: somas parciais, série geométrica, teste do n-ésimo termo e os primeiros critérios de convergência.",
+    "metadados": "18 páginas · PDF · 1,5 MB",
+    "topicos": [
+      "Somas parciais",
+      "Série geométrica",
+      "Teste do n-ésimo termo",
+      "Critérios de convergência"
+    ],
+    "relacionados": [
+      [
+        {
+          "rotulo": "Séries Geométricas",
+          "url": "../serie-geometrica/"
+        },
+        {
+          "rotulo": "quiz",
+          "url": "../quiz/?atividade=serie-geometrica"
+        }
+      ]
+    ],
+    "secao": "notas",
+    "arquivos": [
+      {
+        "url": "cdi2-series-infinitas.pdf",
+        "formato": "pdf",
+        "rotulo": "PDF original"
+      }
+    ]
+  },
+  "cdi2-series-alternadas": {
+    "id": "cdi2-series-alternadas",
+    "titulo": "Séries Alternadas",
+    "disciplina": "Cálculo II",
+    "tipo": "Notas de aula",
+    "autor": "Prof. Hector L. Carrion Salazar (ECT/UFRN)",
+    "resumo": "Critério de Leibniz, estimativa do erro, convergência absoluta e condicional.",
+    "metadados": "17 páginas · PDF · 206 KB",
+    "topicos": [
+      "Critério de Leibniz",
+      "Estimativa do erro",
+      "Convergência absoluta e condicional"
+    ],
+    "relacionados": [
+      [
+        {
+          "rotulo": "Séries Geométricas",
+          "url": "../serie-geometrica/"
+        },
+        {
+          "rotulo": "quiz",
+          "url": "../quiz/?atividade=serie-geometrica"
+        }
+      ],
+      [
+        {
+          "rotulo": "Série de Potência",
+          "url": "../serie-potencia/"
+        },
+        {
+          "rotulo": "quiz",
+          "url": "../quiz/?atividade=serie-potencia"
+        }
+      ]
+    ],
+    "secao": "notas",
+    "arquivos": [
+      {
+        "url": "cdi2-series-alternadas.pdf",
+        "formato": "pdf",
+        "rotulo": "PDF original"
+      }
+    ]
+  },
+  "cdi2-serie-de-potencia": {
+    "id": "cdi2-serie-de-potencia",
+    "titulo": "Séries de Potências",
+    "disciplina": "Cálculo II",
+    "tipo": "Notas de aula",
+    "autor": "Prof. Hector L. Carrion Salazar (ECT/UFRN)",
+    "resumo": "Raio e intervalo de convergência, representação de funções, derivação e integração termo a termo, séries de Taylor e Maclaurin.",
+    "metadados": "29 páginas · PDF · 1,7 MB",
+    "topicos": [
+      "Raio e intervalo de convergência",
+      "Representação de funções",
+      "Derivação e integração termo a termo",
+      "Taylor e Maclaurin"
+    ],
+    "relacionados": [
+      [
+        {
+          "rotulo": "Série de Potência",
+          "url": "../serie-potencia/"
+        },
+        {
+          "rotulo": "quiz",
+          "url": "../quiz/?atividade=serie-potencia"
+        }
+      ]
+    ],
+    "secao": "notas",
+    "arquivos": [
+      {
+        "url": "cdi2-serie-de-potencia.pdf",
+        "formato": "pdf",
+        "rotulo": "PDF original"
+      }
+    ]
+  },
+  "cdi2-sistemas-de-coordenadas": {
+    "id": "cdi2-sistemas-de-coordenadas",
+    "titulo": "Sistemas de Coordenadas, Curvas e Regiões",
+    "disciplina": "Cálculo II",
+    "tipo": "Notas de aula",
+    "autor": "Prof. Hector L. Carrion Salazar (ECT/UFRN)",
+    "resumo": "Coordenadas cartesianas, curvas, regiões planas e superfícies descritas por equações e desigualdades; base para coordenadas polares, cilíndricas e esféricas.",
+    "metadados": "56 páginas · PDF · 2,7 MB",
+    "topicos": [
+      "Coordenadas cartesianas",
+      "Curvas e retas",
+      "Regiões planas",
+      "Superfícies"
+    ],
+    "relacionados": [
+      [
+        {
+          "rotulo": "Curvas polares",
+          "url": "../curvasPlanas/"
+        },
+        {
+          "rotulo": "quiz",
+          "url": "../quiz/?atividade=curvasPlanas"
+        }
+      ],
+      [
+        {
+          "rotulo": "Curvas polares em 3D",
+          "url": "../polares-3d/"
+        },
+        {
+          "rotulo": "quiz",
+          "url": "../quiz/?atividade=polares-3d"
+        }
+      ],
+      [
+        {
+          "rotulo": "Coordenadas Cilíndricas",
+          "url": "../coordenadas-cilindricas/"
+        },
+        {
+          "rotulo": "quiz",
+          "url": "../quiz/?atividade=coordenadas-cilindricas"
+        }
+      ],
+      [
+        {
+          "rotulo": "Coordenadas Esféricas",
+          "url": "../coordenadas-esfericas/"
+        },
+        {
+          "rotulo": "quiz",
+          "url": "../quiz/?atividade=coordenadas-esfericas"
+        }
+      ]
+    ],
+    "secao": "notas",
+    "arquivos": [
+      {
+        "url": "cdi2-sistemas-de-coordenadas.pdf",
+        "formato": "pdf",
+        "rotulo": "PDF original"
+      }
+    ]
+  },
+  "cdi2-funcoes-de-varias-variaveis": {
+    "id": "cdi2-funcoes-de-varias-variaveis",
+    "titulo": "Funções de Várias Variáveis",
+    "disciplina": "Cálculo II",
+    "tipo": "Notas de aula",
+    "autor": "Prof. Hector L. Carrion Salazar (ECT/UFRN)",
+    "resumo": "Domínio e imagem, gráficos, curvas e superfícies de nível, com exemplos geométricos e aplicações.",
+    "metadados": "62 páginas · PDF · 2,6 MB",
+    "topicos": [
+      "Domínio e imagem",
+      "Gráficos",
+      "Curvas de nível",
+      "Superfícies de nível"
+    ],
+    "relacionados": [
+      [
+        {
+          "rotulo": "Limite de Duas Variáveis",
+          "url": "../limite-duas-var/"
+        },
+        {
+          "rotulo": "quiz",
+          "url": "../quiz/?atividade=limite-duas-var"
+        }
+      ],
+      [
+        {
+          "rotulo": "Plano Tangente",
+          "url": "../PlanoTangente/"
+        },
+        {
+          "rotulo": "quiz",
+          "url": "../quiz/?atividade=PlanoTangente"
+        }
+      ],
+      [
+        {
+          "rotulo": "Interseção com quádricas",
+          "url": "../intersecao-quadricas/"
+        },
+        {
+          "rotulo": "quiz",
+          "url": "../quiz/?atividade=intersecao-quadricas"
+        }
+      ]
+    ],
+    "secao": "notas",
+    "arquivos": [
+      {
+        "url": "cdi2-funcoes-de-varias-variaveis.pdf",
+        "formato": "pdf",
+        "rotulo": "PDF original"
+      }
+    ]
+  },
+  "integral-dupla": {
+    "id": "integral-dupla",
+    "titulo": "Integral Dupla",
+    "disciplina": "Cálculo III",
+    "tipo": "Slides",
+    "autor": "Prof. Hector L. Carrion Salazar (ECT/UFRN)",
+    "resumo": "Da ideia de volume à integral dupla: somas de Riemann, Teorema de Fubini em retângulos e em regiões arbitrárias, propriedades e o caso de funções descontínuas.",
+    "metadados": "71 páginas · PDF · 3,3 MB",
+    "topicos": [
+      "Volume de um sólido",
+      "Soma de Riemann e integral dupla",
+      "Fubini em retângulos",
+      "Fubini em regiões arbitrárias",
+      "Propriedades",
+      "Funções descontínuas"
+    ],
+    "relacionados": [
+      [
+        {
+          "rotulo": "Soma de Riemann dupla",
+          "url": "../riemann-3d/"
+        },
+        {
+          "rotulo": "quiz",
+          "url": "../quiz/?atividade=riemann-3d"
+        }
+      ],
+      [
+        {
+          "rotulo": "Integrais duplas",
+          "url": "../integral-dupla/"
+        },
+        {
+          "rotulo": "quiz",
+          "url": "../quiz/?atividade=integral-dupla"
+        }
+      ]
+    ],
+    "secao": "notas",
+    "arquivos": [
+      {
+        "url": "integral-dupla.pdf",
+        "formato": "pdf",
+        "rotulo": "PDF original"
+      }
+    ]
+  },
+  "mudanca-de-coordenadas-integrais-duplas": {
+    "id": "mudanca-de-coordenadas-integrais-duplas",
+    "titulo": "Mudança de Coordenadas em Integrais Duplas",
+    "disciplina": "Cálculo III",
+    "tipo": "Slides",
+    "autor": "Prof. Hector L. Carrion Salazar (ECT/UFRN)",
+    "resumo": "Transformações do plano, a fórmula da mudança de variáveis com o jacobiano, coordenadas polares e aplicações em Física.",
+    "metadados": "65 páginas · PDF · 1,1 MB",
+    "topicos": [
+      "Transformação geral",
+      "Fórmula da mudança de variáveis",
+      "Coordenadas polares",
+      "Aplicações em Física"
+    ],
+    "relacionados": [
+      [
+        {
+          "rotulo": "Integrais duplas",
+          "url": "../integral-dupla/"
+        },
+        {
+          "rotulo": "quiz",
+          "url": "../quiz/?atividade=integral-dupla"
+        }
+      ],
+      [
+        {
+          "rotulo": "Curvas polares",
+          "url": "../curvasPlanas/"
+        },
+        {
+          "rotulo": "quiz",
+          "url": "../quiz/?atividade=curvasPlanas"
+        }
+      ],
+      [
+        {
+          "rotulo": "Coordenadas Cilíndricas",
+          "url": "../coordenadas-cilindricas/"
+        },
+        {
+          "rotulo": "quiz",
+          "url": "../quiz/?atividade=coordenadas-cilindricas"
+        }
+      ]
+    ],
+    "secao": "notas",
+    "arquivos": [
+      {
+        "url": "mudanca-de-coordenadas-integrais-duplas.pdf",
+        "formato": "pdf",
+        "rotulo": "PDF original"
+      }
+    ]
+  },
+  "integral-tripla": {
+    "id": "integral-tripla",
+    "titulo": "Integral Tripla: Conceitos, Definição e Aplicações",
+    "disciplina": "Cálculo III",
+    "tipo": "Slides",
+    "autor": "Prof. Hector L. Carrion Salazar (ECT/UFRN)",
+    "resumo": "Motivação física e geométrica, definição por somas de Riemann, Fubini em paralelepípedos, regiões elementares pelo método das projeções e uma aplicação à estrutura da Terra.",
+    "metadados": "63 páginas · PDF · 2,3 MB",
+    "topicos": [
+      "Motivação física e geométrica",
+      "Definição via soma de Riemann",
+      "Fubini em paralelepípedos",
+      "Regiões elementares e projeções",
+      "Aplicação à geometria terrestre"
+    ],
+    "relacionados": [
+      [
+        {
+          "rotulo": "Integrais triplas",
+          "url": "../integral-tripla/"
+        },
+        {
+          "rotulo": "quiz",
+          "url": "../quiz/?atividade=integral-tripla"
+        }
+      ],
+      [
+        {
+          "rotulo": "Projeção de sólidos",
+          "url": "../projecao/"
+        },
+        {
+          "rotulo": "quiz",
+          "url": "../quiz/?atividade=projecao"
+        }
+      ],
+      [
+        {
+          "rotulo": "Coordenadas Cilíndricas",
+          "url": "../coordenadas-cilindricas/"
+        },
+        {
+          "rotulo": "quiz",
+          "url": "../quiz/?atividade=coordenadas-cilindricas"
+        }
+      ],
+      [
+        {
+          "rotulo": "Coordenadas Esféricas",
+          "url": "../coordenadas-esfericas/"
+        },
+        {
+          "rotulo": "quiz",
+          "url": "../quiz/?atividade=coordenadas-esfericas"
+        }
+      ]
+    ],
+    "secao": "notas",
+    "arquivos": [
+      {
+        "url": "integral-tripla.pdf",
+        "formato": "pdf",
+        "rotulo": "PDF original"
+      }
+    ]
+  },
+  "campos-vetoriais-modulo-1": {
+    "id": "campos-vetoriais-modulo-1",
+    "titulo": "Campos Vetoriais, Módulo 1: Operadores Diferenciais",
+    "disciplina": "Cálculo III",
+    "tipo": "Slides",
+    "autor": "Material da disciplina (ECT/UFRN)",
+    "resumo": "Campos escalares e vetoriais, rotacional e divergente, identidades vetoriais, operadores de segunda ordem e aplicações da equação de Laplace (capacitor e condução térmica).",
+    "metadados": "76 páginas · PDF · 6,2 MB",
+    "topicos": [
+      "Campos escalares",
+      "Campos vetoriais",
+      "Rotacional e divergente",
+      "Identidades vetoriais",
+      "Operadores de 2ª ordem",
+      "Equação de Laplace"
+    ],
+    "relacionados": [
+      [
+        {
+          "rotulo": "Campo vetorial",
+          "url": "../campo-vetorial/"
+        },
+        {
+          "rotulo": "quiz",
+          "url": "../quiz/?atividade=campo-vetorial"
+        }
+      ],
+      [
+        {
+          "rotulo": "Campo elétrico",
+          "url": "../campo-eletrico/"
+        },
+        {
+          "rotulo": "quiz",
+          "url": "../quiz/?atividade=campo-eletrico"
+        }
+      ]
+    ],
+    "secao": "notas",
+    "arquivos": [
+      {
+        "url": "campos-vetoriais-modulo-1.pdf",
+        "formato": "pdf",
+        "rotulo": "PDF original"
+      }
+    ]
+  },
+  "campos-vetoriais-modulo-2": {
+    "id": "campos-vetoriais-modulo-2",
+    "titulo": "Campos Vetoriais, Módulo 2: Integrais de Linha e Campos Conservativos",
+    "disciplina": "Cálculo III",
+    "tipo": "Slides",
+    "autor": "Material da disciplina (ECT/UFRN)",
+    "resumo": "Integrais de linha de campos escalares e vetoriais, suas propriedades, as equivalências que caracterizam campos conservativos e as consequências em Física.",
+    "metadados": "59 páginas · PDF · 810 KB",
+    "topicos": [
+      "Integrais de linha",
+      "Propriedades",
+      "Campos conservativos: equivalências",
+      "Campos conservativos e Física"
+    ],
+    "relacionados": [
+      [
+        {
+          "rotulo": "Integral de linha",
+          "url": "../integral-linha/"
+        },
+        {
+          "rotulo": "quiz",
+          "url": "../quiz/?atividade=integral-linha"
+        }
+      ],
+      [
+        {
+          "rotulo": "Campo vetorial",
+          "url": "../campo-vetorial/"
+        },
+        {
+          "rotulo": "quiz",
+          "url": "../quiz/?atividade=campo-vetorial"
+        }
+      ],
+      [
+        {
+          "rotulo": "Campo elétrico",
+          "url": "../campo-eletrico/"
+        },
+        {
+          "rotulo": "quiz",
+          "url": "../quiz/?atividade=campo-eletrico"
+        }
+      ]
+    ],
+    "secao": "notas",
+    "arquivos": [
+      {
+        "url": "campos-vetoriais-modulo-2.pdf",
+        "formato": "pdf",
+        "rotulo": "PDF original"
+      }
+    ]
+  },
+  "campos-vetoriais-modulo-3": {
+    "id": "campos-vetoriais-modulo-3",
+    "titulo": "Campos Vetoriais, Módulo 3: Green, Fluxo, Stokes e Gauss",
+    "disciplina": "Cálculo III",
+    "tipo": "Slides",
+    "autor": "Material da disciplina (ECT/UFRN)",
+    "resumo": "Teorema de Green, integrais de superfície, fluxo e os grandes teoremas do espaço: Stokes e Gauss (divergência).",
+    "metadados": "32 páginas · PDF · 433 KB",
+    "topicos": [
+      "Teorema de Green",
+      "Integrais de superfície",
+      "Fluxo",
+      "Teoremas de Stokes e Gauss"
+    ],
+    "relacionados": [
+      [
+        {
+          "rotulo": "Fluxo em um plano",
+          "url": "../fluxo/"
+        },
+        {
+          "rotulo": "quiz",
+          "url": "../quiz/?atividade=fluxo"
+        }
+      ],
+      [
+        {
+          "rotulo": "Fluxo em superfícies",
+          "url": "../fluxo-parametrico/"
+        },
+        {
+          "rotulo": "quiz",
+          "url": "../quiz/?atividade=fluxo-parametrico"
+        }
+      ],
+      [
+        {
+          "rotulo": "Teorema de Stokes",
+          "url": "../stokes/"
+        },
+        {
+          "rotulo": "quiz",
+          "url": "../quiz/?atividade=stokes"
+        }
+      ]
+    ],
+    "secao": "notas",
+    "arquivos": [
+      {
+        "url": "campos-vetoriais-modulo-3.pdf",
+        "formato": "pdf",
+        "rotulo": "PDF original"
+      }
+    ]
+  },
+  "superficies-parametrizadas": {
+    "id": "superficies-parametrizadas",
+    "titulo": "Superfícies Parametrizadas em R³ e Grandes Teoremas",
+    "disciplina": "Cálculo III",
+    "tipo": "Slides",
+    "autor": "Prof. Hector L. Carrion Salazar (ECT/UFRN)",
+    "resumo": "Da intuição geométrica à parametrização de superfícies, integrais de superfície, fluxo, Teorema da Divergência e Teorema de Stokes.",
+    "metadados": "74 páginas · PDF · 1,9 MB",
+    "topicos": [
+      "Parametrização de superfícies",
+      "Integrais de superfície",
+      "Fluxo",
+      "Teorema da Divergência",
+      "Teorema de Stokes"
+    ],
+    "relacionados": [
+      [
+        {
+          "rotulo": "Superfícies Paramétricas",
+          "url": "../super-parametrica/"
+        },
+        {
+          "rotulo": "quiz",
+          "url": "../quiz/?atividade=super-parametrica"
+        }
+      ],
+      [
+        {
+          "rotulo": "Superfície de Revolução",
+          "url": "../superficie-de-revolucao/"
+        },
+        {
+          "rotulo": "quiz",
+          "url": "../quiz/?atividade=superficie-de-revolucao"
+        }
+      ],
+      [
+        {
+          "rotulo": "Plano Tangente",
+          "url": "../PlanoTangente/"
+        },
+        {
+          "rotulo": "quiz",
+          "url": "../quiz/?atividade=PlanoTangente"
+        }
+      ],
+      [
+        {
+          "rotulo": "Fluxo em superfícies",
+          "url": "../fluxo-parametrico/"
+        },
+        {
+          "rotulo": "quiz",
+          "url": "../quiz/?atividade=fluxo-parametrico"
+        }
+      ],
+      [
+        {
+          "rotulo": "Teorema de Stokes",
+          "url": "../stokes/"
+        },
+        {
+          "rotulo": "quiz",
+          "url": "../quiz/?atividade=stokes"
+        }
+      ]
+    ],
+    "secao": "notas",
+    "arquivos": [
+      {
+        "url": "superficies-parametrizadas.pdf",
+        "formato": "pdf",
+        "rotulo": "PDF original"
+      }
+    ]
+  },
+  "dos-numeros-reais-aos-octonions-2026": {
+    "id": "dos-numeros-reais-aos-octonions-2026",
+    "titulo": "Seminário dos números reais aos octonions (slides) — 2026 — ECT",
+    "disciplina": "Seminários",
+    "tipo": "Slides de seminário",
+    "autor": "Prof. Hector L. Carrion Salazar (ECT/UFRN)",
+    "resumo": "",
+    "metadados": "2026 · ECT · PDF · 7,5 MB",
+    "topicos": [],
+    "relacionados": [],
+    "secao": "seminarios",
+    "arquivos": [
+      {
+        "url": "seminarios/dos-numeros-reais-aos-octonions-2026.pdf",
+        "formato": "pdf",
+        "rotulo": "PDF original"
+      }
+    ]
+  },
+  "tabela-derivadas-e-integrais": {
+    "id": "tabela-derivadas-e-integrais",
+    "titulo": "Tabela de Derivadas e Integrais Imediatas",
+    "disciplina": "Cálculo I",
+    "tipo": "Consulta",
+    "autor": "Prof. Sebastião G. de A. Neto (ECT/UFRN)",
+    "resumo": "Folha de consulta com derivadas, integrais imediatas e identidades trigonométricas.",
+    "metadados": "1 página · PDF · 360 KB",
+    "topicos": [
+      "Derivadas",
+      "Integrais imediatas",
+      "Identidades"
+    ],
+    "relacionados": [
+      [
+        {
+          "rotulo": "Derivada e reta tangente",
+          "url": "../calc1-derivada/"
+        },
+        {
+          "rotulo": "quiz",
+          "url": "../quiz/?atividade=calc1-derivada"
+        }
+      ]
+    ],
+    "secao": "calculo-1",
+    "arquivos": [
+      {
+        "url": "calc1/tabela-derivadas-e-integrais.pdf",
+        "formato": "pdf",
+        "rotulo": "PDF original"
+      }
+    ]
+  },
+  "circulo-trigonometrico": {
+    "id": "circulo-trigonometrico",
+    "titulo": "Círculo Trigonométrico",
+    "disciplina": "Cálculo I",
+    "tipo": "Consulta",
+    "autor": "Sebastião Neto (ECT/UFRN)",
+    "resumo": "Círculo trigonométrico com os ângulos notáveis e os valores de seno e cosseno.",
+    "metadados": "1 página · PDF · 218 KB",
+    "topicos": [
+      "Ângulos notáveis",
+      "Seno e cosseno"
+    ],
+    "relacionados": [
+      [
+        {
+          "rotulo": "Polinômios de Taylor",
+          "url": "../calc1-taylor/"
+        },
+        {
+          "rotulo": "quiz",
+          "url": "../quiz/?atividade=calc1-taylor"
+        }
+      ]
+    ],
+    "secao": "calculo-1",
+    "arquivos": [
+      {
+        "url": "calc1/circulo-trigonometrico.pdf",
+        "formato": "pdf",
+        "rotulo": "PDF original"
+      }
+    ]
+  },
+  "lista-vi-integrais-e-aplicacoes": {
+    "id": "lista-vi-integrais-e-aplicacoes",
+    "titulo": "Lista de Exercícios – Unidade III: Integrais Definidas e Aplicações",
+    "disciplina": "Cálculo I",
+    "tipo": "Lista",
+    "autor": "Prof. Sebastião G. de A. Neto (ECT/UFRN)",
+    "resumo": "95 itens: integrais definidas, técnicas de integração, áreas, volumes de revolução, comprimento de arco e EDOs separáveis. O arquivo traz gabarito só com as respostas; na plataforma cada item tem resolução passo a passo e as divergências com o gabarito estão sinalizadas.",
+    "metadados": "4 páginas · PDF · 429 KB",
+    "topicos": [
+      "Integrais definidas",
+      "Técnicas de integração",
+      "Áreas e volumes",
+      "Comprimento de arco",
+      "EDOs separáveis"
+    ],
+    "relacionados": [
+      [
+        {
+          "rotulo": "Soma de Riemann",
+          "url": "../riemann/"
+        },
+        {
+          "rotulo": "quiz",
+          "url": "../quiz/?atividade=riemann"
+        }
+      ],
+      [
+        {
+          "rotulo": "Área entre curvas",
+          "url": "../calc1-area-entre-curvas/"
+        },
+        {
+          "rotulo": "quiz",
+          "url": "../quiz/?atividade=calc1-area-entre-curvas"
+        }
+      ],
+      [
+        {
+          "rotulo": "Volume de sólidos de revolução",
+          "url": "../calc1-volume-revolucao/"
+        },
+        {
+          "rotulo": "quiz",
+          "url": "../quiz/?atividade=calc1-volume-revolucao"
+        }
+      ],
+      [
+        {
+          "rotulo": "Comprimento de arco",
+          "url": "../calc1-comprimento-arco/"
+        },
+        {
+          "rotulo": "quiz",
+          "url": "../quiz/?atividade=calc1-comprimento-arco"
+        }
+      ],
+      [
+        {
+          "rotulo": "Campo de direções e EDOs de 1ª ordem",
+          "url": "../edt-campo-direcoes/"
+        },
+        {
+          "rotulo": "quiz",
+          "url": "../quiz/?atividade=edt-campo-direcoes"
+        }
+      ]
+    ],
+    "secao": "calculo-1",
+    "arquivos": [
+      {
+        "url": "calc1/listas/lista-vi-integrais-e-aplicacoes.pdf",
+        "formato": "pdf",
+        "rotulo": "PDF original"
+      }
+    ],
+    "acoes": [
+      {
+        "rotulo": "Estudar as questões com resolução",
+        "url": "../listas/?doc=lista-vi"
+      }
+    ]
+  },
+  "lista-exercicios-calculo-1-stewart": {
+    "id": "lista-exercicios-calculo-1-stewart",
+    "titulo": "Lista de Exercícios de Cálculo 1",
+    "disciplina": "Cálculo I",
+    "tipo": "Lista",
+    "autor": "Prof. Darlan (ECT/UFRN), exercícios do Stewart, Cálculo, 8ª ed.",
+    "resumo": "Exercícios das seções 2.1 a 4.7 do livro adotado: limites, continuidade, derivadas e suas aplicações. As resoluções da plataforma indicam seção, número e página da lista.",
+    "metadados": "68 páginas · PDF · 1,2 MB",
+    "topicos": [
+      "Limites e continuidade",
+      "Derivadas",
+      "Regras de derivação",
+      "Aplicações da derivada",
+      "Otimização"
+    ],
+    "relacionados": [
+      [
+        {
+          "rotulo": "Limites e continuidade",
+          "url": "../calc1-limites/"
+        },
+        {
+          "rotulo": "quiz",
+          "url": "../quiz/?atividade=calc1-limites"
+        }
+      ],
+      [
+        {
+          "rotulo": "Derivada e reta tangente",
+          "url": "../calc1-derivada/"
+        },
+        {
+          "rotulo": "quiz",
+          "url": "../quiz/?atividade=calc1-derivada"
+        }
+      ],
+      [
+        {
+          "rotulo": "Otimização: caixa de volume fixo",
+          "url": "../calc1-otimizacao/"
+        },
+        {
+          "rotulo": "quiz",
+          "url": "../quiz/?atividade=calc1-otimizacao"
+        }
+      ],
+      [
+        {
+          "rotulo": "Polinômios de Taylor",
+          "url": "../calc1-taylor/"
+        },
+        {
+          "rotulo": "quiz",
+          "url": "../quiz/?atividade=calc1-taylor"
+        }
+      ]
+    ],
+    "secao": "calculo-1",
+    "arquivos": [
+      {
+        "url": "calc1/listas/lista-exercicios-calculo-1-stewart.pdf",
+        "formato": "pdf",
+        "rotulo": "PDF original"
+      }
+    ],
+    "acoes": [
+      {
+        "rotulo": "Estudar as questões com resolução",
+        "url": "../listas/?doc=stewart"
+      }
+    ]
+  },
+  "2025-provas-estrela-e-hexagono-gabarito": {
+    "id": "2025-provas-estrela-e-hexagono-gabarito",
+    "titulo": "Provas Estrela e Hexágono (09/06/2025)",
+    "disciplina": "Cálculo I",
+    "tipo": "Enunciado e gabarito",
+    "autor": "Prof. Darlan (ECT/UFRN)",
+    "resumo": "Duas versões da mesma prova, resolvidas à mão: limite com L'Hôpital, crescimento e concavidade, otimização de uma caixa, polinômio de Taylor e antiderivada por substituição trigonométrica.",
+    "metadados": "",
+    "topicos": [
+      "L'Hôpital",
+      "Crescimento e concavidade",
+      "Otimização",
+      "Taylor",
+      "Substituição trigonométrica"
+    ],
+    "relacionados": [
+      [
+        {
+          "rotulo": "Limites e continuidade",
+          "url": "../calc1-limites/"
+        },
+        {
+          "rotulo": "quiz",
+          "url": "../quiz/?atividade=calc1-limites"
+        }
+      ],
+      [
+        {
+          "rotulo": "Otimização: caixa de volume fixo",
+          "url": "../calc1-otimizacao/"
+        },
+        {
+          "rotulo": "quiz",
+          "url": "../quiz/?atividade=calc1-otimizacao"
+        }
+      ],
+      [
+        {
+          "rotulo": "Polinômios de Taylor",
+          "url": "../calc1-taylor/"
+        },
+        {
+          "rotulo": "quiz",
+          "url": "../quiz/?atividade=calc1-taylor"
+        }
+      ]
+    ],
+    "secao": "calculo-1",
+    "arquivos": [
+      {
+        "url": "calc1/provas/2025-provas-estrela-e-hexagono-enunciado.pdf",
+        "formato": "pdf",
+        "rotulo": "Enunciado",
+        "metadados": "8 páginas · PDF · Versão para estudo"
+      },
+      {
+        "url": "calc1/provas/2025-provas-estrela-e-hexagono-gabarito.pdf",
+        "formato": "pdf",
+        "rotulo": "Gabarito original",
+        "metadados": "8 páginas · PDF · 2,3 MB"
+      }
+    ],
+    "acoes": [
+      {
+        "rotulo": "Estudar as questões com resolução",
+        "url": "../listas/?doc=provas-estrela-hexagono"
+      }
+    ]
+  },
+  "avaliacao-unidade-iii-gabarito": {
+    "id": "avaliacao-unidade-iii-gabarito",
+    "titulo": "Avaliação – Unidade III",
+    "disciplina": "Cálculo I",
+    "tipo": "Enunciado e gabarito",
+    "autor": "Prof. Sebastião G. de A. Neto (ECT/UFRN)",
+    "resumo": "Integral por partes, integral de cos², frações parciais, área entre curvas e uma integral imprópria, com resolução do professor.",
+    "metadados": "",
+    "topicos": [
+      "Integração por partes",
+      "Frações parciais",
+      "Área entre curvas",
+      "Integral imprópria"
+    ],
+    "relacionados": [
+      [
+        {
+          "rotulo": "Área entre curvas",
+          "url": "../calc1-area-entre-curvas/"
+        },
+        {
+          "rotulo": "quiz",
+          "url": "../quiz/?atividade=calc1-area-entre-curvas"
+        }
+      ],
+      [
+        {
+          "rotulo": "Integrais impróprias",
+          "url": "../calc1-integrais-improprias/"
+        },
+        {
+          "rotulo": "quiz",
+          "url": "../quiz/?atividade=calc1-integrais-improprias"
+        }
+      ]
+    ],
+    "secao": "calculo-1",
+    "arquivos": [
+      {
+        "url": "calc1/provas/avaliacao-unidade-iii-enunciado.pdf",
+        "formato": "pdf",
+        "rotulo": "Enunciado",
+        "metadados": "2 páginas · PDF · Versão para estudo"
+      },
+      {
+        "url": "calc1/provas/avaliacao-unidade-iii-gabarito.pdf",
+        "formato": "pdf",
+        "rotulo": "Gabarito original",
+        "metadados": "2 páginas · PDF · 560 KB"
+      }
+    ],
+    "acoes": [
+      {
+        "rotulo": "Estudar as questões com resolução",
+        "url": "../listas/?doc=avaliacao-unidade-iii"
+      }
+    ]
+  },
+  "fracoes-parciais-exercicio-resolvido": {
+    "id": "fracoes-parciais-exercicio-resolvido",
+    "titulo": "Frações Parciais – Exercício Resolvido",
+    "disciplina": "Cálculo I",
+    "tipo": "Exercício resolvido",
+    "autor": "Resolução manuscrita (autoria não indicada no arquivo)",
+    "resumo": "Integral de uma função racional resolvida por decomposição em frações parciais.",
+    "metadados": "1 página · PDF · 198 KB",
+    "topicos": [
+      "Frações parciais"
+    ],
+    "relacionados": [
+      [
+        {
+          "rotulo": "Integrais impróprias",
+          "url": "../calc1-integrais-improprias/"
+        },
+        {
+          "rotulo": "quiz",
+          "url": "../quiz/?atividade=calc1-integrais-improprias"
+        }
+      ]
+    ],
+    "secao": "calculo-1",
+    "arquivos": [
+      {
+        "url": "calc1/provas/fracoes-parciais-exercicio-resolvido.pdf",
+        "formato": "pdf",
+        "rotulo": "PDF original"
+      }
+    ],
+    "acoes": [
+      {
+        "rotulo": "Estudar as questões com resolução",
+        "url": "../listas/?doc=fracoes-parciais"
+      }
+    ]
+  },
+  "lista-ii-unidade-iii-integrais-improprias": {
+    "id": "lista-ii-unidade-iii-integrais-improprias",
+    "titulo": "Lista de Exercícios II – Unidade III: Integrais Impróprias (Cálculo II)",
+    "disciplina": "Cálculo II",
+    "tipo": "Lista",
+    "autor": "Prof. Neto (ECT/UFRN), exercícios do Anton, Cálculo vol. 1, seção 8.8",
+    "resumo": "Integrais impróprias com intervalo infinito e com descontinuidade no integrando. O arquivo traz as respostas.",
+    "metadados": "1 página · PDF · 174 KB",
+    "topicos": [
+      "Integrais impróprias",
+      "Convergência e divergência"
+    ],
+    "relacionados": [
+      [
+        {
+          "rotulo": "Integrais impróprias",
+          "url": "../calc1-integrais-improprias/"
+        },
+        {
+          "rotulo": "quiz",
+          "url": "../quiz/?atividade=calc1-integrais-improprias"
+        }
+      ]
+    ],
+    "secao": "notas",
+    "arquivos": [
+      {
+        "url": "calc1/listas/lista-ii-unidade-iii-integrais-improprias.pdf",
+        "formato": "pdf",
+        "rotulo": "PDF original"
+      }
+    ],
+    "acoes": [
+      {
+        "rotulo": "Estudar as questões com resolução",
+        "url": "../listas/?doc=lista-ii"
+      }
+    ]
+  },
+  "guia-de-conteudos-edt": {
+    "id": "guia-de-conteudos-edt",
+    "titulo": "Guia de conteúdos de EDT",
+    "disciplina": "EDT",
+    "tipo": "Guia de conteúdos",
+    "autor": "",
+    "resumo": "Conteúdos mais utilizados na disciplina, com o período de cada tópico",
+    "metadados": "Imagem · PNG",
+    "topicos": [],
+    "relacionados": [],
+    "secao": "edt",
+    "arquivos": [
+      {
+        "url": "edt/guia-de-conteudos-edt.png",
+        "formato": "png",
+        "rotulo": "Imagem original",
+        "alternativo": "Lista dos conteúdos de EDT: modelos matemáticos básicos; classificação de equações diferenciais; EDOs de primeira ordem; de segunda ordem; de ordens superiores; soluções por séries; transformadas de Laplace; séries de Fourier; equações diferenciais parciais"
+      }
+    ]
+  },
+  "livro-referencia-edt": {
+    "id": "livro-referencia-edt",
+    "titulo": "Elementary Differential Equations and Boundary Value Problems",
+    "disciplina": "EDT",
+    "tipo": "Livro de referência",
+    "autor": "William E. Boyce, Richard C. DiPrima e Douglas B. Meade · 11ª ed. · Wiley, 2017 · em inglês",
+    "resumo": "Livro-texto de referência dos tópicos de EDT. Por ser uma obra comercial, o PDF não é distribuído aqui. Consulte a biblioteca da UFRN ou a edição em português (Equações Diferenciais Elementares e Problemas de Valores de Contorno, LTC).",
+    "metadados": "Não disponível neste site",
+    "topicos": [
+      "Cap. 1–4: EDOs",
+      "Cap. 5: séries",
+      "Cap. 6: Laplace",
+      "Cap. 10: Fourier e EDPs"
+    ],
+    "relacionados": [],
+    "secao": "edt",
+    "arquivos": []
+  },
+  "cdi2-2024-2-p1": {
+    "id": "cdi2-2024-2-p1",
+    "titulo": "P1 · Cálculo II · 2024.2",
+    "disciplina": "Cálculo II · 2024.2",
+    "tipo": "Enunciado",
+    "autor": "",
+    "resumo": "Curvas parametrizadas, velocidade e aceleração, curvatura, coordenadas polares.",
+    "metadados": "",
+    "topicos": [],
+    "relacionados": [],
+    "secao": "sem-2024-2",
+    "arquivos": [
+      {
+        "url": "provas/cdi2-2024-2-p1.pdf",
+        "formato": "pdf",
+        "rotulo": "Enunciado",
+        "metadados": "4 p. · 37 KB"
+      }
+    ]
+  },
+  "cdi2-2024-2-p2": {
+    "id": "cdi2-2024-2-p2",
+    "titulo": "P2 · Cálculo II · 2024.2",
+    "disciplina": "Cálculo II · 2024.2",
+    "tipo": "Enunciado e Gabarito",
+    "autor": "",
+    "resumo": "Funções de várias variáveis, curvas de nível, derivada direcional, plano tangente, máximos, mínimos e pontos de sela.",
+    "metadados": "",
+    "topicos": [],
+    "relacionados": [],
+    "secao": "sem-2024-2",
+    "arquivos": [
+      {
+        "url": "provas/cdi2-2024-2-p2.pdf",
+        "formato": "pdf",
+        "rotulo": "Enunciado",
+        "metadados": "4 p. · 108 KB"
+      },
+      {
+        "url": "provas/cdi2-2024-2-p2-gabarito.pdf",
+        "formato": "pdf",
+        "rotulo": "Gabarito",
+        "metadados": "14 p. · 10,5 MB"
+      }
+    ]
+  },
+  "cdi2-2024-2-p3": {
+    "id": "cdi2-2024-2-p3",
+    "titulo": "P3 · Cálculo II · 2024.2",
+    "disciplina": "Cálculo II · 2024.2",
+    "tipo": "Enunciado e gabarito",
+    "autor": "",
+    "resumo": "Sequências e séries: convergência, critérios e séries de potências.",
+    "metadados": "",
+    "topicos": [],
+    "relacionados": [],
+    "secao": "sem-2024-2",
+    "arquivos": [
+      {
+        "url": "provas/cdi2-2024-2-p3-enunciado.pdf",
+        "formato": "pdf",
+        "rotulo": "Enunciado",
+        "metadados": "4 páginas · PDF · Versão para estudo"
+      },
+      {
+        "url": "provas/cdi2-2024-2-p3-gabarito.pdf",
+        "formato": "pdf",
+        "rotulo": "Gabarito original",
+        "metadados": "11 p. · 8,9 MB"
+      }
+    ]
+  },
+  "cdi2-2024-2-pf": {
+    "id": "cdi2-2024-2-pf",
+    "titulo": "Prova final · Cálculo II · 2024.2",
+    "disciplina": "Cálculo II · 2024.2",
+    "tipo": "Enunciado e gabarito",
+    "autor": "",
+    "resumo": "Curvas, funções de várias variáveis e séries de potências e de Taylor.",
+    "metadados": "",
+    "topicos": [],
+    "relacionados": [],
+    "secao": "sem-2024-2",
+    "arquivos": [
+      {
+        "url": "provas/cdi2-2024-2-pf-enunciado.pdf",
+        "formato": "pdf",
+        "rotulo": "Enunciado",
+        "metadados": "4 páginas · PDF · Versão para estudo"
+      },
+      {
+        "url": "provas/cdi2-2024-2-pf-gabarito.pdf",
+        "formato": "pdf",
+        "rotulo": "Gabarito original",
+        "metadados": "9 p. · 10,0 MB"
+      }
+    ]
+  },
+  "cdi2-2025-2-p2": {
+    "id": "cdi2-2025-2-p2",
+    "titulo": "P2 · Cálculo II · 2025.2",
+    "disciplina": "Cálculo II · 2025.2",
+    "tipo": "Enunciado parcial e gabarito",
+    "autor": "",
+    "resumo": "Domínio e imagem, limites, diferenciabilidade, plano tangente, máximos e multiplicadores de Lagrange.",
+    "metadados": "",
+    "topicos": [],
+    "relacionados": [],
+    "secao": "sem-2025-2",
+    "arquivos": [
+      {
+        "url": "provas/cdi2-2025-2-p2-enunciado.pdf",
+        "formato": "pdf",
+        "rotulo": "Enunciado parcial",
+        "metadados": "4 páginas · PDF · Trechos cortados na digitalização de origem"
+      },
+      {
+        "url": "provas/cdi2-2025-2-p2-gabarito.pdf",
+        "formato": "pdf",
+        "rotulo": "Gabarito original",
+        "metadados": "11 p. · 1,7 MB"
+      }
+    ]
+  },
+  "cdi2-2025-2-p3": {
+    "id": "cdi2-2025-2-p3",
+    "titulo": "P3 · Cálculo II · 2025.2",
+    "disciplina": "Cálculo II · 2025.2",
+    "tipo": "Enunciado e gabarito",
+    "autor": "",
+    "resumo": "Sequências e séries, séries de potências, Taylor e solução de EDO por séries.",
+    "metadados": "",
+    "topicos": [],
+    "relacionados": [],
+    "secao": "sem-2025-2",
+    "arquivos": [
+      {
+        "url": "provas/cdi2-2025-2-p3-enunciado.pdf",
+        "formato": "pdf",
+        "rotulo": "Enunciado",
+        "metadados": "4 páginas · PDF · Versão para estudo"
+      },
+      {
+        "url": "provas/cdi2-2025-2-p3-gabarito.pdf",
+        "formato": "pdf",
+        "rotulo": "Gabarito original",
+        "metadados": "13 p. · 1,6 MB"
+      }
+    ]
+  },
+  "cdi2-2025-2-pf": {
+    "id": "cdi2-2025-2-pf",
+    "titulo": "Prova final · Cálculo II · 2025.2",
+    "disciplina": "Cálculo II · 2025.2",
+    "tipo": "Enunciado e gabarito",
+    "autor": "",
+    "resumo": "Séries de potências, funções de várias variáveis, gradiente e derivada direcional.",
+    "metadados": "",
+    "topicos": [],
+    "relacionados": [],
+    "secao": "sem-2025-2",
+    "arquivos": [
+      {
+        "url": "provas/cdi2-2025-2-pf-enunciado.pdf",
+        "formato": "pdf",
+        "rotulo": "Enunciado",
+        "metadados": "4 páginas · PDF · Versão para estudo"
+      },
+      {
+        "url": "provas/cdi2-2025-2-pf-gabarito.pdf",
+        "formato": "pdf",
+        "rotulo": "Gabarito original",
+        "metadados": "11 p. · 4,3 MB"
+      }
+    ]
+  },
+  "cdi3-2020-6-p2-monitoria": {
+    "id": "cdi3-2020-6-p2-monitoria",
+    "titulo": "P2 de monitoria · Cálculo III · 2020.6",
+    "disciplina": "Cálculo III · 2020.6",
+    "tipo": "Enunciado",
+    "autor": "Prof. Hector Carrion",
+    "resumo": "Prova de monitoria de 7 de novembro de 2020. O PDF enviado já contém o enunciado sem respostas.",
+    "metadados": "",
+    "topicos": [],
+    "relacionados": [],
+    "secao": "provas-calculo-3",
+    "arquivos": [
+      {
+        "url": "provas/cdi3-2020-6-p2-monitoria-enunciado.pdf",
+        "formato": "pdf",
+        "rotulo": "Enunciado original",
+        "metadados": "5 páginas · PDF"
+      }
+    ]
+  },
+  "cdi3-2025-2-p1": {
+    "id": "cdi3-2025-2-p1",
+    "titulo": "P1 · Cálculo III · 2025.2",
+    "disciplina": "Cálculo III · 2025.2",
+    "tipo": "Enunciado parcial e gabarito",
+    "autor": "",
+    "resumo": "Versão de estudo com os enunciados impressos no gabarito. O enunciado do item c da questão 1 não aparece no arquivo fornecido.",
+    "metadados": "",
+    "topicos": [],
+    "relacionados": [],
+    "secao": "provas-calculo-3",
+    "arquivos": [
+      {
+        "url": "provas/cdi3-2025-2-p1-enunciado.pdf",
+        "formato": "pdf",
+        "rotulo": "Enunciado parcial",
+        "metadados": "4 páginas · PDF · Versão para estudo"
+      },
+      {
+        "url": "provas/cdi3-2025-2-p1-gabarito.pdf",
+        "formato": "pdf",
+        "rotulo": "Gabarito original",
+        "metadados": "10 páginas · PDF"
+      }
+    ]
+  },
+  "cdi3-2026-2-p1": {
+    "id": "cdi3-2026-2-p1",
+    "titulo": "P1 · Cálculo III · 2026.2",
+    "disciplina": "Cálculo III · 2026.2",
+    "tipo": "Enunciado parcial e gabarito",
+    "autor": "",
+    "resumo": "Versão de estudo com os enunciados impressos no gabarito. O enunciado da questão 2 não aparece no arquivo fornecido.",
+    "metadados": "",
+    "topicos": [],
+    "relacionados": [],
+    "secao": "provas-calculo-3",
+    "arquivos": [
+      {
+        "url": "provas/cdi3-2026-2-p1-enunciado.pdf",
+        "formato": "pdf",
+        "rotulo": "Enunciado parcial",
+        "metadados": "3 páginas · PDF · Versão para estudo"
+      },
+      {
+        "url": "provas/cdi3-2026-2-p1-gabarito.pdf",
+        "formato": "pdf",
+        "rotulo": "Gabarito original",
+        "metadados": "8 páginas · PDF"
+      }
+    ]
+  }
+}

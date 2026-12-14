@@ -1,0 +1,86 @@
+/* Área do professor: entrada e painel de materiais. */
+.prof-main { max-width: 1100px; }
+.prof-entrada { max-width: 420px; margin: 24px auto 48px; }
+.prof-form { display: grid; gap: 14px; }
+.prof-entrada .prof-form label, .prof-campo { display: grid; gap: 6px; font-weight: 600; color: #3a2347; }
+.prof-campo small { font-weight: 400; color: #6b5a75; }
+.prof-form input:not([type="radio"]):not([type="checkbox"]):not([type="file"]),
+.prof-form select, .prof-form textarea {
+  font: inherit; font-weight: 400; padding: 10px 12px; border: 1px solid #cdbfd6; border-radius: 8px; background: #fff; color: #1f1027; width: 100%; box-sizing: border-box;
+}
+.prof-form textarea { resize: vertical; }
+.prof-form :focus-visible { outline: 3px solid #8117cb; outline-offset: 2px; }
+.prof-btn-principal { background: #8117cb; color: #fff; border-color: #8117cb; }
+.prof-btn-principal:hover { background: #6a12a8; }
+.prof-btn-principal:disabled { opacity: .6; cursor: wait; }
+.prof-erro { color: #a3122f; font-weight: 600; }
+.prof-perigo { color: #a3122f; }
+
+.prof-topo { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 16px; margin-top: 16px; }
+.prof-status:empty { display: none; }
+.prof-status { padding: 10px 14px; border-radius: 8px; background: #f2e9f8; color: #3a2347; }
+.prof-aviso { position: sticky; top: 84px; z-index: 5; display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding: 14px; margin: 12px 0; border: 2px solid #a3122f; border-radius: 10px; background: #fff3f4; }
+.prof-aviso p { margin: 0; flex-basis: 100%; }
+
+.prof-lista-topo, .prof-form-topo { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; }
+.prof-lista ul { list-style: none; padding: 0; margin: 12px 0 40px; display: grid; gap: 12px; }
+.prof-item { display: grid; grid-template-columns: 160px 1fr auto; gap: 16px; align-items: center; padding: 12px; border: 1px solid #e6dcec; border-radius: 12px; background: #fff; }
+.prof-item img { width: 160px; height: 100px; object-fit: cover; border-radius: 8px; background: #f4f1f7; }
+.prof-item h3 { margin: 0 0 4px; font-size: 1.05rem; }
+.prof-item .mat-meta { margin: 2px 0; }
+.prof-oculto { opacity: .65; }
+.prof-acoes { display: flex; flex-wrap: wrap; gap: 6px; justify-content: flex-end; }
+
+.prof-formulario:empty { display: none; }
+.prof-material { margin: 20px 0 32px; padding: 20px; border: 1px solid #e6dcec; border-radius: 14px; background: #fcfafd; }
+.prof-tipo-envio { display: flex; flex-wrap: wrap; gap: 8px 20px; border: 0; padding: 0; margin: 0; }
+.prof-tipo-envio legend { font-weight: 700; margin-bottom: 6px; }
+.prof-tipo-envio label { display: inline-flex; align-items: center; gap: 4px; cursor: pointer; }
+.prof-progresso { display: flex; align-items: center; gap: 10px; }
+.prof-progresso progress { flex: 1; max-width: 420px; height: 10px; accent-color: #8117cb; }
+.prof-assistente { display: grid; gap: 4px; justify-items: start; }
+.prof-assistente small { color: #6b5a75; }
+.prof-colunas { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 24px; align-items: start; }
+.prof-colunas > div:first-child { display: grid; gap: 14px; }
+.prof-previa { position: sticky; top: 90px; }
+.prof-previa .mat-grid { grid-template-columns: 1fr; }
+.prof-previa .mat-card { pointer-events: none; }
+.prof-campo > img { width: 320px; max-width: 100%; height: auto; aspect-ratio: 8 / 5; object-fit: cover; border-radius: 8px; border: 1px solid #e6dcec; background: #f4f1f7; }
+.prof-campo > img:not([src]), .prof-campo > img[src=""] { visibility: hidden; }
+.prof-trocar-capa { font-weight: 400; }
+.prof-relacionados { display: grid; gap: 4px; font-weight: 400; }
+.prof-sugerido > .prof-rotulo::after {
+  content: "sugerido"; margin-left: 8px; padding: 1px 8px; border-radius: 6px; background: #e1f5ee; color: #1d5b4b; font-size: .78em; font-weight: 700;
+}
+.prof-form-fim { display: flex; justify-content: flex-end; }
+
+@media (max-width: 760px) {
+  .prof-colunas { grid-template-columns: 1fr; }
+  .prof-previa { position: static; }
+  .prof-item { grid-template-columns: 96px 1fr; }
+  .prof-item img { width: 96px; height: 60px; }
+  .prof-acoes { grid-column: 1 / -1; justify-content: flex-start; }
+}
+
+html[data-tema="escuro"] .prof-entrada .prof-form label, html[data-tema="escuro"] .prof-campo { color: #eadff2; }
+html[data-tema="escuro"] .prof-campo small, html[data-tema="escuro"] .prof-assistente small { color: #c7b8d2; }
+html[data-tema="escuro"] .prof-form input:not([type="radio"]):not([type="checkbox"]):not([type="file"]),
+html[data-tema="escuro"] .prof-form select, html[data-tema="escuro"] .prof-form textarea { background: #1d1424; color: #f3ecf7; border-color: #4a3857; }
+html[data-tema="escuro"] .prof-material, html[data-tema="escuro"] .prof-item { background: #1a1220; border-color: #3a2c45; }
+html[data-tema="escuro"] .prof-status { background: #2b1d36; color: #f3ecf7; }
+html[data-tema="escuro"] .prof-aviso { background: #3a1018; }
+html[data-tema="escuro"] .prof-erro, html[data-tema="escuro"] .prof-perigo { color: #ff8fa3; }
+.mat-doc-capa-vazia { aspect-ratio: 8 / 5; background: linear-gradient(135deg, #2a0f3d, #8117cb); }
+
+/* Materiais do site: busca e grupos por seção */
+.prof-lista-site > input[type="search"] { width: 100%; max-width: 520px; margin: 4px 0 12px; padding: 10px 12px; border: 1px solid #d8c8e4; border-radius: 10px; font: inherit; }
+.prof-site-grupo { border: 1px solid #e6dcec; border-radius: 12px; padding: 4px 14px; margin: 0 0 10px; background: #fff; }
+.prof-site-grupo > summary { cursor: pointer; padding: 10px 0; font-weight: 700; color: #4b2a5c; }
+.prof-site-grupo ul { margin: 4px 0 12px; }
+.prof-capa-vazia { width: 160px; height: 100px; border-radius: 8px; }
+.prof-campo input[readonly] { background: #f4f1f7; color: #5b4a66; }
+@media (max-width: 760px) { .prof-capa-vazia { width: 96px; height: 60px; } }
+html[data-tema="escuro"] .prof-site-grupo { background: #1a1220; border-color: #3a2c45; }
+html[data-tema="escuro"] .prof-site-grupo > summary { color: #eadff2; }
+html[data-tema="escuro"] .prof-lista-site > input[type="search"] { background: #1d1424; color: #f3ecf7; border-color: #4a3857; }
+html[data-tema="escuro"] .prof-campo input[readonly] { background: #241a2c; color: #c7b8d2; }

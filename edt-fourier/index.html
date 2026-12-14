@@ -1,0 +1,72 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Séries de Fourier: somas parciais e fenômeno de Gibbs · Aula Interativa</title>
+<meta name="description" content="Aproxime funções periódicas por somas de senos e cossenos, veja os coeficientes, a convergência nos saltos e o fenômeno de Gibbs.">
+<link rel="icon" href="/icon/favicon.ico?v=20261201-modern" sizes="any"><link rel="icon" type="image/svg+xml" href="/icon/favicon.svg?v=20261201-modern"><link rel="icon" type="image/png" sizes="96x96" href="/icon/favicon-96.png?v=20261201-modern"><link rel="apple-touch-icon" sizes="180x180" href="/icon/apple-touch-icon.png?v=20261201-modern"><link rel="stylesheet" href="/vendor/bootstrap/css/bootstrap.min.css"><link rel="stylesheet" href="/css/local.css?v=20261128-integrais"><link rel="stylesheet" href="/css/home.css?v=20261213-cartoes"><link rel="stylesheet" href="/css/activity.css"><link rel="stylesheet" href="/css/learning.css"><link rel="stylesheet" href="/css/coordinate-controls.css"><link rel="stylesheet" href="/css/aula-atividade.css?v=20261201-2">
+<link rel="stylesheet" href="/css/aulagraph-2d.css?v=20261213j">
+<link rel="stylesheet" href="/css/activity-extras.css?v=20261201-2">
+<script type="text/x-mathjax-config">MathJax.Hub.Config({showMathMenu:false,messageStyle:'none',tex2jax:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']],processEscapes:true},CommonHTML:{linebreaks:{automatic:true}}});</script>
+<script src="/vendor/mathjax/MathJax.js?config=TeX-MML-AM_CHTML" async></script>
+<script src="/js/local-ui.js?v=20261128-integrais" defer></script><script src="/js/navigation.js?v=20261204-aba" defer></script><script src="/js/visits.js?v=20261128-integrais" defer></script><script src="/js/fullscreen-parameters.js" defer></script>
+<script src="/js/aula-graph/expr.js?v=20261213i" defer></script>
+<script src="/js/aula-graph/plano.js?v=20261213i" defer></script>
+<script src="/js/aula-expr.js?v=20261201-2" defer></script><script src="/js/aula-graph/aula-plot-aulagraph.js?v=20261213j" defer></script><script src="/js/parametro-digitado.js?v=20261201-1" defer></script><script src="/js/aula-atividade.js?v=20261201-2" defer></script><script src="/edt-fourier/atividade.js?v=20261201-2" defer></script>
+<script src="/js/activity-extras.js?v=20261201-2" defer></script>
+  <!-- tema claro/escuro --><script>(function(){try{var t=localStorage.getItem("aula-tema");if(t!=="claro"&&t!=="escuro")t=window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"escuro":"claro";document.documentElement.setAttribute("data-tema",t)}catch(e){}})();</script><link rel="stylesheet" href="/css/tema-escuro.css?v=20261201-tema"><link rel="stylesheet" href="/css/tema.css?v=20261201-tema"><script src="/js/tema.js?v=20261201-tema" defer></script><!-- /tema -->
+<link rel="stylesheet" href="/css/pagina-enxuta.css?v=1"><script src="/js/pagina-enxuta.js?v=1" defer></script><link rel="stylesheet" href="/css/manual-atividade.css"><script src="/js/manual-atividade.js?v=20261204" defer></script><link rel="stylesheet" href="/css/ajuda.css"><script src="/js/ajuda-dados.js" defer></script><script src="/js/ajuda-interface.js?v=20261204" defer></script><script src="/js/ajuda-quiz.js" defer></script><script src="/js/ajuda.js" defer></script><link rel="stylesheet" href="/css/movimento.css?v=20261204-cabecalho2"><script src="/js/movimento.js?v=20261204-cabecalho2" defer></script><link rel="stylesheet" href="/css/assistente.css?v=20261214d">
+<link rel="stylesheet" href="/css/leitura.css?v=20261213c">
+</head><body class="activity-page calculus-page edt-page act2d-page" data-activity="edt-fourier" data-nav-section="edt"><header class="home-header">
+    <div class="home-container header-inner">
+      <a class="home-brand" href="/index.php#myPage"><span class="brand-orbit" aria-hidden="true"></span>Aula Interativa</a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="home-navigation" aria-label="Abrir menu"><span></span><span></span><span></span></button>
+      <nav id="home-navigation" aria-label="Navegação principal" data-menu-agrupado>
+        <a href="/sobre-o-projeto/">Sobre</a>
+        <details class="previa-menu-grupo">
+          <summary>Disciplinas</summary>
+          <div>
+            <a href="/index.php#calculo-1">Cálculo I</a>
+            <a href="/index.php#calculo">Cálculo II e III</a>
+            <a href="/index.php#edt">EDT</a>
+            <a href="/index.php#algebra-linear">Álgebra Linear</a>
+          </div>
+        </details>
+        <details class="previa-menu-grupo">
+          <summary>Materiais</summary>
+          <div>
+            <a href="/materiais/">Materiais de estudo</a>
+            <a href="/materiais/#provas">Provas e gabaritos</a>
+            <a href="/listas/">Listas resolvidas</a>
+          </div>
+        </details>
+        <a href="/index.php#contato">Contato</a>
+        <a class="button button-small" href="/index.php#atividades">Explorar atividades</a>
+      </nav>
+    </div>
+  </header>
+<main class="container"><h1>Séries de Fourier: somas parciais e fenômeno de Gibbs</h1>
+<p class="aulagraph-point-help"><a href="/edt-fourier/index-original.html">Abrir versão original</a></p>
+<section class="learning-intro"><h2>Somar ondas para construir uma função</h2><p>Uma função periódica de período \(2L\), com \(f\) e \(f'\) contínuas por partes, pode ser escrita como</p>
+<p>\[f(x) \sim \frac{a_0}{2} + \sum_{m=1}^{\infty}\left(a_m \cos\frac{m\pi x}{L} + b_m \operatorname{sen}\frac{m\pi x}{L}\right),\quad a_m = \frac{1}{L}\int_{-L}^{L} f(x)\cos\frac{m\pi x}{L}dx,\ \ b_m = \frac{1}{L}\int_{-L}^{L} f(x)\operatorname{sen}\frac{m\pi x}{L}dx.\]</p>
+<p>A soma parcial \(S_N\) usa só os termos até \(m = N\). Onde \(f\) é contínua, \(S_N(x) \to f(x)\); nos saltos, \(S_N\) converge para a média dos limites laterais.</p>
+<p class="try-example">Aumente \(N\) na onda quadrada e observe a oscilação perto do salto: ela fica mais estreita, mas a altura máxima não diminui (fenômeno de Gibbs). Compare com a onda triangular, que é contínua.</p></section>
+<div class="act-workspace"><aside id="act-controls" class="act-controls activity-controls" data-fullscreen-controls="canvas-container"><h2>Explore</h2>
+<label for="ex">Função em \((-L, L)\)</label><select id="ex"></select>
+<div id="custom-box" hidden><label for="fc">\(f(x) =\) em \((-L, L)\)</label><input id="fc" type="text" spellcheck="false" autocomplete="off" placeholder="(x>0)*x">
+<p class="act-help">Use x. Para definir por partes, use comparações: (x&lt;0)*(-1) + (x&gt;0)*1.</p></div>
+<label for="L">Meio período \(L\)</label><div class="act-slider"><input id="Lr" type="range" min="0.5" max="4" step="any" aria-label="L (controle deslizante)"><input id="L" type="text" inputmode="decimal" aria-label="Meio período L"></div>
+<label for="N">Número de termos \(N\)</label><div class="act-slider"><input id="Nr" type="range" min="1" max="80" step="1" aria-label="N (controle deslizante)"><input id="N" type="text" inputmode="numeric" aria-label="Número de termos N"></div>
+<label class="act-check"><input id="showf" type="checkbox" checked> Mostrar \(f\) (extensão periódica)</label>
+<label class="act-check"><input id="showlast" type="checkbox"> Mostrar o último termo somado</label>
+<button type="button" class="act-primary" id="apply">Atualizar</button>
+<p id="act-error" class="act-error" role="alert"></p></aside>
+<section class="act-stage"><div class="act-equation"><div id="act-formula" class="act-formula"></div><p id="act-description"></p></div>
+<div class="act-graph-panel"><div id="canvas-container"><div class="act-plot"><p class="act-plot-title">Função e soma parcial S_N</p><div id="plot" class="act-plot-area"></div></div><div class="act-plot"><p class="act-plot-title">Coeficientes |a_m| e |b_m|</p><div id="plot2" class="act-plot-area"></div></div></div></div>
+<div class="act-result"><span id="act-result-label">Coeficientes e convergência</span><output id="act-result"></output><p id="act-meaning"></p></div></section></div>
+<section class="learning-intro act-meaning"><h2>Como ler os gráficos</h2><p>A curva cinza tracejada é a extensão periódica de \(f\); a violeta é a soma parcial \(S_N\). No gráfico de baixo, as barras mostram o tamanho dos coeficientes: eles decaem como \(1/m\) quando \(f\) tem saltos e como \(1/m^2\) quando \(f\) é contínua com derivada por partes, o que explica por que a onda triangular converge muito mais rápido.</p>
+<p>Os coeficientes são calculados por integração numérica; para as funções prontas, a fórmula exata aparece acima do gráfico. Funções pares têm só cossenos e funções ímpares só senos.</p>
+<p>Referência: Boyce, DiPrima e Meade, seções 10.2 a 10.4; <a href="/materiais/edt/guias.html#t8">guia do tópico 8</a>.</p></section>
+<p class="act-legend-note">Atividade da categoria Equações Diferenciais e Transformadas. Desenvolvida para a plataforma Aula Interativa.</p>
+</main><footer class="text-center rodape">
+        <img alt="ECT" src="/imagens/ect-logo.png">
+        Escola de Ciências e Tecnologia - UFRN
+        <img alt="UFRN" src="/imagens/ufrn-logo.png">
+    </footer><script src="/js/assistente.js?v=20261214c" data-atividade="edt-fourier" data-modo="flutuante" defer></script>
+</body></html>

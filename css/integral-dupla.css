@@ -1,0 +1,255 @@
+/* Leitura e distribuição dos controles da atividade de integrais duplas. */
+.multiple-integrals-page {
+  --integral-ink: #141414;
+  --integral-secondary-ink: #242424;
+  --integral-error: #a02040;
+}
+
+html[data-tema="escuro"] .multiple-integrals-page {
+  --integral-ink: #f6f2f8;
+  --integral-secondary-ink: #e0d7e5;
+  --integral-error: #ffb1c2;
+}
+
+.multiple-integrals-page > main.container {
+  padding-inline: clamp(14px, 2vw, 30px);
+  color: var(--integral-ink);
+  font-size: 16px;
+}
+
+.multiple-integrals-page > main.container > h1 {
+  color: var(--integral-ink);
+  font-weight: 700;
+  letter-spacing: -.025em;
+}
+
+.multiple-integrals-page .integral-workspace {
+  grid-template-columns: clamp(340px, 32%, 450px) minmax(0, 1fr);
+  gap: clamp(16px, 1.8vw, 28px);
+}
+
+.multiple-integrals-page :is(.integral-controls, .integral-stage) {
+  color: var(--integral-ink);
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+.multiple-integrals-page .integral-controls:not(.fullscreen-parameter-drawer > *) {
+  padding: clamp(16px, 1.8vw, 24px);
+}
+
+.multiple-integrals-page .integral-controls h2 {
+  margin-block-end: 16px;
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+#integral-controls label {
+  margin: 14px 0 6px;
+  color: var(--integral-ink);
+  font-size: 16px;
+  font-weight: 650;
+  line-height: 1.3;
+}
+
+#integral-controls :is(input[type="text"], select, button) {
+  min-height: 44px;
+  font-size: 16px;
+  line-height: 1.25;
+}
+
+#integral-controls :is(input[type="text"], select) {
+  color: var(--integral-ink);
+  font-weight: 400;
+}
+
+#integral-controls input::placeholder {
+  color: var(--integral-secondary-ink);
+  opacity: 1;
+}
+
+#integral-controls :is(button, figcaption) {
+  font-weight: 650;
+}
+
+#integral-controls :is(.integral-order, .integral-actions) {
+  gap: 8px;
+  margin-block: 12px;
+}
+
+#integral-controls .integral-order button {
+  flex: 1 1 125px;
+}
+
+#integral-controls .integral-order [aria-pressed="true"],
+#integral-controls .integral-primary {
+  background: #7015ad;
+  color: #fff;
+}
+
+#integral-controls .integral-primary:hover,
+#integral-controls .integral-order [aria-pressed="true"]:hover {
+  background: #5d128f;
+}
+
+#integral-controls :is(input, select, button, summary):focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+
+#integral-controls :is(.integral-primary, .integral-order [aria-pressed="true"]):focus-visible {
+  outline-color: var(--integral-ink);
+}
+
+#integral-controls .integral-custom-fields {
+  margin-block: 16px;
+  padding-top: 12px;
+}
+
+#integral-controls .integral-custom-fields summary {
+  color: var(--integral-ink);
+  font-size: 17px;
+  font-weight: 700;
+}
+
+#integral-controls .integral-bounds-grid {
+  gap: 12px;
+  margin-block: 10px;
+}
+
+#integral-controls .integral-bounds-grid label {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 5px;
+  margin: 0;
+}
+
+.multiple-integrals-page :is(.integral-help, #integral-status) {
+  margin-block: 8px 12px;
+  color: var(--integral-ink);
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.55;
+}
+
+#integral-controls figcaption,
+.multiple-integrals-page #integral-error {
+  font-size: 16px;
+}
+
+.multiple-integrals-page #integral-error {
+  color: var(--integral-error);
+}
+
+.multiple-integrals-page .integral-stage #integral-status {
+  color: var(--integral-ink);
+  max-inline-size: 82ch;
+  margin-block: 10px 0;
+  padding-inline: 4px;
+}
+
+.multiple-integrals-page .integral-stage .integral-equation {
+  display: grid;
+  gap: 10px;
+  margin-block: 8px 14px;
+  padding: clamp(14px, 1.5vw, 20px);
+}
+
+.multiple-integrals-page .integral-stage :is(.integral-equation, .integral-result) :is(p, #integral-value-label) {
+  margin: 0;
+  color: var(--integral-ink);
+  font-size: 17px;
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+.multiple-integrals-page .integral-stage .integral-equation p {
+  max-inline-size: 74ch;
+}
+
+.multiple-integrals-page #integral-formula {
+  min-width: 0;
+  min-height: 0;
+  overflow-x: auto;
+  font-size: clamp(19px, 1.5vw + 5px, 24px);
+}
+
+.multiple-integrals-page #integral-formula :is(.MathJax_Display, .MJXc-display) {
+  margin: .4em 0;
+}
+
+.multiple-integrals-page .integral-stage #integral-value-label {
+  font-weight: 650;
+}
+
+.multiple-integrals-page #integral-value {
+  margin-block: 4px;
+  color: var(--integral-ink);
+  font-size: 36px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.multiple-integrals-page .integral-stage.local-graph-panel:not(:fullscreen, .local-graph-expanded) #applet_container {
+  height: clamp(350px, 36vw, 560px);
+}
+
+.multiple-integrals-page .integral-stage .local-graph-toolbar {
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.multiple-integrals-page .integral-stage .local-graph-toolbar button {
+  min-height: 40px;
+  font-size: 15px;
+  font-weight: 650;
+}
+
+.multiple-integrals-page .integral-stage .local-graph-hint {
+  color: var(--integral-ink);
+  font-size: 15px;
+}
+
+.multiple-integrals-page .integral-stage.local-graph-panel:is(:fullscreen, .local-graph-expanded) .integral-equation {
+  gap: 6px;
+  margin-block: 4px;
+  padding: 12px 16px;
+}
+
+.multiple-integrals-page .integral-stage.local-graph-panel:is(:fullscreen, .local-graph-expanded) .integral-equation p {
+  font-size: 16px;
+}
+
+.multiple-integrals-page :is(.learning-intro, .enxuta-conteudo, .enxuta-detalhes > summary, .aula-quiz-lead, .aula-materials) {
+  color: var(--integral-ink);
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+.multiple-integrals-page :is(.learning-intro h2, .enxuta-detalhes > summary) {
+  font-weight: 700;
+}
+
+@media (min-width: 1000px) {
+  .multiple-integrals-page .integral-stage.local-graph-panel:is(:fullscreen, .local-graph-expanded) {
+    --fullscreen-parameter-width: clamp(350px, 28vw, 450px);
+  }
+}
+
+@media (max-width: 900px) {
+  .multiple-integrals-page .integral-workspace {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .multiple-integrals-page > main.container {
+    width: calc(100% - 24px);
+  }
+
+  .multiple-integrals-page .integral-stage.local-graph-panel:not(:fullscreen, .local-graph-expanded) #applet_container {
+    height: clamp(280px, 80vw, 390px);
+  }
+}

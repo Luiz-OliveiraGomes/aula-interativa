@@ -1,0 +1,183 @@
+{
+  "id": "cdi2-series-alternadas",
+  "titulo": "Séries Alternadas",
+  "disciplina": "Cálculo II",
+  "origem": "Slides da Aula 06 (Séries Alternadas), Cálculo II",
+  "selo": "slides da Aula 06, transcrição não revisada",
+  "url": "/materiais/cdi2-series-alternadas.pdf",
+  "aviso": "Itens reescritos a partir dos slides em materiais/cdi2-series-alternadas.pdf para o protótipo do assistente. Os itens marcados como complemento não estão nos slides. Revisar antes de marcar como revisado.",
+  "itens": [
+    {
+      "id": "sa-definicao",
+      "tipo": "explicacao",
+      "assunto": "série alternada",
+      "titulo": "Série alternada: definição",
+      "enunciado": "O que é uma série alternada?",
+      "resolucao": "É uma série cujos termos trocam de sinal um a um. Com \\(u_n > 0\\), ela aparece como \\(\\sum_{n=1}^{\\infty} (-1)^{n+1} u_n = u_1 - u_2 + u_3 - \\cdots\\) (começa positiva) ou como \\(\\sum_{n=1}^{\\infty} (-1)^{n} u_n = -u_1 + u_2 - u_3 + \\cdots\\) (começa negativa). Exemplo: a série harmônica alternada \\(1 - \\frac{1}{2} + \\frac{1}{3} - \\frac{1}{4} + \\cdots = \\sum_{n=1}^{\\infty} \\frac{(-1)^{n+1}}{n}\\).",
+      "palavras": "o que é série alternada definição sinais alternados positivo negativo (-1)^n (-1)^(n+1) termo geral harmônica alternada",
+      "revisado": false
+    },
+    {
+      "id": "sa-leibniz",
+      "tipo": "explicacao",
+      "assunto": "teste da série alternada",
+      "titulo": "Teste da série alternada (teorema de Leibniz)",
+      "enunciado": "Quando uma série alternada converge? O que diz o teste de Leibniz?",
+      "resolucao": "A série \\(\\sum_{n=1}^{\\infty} (-1)^{n+1} u_n\\) converge se valerem as três condições: (1) \\(u_n > 0\\); (2) \\(u_n \\ge u_{n+1}\\) para todo \\(n \\ge N\\), para algum inteiro \\(N\\); (3) \\(\\lim_{n \\to \\infty} u_n = 0\\). Se \\(u_n\\) não tende a zero, a série diverge pelo teste do termo geral. Se só a condição (2) falhar, o teste não decide. O teste garante convergência, mas não diz se ela é absoluta: para isso, analise \\(\\sum u_n\\).",
+      "palavras": "teste de Leibniz teorema de Leibniz teste da série alternada critério condições decrescente termo tende a zero converge teorema 14",
+      "revisado": false
+    },
+    {
+      "id": "sa-decrescente",
+      "tipo": "dica",
+      "assunto": "teste da série alternada",
+      "titulo": "Como mostrar que os termos decrescem",
+      "enunciado": "Como verifico a condição de decrescimento do teste de Leibniz?",
+      "resolucao": "Três caminhos: (a) compare diretamente \\(u_{n+1} \\le u_n\\), ou mostre que \\(\\frac{u_{n+1}}{u_n} \\le 1\\); (b) escreva \\(u_n = f(n)\\) e mostre que \\(f'(x) < 0\\) para \\(x\\) grande; (c) se \\(u_n = \\frac{1}{g(n)}\\) com \\(g\\) positiva e crescente, então \\(u_n\\) decresce. Basta valer a partir de algum \\(N\\).",
+      "palavras": "decrescente decrescimento monótona derivada negativa u_{n+1} menor u_n condição 2 Leibniz como provar mostrar",
+      "revisado": false
+    },
+    {
+      "id": "sa-ex-harmonica",
+      "tipo": "exercicio",
+      "assunto": "teste da série alternada",
+      "titulo": "Converge? Série harmônica alternada",
+      "enunciado": "A série \\(\\sum_{n=1}^{\\infty} (-1)^{n+1}\\frac{1}{n}\\) converge?",
+      "resolucao": "Sim. Com \\(u_n = \\frac{1}{n}\\): (1) \\(u_n > 0\\); (2) \\(\\frac{1}{n+1} < \\frac{1}{n}\\), então os termos decrescem; (3) \\(\\frac{1}{n} \\to 0\\). Pelo teste de Leibniz, a série converge; sua soma é \\(\\ln 2\\). A convergência é só condicional, porque \\(\\sum \\frac{1}{n}\\) (série harmônica) diverge.",
+      "palavras": "exercício exemplo harmônica alternada 1/n (-1)^(n+1)/n a série converge? converge ou diverge teste de Leibniz soma ln 2 item a",
+      "revisado": false
+    },
+    {
+      "id": "sa-ex-racional",
+      "tipo": "exercicio",
+      "assunto": "teste da série alternada",
+      "titulo": "Converge? Série com termo (n+3)/(n(n+1))",
+      "enunciado": "A série \\(\\sum_{n=1}^{\\infty} (-1)^{n+1}\\frac{n+3}{n(n+1)}\\) converge?",
+      "resolucao": "Sim. \\(u_n = \\frac{n+3}{n(n+1)} > 0\\) e \\(u_n \\to 0\\), pois o grau do numerador é menor que o do denominador. Para o decrescimento, com \\(f(x) = \\frac{x+3}{x^2+x}\\), temos \\(f'(x) = \\frac{-x^2-6x-3}{(x^2+x)^2} < 0\\) para \\(x \\ge 1\\). Pelo teste de Leibniz, a série converge. Ela converge condicionalmente: \\(u_n \\ge \\frac{1}{n}\\) e \\(\\sum \\frac{1}{n}\\) diverge.",
+      "palavras": "exercício exemplo (n+3)/(n(n+1)) fração racional decrescente derivada converge item b",
+      "revisado": false
+    },
+    {
+      "id": "sa-ex-exponencial",
+      "tipo": "exercicio",
+      "assunto": "teste da série alternada",
+      "titulo": "Converge? Série com termo e^(-n)",
+      "enunciado": "A série \\(\\sum_{n=1}^{\\infty} (-1)^{n+1} e^{-n}\\) converge?",
+      "resolucao": "Sim, e absolutamente. \\(u_n = e^{-n} > 0\\) decresce, pois \\(e^{-(n+1)} = \\frac{e^{-n}}{e}\\), e tende a 0; pelo teste de Leibniz, converge. Além disso, \\(\\sum e^{-n}\\) é geométrica de razão \\(\\frac{1}{e} < 1\\), então a convergência é absoluta. A soma é \\(\\frac{e^{-1}}{1+e^{-1}} = \\frac{1}{e+1}\\).",
+      "palavras": "exercício exemplo exponencial e^(-n) e^-n geométrica converge item c",
+      "revisado": false
+    },
+    {
+      "id": "sa-absoluta",
+      "tipo": "explicacao",
+      "assunto": "convergência absoluta",
+      "titulo": "Convergência absoluta (Teorema 16)",
+      "enunciado": "O que é convergência absoluta e o que ela garante?",
+      "resolucao": "\\(\\sum a_n\\) converge absolutamente quando a série dos valores absolutos \\(\\sum |a_n|\\) converge. Teorema 16 (teste da convergência absoluta): se \\(\\sum |a_n|\\) converge, então \\(\\sum a_n\\) converge. A recíproca é falsa: \\(\\sum \\frac{(-1)^{n+1}}{n}\\) converge, mas \\(\\sum \\frac{1}{n}\\) diverge. Para testar \\(\\sum |a_n|\\), use testes de séries de termos positivos: p-série, geométrica, comparação, razão ou integral.",
+      "palavras": "convergência absoluta absolutamente convergente valor absoluto módulo |a_n| teorema 16 teste da convergência absoluta recíproca falsa contrário",
+      "revisado": false
+    },
+    {
+      "id": "sa-condicional",
+      "tipo": "explicacao",
+      "assunto": "convergência condicional",
+      "titulo": "Convergência condicional",
+      "enunciado": "O que é convergência condicional?",
+      "resolucao": "Uma série converge condicionalmente quando \\(\\sum a_n\\) converge, mas \\(\\sum |a_n|\\) diverge. O exemplo típico é a harmônica alternada \\(\\sum \\frac{(-1)^{n+1}}{n}\\): converge pelo teste de Leibniz, mas \\(\\sum \\frac{1}{n}\\) diverge. Toda série cai em um dos três casos: converge absolutamente, converge condicionalmente ou diverge.",
+      "palavras": "convergência condicional condicionalmente converge mas diverge absolutamente diferença absoluta condicional",
+      "revisado": false
+    },
+    {
+      "id": "sa-ex-geometrica",
+      "tipo": "exercicio",
+      "assunto": "convergência absoluta",
+      "titulo": "Converge absolutamente? Geométrica de razão -1/2",
+      "enunciado": "A série \\(1 - \\frac{1}{2} + \\frac{1}{2^2} - \\frac{1}{2^3} + \\cdots = \\sum_{n=0}^{\\infty} \\frac{(-1)^n}{2^n}\\) converge absolutamente?",
+      "resolucao": "Sim. \\(\\sum |a_n| = \\sum_{n=0}^{\\infty} \\left(\\frac{1}{2}\\right)^n\\) é geométrica de razão \\(\\frac{1}{2} < 1\\), com soma 2. Logo a série converge absolutamente. A série original é geométrica de razão \\(-\\frac{1}{2}\\), com soma \\(\\frac{1}{1+\\frac{1}{2}} = \\frac{2}{3}\\).",
+      "palavras": "exercício exemplo 1 exemplo geométrica razão -1/2 2^n (-1)^n/2^n S.G. converge absolutamente item a",
+      "revisado": false
+    },
+    {
+      "id": "sa-ex-harmonica-absoluta",
+      "tipo": "exercicio",
+      "assunto": "convergência absoluta",
+      "titulo": "A harmônica alternada converge absolutamente?",
+      "enunciado": "A série \\(1 - \\frac{1}{2} + \\frac{1}{3} - \\frac{1}{4} + \\cdots = \\sum_{n=1}^{\\infty} \\frac{(-1)^{n+1}}{n}\\) converge absolutamente?",
+      "resolucao": "Não. \\(\\sum |a_n| = \\sum \\frac{1}{n}\\) é a série harmônica (p-série com \\(p = 1\\)), que diverge. Como a série alternada converge pelo teste de Leibniz, ela converge condicionalmente.",
+      "palavras": "exercício exemplo 1 harmônica alternada absolutamente valor absoluto módulos p-série p=1 item b",
+      "revisado": false
+    },
+    {
+      "id": "sa-ex-quadrado",
+      "tipo": "exercicio",
+      "assunto": "convergência absoluta",
+      "titulo": "Analise a série (-1)^(n+1)/n²",
+      "enunciado": "Analise a convergência de \\(\\sum_{n=1}^{\\infty} \\frac{(-1)^{n+1}}{n^2}\\).",
+      "resolucao": "\\(|a_n| = \\frac{1}{n^2}\\) e \\(\\sum \\frac{1}{n^2}\\) é p-série com \\(p = 2 > 1\\), convergente (por exemplo, pelo teste da integral). Então a série converge absolutamente e, pelo Teorema 16, converge. Nos slides o índice aparece começando em 0, mas o termo exige \\(n \\ge 1\\).",
+      "palavras": "exercício exemplo analise 1/n^2 n² p-série p=2 integral converge absolutamente teorema 16 item a",
+      "revisado": false
+    },
+    {
+      "id": "sa-ex-cosseno",
+      "tipo": "exercicio",
+      "assunto": "convergência absoluta",
+      "titulo": "Analise a série cos(nx)/n²",
+      "enunciado": "Analise \\(\\sum_{n=1}^{\\infty} \\frac{\\cos(nx)}{n^2}\\), com \\(x\\) constante.",
+      "resolucao": "Os sinais de \\(\\cos(nx)\\) não alternam de forma regular, então o teste de Leibniz não se aplica; use a convergência absoluta. Como \\(0 \\le \\frac{|\\cos(nx)|}{n^2} \\le \\frac{1}{n^2}\\) e \\(\\sum \\frac{1}{n^2}\\) converge, pelo teste da comparação \\(\\sum |a_n|\\) converge. Logo a série converge absolutamente e, pelo Teorema 16, converge.",
+      "palavras": "exercício cos(nx)/n^2 cosseno sinais irregulares comparação converge absolutamente teorema 16 item b",
+      "revisado": false
+    },
+    {
+      "id": "sa-razao",
+      "tipo": "explicacao",
+      "assunto": "teste da razão",
+      "titulo": "Teste da razão para convergência absoluta",
+      "enunciado": "Como uso o teste da razão numa série com sinais?",
+      "resolucao": "Para \\(\\sum u_k\\) de termos não nulos, calcule \\(r = \\lim_{k \\to \\infty} \\frac{|u_{k+1}|}{|u_k|}\\). Se \\(r < 1\\), a série converge absolutamente, logo converge. Se \\(r > 1\\) ou \\(r \\to \\infty\\), a série diverge, porque os termos não tendem a zero. Se \\(r = 1\\), o teste não decide: use outro. Ele funciona bem com fatoriais e potências como \\(2^n\\) e \\(n!\\).",
+      "palavras": "teste da razão critério de d'Alembert razão limite |u_{k+1}|/|u_k| r<1 r>1 r=1 inconclusivo fatorial convergência absoluta",
+      "revisado": false
+    },
+    {
+      "id": "sa-ex-fatorial",
+      "tipo": "exercicio",
+      "assunto": "teste da razão",
+      "titulo": "Converge absolutamente? Série com 2^n/n!",
+      "enunciado": "A série \\(\\sum_{n=1}^{\\infty} (-1)^n \\frac{2^n}{n!}\\) converge absolutamente?",
+      "resolucao": "Sim. Pelo teste da razão, \\(\\frac{|a_{n+1}|}{|a_n|} = \\frac{2^{n+1}}{(n+1)!} \\cdot \\frac{n!}{2^n} = \\frac{2}{n+1} \\to 0 < 1\\). Logo converge absolutamente. A soma é \\(e^{-2} - 1 \\approx -0{,}8647\\), porque \\(\\sum_{n=0}^{\\infty} \\frac{(-2)^n}{n!} = e^{-2}\\).",
+      "palavras": "exercício exemplo 2^n/n! fatorial teste da razão converge absolutamente item a",
+      "revisado": false
+    },
+    {
+      "id": "sa-ex-condicional-razao",
+      "tipo": "exercicio",
+      "assunto": "convergência condicional",
+      "titulo": "Converge absolutamente? Série com (1+n)/n²",
+      "enunciado": "A série \\(\\sum_{n=1}^{\\infty} (-1)^{n+1} \\frac{1+n}{n^2}\\) converge absolutamente?",
+      "resolucao": "Não: converge condicionalmente. O teste da razão dá \\(r = 1\\), inconclusivo. Por comparação, \\(|a_n| = \\frac{1+n}{n^2} > \\frac{1}{n}\\) e \\(\\sum \\frac{1}{n}\\) diverge, então \\(\\sum |a_n|\\) diverge. A série alternada converge pelo teste de Leibniz, pois \\(u_n = \\frac{1}{n^2} + \\frac{1}{n}\\) é positivo, decrescente e tende a 0.",
+      "palavras": "exercício exemplo (1+n)/n^2 converge condicionalmente razão r=1 inconclusivo comparação harmônica Leibniz item b",
+      "revisado": false
+    },
+    {
+      "id": "sa-roteiro",
+      "tipo": "dica",
+      "assunto": "classificar uma série",
+      "titulo": "Roteiro para classificar uma série alternada",
+      "enunciado": "Como decido se uma série alternada converge absolutamente, condicionalmente ou diverge?",
+      "resolucao": "1) Se \\(a_n \\not\\to 0\\), a série diverge (teste do termo geral). 2) Teste \\(\\sum |a_n|\\) com um teste de termos positivos (p-série, geométrica, comparação, razão ou integral): se convergir, a série converge absolutamente. 3) Se \\(\\sum |a_n|\\) divergir, aplique o teste de Leibniz: se \\(u_n\\) decresce e tende a 0, a série converge condicionalmente.",
+      "palavras": "roteiro passo a passo como classificar decidir absolutamente condicionalmente diverge estratégia qual teste usar",
+      "revisado": false
+    },
+    {
+      "id": "sa-erro",
+      "tipo": "explicacao",
+      "assunto": "teste da série alternada",
+      "titulo": "Erro ao truncar uma série alternada (complemento)",
+      "enunciado": "Quanto erro ao parar uma série alternada na soma parcial \\(S_N\\)?",
+      "resolucao": "Se a série satisfaz o teste de Leibniz, a soma \\(S\\) fica entre duas somas parciais seguidas, e \\(|S - S_N| \\le u_{N+1}\\): o erro é no máximo o primeiro termo desprezado. Exemplo: em \\(\\sum \\frac{(-1)^{n+1}}{n}\\), a soma \\(S_{99}\\) erra menos que \\(\\frac{1}{100}\\).",
+      "palavras": "erro estimativa resto truncar aproximação soma parcial S_N primeiro termo desprezado quantos termos precisão",
+      "origem": "complemento do protótipo (não está nos slides)",
+      "selo": "complemento, não está nos slides",
+      "revisado": false
+    }
+  ]
+}

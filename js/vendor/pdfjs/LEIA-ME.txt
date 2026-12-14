@@ -1,0 +1,4 @@
+﻿pdf.js 6.5.438 (Mozilla, licença Apache 2.0, arquivo LICENSE).
+Origem: https://github.com/mozilla/pdf.js/releases/download/v6.5.438/pdfjs-6.5.438-dist.zip (build/pdf.mjs e build/pdf.worker.mjs).
+Renomeados para .js para o servidor mandar o tipo JavaScript mesmo sem conhecer .mjs.
+Usado pela área do professor (js/professor.js) para gerar capas e ler o texto dos PDFs no navegador.

@@ -19,3 +19,22 @@ Cada atividade usa `index.html` como fonte para o endereço principal e para a r
 A atualização também levou a AulaGraph a Curvas de Nível, Superfícies de Nível, Derivadas Parciais e Teorema da Divergência. Em Superfícies Quádricas, a grade XY está disponível no painel **Visualização**.
 
 O link **Abrir versão original** leva à cópia arquivada da atividade em `index-original.html`. As construções e dependências do GeoGebra estão disponíveis para essas páginas.
+
+## Cálculo I, EDT, Ciclóides e Frenet
+
+Doze atividades de Cálculo I e de Equações Diferenciais usavam `js/aula-plot.js`, um gráfico 2D próprio. Agora elas carregam `js/aula-graph/aula-plot-aulagraph.js`. Esse arquivo mantém a interface antiga (`new AulaPlot`, `setLayers`, `setView` e as mesmas camadas) e desenha no plano da AulaGraph, que traz grade, eixos, tema escuro, arraste e zoom. O código de cada atividade (`atividade.js`) continua o mesmo.
+
+| Atividades | Observações |
+| --- | --- |
+| Limites, Taylor, Otimização, Volume de revolução, Comprimento de arco e Integrais impróprias | Gráficos e controles iguais aos do original. A legenda fica abaixo do gráfico. O desenho da caixa em Otimização continua sem eixos. |
+| Campo de direções, Oscilador de 2ª ordem, Solução em série, Laplace, Fourier e Equação do calor | O clique no campo de direções traça a solução pelo ponto. O plano de fase, os coeficientes de Fourier e F(s) continuam em gráficos próprios. |
+| Ciclóides | Os dois desenhos usam o plano da AulaGraph com as mesmas equações, validações e casos especiais. |
+| Triedro de Frenet (`cinematica`) | Curva, partícula, vetores T, N e B, acelerações e círculo osculador são desenhados na cena 3D da AulaGraph. |
+
+O plano ganhou dois recursos usados nessa rodada: o objeto `desenho`, para camadas livres em coordenadas de tela, e `grade(false)`, que esconde as linhas da grade e mantém os eixos. Todas essas páginas também abrem em `/versao-teste/` e aparecem na lista da migração.
+
+## Módulo de álgebra linear
+
+`js/aula-graph/algebra-linear.js` reúne as contas de álgebra linear em `AulaGraph.algebraLinear`, com o mesmo arquivo no repositório da biblioteca. Ele cobre leitura de vetores e matrizes, produto, determinante, inversa, escalonamento com posto, núcleo e imagem, sistemas lineares, Gram-Schmidt, autovalores e as transformações do plano e do espaço. `AL.desenho` desenha no plano a grade transformada, vetores e paralelogramos. Os testes estão em `tests/check-aulagraph-algebra-linear.cjs`, e o laboratório fica em `/versao-teste/aulagraph/algebra-linear/`.
+
+As atividades de Álgebra Linear usam o módulo: posto e independência em LILD e Independência linear, matrizes dos operadores em Operadores lineares, composição de rotações em Rotação de vetores. As páginas que carregam `migracoes-algebra.js` carregam `algebra-linear.js` antes dele. A troca foi conferida com as mesmas entradas antes e depois, com resultados iguais.

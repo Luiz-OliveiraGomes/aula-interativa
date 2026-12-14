@@ -3,21 +3,23 @@
   width: 100%;
   height: clamp(19rem, 46vw, 31rem);
 }
+/* Medidas em px: o Bootstrap 3 das páginas fixa a raiz em 10px, e rem deixava a legenda com cerca de 8px. */
 .aulagraph-legend {
   display: flex;
-  gap: .35rem 1rem;
+  gap: 6px 18px;
   flex-wrap: wrap;
-  margin: .55rem 0 .3rem;
+  margin: 10px 0 4px;
   padding: 0;
   list-style: none;
-  font-size: .81rem;
+  font-size: 14px;
+  line-height: 1.4;
 }
-.aulagraph-legend li { display: flex; align-items: center; gap: .35rem; }
-.aulagraph-legend i { width: .85rem; height: .28rem; border-radius: 1rem; }
+.aulagraph-legend li { display: flex; align-items: center; gap: 7px; }
+.aulagraph-legend i { flex: 0 0 auto; width: 20px; height: 4px; border-radius: 4px; }
 .local-graph-panel:fullscreen .act-plot-area,
 .local-graph-expanded .act-plot-area { display: flex; flex-direction: column; }
 .local-graph-panel:fullscreen .aulagraph-activity-canvas,
 .local-graph-expanded .aulagraph-activity-canvas { flex: 1 1 0; min-height: 0; }
 .local-graph-panel:fullscreen .aulagraph-legend,
 .local-graph-expanded .aulagraph-legend { flex: 0 0 auto; }
-.aulagraph-point-help { margin: .7rem 0; color: inherit; font-size: .9rem; }
+.aulagraph-point-help { margin: 10px 0; color: inherit; font-size: 15px; }

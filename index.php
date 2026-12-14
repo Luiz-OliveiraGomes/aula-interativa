@@ -113,6 +113,8 @@ $prerequisites = [
   <script src="/js/visitor-map.js?v=20261127-visitantes-2" defer></script>
   <script src="/js/visits.js?v=20261127-visitantes-2" defer></script>
 <link rel="stylesheet" href="/css/assistente.css?v=20261214d">
+<link rel="stylesheet" href="/css/cabin-calculo.css?v=20261213">
+<link rel="stylesheet" href="/css/leitura.css?v=20261213c">
 </head>
 <body class="homepage" id="myPage">
   <a class="skip-link" href="#conteudo">Ir para o conteúdo</a>

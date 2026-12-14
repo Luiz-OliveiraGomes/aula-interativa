@@ -1,30 +1,14 @@
 /* Atividades de Álgebra Linear e séries. */
 (function (M) {
   'use strict';
-  const { atividades:A, cores:C, fmt, tupla, num, texto, lista, check, vetor, soma, sub, escala, produto, cruz, tau } = M;
+  const { atividades:A, cores:C, fmt, tupla, num, texto, lista, check, vetor, tau } = M;
+  // As contas de álgebra linear vêm do módulo da AulaGraph (algebra-linear.js, carregado antes deste arquivo).
+  const AL = globalThis.AulaGraph?.algebraLinear;
+  if (!AL) throw new Error('Carregue js/aula-graph/algebra-linear.js antes de migracoes-algebra.js.');
+  const { soma, sub, escala } = AL;
   const origem2 = [0,0], origem3 = [0,0,0];
   const graus = Math.PI/180;
-  const giro = (x,y,t) => [x*Math.cos(t)-y*Math.sin(t),x*Math.sin(t)+y*Math.cos(t)];
-
-  function posto(mat) {
-    if (!mat.length || !mat[0]?.length || mat.some(l=>l.length!==mat[0].length)) throw new Error('Cada linha precisa ter o mesmo número de elementos.');
-    const tamanho = Math.max(...mat.flat().map(Math.abs));
-    const a = mat.map(l=>l.map(v=>tamanho ? v/tamanho : v));
-    const colunas = a[0].length;
-    let r = 0;
-    for (let c=0;c<colunas && r<a.length;c++) {
-      let i=r;
-      for(let j=r+1;j<a.length;j++) if (Math.abs(a[j][c])>Math.abs(a[i][c])) i=j;
-      if (Math.abs(a[i][c])<1e-10) continue;
-      [a[i],a[r]]=[a[r],a[i]];
-      for(let j=r+1;j<a.length;j++){
-        const k=a[j][c]/a[r][c];
-        for(let h=c;h<colunas;h++) a[j][h]-=k*a[r][h];
-      }
-      r++;
-    }
-    return r;
-  }
+  const giro = (x,y,t) => AL.multiplicar(AL.rotacao2(t), [x,y]);
 
   A['LILD'] = {
     titulo:'Dependência e independência linear em ℝⁿ', dimensao:'nenhuma',
@@ -34,10 +18,21 @@
       if (!rows.length || rows.length>16) throw new Error('Informe de 1 a 16 linhas e use ponto e vírgula entre entradas.');
       const colunas=rows[0].split(';').length;
       if (colunas>16) throw new Error('Use até 16 colunas.');
-      const m=rows.map(l=>vetor(l,colunas));
-      const r=posto(m);
-      return (r===colunas?'Linearmente independentes':'Linearmente dependentes') + ' · posto(A) = '+r+'\n'+
-        colunas+' vetores em ℝ^'+rows.length+' · dimensão das soluções de Aλ = 0: '+(colunas-r);
+      const matriz = rows.map(linha => vetor(linha, colunas));
+      const { forma, pivos, posto: postoA } = AL.escalonar(matriz);
+      const livres = colunas - postoA;
+      const formato = new Intl.NumberFormat('pt-BR', { maximumSignificantDigits: 6 });
+      const numeros = lista => lista.map(valor => formato.format(valor)).join('; ');
+      const conclusao = livres
+        ? 'Linearmente dependentes (L.D.). Há ' + livres + (livres === 1 ? ' variável livre.' : ' variáveis livres.')
+        : 'Linearmente independentes (L.I.). A única solução de Aλ = 0 é λ = 0.';
+      const relacao = livres
+        ? '\nExemplo de solução não nula de Aλ = 0: λ ≈ (' + numeros(AL.nucleo(matriz)[0]) + ').'
+        : '';
+      return conclusao + '\n\nPosto de A: ' + postoA + ' de ' + colunas +
+        ' colunas. Dimensão do espaço gerado: ' + postoA + '.\n' +
+        'Colunas com pivô: ' + (pivos.length ? pivos.map(i => i + 1).join(', ') : 'nenhuma') + '.\n\n' +
+        'Forma escalonada reduzida:\n' + forma.map(linha => '[' + numeros(linha) + ']').join('\n') + relacao;
     }
   };
 
@@ -52,24 +47,32 @@
         p.vetor2(origem2,a,cores[i]);
         p.ponto2(a,nomes[i],cores[i],(x,y)=>{p.trocar({[nomes[i]]:x.toFixed(3)+'; '+y.toFixed(3)});p.calcular();});
       });
-      const r=posto([items.map(a=>a[0]),items.map(a=>a[1])]);
-      return (r===items.length?'Vetores L.I.':'Vetores L.D.')+' · dimensão do espaço gerado = '+r+
-        '\ndet(u, v) = '+fmt(items[0][0]*items[1][1]-items[0][1]*items[1][0]);
+      const r = AL.dimensaoGerada(items);
+      const independentes = r === items.length;
+      const gerado = ['somente a origem', 'uma reta pela origem', 'todo o plano'][r];
+      const nota = items.length === 3 ? '\nTrês vetores no plano são sempre L.D. O determinante abaixo considera apenas u e v.' : '';
+      return (independentes ? 'Vetores L.I.' : 'Vetores L.D.') + ' · dimensão do espaço gerado = ' + r +
+        '\nOs vetores geram ' + gerado + '.' + nota +
+        '\ndet(u, v) = ' + fmt(AL.det(AL.deColunas([items[0], items[1]])));
     }
   };
 
   const operacoes=[['refX','Reflexão no eixo x'],['refY','Reflexão no eixo y'],['dil','Dilatação/contração'],
     ['rot','Rotação em graus'],['cisX','Cisalhamento horizontal'],['cisY','Cisalhamento vertical'],['trans','Translação']];
+  // Matriz de cada operador linear; a translação é afim e fica à parte.
+  function matrizOperador(op,a) {
+    if(op==='refX')return AL.reflexao2(0);
+    if(op==='refY')return AL.reflexao2(Math.PI/2);
+    if(op==='dil')return AL.dilatacao2(a);
+    if(op==='rot')return AL.rotacao2(a*graus);
+    if(op==='cisX')return AL.cisalhamento2(a,0);
+    return AL.cisalhamento2(0,a);
+  }
   function transformacao(op,valor) {
     if(op==='nenhuma')return p=>p;
-    if(op==='refX')return ([x,y])=>[x,-y];
-    if(op==='refY')return ([x,y])=>[-x,y];
     if(op==='trans'){const a=vetor(valor.includes(';')?valor:valor+';0',2);return p=>soma(p,a);}
-    const a=M.escalar(valor);
-    if(op==='dil')return p=>escala(p,a);
-    if(op==='rot')return ([x,y])=>giro(x,y,a*graus);
-    if(op==='cisX')return ([x,y])=>[x+a*y,y];
-    return ([x,y])=>[x,y+a*x];
+    const T=matrizOperador(op,op==='refX'||op==='refY'?0:M.escalar(valor));
+    return p=>AL.multiplicar(T,p);
   }
   A['operadores-lineares'] = {
     titulo:'Operadores lineares e translação', dimensao:'2d',
@@ -101,10 +104,9 @@
     escala:v=>Math.max(2,Math.hypot(...vetor(v.v,3))*1.2),
     desenhar(p,v) {
       const inicio=vetor(v.v,3); const t=v.t/100;
-      const [x,y]=giro(inicio[0],inicio[1],v.az*graus*t);
-      const [z,x2]=giro(inicio[2],x,v.ay*graus*t);
-      const [y3,z3]=giro(y,z,v.ax*graus*t);
-      const fim=[x2,y3,z3];
+      // Gira em z, depois em y, depois em x: v′ = Rx Ry Rz v.
+      const R=AL.composicao(AL.rotacao3('z',v.az*graus*t),AL.rotacao3('y',v.ay*graus*t),AL.rotacao3('x',v.ax*graus*t));
+      const fim=AL.multiplicar(R,inicio);
       p.vetor3(origem3,inicio,C.roxo);p.vetor3(origem3,fim,C.verde);
       p.ponto3(fim,{rotulo:'v′',cor:C.verde});
       return 'v′ = '+tupla(fim)+' · módulo = '+fmt(Math.hypot(...fim))+'\nOrdem das rotações: z → y → x.';

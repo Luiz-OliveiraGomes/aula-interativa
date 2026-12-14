@@ -12,7 +12,8 @@ const graph = {
   espaco,
   curvasNivel: require('../js/aula-graph/curvas-nivel.js'),
   campoVetorial: require('../js/aula-graph/campo-vetorial.js'),
-  riemann: require('../js/aula-graph/riemann-model.js')
+  riemann: require('../js/aula-graph/riemann-model.js'),
+  algebraLinear: require('../js/aula-graph/algebra-linear.js')
 };
 const window = { AulaGraph: graph };
 const context = vm.createContext({ window, AulaGraph: graph, AulaCoordinates: require('../js/coordinate-model.js'), document: { addEventListener() {} } });
@@ -21,6 +22,22 @@ for (const file of ['atividade-2d', 'migracoes', 'migracoes-algebra', 'migracoes
 }
 
 const catalog = graph.migracao.atividades;
+const matriz = catalog.LILD;
+const dependente = matriz.desenhar(null, { matriz: '1; 0; 1\n0; 1; 1\n1; 1; 2' });
+assert.match(dependente, /Linearmente dependentes.*1 variável livre/);
+assert.match(dependente, /Colunas com pivô: 1, 2/);
+assert.match(dependente, /\[1; 0; 1\]\n\[0; 1; 1\]\n\[0; 0; 0\]/);
+assert.match(dependente, /λ ≈ \(-1; -1; 1\)/);
+const retangular = matriz.desenhar(null, { matriz: '1; 0\n0; 1\n1; 1' });
+assert.match(retangular, /Linearmente independentes/);
+assert.match(retangular, /Posto de A: 2 de 2 colunas/);
+assert.doesNotMatch(retangular, /solução não nula/);
+const desenhoPlano = { ponto2() {}, vetor2() {} };
+const tripla = catalog['independencia-linear'].desenhar(desenhoPlano, { u: '1; 0', v: '0; 1', w: '1; 1' });
+assert.match(tripla, /Vetores L\.D\..*dimensão do espaço gerado = 2/);
+assert.match(tripla, /determinante abaixo considera apenas u e v/);
+assert.match(tripla, /det\(u, v\) = 1/);
+
 const tested = [];
 const finite = (p, message) => assert.ok(p.every(Number.isFinite), message);
 for (const [slug, activity] of Object.entries(catalog)) {
@@ -70,6 +87,9 @@ for (const [slug, activity] of Object.entries(catalog)) {
   const page = fs.readFileSync(path.join(base, slug, 'index.html'), 'utf8');
   assert.ok(page.includes('data-aula-migracao="' + slug + '"'), slug);
   assert.ok(!/src="[^"]*(?:deployggb|geogebra-local)/i.test(page), slug);
+  // migracoes-algebra.js usa o módulo de álgebra linear: ele precisa vir antes na página.
+  const modulo = page.indexOf('/algebra-linear.js'), algebra = page.indexOf('/migracoes-algebra.js');
+  assert.ok(algebra < 0 || (modulo >= 0 && modulo < algebra), slug + ': carregue algebra-linear.js antes de migracoes-algebra.js');
   tested.push(slug);
 }
 assert.equal(tested.length, 24);

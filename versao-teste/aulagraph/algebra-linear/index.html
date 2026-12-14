@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Álgebra linear · AulaGraph</title>
+  <link rel="stylesheet" href="../estilo.css">
+  <link rel="stylesheet" href="../2d/lab.css">
+  <link rel="stylesheet" href="lab.css">
+  <script defer src="/js/aula-graph/expr.js"></script>
+  <script defer src="/js/aula-graph/plano.js"></script>
+  <script defer src="/js/aula-graph/algebra-linear.js"></script>
+  <script defer src="lab.js"></script>
+<link rel="stylesheet" href="/css/assistente.css?v=20261214d">
+<link rel="stylesheet" href="/css/leitura.css?v=20261213c">
+</head>
+<body>
+  <main>
+    <header>
+      <nav aria-label="Prévia AulaGraph">
+        <a href="../">AulaGraph</a>
+        <a href="../2d/">Laboratório 2D</a>
+        <a href="../../LILD/">Dependência linear</a>
+        <a href="../../operadores-lineares/">Operadores lineares</a>
+      </nav>
+      <h1>Álgebra linear</h1>
+      <p>Teste do módulo <code>AulaGraph.algebraLinear</code>: matrizes, transformações, sistemas e autovalores.</p>
+    </header>
+    <div class="lab-grid">
+      <section class="panel" aria-labelledby="titulo-transformacao">
+        <h2 id="titulo-transformacao">Transformação linear do plano</h2>
+        <p>A grade azul é a imagem da grade por M. Arraste v; a seta verde é Mv.</p>
+        <canvas id="plano" role="img" aria-label="Grade transformada, vetor v e sua imagem Mv"></canvas>
+        <div class="lab-controls">
+          <label>Exemplo
+            <select id="exemplo">
+              <option value="cis">Cisalhamento</option>
+              <option value="rot">Rotação de 45°</option>
+              <option value="ref">Reflexão na reta y = x</option>
+              <option value="dil">Dilatação (2 e 0,5)</option>
+              <option value="sim">Simétrica (autovetores ortogonais)</option>
+              <option value="proj">Projeção sobre y = x (singular)</option>
+            </select>
+          </label>
+        </div>
+        <fieldset class="matriz">
+          <legend>Matriz M</legend>
+          <input id="m11" aria-label="Linha 1, coluna 1" inputmode="decimal">
+          <input id="m12" aria-label="Linha 1, coluna 2" inputmode="decimal">
+          <input id="m21" aria-label="Linha 2, coluna 1" inputmode="decimal">
+          <input id="m22" aria-label="Linha 2, coluna 2" inputmode="decimal">
+        </fieldset>
+        <label class="opcao"><input id="autovetores" type="checkbox" checked> Mostrar retas dos autovetores (autovalores reais)</label>
+        <output id="dados-transformacao"></output>
+        <p id="erro-transformacao" class="erro" role="alert"></p>
+      </section>
+      <section class="panel" aria-labelledby="titulo-sistema">
+        <h2 id="titulo-sistema">Sistema linear e escalonamento</h2>
+        <p>Digite a matriz aumentada [A | b]: uma linha por equação, entradas separadas por ponto e vírgula.</p>
+        <label for="aumentada">Matriz aumentada</label>
+        <textarea id="aumentada" rows="4" spellcheck="false">1; 2; -1; 3
+2; 4; 1; 9
+1; 2; 2; 6</textarea>
+        <div class="lab-controls"><button id="resolver" type="button">Resolver</button></div>
+        <pre id="dados-sistema" aria-live="polite"></pre>
+        <p id="erro-sistema" class="erro" role="alert"></p>
+      </section>
+    </div>
+  </main>
+<script src="/js/assistente.js?v=20261214c" data-atividade="site" data-modo="flutuante" defer></script>
+</body>
+</html>

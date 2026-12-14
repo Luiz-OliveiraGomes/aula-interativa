@@ -1,0 +1,113 @@
+/* Aula Interativa: cartões dos materiais publicados na área do professor.
+   Na página de Materiais, lê /materiais/documento/professor.php e insere os cartões na seção da disciplina.
+   window.AulaCartao.montar(entrada) também monta a pré-visualização no painel do professor. */
+(function () {
+  'use strict';
+
+  function el(tag, classe, texto) {
+    const n = document.createElement(tag);
+    if (classe) n.className = classe;
+    if (texto != null) n.textContent = texto;
+    return n;
+  }
+
+  /** Cartão igual aos de materiais/index.html. entrada.capaUrl (opcional) troca a capa, para a pré-visualização. */
+  function montar(e) {
+    const a = el('a', 'mat-card mat-doc-card');
+    a.dataset.disc = e.disc || '';
+    a.href = '/materiais/documento/?id=' + encodeURIComponent(e.id || '');
+    a.target = '_blank';
+    a.rel = 'noopener';
+    const tituloId = 'mat-doc-prof-' + (e.id || 'previa');
+    a.setAttribute('aria-labelledby', tituloId);
+    if (document.getElementById('materiais-nova-aba')) a.setAttribute('aria-describedby', 'materiais-nova-aba');
+
+    const capa = el('div', 'mat-doc-capa');
+    const img = el('img');
+    const src = e.capaUrl || (e.capa ? '/materiais/' + e.capa : '');
+    if (src) img.src = src; else { img.hidden = true; capa.classList.add('mat-doc-capa-vazia'); }
+    img.width = 640;
+    img.height = 400;
+    img.loading = 'lazy';
+    img.alt = '';
+    capa.append(img);
+
+    const resumo = el('div', 'mat-doc-resumo');
+    const meta = el('div', 'mat-meta');
+    meta.append(el('span', 'mat-kind', e.disciplina || ''), el('span', '', e.tipo || ''));
+    if (e.novo) meta.append(el('span', 'mat-novo', 'Novo'));
+    const h3 = el('h3', '', e.titulo || '');
+    h3.id = tituloId;
+    const acao = el('span', 'mat-artigo-acao', 'Ver material ');
+    const seta = el('span', '', '↗');
+    seta.setAttribute('aria-hidden', 'true');
+    acao.append(seta);
+    resumo.append(meta, h3, el('p', 'mat-author', e.autor || ''), el('p', 'mat-doc-descricao', e.resumo || ''), acao);
+    a.append(capa, resumo);
+    return a;
+  }
+
+  window.AulaCartao = { montar: montar };
+
+  /** Grupo "Enviados pelo professor" de uma disciplina dentro da seção. */
+  function grupo(secao, disc, nomeDisciplina) {
+    const chave = 'prof-' + disc;
+    let grade = secao.querySelector('.mat-grid[data-grupo="' + chave + '"]');
+    if (grade) return grade;
+    const varias = secao.querySelector('.mat-filter') !== null;
+    const titulo = el('h3', 'mat-subtitle', varias ? 'Enviados pelo professor · ' + nomeDisciplina : 'Enviados pelo professor');
+    grade = el('div', 'mat-grid');
+    grade.dataset.grupo = chave;
+    if (varias) { titulo.dataset.disc = disc; grade.dataset.disc = disc; }
+    // Com filtro, entra logo depois do último grupo da mesma disciplina; senão, no fim da seção.
+    const grupos = varias ? secao.querySelectorAll('.mat-grid[data-disc="' + disc + '"]') : [];
+    const depois = grupos.length ? grupos[grupos.length - 1] : null;
+    if (depois) depois.after(titulo, grade);
+    else secao.append(titulo, grade);
+    // Respeita o filtro que estiver ligado.
+    const ativo = secao.querySelector('.mat-filter [aria-pressed="true"]');
+    if (varias && ativo && ativo.dataset.filter !== 'all' && ativo.dataset.filter !== disc) titulo.hidden = grade.hidden = true;
+    return grade;
+  }
+
+  function inserir(lista) {
+    lista.forEach(function (e) {
+      const secao = document.getElementById(e.secao);
+      if (!secao || !secao.classList.contains('mat-section')) return;
+      grupo(secao, e.disc, e.disciplina).append(montar(e));
+    });
+  }
+
+  /** Edições feitas no painel sobre os cartões que já estão na página (materiais.json). */
+  function ajustar(ajustes) {
+    document.querySelectorAll('a.mat-doc-card[href*="documento/?id="]').forEach(function (a) {
+      const id = new URL(a.href, location.href).searchParams.get('id');
+      const aj = id && Object.prototype.hasOwnProperty.call(ajustes, id) ? ajustes[id] : null;
+      if (!aj) return;
+      if (aj.oculto) { a.hidden = true; return; }
+      const h3 = a.querySelector('h3');
+      if (h3 && aj.titulo) h3.textContent = aj.titulo;
+      const tipo = a.querySelector('.mat-meta > span:nth-child(2)');
+      if (tipo && aj.tipo) tipo.textContent = aj.tipo;
+      if (typeof aj.autor === 'string') {
+        let autor = a.querySelector('.mat-author');
+        if (!autor && aj.autor && h3) { autor = el('p', 'mat-author'); h3.after(autor); }
+        if (autor) { autor.textContent = aj.autor; autor.hidden = !aj.autor; }
+      }
+      const descricao = a.querySelector('.mat-doc-descricao');
+      if (descricao && aj.resumo) descricao.textContent = aj.resumo;
+      const img = a.querySelector('.mat-doc-capa img');
+      if (img && aj.capa) img.src = '/materiais/' + aj.capa;
+    });
+  }
+
+  if (document.querySelector('.mat-section') && !document.querySelector('.professor-page')) {
+    fetch('/materiais/documento/professor.php', { headers: { Accept: 'application/json' } })
+      .then(function (r) { return r.ok ? r.json() : {}; })
+      .then(function (dados) {
+        if (dados && dados.ajustes) ajustar(dados.ajustes);
+        if (dados && Array.isArray(dados.materiais)) inserir(dados.materiais);
+      })
+      .catch(function () { /* sem catálogo do professor: a página segue com os cartões de sempre */ });
+  }
+})();

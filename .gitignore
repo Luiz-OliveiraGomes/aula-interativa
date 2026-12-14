@@ -22,6 +22,13 @@ node_modules/
 /backups/
 /site-data/
 
-# Configuração local e índices do Aula Assistente
+# Assistente: chave e índices gerados ficam fora do repositório
 /assistente/config.local.php
 /assistente/dados/
+
+# Área do professor: contas, sessões, catálogo e arquivos enviados ficam fora do repositório
+/professor/config.local.php
+/professor/dados/*
+!/professor/dados/.htaccess
+/materiais/enviados/*
+!/materiais/enviados/.htaccess

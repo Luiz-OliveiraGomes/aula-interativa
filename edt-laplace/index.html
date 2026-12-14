@@ -1,0 +1,77 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Transformada de Laplace: f(t) e F(s) · Aula Interativa</title>
+<meta name="description" content="Compare uma função f(t) com sua transformada de Laplace F(s), veja a integral que a define como uma área e confira a tabela com cálculo numérico.">
+<link rel="icon" href="/icon/favicon.ico?v=20261201-modern" sizes="any"><link rel="icon" type="image/svg+xml" href="/icon/favicon.svg?v=20261201-modern"><link rel="icon" type="image/png" sizes="96x96" href="/icon/favicon-96.png?v=20261201-modern"><link rel="apple-touch-icon" sizes="180x180" href="/icon/apple-touch-icon.png?v=20261201-modern"><link rel="stylesheet" href="/vendor/bootstrap/css/bootstrap.min.css"><link rel="stylesheet" href="/css/local.css?v=20261128-integrais"><link rel="stylesheet" href="/css/home.css?v=20261213-cartoes"><link rel="stylesheet" href="/css/activity.css"><link rel="stylesheet" href="/css/learning.css"><link rel="stylesheet" href="/css/coordinate-controls.css"><link rel="stylesheet" href="/css/aula-atividade.css?v=20261201-2">
+<link rel="stylesheet" href="/css/aulagraph-2d.css?v=20261213j">
+<link rel="stylesheet" href="/css/activity-extras.css?v=20261201-2">
+<script type="text/x-mathjax-config">MathJax.Hub.Config({showMathMenu:false,messageStyle:'none',tex2jax:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']],processEscapes:true},CommonHTML:{linebreaks:{automatic:true}}});</script>
+<script src="/vendor/mathjax/MathJax.js?config=TeX-MML-AM_CHTML" async></script>
+<script src="/js/local-ui.js?v=20261128-integrais" defer></script><script src="/js/navigation.js?v=20261204-aba" defer></script><script src="/js/visits.js?v=20261128-integrais" defer></script><script src="/js/fullscreen-parameters.js" defer></script>
+<script src="/js/aula-graph/expr.js?v=20261213i" defer></script>
+<script src="/js/aula-graph/plano.js?v=20261213i" defer></script>
+<script src="/js/aula-expr.js?v=20261201-2" defer></script><script src="/js/aula-graph/aula-plot-aulagraph.js?v=20261213j" defer></script><script src="/js/parametro-digitado.js?v=20261201-1" defer></script><script src="/js/aula-atividade.js?v=20261201-2" defer></script><script src="/edt-laplace/atividade.js?v=20261201-2" defer></script>
+<script src="/js/activity-extras.js?v=20261201-2" defer></script>
+  <!-- tema claro/escuro --><script>(function(){try{var t=localStorage.getItem("aula-tema");if(t!=="claro"&&t!=="escuro")t=window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"escuro":"claro";document.documentElement.setAttribute("data-tema",t)}catch(e){}})();</script><link rel="stylesheet" href="/css/tema-escuro.css?v=20261201-tema"><link rel="stylesheet" href="/css/tema.css?v=20261201-tema"><script src="/js/tema.js?v=20261201-tema" defer></script><!-- /tema -->
+<link rel="stylesheet" href="/css/pagina-enxuta.css?v=1"><script src="/js/pagina-enxuta.js?v=1" defer></script><link rel="stylesheet" href="/css/manual-atividade.css"><script src="/js/manual-atividade.js?v=20261204" defer></script><link rel="stylesheet" href="/css/ajuda.css"><script src="/js/ajuda-dados.js" defer></script><script src="/js/ajuda-interface.js?v=20261204" defer></script><script src="/js/ajuda-quiz.js" defer></script><script src="/js/ajuda.js" defer></script><link rel="stylesheet" href="/css/movimento.css?v=20261204-cabecalho2"><script src="/js/movimento.js?v=20261204-cabecalho2" defer></script><link rel="stylesheet" href="/css/assistente.css?v=20261214d">
+<link rel="stylesheet" href="/css/leitura.css?v=20261213c">
+</head><body class="activity-page calculus-page edt-page act2d-page" data-activity="edt-laplace" data-nav-section="edt"><header class="home-header">
+    <div class="home-container header-inner">
+      <a class="home-brand" href="/index.php#myPage"><span class="brand-orbit" aria-hidden="true"></span>Aula Interativa</a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="home-navigation" aria-label="Abrir menu"><span></span><span></span><span></span></button>
+      <nav id="home-navigation" aria-label="Navegação principal" data-menu-agrupado>
+        <a href="/sobre-o-projeto/">Sobre</a>
+        <details class="previa-menu-grupo">
+          <summary>Disciplinas</summary>
+          <div>
+            <a href="/index.php#calculo-1">Cálculo I</a>
+            <a href="/index.php#calculo">Cálculo II e III</a>
+            <a href="/index.php#edt">EDT</a>
+            <a href="/index.php#algebra-linear">Álgebra Linear</a>
+          </div>
+        </details>
+        <details class="previa-menu-grupo">
+          <summary>Materiais</summary>
+          <div>
+            <a href="/materiais/">Materiais de estudo</a>
+            <a href="/materiais/#provas">Provas e gabaritos</a>
+            <a href="/listas/">Listas resolvidas</a>
+          </div>
+        </details>
+        <a href="/index.php#contato">Contato</a>
+        <a class="button button-small" href="/index.php#atividades">Explorar atividades</a>
+      </nav>
+    </div>
+  </header>
+<main class="container"><h1>Transformada de Laplace: f(t) e F(s)</h1>
+<p class="aulagraph-point-help"><a href="/edt-laplace/index-original.html">Abrir versão original</a></p>
+<section class="learning-intro"><h2>Da função no tempo para a função de s</h2><p>A transformada de Laplace associa a uma função \(f(t)\), definida para \(t \ge 0\), a função</p>
+<p>\[F(s) = \mathcal{L}\{f(t)\} = \int_0^{\infty} e^{-st} f(t)\,dt,\]</p>
+<p>definida para os valores de \(s\) em que a integral imprópria converge. Para cada \(s\), \(F(s)\) é a <strong>área sob</strong> \(e^{-st} f(t)\). Quanto maior \(s\), mais rápido o fator \(e^{-st}\) apaga a função e menor é a área.</p>
+<p class="try-example">Escolha uma linha da tabela, mova \(s\) e observe a área sombreada no gráfico da esquerda virar o ponto marcado no gráfico de \(F(s)\). Teste também valores de \(s\) abaixo do limite de convergência.</p></section>
+<div class="act-workspace"><aside id="act-controls" class="act-controls activity-controls" data-fullscreen-controls="canvas-container"><h2>Explore</h2>
+<label for="kind">Função \(f(t)\)</label><select id="kind"></select>
+<div id="params">
+<label for="a" data-p="a">Parâmetro \(a\)</label><div class="act-slider" data-p="a"><input id="ar" type="range" min="-2" max="2" step="0.05" aria-label="a (controle deslizante)"><input id="a" type="text" inputmode="decimal" aria-label="Parâmetro a"></div>
+<label for="b" data-p="b">Frequência \(b\)</label><div class="act-slider" data-p="b"><input id="br" type="range" min="0.2" max="6" step="0.05" aria-label="b (controle deslizante)"><input id="b" type="text" inputmode="decimal" aria-label="Frequência b"></div>
+<label for="n" data-p="n">Expoente \(n\)</label><div class="act-slider" data-p="n"><input id="nr" type="range" min="0" max="6" step="1" aria-label="n (controle deslizante)"><input id="n" type="text" inputmode="numeric" aria-label="Expoente n"></div>
+<label for="c" data-p="c">Instante \(c\) do degrau</label><div class="act-slider" data-p="c"><input id="cr" type="range" min="0" max="6" step="0.05" aria-label="c (controle deslizante)"><input id="c" type="text" inputmode="decimal" aria-label="Instante c"></div>
+</div>
+<div id="custom-box" hidden><label for="fc">\(f(t) =\)</label><input id="fc" type="text" spellcheck="false" autocomplete="off" placeholder="t*exp(-t)">
+<p class="act-help">Use t. Degrau: degrau(t - 2). Para a sua função só calculamos F(s) numericamente.</p>
+<label for="s0c">A integral converge para \(s >\)</label><input id="s0c" type="text" inputmode="decimal" placeholder="0"></div>
+<h3>Valor de \(s\)</h3>
+<div class="act-slider"><input id="sr" type="range" min="-1" max="8" step="0.01" aria-label="s (controle deslizante)"><input id="s" type="text" inputmode="decimal" aria-label="Valor de s"></div>
+<button type="button" class="act-primary" id="apply">Atualizar</button>
+<p id="act-error" class="act-error" role="alert"></p></aside>
+<section class="act-stage"><div class="act-equation"><div id="act-formula" class="act-formula"></div><p id="act-description"></p></div>
+<div class="act-graph-panel"><div id="canvas-container"><div class="act-plot"><p class="act-plot-title">f(t) e o integrando e^(−st) f(t)</p><div id="plotf" class="act-plot-area"></div></div><div class="act-plot"><p class="act-plot-title">Transformada F(s)</p><div id="plotF" class="act-plot-area"></div></div></div></div>
+<div class="act-result"><span id="act-result-label">F(s) no valor escolhido</span><output id="act-result"></output><p id="act-meaning"></p></div></section></div>
+<section class="learning-intro act-meaning"><h2>Como ler os gráficos</h2><p>À esquerda, a curva violeta é \(f(t)\) e a região laranja é a área sob \(e^{-st} f(t)\) (com sinal: partes abaixo do eixo contam negativamente). À direita, a curva verde é \(F(s)\) dada pela tabela, e o ponto marca o valor do \(s\) escolhido. O valor numérico é calculado integrando \(e^{-st} f(t)\) de 0 até um \(T\) grande (regra de Simpson adaptativa), por isso aparece com \(\approx\).</p>
+<p>A integral só converge à direita de um limite (\(s > 0\), \(s > a\) etc.). Abaixo dele, o integrando não decai, a área cresce sem limite e a fórmula da tabela deixa de valer, mesmo quando ainda produz um número. Nesses casos a atividade mostra "diverge".</p>
+<p>Propriedades em destaque: o deslocamento em \(s\) (\(e^{at}f(t) \mapsto F(s-a)\)) desloca o gráfico de \(F\) para a direita; o degrau \(u_c(t)\) multiplica a transformada por \(e^{-cs}\). Referência: Boyce, DiPrima e Meade, seções 6.1 a 6.3; <a href="/materiais/edt/guias.html#t7">guia do tópico 7</a>.</p></section>
+<p class="act-legend-note">Atividade da categoria Equações Diferenciais e Transformadas. Desenvolvida para a plataforma Aula Interativa.</p>
+</main><footer class="text-center rodape">
+        <img alt="ECT" src="/imagens/ect-logo.png">
+        Escola de Ciências e Tecnologia - UFRN
+        <img alt="UFRN" src="/imagens/ufrn-logo.png">
+    </footer><script src="/js/assistente.js?v=20261214c" data-atividade="edt-laplace" data-modo="flutuante" defer></script>
+</body></html>

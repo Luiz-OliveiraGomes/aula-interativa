@@ -31,7 +31,9 @@
 <script src="/js/fullscreen-parameters.js?v=20261126-11" defer></script>
 <link rel="stylesheet" href="/css/activity-extras.css?v=20261201-1">
 <script src="/js/activity-extras.js?v=20261201-1" defer></script>
-<script src="/js/local-ui.js" defer></script><script src="/js/three/three.min.js" defer></script><script src="/js/canvas-renderer.js" defer></script><link rel="stylesheet" href="/css/aulagraph-migracoes.css"><link rel="stylesheet" href="/css/aula-atividade.css"><link rel="stylesheet" href="/css/aulagraph-2d.css"><script src="/js/coordinate-model.js" defer></script><script src="/js/aula-graph/expr.js" defer></script><script src="/js/aula-graph/curvas-nivel.js" defer></script><script src="/js/aula-graph/plano.js" defer></script><script src="/js/aula-graph/campo-vetorial.js" defer></script><script src="/js/aula-graph/atividade-2d.js" defer></script><script src="/js/aula-graph/riemann-model.js" defer></script><script src="/js/aula-graph/malha-implicita.js" defer></script><script src="/js/aula-graph/espaco.js" defer></script><script src="/js/aula-graph/migracoes.js" defer></script><script src="/js/aula-graph/migracoes-algebra.js" defer></script><script src="/js/aula-graph/migracoes-geometria.js" defer></script><script src="/js/aula-graph/migracoes-calculo.js" defer></script><link rel="stylesheet" href="/css/assistente.css?v=20261214d">
+<script src="/js/local-ui.js" defer></script><script src="/js/three/three.min.js" defer></script><script src="/js/canvas-renderer.js" defer></script><link rel="stylesheet" href="/css/aulagraph-migracoes.css"><link rel="stylesheet" href="/css/aula-atividade.css"><link rel="stylesheet" href="/css/aulagraph-2d.css?v=20261213j"><script src="/js/coordinate-model.js" defer></script><script src="/js/aula-graph/expr.js" defer></script><script src="/js/aula-graph/curvas-nivel.js" defer></script><script src="/js/aula-graph/plano.js" defer></script><script src="/js/aula-graph/campo-vetorial.js" defer></script><script src="/js/aula-graph/atividade-2d.js" defer></script><script src="/js/aula-graph/riemann-model.js" defer></script><script src="/js/aula-graph/malha-implicita.js" defer></script><script src="/js/aula-graph/espaco.js" defer></script><script src="/js/aula-graph/migracoes.js" defer></script><script src="/js/aula-graph/algebra-linear.js?v=20261213k" defer></script>
+<script src="/js/aula-graph/migracoes-algebra.js?v=20261213l" defer></script><script src="/js/aula-graph/migracoes-geometria.js" defer></script><script src="/js/aula-graph/migracoes-calculo.js" defer></script><link rel="stylesheet" href="/css/assistente.css?v=20261214d">
+<link rel="stylesheet" href="/css/leitura.css?v=20261213c">
 </head>
 <body class="activity-page algebra-page act2d-page" data-aulagraph-pilot="true" data-activity="LILD" data-nav-section="algebra"><header class="home-header">
     <div class="home-container header-inner">
@@ -45,38 +47,57 @@
       </nav>
     </div>
   </header><main class="container migracao-app"><h1>Dependência e independência linear em ℝⁿ</h1>
-    <p class="aulagraph-point-help"><a href="/LILD/index-original.html">Abrir versão original</a> · <a href="/versao-teste/migracao-aulagraph/">Ver todas as migrações</a></p><section class="act-workspace" id="explorar-grafico" data-aula-migracao="LILD">
+    <p class="aulagraph-point-help"><a href="/LILD/index-original.html">Abrir versão original</a> · <a href="/versao-teste/migracao-aulagraph/">Ver todas as migrações</a></p>
+    <section class="dependencia-licao" aria-labelledby="lild-ideia">
+      <h2 id="lild-ideia">Como saber se um vetor é redundante</h2>
+      <p>Um conjunto é <strong>linearmente dependente (L.D.)</strong> quando um de seus vetores pode ser escrito como combinação dos outros. Se cada vetor acrescenta uma direção ao espaço gerado pelos demais, o conjunto é <strong>linearmente independente (L.I.)</strong>.</p>
+      <ol>
+        <li><strong>Monte a matriz.</strong> Escreva cada vetor em uma coluna de \(A\). As linhas representam as coordenadas dos vetores.</li>
+        <li><strong>Escalone.</strong> Resolva \(A\lambda=0\). O posto é o número de colunas com pivô.</li>
+        <li><strong>Interprete.</strong> Se todas as colunas têm pivô, a única solução é \(\lambda=0\) e o conjunto é L.I. Se houver uma variável livre, existe uma relação não trivial entre os vetores e o conjunto é L.D.</li>
+      </ol>
+      <p>Para começar pela geometria, veja <a href="/independencia-linear/">os vetores no plano</a>.</p>
+    </section>
+    <section class="act-workspace" id="explorar-grafico" data-aula-migracao="LILD">
       <form class="act-controls activity-controls" data-fullscreen-controls="migracao-palco" aria-label="Parâmetros da atividade">
-        <h2>Explore</h2><div class="migracao-campos"></div><button type="submit" class="act-primary">Atualizar</button><p class="act-error" role="alert"></p>
+        <h2>Teste a matriz</h2><div class="migracao-campos"></div>
+        <div class="dependencia-exemplos" role="group" aria-label="Exemplos de matrizes">
+          <button type="button" data-matriz-exemplo="1; 0; 1|0; 1; 1|1; 1; 2">Três vetores no plano</button>
+          <button type="button" data-matriz-exemplo="1; 0|0; 1|1; 1">Dois vetores em ℝ³</button>
+          <button type="button" data-matriz-exemplo="1; 0; 0|0; 1; 0|0; 0; 1">Base de ℝ³</button>
+        </div>
+        <p class="act-help">Escreva uma linha de matriz por linha do campo. Separe as entradas por ponto e vírgula.</p>
+        <button type="submit" class="act-primary">Atualizar</button><p class="act-error" role="alert"></p>
       </form>
       <section class="migracao-stage" aria-label="Resultado da atividade">
-        <div class="migracao-acoes"><p class="act-help">Insira os coeficientes da matriz linha por linha.</p>
+        <h2 class="dependencia-resultado-titulo">Classificação pelo posto</h2>
+        <div class="migracao-acoes"><p class="act-help">Compare o número de colunas com o posto calculado. A forma escalonada mostra os pivôs.</p>
           <button type="button" class="btn btn-default" data-animar aria-pressed="false" hidden>Animar</button>
           <button type="button" class="btn btn-default" data-restaurar hidden>Restaurar vista</button>
         </div>
         <div hidden><div class="migracao-palco" id="migracao-palco" data-aula-graph="3d" data-aula-graph-hint="Arraste para girar. Use a roda para ampliar."></div></div>
         <output class="migracao-resultado" aria-live="polite"></output>
       </section>
-    </section><details class="migracao-referencia learning-intro" id="saiba-mais"><summary>Texto e figuras da atividade</summary><h4>Seja `B = {`\(\vec{v_1}\),\(\vec{v_2}\),\(\vec{v_3}\),...,\(\vec{v_m}\)`}` um conjunto de m-vetores em \(\mathbb{R^n}\).</h4>
-        <h4> Procedimento para definir se o conjunto B é Linearmente Dependente (L.D) ou Linearmente Independente (L.I):</h4>
-        <h4>`A` = \(\left\{  \begin{array}{} . &amp; . &amp; . &amp; &amp; .\\ \vec{v_1} &amp; \vec{v_2} &amp; \vec{v_3} &amp; ... &amp; \vec{v_m} \\ . &amp; . &amp; . &amp;&amp; .\\ \end{array} \right\}\)</h4>
-            <h4>Cada vetor `v_i` do conjunto B corresponde à coluna `i` da matriz A</h4>
-            <h4>Conjunto B é L.I se `Det(A)`≠0 ou L.D se `Det(A)`=0.</h4>
-        <h4>O conjunto B é L.I </h4>
-        <h4>O conjunto B é L.D </h4>
-        <h4>Seja um conjunto {\(\vec{v_1}\),...,\(\vec{v_n}\)} e `λ_1,...,λ_n` escalares.</h4>
-            <h4>tal que \(λ_1\vec{v_1}\ +...+ λ_n\vec{v_n}\) = 0</h4>
-            <h4>O conjunto é L.I se e somente se `λ_1 = ... = λ_n = 0`</h4>
-            <h4>O conjunto é L.D se algum λ ≠ 0</h4>
-            <h4>Como os <span></span> então:</h4>
-            <h4>Seja E um espaço vetorial de dimensão `n` (finito).</h4>
-            <h4>O Conjunto `{`\(\vec{v_1}\),\(\vec{v_2}\),...,\(\vec{v_m}\)`}` é L.D se `m &gt; n`</h4>
-            </details></main><footer class="text-center rodape">
+    </section>
+    <details class="dependencia-licao migracao-referencia" id="saiba-mais">
+      <summary>Ver um escalonamento resolvido</summary>
+      <h3>Três vetores que geram um plano em ℝ³</h3>
+      <p>Considere \(v_1=(1,0,1)\), \(v_2=(0,1,1)\) e \(v_3=(1,1,2)\). Na atividade, carregue o exemplo <strong>Três vetores no plano</strong>.</p>
+      <p>\[
+        A=\begin{pmatrix}1&0&1\\0&1&1\\1&1&2\end{pmatrix}
+        \;\xrightarrow{L_3\gets L_3-L_1-L_2}\;
+        \begin{pmatrix}1&0&1\\0&1&1\\0&0&0\end{pmatrix}.
+      \]</p>
+      <p>As duas primeiras colunas são pivôs. A terceira variável é livre. Escolhendo \(\lambda_3=1\), obtemos \(\lambda_1=\lambda_2=-1\), portanto \(v_3=v_1+v_2\). O conjunto é L.D. e gera um espaço de dimensão 2.</p>
+      <h3>Quando o determinante serve</h3>
+      <p>Se \(A\) for quadrada, \(\det(A)\ne0\) equivale a ter pivô em todas as colunas. Para matrizes retangulares, use o posto. Por exemplo, dois vetores em ℝ³ podem ser L.I. mesmo quando a matriz \(3\times2\) não tem determinante. Um conjunto com mais vetores do que a dimensão do espaço é sempre L.D.</p>
+    </details></main><footer class="text-center rodape">
         <img alt="ECT" src="/imagens/ect-logo.png">
         Escola de Ciências e Tecnologia - UFRN
         <img alt="UFRN" src="/imagens/ufrn-logo.png">
     </footer>
 
 <script src="/js/assistente.js?v=20261214c" data-atividade="LILD" data-modo="flutuante" defer></script>
+<script src="/js/dependencia-linear.js?v=20261213a" defer></script>
 </body>
 </html>

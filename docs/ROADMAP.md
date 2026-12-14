@@ -1,6 +1,6 @@
 # Possíveis implementações futuras
 
-Este documento descreve propostas de evolução. O assistente de IA e a base RAG ainda não fazem parte da aplicação disponível neste repositório.
+Este documento descreve propostas de evolução. O assistente de IA e a base RAG ainda não fazem parte da aplicação publicada. Há um protótipo na atividade Derivada, em `/versao-teste/assistente-derivada/`, descrito em `docs/assistente.md`.
 
 ## 1. Organizar o acervo do professor
 
