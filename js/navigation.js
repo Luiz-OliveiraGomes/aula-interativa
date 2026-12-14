@@ -4,24 +4,14 @@
   const navigation = document.getElementById('home-navigation');
   if (!toggle || !navigation) return;
 
-  // Login da área do professor, depois de "Contato" (só administradores por enquanto).
+  // Login, depois de "Contato": abre /aluno/, com as abas Aluno e Professor.
+  // As marcas aula_prof_logado e aula_aluno_logado (sem segredo) trocam o texto por "Painel" ou "Minha conta".
   if (!navigation.querySelector('a[data-nav-login]')) {
     const login = document.createElement('a');
-    login.href = '/professor/';
-    // Com alguém logado (marca aula_prof_logado, gravada pela área do professor), o link vira "Painel".
-    login.textContent = /(?:^|;\s*)aula_prof_logado=1(?:;|$)/.test(document.cookie) ? 'Painel' : 'Login';
-    login.dataset.navLogin = '';
-    const contato = [...navigation.querySelectorAll(':scope > a')].find(a => a.textContent.trim() === 'Contato');
-    if (contato) contato.after(login);
-    else navigation.insertBefore(login, navigation.querySelector(':scope > a.button') || null);
-  }
-
-  // Login da área do professor, depois de "Contato" (só administradores por enquanto).
-  if (!navigation.querySelector('a[data-nav-login]')) {
-    const login = document.createElement('a');
-    login.href = '/professor/';
-    // Com alguém logado (marca aula_prof_logado, gravada pela área do professor), o link vira "Painel".
-    login.textContent = /(?:^|;\s*)aula_prof_logado=1(?:;|$)/.test(document.cookie) ? 'Painel' : 'Login';
+    const professor = /(?:^|;\s*)aula_prof_logado=1(?:;|$)/.test(document.cookie);
+    const aluno = /(?:^|;\s*)aula_aluno_logado=1(?:;|$)/.test(document.cookie);
+    login.href = professor ? '/professor/' : '/aluno/';
+    login.textContent = professor ? 'Painel' : aluno ? 'Minha conta' : 'Login';
     login.dataset.navLogin = '';
     const contato = [...navigation.querySelectorAll(':scope > a')].find(a => a.textContent.trim() === 'Contato');
     if (contato) contato.after(login);

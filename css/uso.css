@@ -1,0 +1,57 @@
+/* Página "Uso do site" da área do professor (professor/uso.php). */
+.uso-main { padding-block: 28px 64px; color: #2a1636; }
+.uso-main h1 { margin: 6px 0 8px; font: 700 clamp(26px, 4vw, 36px)/1.15 "Bricolage Grotesque", "DM Sans", sans-serif; color: #351045; }
+.uso-main h2 { margin: 36px 0 10px; font: 700 21px/1.25 "Bricolage Grotesque", "DM Sans", sans-serif; color: #351045; }
+.uso-lead, .uso-nota { max-width: 760px; color: #5d4b6b; font-size: 15px; line-height: 1.6; }
+.uso-nota { font-size: 14px; }
+.uso-voltar a { color: #8117cb; font-weight: 600; text-decoration: none; }
+.uso-vazio { padding: 18px; border: 1px dashed #d9c8ea; border-radius: 14px; color: #6b5a78; }
+.uso-tabela-rolagem { overflow-x: auto; border: 1px solid #e2d6ee; border-radius: 16px; background: #fff; }
+.uso-tabela { width: 100%; border-collapse: collapse; font-size: 15px; }
+.uso-tabela th, .uso-tabela td { padding: 10px 14px; border-bottom: 1px solid #f0e8f7; text-align: left; vertical-align: middle; }
+.uso-tabela thead th { background: #faf6ff; color: #5d4b6b; font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: .03em; }
+.uso-tabela tbody tr:last-child > * { border-bottom: 0; }
+.uso-tabela tbody th { font-weight: 600; }
+.uso-tabela a { color: #5b1491; text-decoration: none; }
+.uso-tabela a:hover { text-decoration: underline; }
+.uso-num { text-align: right !important; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.uso-num-inline { font-variant-numeric: tabular-nums; }
+.uso-barra { display: inline-block; width: min(200px, 30vw); height: 10px; margin-right: 8px; border-radius: 999px; background: #f0e8f7; vertical-align: middle; overflow: hidden; }
+.uso-barra span { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, #8117cb, #4f46e5); }
+.uso-alto { color: #b42318; }
+.uso-medio { color: #a15c00; }
+.uso-baixo { color: #1d6b46; }
+
+html[data-tema="escuro"] .uso-main { color: #ece4f3; }
+html[data-tema="escuro"] .uso-main :is(h1, h2) { color: #f0e6fa; }
+html[data-tema="escuro"] :is(.uso-lead, .uso-nota, .uso-vazio) { color: #b8a8c6; }
+html[data-tema="escuro"] .uso-voltar a, html[data-tema="escuro"] .uso-tabela a { color: #c9a5ff; }
+html[data-tema="escuro"] .uso-tabela-rolagem { background: #1c1524; border-color: #3a2c47; }
+html[data-tema="escuro"] .uso-tabela :is(th, td) { border-color: #2c2236; }
+html[data-tema="escuro"] .uso-tabela thead th { background: #241b2e; color: #b8a8c6; }
+html[data-tema="escuro"] .uso-barra { background: #2c2236; }
+html[data-tema="escuro"] .uso-alto { color: #ff9b97; }
+html[data-tema="escuro"] .uso-medio { color: #f5c26b; }
+html[data-tema="escuro"] .uso-baixo { color: #9ce0bd; }
+
+/* Respostas dadas no quiz: lista sem nome (uso do site) e por aluno (turma). */
+.uso-erradas { margin-top: 8px; font-size: 13px; color: #5b4a68; }
+.uso-erradas ul { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 0; padding: 0; list-style: none; }
+.uso-erradas li { padding: 2px 9px; border: 1px solid #f1c4c1; border-radius: 999px; background: #fdeeee; color: #8a1f1b; }
+.uso-vezes { font-weight: 700; margin-left: 2px; }
+.turma-respostas { margin-top: 8px; font-size: 13px; }
+.turma-respostas summary { cursor: pointer; color: #6d1aa8; font-weight: 600; }
+.turma-respostas ul { margin: 6px 0 0; padding: 0; list-style: none; display: grid; gap: 3px; }
+.turma-respostas li.is-wrong .turma-resposta-marca { color: #b42318; font-weight: 700; }
+.turma-respostas li.is-right .turma-resposta-marca { color: #1d6b46; font-weight: 700; }
+.turma-respostas em { color: #8a7a96; }
+html[data-tema="escuro"] .uso-erradas { color: #b8a8c6; }
+html[data-tema="escuro"] .uso-erradas li { background: #2a1517; border-color: #5a2a2d; color: #ffb3ad; }
+html[data-tema="escuro"] .turma-respostas summary { color: #c9a5ff; }
+html[data-tema="escuro"] .turma-respostas li.is-wrong .turma-resposta-marca { color: #ff9b97; }
+html[data-tema="escuro"] .turma-respostas li.is-right .turma-resposta-marca { color: #9ce0bd; }
+html[data-tema="escuro"] .turma-respostas em { color: #9d8cab; }.uso-correta { margin: 6px 0 0; font-size: 13px; color: #1d6b46; font-weight: 600; }
+.turma-gerada { display: inline-block; margin-right: 4px; padding: 1px 8px; border-radius: 999px; background: #f1e8fb; color: #6d1aa8; font-size: 12px; font-weight: 600; }
+.turma-certa { color: #1d6b46; }
+html[data-tema="escuro"] .uso-correta, html[data-tema="escuro"] .turma-certa { color: #9ce0bd; }
+html[data-tema="escuro"] .turma-gerada { background: #2c2236; color: #c9a5ff; }

@@ -31,7 +31,9 @@
 .quiz-btn-ghost:hover{background:#faf6ff}
 .quiz-feedback{margin:12px 0 0;padding:10px 12px;border-radius:8px;border:1px solid #e1cdf1;line-height:1.8}
 .quiz-feedback.is-right{border-color:#5fb49c;background:#e9f8f2;color:#1d5b4b}
-.quiz-feedback.is-wrong{border-color:#e0a35c;background:#fff6eb;color:#6b3f0b}
+.quiz-feedback.is-wrong{border-color:#d9534f;background:#fdeeee;color:#8a1f1b}
+/* Resposta errada em vermelho, também no tema escuro (vale sobre tema-escuro.css). */
+html[data-tema="escuro"] body .quiz-feedback.is-wrong{border-color:#b4504c;background:#2a1517;color:#ffb3ad}
 .quiz-solution{margin-top:14px;border-top:1px dashed #e1cdf1;padding-top:10px}
 .quiz-solution summary{cursor:pointer;font-weight:600;color:#5d1394}
 .quiz-steps{margin:10px 0 6px;padding-left:22px;line-height:2}

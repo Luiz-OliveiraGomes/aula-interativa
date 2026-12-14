@@ -1,0 +1,96 @@
+/* Login com abas Aluno/Professor, "Minha conta" (aluno/index.php) e Turmas do professor (professor/turmas.php). */
+
+/* ---------- Abas do Login ---------- */
+.login-abas { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; margin: 4px 0 18px; padding: 4px; border-radius: 12px; background: #f1e8fa; }
+.login-abas a { padding: 9px 12px; border-radius: 9px; text-align: center; font-weight: 600; color: #5d1394; text-decoration: none; }
+.login-abas a:hover { background: rgba(255, 255, 255, .6); }
+.login-abas a[aria-current="page"] { background: #fff; color: #3a1052; box-shadow: 0 1px 3px rgba(60, 20, 90, .15); }
+.login-abas a:focus-visible, .login-subabas a:focus-visible { outline: 3px solid #8117cb; outline-offset: 2px; }
+.login-subabas { display: flex; gap: 18px; margin: 0 0 14px; border-bottom: 1px solid #e2d6ee; }
+.login-subabas a { padding: 6px 0 8px; margin-bottom: -1px; color: #6b5a78; font-weight: 600; text-decoration: none; border-bottom: 2px solid transparent; }
+.login-subabas a[aria-selected="true"] { color: #3a1052; border-bottom-color: #8117cb; }
+.aluno-entrada { max-width: 460px; }
+.aluno-entrada .prof-form small { font-weight: 400; color: #6b5a78; font-size: 13px; }
+.aluno-check { display: flex !important; align-items: flex-start; gap: 8px; font-weight: 500 !important; }
+.aluno-check input { margin-top: 4px; }
+.aluno-nota { color: #6b5a78; font-size: 14px; }
+.aluno-aviso { margin: 0 0 16px; padding: 12px 14px; border-left: 4px solid #8117cb; border-radius: 8px; background: #faf6ff; color: #3a2347; font-size: 14px; line-height: 1.5; }
+.aluno-aviso p { margin: 6px 0 0; }
+.aluno-ok { padding: 10px 14px; border-radius: 10px; background: #e8f6ef; color: #1d6b46; font-weight: 600; }
+
+/* ---------- Minha conta ---------- */
+.aluno-grade { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px; margin: 18px 0 32px; }
+.aluno-cartao { padding: 18px 20px; border: 1px solid #e2d6ee; border-radius: 16px; background: #fff; }
+.aluno-cartao h2 { font-size: 21px !important; margin: 0 0 10px !important; }
+.aluno-cartao .prof-form label { display: grid; gap: 6px; font-weight: 600; color: #3a2347; }
+.aluno-cartao .prof-form small { font-weight: 400; color: #6b5a78; font-size: 13px; }
+.aluno-turmas { margin: 0 0 14px; padding-left: 18px; }
+.aluno-form-linha { margin-top: 8px; }
+.aluno-perigo { border-color: #f0c4cb; }
+.aluno-btn-perigo { background: #a3122f; }
+.aluno-btn-perigo:hover, .aluno-btn-perigo:focus-visible { background: #7f0d24; }
+.aluno-temporaria { padding: 10px 14px; border: 2px solid #a3122f; border-radius: 10px; background: #fff3f4; }
+.prof-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.prof-links a { display: inline-flex; align-items: center; gap: 6px; padding: 7px 14px; border: 1px solid #c9a6e6; border-radius: 999px; background: #fff; color: #5d1394; font-size: 14px; font-weight: 600; text-decoration: none; }
+.prof-links a::after { content: "→"; opacity: .6; }
+.prof-links a:hover, .prof-links a:focus-visible { background: #faf6ff; border-color: #8117cb; text-decoration: none; }
+.prof-links a:focus-visible { outline: 3px solid #8117cb; outline-offset: 2px; }
+
+/* ---------- Turmas do professor ---------- */
+.turma-aviso { margin: 0 0 16px; padding: 12px 16px; border-radius: 12px; font-weight: 600; }
+.turma-aviso p { margin: 4px 0; font-weight: 500; }
+.turma-aviso-ok { background: #e8f6ef; color: #1d6b46; }
+.turma-aviso-erro { background: #fff3f4; color: #a3122f; }
+.turma-senha code { display: inline-block; padding: 6px 12px; border-radius: 8px; background: #fff; color: #2a1636; font-size: 22px; letter-spacing: .08em; user-select: all; }
+.turma-criar { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px; margin: 18px 0 8px; }
+.turma-criar label { display: grid; gap: 6px; flex: 1 1 280px; font-weight: 600; }
+.turma-criar input { padding: 10px 12px; border: 1px solid #c9a6e6; border-radius: 9px; font: inherit; }
+.turma-btn { display: inline-block; padding: 8px 14px; border: 1px solid #c9a6e6; border-radius: 9px; background: #fff; color: #5d1394; font: 600 14px/1.2 "DM Sans", sans-serif; text-decoration: none; cursor: pointer; }
+.turma-btn:hover, .turma-btn:focus-visible { background: #faf6ff; }
+.turma-btn-principal { background: #8117cb; border-color: #8117cb; color: #fff; padding: 11px 18px; }
+.turma-btn-principal:hover, .turma-btn-principal:focus-visible { background: #6a12a8; }
+.turma-btn-perigo { border-color: #f0c4cb; color: #a3122f; }
+.turma-btn-perigo:hover, .turma-btn-perigo:focus-visible { background: #fff3f4; }
+.turma-btn-pequeno { padding: 5px 10px; font-size: 13px; }
+/* home.css estiliza botões e links dentro de .homepage: aqui os botões das turmas ficam iguais. */
+.homepage .turma-btn { font: 600 14px/1.2 "DM Sans", sans-serif; color: #5d1394; }
+.homepage .turma-btn-pequeno { font-size: 13px; }
+.homepage .turma-btn-principal { color: #fff; }
+.homepage .turma-btn-perigo { color: #a3122f; }
+html[data-tema="escuro"] .homepage .turma-btn { color: #d2b4ff; }
+html[data-tema="escuro"] .homepage .turma-btn-principal { color: #fff; }
+html[data-tema="escuro"] .homepage .turma-btn-perigo { color: #ff9b97; }
+.turma-cabeca { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px; margin: 8px 0 10px; }
+.turma-codigo-caixa { display: grid; gap: 4px; padding: 14px 20px; border: 2px dashed #c9a6e6; border-radius: 16px; background: #faf6ff; font-size: 14px; }
+.turma-codigo { font: 700 clamp(30px, 5vw, 42px)/1.1 "DM Sans", ui-monospace, monospace; letter-spacing: .12em; color: #351045; user-select: all; }
+.turma-codigo-curto { letter-spacing: .06em; font-weight: 700; }
+.turma-acoes, .turma-acoes-aluno { display: flex; flex-wrap: wrap; gap: 8px; }
+.turma-acoes form, .turma-acoes-aluno form { margin: 0; }
+.turma-etiqueta { display: inline-block; margin-left: 6px; padding: 1px 8px; border-radius: 999px; background: #fff1d6; color: #8a4b00; font-size: 12px; font-weight: 600; }
+.turma-sub { color: #6b5a78; font-size: 13px; font-weight: 400; }
+
+/* ---------- Tema escuro ---------- */
+html[data-tema="escuro"] .login-abas { background: #241b2e; }
+html[data-tema="escuro"] .login-abas a { color: #c9a5ff; }
+html[data-tema="escuro"] .login-abas a[aria-current="page"] { background: #3a2c47; color: #f0e6fa; }
+html[data-tema="escuro"] .login-subabas { border-color: #3a2c47; }
+html[data-tema="escuro"] .login-subabas a { color: #b8a8c6; }
+html[data-tema="escuro"] .login-subabas a[aria-selected="true"] { color: #f0e6fa; border-bottom-color: #c9a5ff; }
+html[data-tema="escuro"] :is(.aluno-nota, .aluno-entrada .prof-form small, .aluno-cartao .prof-form small, .turma-sub) { color: #b8a8c6; }
+html[data-tema="escuro"] .aluno-aviso { background: #241b2e; color: #ece4f3; border-left-color: #c9a5ff; }
+html[data-tema="escuro"] :is(.aluno-ok, .turma-aviso-ok) { background: #173527; color: #9ce0bd; }
+html[data-tema="escuro"] :is(.aluno-temporaria, .turma-aviso-erro) { background: #3a1820; color: #ff9b97; }
+html[data-tema="escuro"] .aluno-cartao { background: #1c1524; border-color: #3a2c47; }
+html[data-tema="escuro"] .aluno-cartao .prof-form label { color: #ece4f3; }
+html[data-tema="escuro"] .aluno-perigo { border-color: #5a2630; }
+html[data-tema="escuro"] .prof-links a { background: #1c1524; border-color: #4a3a5a; color: #d2b4ff; }
+html[data-tema="escuro"] .prof-links a:hover { background: #241b2e; border-color: #c9a5ff; }
+html[data-tema="escuro"] .turma-btn { background: #1c1524; border-color: #4a3a5a; color: #d2b4ff; }
+html[data-tema="escuro"] .turma-btn:hover { background: #241b2e; }
+html[data-tema="escuro"] .turma-btn-principal { background: #8117cb; border-color: #8117cb; color: #fff; }
+html[data-tema="escuro"] .turma-btn-perigo { color: #ff9b97; border-color: #5a2630; }
+html[data-tema="escuro"] .turma-codigo-caixa { background: #241b2e; border-color: #4a3a5a; }
+html[data-tema="escuro"] .turma-codigo { color: #f0e6fa; }
+html[data-tema="escuro"] .turma-criar input { background: #1c1524; color: #ece4f3; border-color: #4a3a5a; }
+html[data-tema="escuro"] .turma-senha code { background: #1c1524; color: #f0e6fa; }
+html[data-tema="escuro"] .turma-etiqueta { background: #3a2a10; color: #f5c26b; }

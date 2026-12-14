@@ -138,7 +138,8 @@
       var g = gens[order[gi++ % order.length]];
       try {
         var made = g(mulberry(Math.floor(Math.random() * 2147483647)));
-        var q = { text: made.text, options: made.options || [], answer: made.options ? made.answer : -1, num: made.num === undefined ? null : made.num, tex: made.tex || '', steps: made.steps || [], source: 'Gerada com números sorteados', generated: true };
+        // modelo: identifica o gerador (não a questão sorteada), para o professor ver que tipo de exercício a turma erra.
+        var q = { text: made.text, options: made.options || [], answer: made.options ? made.answer : -1, num: made.num === undefined ? null : made.num, tex: made.tex || '', steps: made.steps || [], source: 'Gerada com números sorteados', generated: true, modelo: 'g:' + hash(String(g)) };
         if (round.some(function (r) { return r.text === q.text; })) continue;
         round.push(q);
       } catch (e) { /* gerador com falha: tenta o próximo */ }
@@ -192,28 +193,58 @@
     }
     var score = el('div', 'quiz-score'); score.setAttribute('role', 'status');
     var state = questions.map(function () { return null; });
+    // Resultado da primeira conferência de cada questão: é o que conta na nota e no painel do professor.
+    var primeira = questions.map(function () { return null; });
     var finished = el('div', 'quiz-finished'); finished.hidden = true;
     function updateScore() {
       var done = state.filter(function (s) { return s !== null; }).length;
       var right = state.filter(function (s) { return s === true; }).length, studied = state.filter(function (s) { return s === 'estudo'; }).length;
-      score.textContent = done === 0 ? 'Nenhuma questão respondida ainda.' : 'Respondidas: ' + done + ' de ' + questions.length + ' · Acertos: ' + right + (studied ? ' · Estudadas (sem correção automática): ' + studied : '');
+      var rightFirst = primeira.filter(function (s) { return s === true; }).length, later = right - rightFirst;
+      score.textContent = done === 0 ? 'Nenhuma questão respondida ainda.' : 'Respondidas: ' + done + ' de ' + questions.length + ' · Acertos de primeira: ' + rightFirst + (later > 0 ? ' · Acertou depois de tentar de novo: ' + later : '') + (studied ? ' · Estudadas (sem correção automática): ' + studied : '');
       if (done === questions.length && finished.hidden) {
         finished.hidden = false;
         try {
           var corrigidas = questions.length - studied;
-          if (corrigidas > 0) {
-            var chaveNota = 'aula-melhor-nota:' + slug;
-            var nota = Math.round(100 * right / corrigidas);
-            localStorage.setItem(chaveNota, String(Math.max(nota, Number(localStorage.getItem(chaveNota)) || 0)));
+          // Nota guardada só com login do aluno, na conta (js/aluno-progresso.js, docs/login-aluno.md).
+          // Vale o acerto de primeira: tentar de novo até acertar não muda a nota.
+          if (corrigidas > 0 && window.AulaAluno && window.AulaAluno.logado()) {
+            window.AulaAluno.enviar({ tipo: 'nota', atividade: slug, nota: Math.round(100 * rightFirst / corrigidas) });
           }
         } catch (e) {}
-        finished.replaceChildren(el('strong', '', 'Rodada concluída: ' + right + ' acertos em ' + (questions.length - studied) + ' questões com correção automática' + (studied ? ' e ' + studied + ' estudadas' : '') + '.'), el('span', '', ' A próxima rodada traz outras questões.'));
+        finished.replaceChildren(el('strong', '', 'Rodada concluída: ' + rightFirst + ' acerto' + (rightFirst === 1 ? '' : 's') + ' de primeira em ' + (questions.length - studied) + ' questões com correção automática' + (later > 0 ? ' (e mais ' + later + ' depois de tentar de novo)' : '') + (studied ? ' e ' + studied + ' estudadas' : '') + '.'), el('span', '', ' A próxima rodada traz outras questões.'));
         var again = el('button', 'quiz-btn', 'Nova rodada com outras questões'); again.type = 'button';
         again.addEventListener('click', function () { render(); window.scrollTo(0, 0); });
         finished.append(document.createElement('br'), again);
       }
     }
-    function answered(qi) { if (questions[qi].id) markSeen(slug, questions[qi].id); }
+    var contadas = {};
+    function umaLinha(t, max) { return String(t || '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim().slice(0, max); }
+    // Resposta certa em texto: a alternativa certa, ou a resposta numérica como a página a mostra.
+    function textoCorreto(q) {
+      if (q.options && q.options.length && q.answer >= 0) return q.options[q.answer];
+      if (q.respHtml) return q.respHtml;
+      if (q.tex) return '\\(' + q.tex + '\\)';
+      return q.num === null || q.num === undefined ? '' : String(q.num);
+    }
+    function answered(qi, resposta) {
+      var q = questions[qi];
+      if (q.id) markSeen(slug, q.id);
+      if (typeof state[qi] === 'boolean' && primeira[qi] === null) primeira[qi] = state[qi];
+      // Contador somado para o painel do professor (api/uso.php): só a primeira conferência de cada questão
+      // na rodada. As fixas e as da lista vão pelo identificador; as geradas, pelo modelo (g:…). Nada identifica o aluno.
+      var qid = q.id || q.modelo;
+      if (!qid || contadas[qi] || typeof state[qi] !== 'boolean') return;
+      contadas[qi] = true;
+      var evento = { tipo: 'quiz', atividade: slug, questao: String(qid).slice(0, 82), acertou: state[qi], texto: umaLinha(q.text, 160),
+        // A resposta dada (valor digitado ou texto da alternativa) e a certa, para o professor ver o que a turma respondeu.
+        resposta: umaLinha(resposta, 100), correta: umaLinha(textoCorreto(q), 100) };
+      // Com login, a conta guarda se o aluno acertou a questão na primeira resposta (o servidor fica com a primeira).
+      if (window.AulaAluno && window.AulaAluno.logado()) window.AulaAluno.enviar(evento);
+      try {
+        fetch('/api/uso.php', { method: 'POST', keepalive: true, credentials: 'omit', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(evento) }).catch(function () {});
+      } catch (e) {}
+    }
     root.append(score);
     updateScore();
 
@@ -259,9 +290,9 @@
           try { given = evaluate(input.value); } catch (e) { feedback.textContent = 'Não consegui ler essa expressão. Tente algo como 8/3, 2*pi ou sqrt(2).'; return; }
           var expected = evaluate(q.num);
           var ok = Math.abs(given - expected) <= Math.max(1e-6, 2e-3 * Math.abs(expected));
-          state[qi] = ok; answered(qi); updateScore();
+          state[qi] = ok; answered(qi, input.value); updateScore();
           feedback.classList.add(ok ? 'is-right' : 'is-wrong');
-          feedback.innerHTML = ''; feedback.textContent = ok ? (q.respHtml ? 'Correto! Resposta: ' + q.respHtml.replace(/<[^>]+>/g, '') : 'Correto! Resposta: \\(' + q.tex + '\\).') : 'Ainda não. Você respondeu ≈ ' + String(Number(given.toPrecision(6))).replace('.', ',') + '. Tente de novo ou veja a resolução.';
+          feedback.innerHTML = ''; feedback.textContent = ok ? (q.respHtml ? 'Correto! Resposta: ' + q.respHtml.replace(/<[^>]+>/g, '') : 'Correto! Resposta: \\(' + q.tex + '\\).') : 'Errado. Você respondeu ≈ ' + String(Number(given.toPrecision(6))).replace('.', ',') + '. Tente de novo ou veja a resolução.';
           typeset(feedback);
         });
       } else {
@@ -279,9 +310,9 @@
           feedback.hidden = false; feedback.classList.remove('is-right', 'is-wrong');
           if (!chosen) { feedback.textContent = 'Escolha uma alternativa antes de conferir.'; return; }
           var ok = Number(chosen.value) === q.answer;
-          state[qi] = ok; answered(qi); updateScore();
+          state[qi] = ok; answered(qi, q.options[Number(chosen.value)]); updateScore();
           feedback.classList.add(ok ? 'is-right' : 'is-wrong');
-          feedback.textContent = ok ? 'Correto!' : 'Ainda não. Tente outra alternativa ou veja a resolução.';
+          feedback.textContent = ok ? 'Correto!' : 'Errado. Tente outra alternativa ou veja a resolução.';
         });
       }
       li.append(group, check, feedback);
