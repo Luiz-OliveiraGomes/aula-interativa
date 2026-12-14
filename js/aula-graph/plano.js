@@ -112,10 +112,11 @@
       opcoes = opcoes || {};
       var estado = {
         vista: { x: (opcoes.x || [-5, 5]).slice(), y: (opcoes.y || [-5, 5]).slice() },
-        objetos: [], parametros: Object.create(null), arrastando: null, agendado: false
+        objetos: [], parametros: Object.create(null), arrastando: null
       };
       var ctx = canvas.getContext('2d');
       var dpr = 1, W = 0, H = 0, T = null;
+      var ativo = true, quadro = null, observador;
       function valor(v) { return typeof v === 'function' ? v() : v; }
       function tracejado(o) {
         var estilo = valor(o.tracejado);
@@ -330,8 +331,7 @@
         }
       };
       function desenhar() {
-        estado.agendado = false;
-        if (!W || !H) return;
+        if (!ativo || !W || !H) return;
         T = transformacao(estado.vista, W, H);
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
         ctx.clearRect(0, 0, W, H);
@@ -345,9 +345,11 @@
         });
       }
       function agendar() {
-        if (estado.agendado) return;
-        estado.agendado = true;
-        (typeof requestAnimationFrame === 'function' ? requestAnimationFrame : setTimeout)(desenhar);
+        if (!ativo || quadro !== null) return;
+        quadro = (typeof requestAnimationFrame === 'function' ? requestAnimationFrame : setTimeout)(function () {
+          quadro = null;
+          desenhar();
+        });
       }
       // ---- interação: arrastar ponto, arrastar plano, zoom ----
       function posicao(ev) { var r = canvas.getBoundingClientRect(); return [ev.clientX - r.left, ev.clientY - r.top]; }
@@ -401,16 +403,20 @@
         var p = posicao(ev);
         zoom(ev.deltaY < 0 ? 1.15 : 1 / 1.15, T.x(p[0]), T.y(p[1]));
       }
+      var eventos = {
+        pointerdown: aoPressionar, pointermove: aoMover, pointerup: aoSoltar,
+        pointercancel: aoSoltar, lostpointercapture: aoSoltar, wheel: aoRolar
+      };
       if (canvas.addEventListener) {
-        canvas.addEventListener('pointerdown', aoPressionar);
-        canvas.addEventListener('pointermove', aoMover);
-        canvas.addEventListener('pointerup', aoSoltar);
-        canvas.addEventListener('pointercancel', aoSoltar);
-        canvas.addEventListener('lostpointercapture', aoSoltar);
-        canvas.addEventListener('wheel', aoRolar, { passive: false });
+        Object.entries(eventos).forEach(([tipo, lidar]) => {
+          canvas.addEventListener(tipo, lidar, tipo === 'wheel' ? { passive: false } : undefined);
+        });
         canvas.style && (canvas.style.touchAction = 'none');
       }
-      if (typeof ResizeObserver === 'function') new ResizeObserver(redimensionar).observe(canvas);
+      if (typeof ResizeObserver === 'function') {
+        observador = new ResizeObserver(redimensionar);
+        observador.observe(canvas);
+      }
       var api = {
         adicionar: function (o) {
           if (!Object.hasOwn(DESENHISTAS, o.tipo)) throw new Error('Tipo de objeto desconhecido: ' + o.tipo);
@@ -435,16 +441,25 @@
         vista: function (x, y) { if (x) { estado.vista.x = x.slice(); estado.vista.y = y.slice(); agendar(); } return estado.vista; },
         // grade(false) esconde as linhas da grade; os eixos e as marcas continuam.
         grade: function (v) { if (arguments.length) { estado.semGrade = !v; agendar(); } return !estado.semGrade; },
-        zoom: zoom, desenhar: desenhar, redimensionar: redimensionar, objetos: estado.objetos
+        zoom: zoom, desenhar: desenhar, redimensionar: redimensionar, objetos: estado.objetos,
+        destruir: function () {
+          ativo = false;
+          observador?.disconnect();
+          if (quadro !== null) (typeof cancelAnimationFrame === 'function' ? cancelAnimationFrame : clearTimeout)(quadro);
+          Object.entries(eventos).forEach(([tipo, lidar]) => canvas.removeEventListener?.(tipo, lidar));
+          if (conteiner?.aulaZoom === zoomDoConteiner) delete conteiner.aulaZoom;
+          estado.objetos.length = 0;
+        }
       };
       // Ganchos que o site já usa (fullscreen-parameters.js e local-ui.js).
       var conteiner = canvas.closest?.('#canvas-container') || canvas.parentNode;
-      if (conteiner) conteiner.aulaZoom = function (fator) { zoom(fator); };
+      function zoomDoConteiner(fator) { zoom(fator); }
+      if (conteiner) conteiner.aulaZoom = zoomDoConteiner;
       redimensionar();
       if (typeof window !== 'undefined' && window.dispatchEvent && typeof CustomEvent === 'function')
         window.dispatchEvent(new CustomEvent('aula:graph-ready', { detail: { tipo: '2d', api: api } }));
       return api;
     }
-    return { criar: criar, transformacao: transformacao, marcas: marcas, amostrar: amostrar,
+    return { criar: criar, descartavel: true, transformacao: transformacao, marcas: marcas, amostrar: amostrar,
       somaRiemann: somaRiemann, derivadaNumerica: derivadaNumerica };
   });

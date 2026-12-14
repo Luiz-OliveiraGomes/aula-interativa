@@ -4,6 +4,15 @@ Esta passagem foi escrita em 13/12/2026, ao fim de uma sessão do Claude Code. O
 
 > **Tarefa nova (14/12/2026):** o Luiz pediu para juntar o repositório e a prévia do 8081 numa versão só. O Claude Code fez a comparação e o plano, sem copiar nada. Comece por `docs/consolidacao/README.md`: lá estão o que difere, os cuidados (a biblioteca está em pastas diferentes nas duas cópias) e o plano. O que ficou pronto em 14/12 está no fim desse arquivo e em `docs/area-do-professor.md`. Esse documento também tem, na seção "Aprovado pelo Luiz, a fazer", a capa no estilo Google Imagens e as disciplinas e seções editáveis. Isso fica para depois da parte de Materiais da junção.
 
+> **Gráficos exatos no Aula Assistente (14/12):** a ferramenta `desenhar_grafico` desenha gráficos 2D e 3D com a AulaGraph no navegador. A especificação está em `docs/assistente-graficos.md`.
+
+> **Login do aluno (decidido em 14/12, a fazer):** o progresso só é guardado com login do aluno. O aluno cria a conta com o código da turma, e o professor vê cada aluno pelo nome. O progresso sem login já foi desligado. A proposta completa está em `docs/login-aluno.md`. Comece depois do seu commit de capa e seções, porque o trabalho reaproveita `professor/lib.php`.
+
+> **Também em 14/12 (Claude Code):** progresso do aluno sem login, modo projetor e a página do professor `/professor/uso.php`, com números somados de aberturas e de erros no quiz. Os detalhes estão em `docs/progresso-projetor-uso.md`. Pendente: pôr um link "Uso do site" no painel do professor, depois do seu commit da capa e das seções. Os arquivos novos são `js/modo-projetor.js`, `js/progresso-inicio.js`, `api/uso.php`, `professor/uso.php`, `css/uso.css` e `tests/check-uso.php`. Também foram alterados:
+> - `js/activity-extras.js`, `js/quiz-page.js` e `index.php`;
+> - uma linha do `tools/router.php`;
+> - as versões `?v=` dessas páginas.
+
 ## Regras que não mudam
 
 - **Chaves e senhas:**
@@ -50,7 +59,8 @@ A documentação completa está em `docs/assistente.md`.
 - **Ferramentas do agente:**
   - `buscar_acervo` procura nos materiais e no acervo da atividade;
   - `derivar` e `avaliar` fazem as contas com funções de x;
-  - `analisar_serie` confere séries numericamente e aceita `n!`.
+  - `analisar_serie` confere séries numericamente e aceita `n!`;
+  - `desenhar_grafico` valida as fórmulas e desenha um gráfico interativo no balão da resposta.
 - **Fórmulas:** sempre em LaTeX. O painel carrega o MathJax 2 local quando a página não tem.
 - **Materiais:**
   - Ficam em `assistente/materiais/<id>.json` e a busca os alcança de qualquer página.
@@ -65,6 +75,8 @@ A documentação completa está em `docs/assistente.md`.
   - limite de tempo: 3 × 90 s + 15.
 
 ## O que falta
+
+- Testar `desenhar_grafico` com o modelo online quando o Luiz autorizar. As verificações locais usam chamadas simuladas.
 
 0. **Prioridade: aprofundar o passo a passo das resoluções de C2 e C3.** Luiz pediu em 13/12/2026, depois de testar as transcrições, que o Codex detalhe as resoluções para o assistente ensinar melhor. Elas já estão transcritas e corretas, mas seguem o ritmo do manuscrito e pulam contas.
    - **Onde:** só nas fontes `assistente/materiais/fontes/c2/*.md` (72 itens) e `fontes/c3/*.md` (135 itens). O JSON é gerado; não edite à mão.
@@ -147,7 +159,7 @@ A documentação completa está em `docs/assistente.md`.
 node tools\assistente-paginas.cjs <raiz> <versão css> <versão js>   # troca o ?v= nas páginas das duas cópias
 ```
 
-- **Versões atuais:** `assistente.css?v=20261214d` e `assistente.js?v=20261214c` (feitos pelo Claude Code em 14/12: o JS acrescentou colar imagem com Ctrl+V; o CSS, o visual da página do chat em nova aba). Ao mudar o JS ou o CSS, suba a versão nas duas cópias com o script acima.
+- **Versões atuais:** `assistente.css?v=20261214e` e `assistente.js?v=20261214c` (feitos pelo Claude Code em 14/12: o JS acrescentou colar imagem com Ctrl+V; o CSS, o visual da página do chat em nova aba). Ao mudar o JS ou o CSS, suba a versão nas duas cópias com o script acima.
 - **Testes em Node:** os outros `tests/*.cjs` também devem passar (16 arquivos, 0 falhas na última rodada).
 - **Teste no navegador:** abra `http://127.0.0.1:8081/` e uma atividade, por exemplo `/calc1-derivada/`, clique em "Aula Assistente" e faça uma pergunta. Respostas com raciocínio levam de 10 a 40 s.
 

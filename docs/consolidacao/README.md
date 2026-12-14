@@ -64,7 +64,7 @@ A comparação deixa de fora `.git`, `node_modules`, `assistente/dados`, `profes
 - **Aula Assistente:**
   - colar captura de tela com Ctrl+V;
   - novo visual da página do chat em nova aba;
-  - versões atuais `assistente.css?v=20261214d` e `assistente.js?v=20261214c` (também anotadas no `AGENTS.md`).
+  - versões atuais `assistente.css?v=20261214e` e `assistente.js?v=20261214c` (também anotadas no `AGENTS.md`).
 - **Nada commitado.**
 
 ## Consolidação local em 14/12/2026

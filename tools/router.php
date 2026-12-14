@@ -15,7 +15,8 @@ if (preg_match('~^/assistente(?:/|$)~i', $path)
 }
 // Área do professor: dados, configuração, bibliotecas e PHP enviado nunca são servidos
 // (o servidor embutido ignora .htaccess; o Windows não diferencia maiúsculas).
-if (preg_match('~^/professor/(?:dados(?:/|$)|(?:lib|config|config\.local|sugerir)\.php$)~i', $path)
+if (preg_match('~^/professor/(?:dados(?:/|$)|(?:lib|config|config\.local|sugerir|secoes|capa-remota)\.php$)~i', $path)
+    || preg_match('~^/aluno/(?:dados(?:/|$)|(?:lib|config|config\.local)\.php$)~i', $path)
     || preg_match('~^/materiais/enviados/.*\.(?:php\d?|phtml|phar)$~i', $path)) {
     http_response_code(404);
     exit('Não encontrado');
@@ -27,7 +28,7 @@ if (substr($path, -1) !== '/' && is_dir($_SERVER['DOCUMENT_ROOT'] . $path)) {
     header('Location: ' . $requestPath . '/' . ($query !== null ? '?' . $query : ''), true, 308);
     exit;
 }
-if ($_SERVER['REQUEST_METHOD'] !== 'GET' && $_SERVER['REQUEST_METHOD'] !== 'HEAD' && !in_array($path, ['/api/visits.php', '/assistente/api.php', '/professor/', '/professor/index.php', '/professor/api.php'], true)) {
+if ($_SERVER['REQUEST_METHOD'] !== 'GET' && $_SERVER['REQUEST_METHOD'] !== 'HEAD' && !in_array($path, ['/api/visits.php', '/api/uso.php', '/api/progresso.php', '/assistente/api.php', '/professor/', '/professor/index.php', '/professor/api.php', '/professor/turmas.php', '/aluno/', '/aluno/index.php'], true)) {
     http_response_code(503);
     header('Content-Type: text/html; charset=utf-8');
     exit('<h1>Ambiente local</h1><p>O envio de contato depende do banco de dados original e está desativado nesta cópia.</p><a href="/">Voltar ao site</a>');
