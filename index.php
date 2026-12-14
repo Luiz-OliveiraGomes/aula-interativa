@@ -112,6 +112,7 @@ $prerequisites = [
   <script src="/js/home.js?v=20261128-textos-professor" defer></script>
   <script src="/js/visitor-map.js?v=20261127-visitantes-2" defer></script>
   <script src="/js/visits.js?v=20261127-visitantes-2" defer></script>
+<link rel="stylesheet" href="/css/assistente.css?v=20261214d">
 </head>
 <body class="homepage" id="myPage">
   <a class="skip-link" href="#conteudo">Ir para o conteúdo</a>
@@ -250,5 +251,6 @@ $prerequisites = [
       <a class="back-top" href="#myPage">Voltar ao início ↑</a>
     </div>
   </footer>
+<script src="/js/assistente.js?v=20261214c" data-atividade="site" data-modo="flutuante" defer></script>
 </body>
 </html>

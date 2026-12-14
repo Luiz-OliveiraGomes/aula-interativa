@@ -1,0 +1,219 @@
+{
+  "id": "calculo-varias-guia",
+  "titulo": "Guia de várias variáveis e cálculo vetorial",
+  "disciplina": "Cálculo II e III",
+  "origem": "Material de apoio autoral do Aula Assistente · Cálculo II e III",
+  "selo": "exemplo de estudo não revisado",
+  "aviso": "Explicações e exemplos originais. Os links apontam para as atividades relacionadas.",
+  "itens": [
+    {
+      "id": "calculo-varias-guia-curvas-nivel",
+      "tipo": "exercicio",
+      "assunto": "Curvas de nível de uma função de duas variáveis",
+      "titulo": "Curvas de nível de uma função de duas variáveis",
+      "enunciado": "Quais são as curvas de nível de \\(f(x,y)=x^2+y^2\\)?",
+      "resolucao": "Fixe o valor \\(k\\) e resolva \\(x^2+y^2=k\\) no plano \\(xy\\). Para \\(k>0\\), são circunferências de raio \\(\\sqrt k\\); para \\(k=0\\), o nível é um ponto; e para \\(k<0\\), é vazio. Uma curva de nível une pontos com o mesmo valor da função.",
+      "palavras": "curvas de nível mapa contorno altura constante gráfico nível k círculos",
+      "url": "/curvas-de-nivel/",
+      "revisado": false
+    },
+    {
+      "id": "calculo-varias-guia-superficies-nivel",
+      "tipo": "exercicio",
+      "assunto": "Superfícies de nível em três variáveis",
+      "titulo": "Superfícies de nível em três variáveis",
+      "enunciado": "Qual é a superfície de nível \\(k=4\\) para \\(F(x,y,z)=x^2+y^2+z^2\\)?",
+      "resolucao": "Resolva \\(F(x,y,z)=4\\). A equação descreve a superfície da esfera de raio \\(2\\), centrada na origem. Para obter o sólido preenchido, seria preciso usar \\(F(x,y,z)\\le4\\). O gradiente \\(\\nabla F\\) é normal à superfície nos pontos em que é não nulo.",
+      "palavras": "superfície de nível esfera equação implícita gradiente função três variáveis nível k",
+      "url": "/superficies-de-nivel/",
+      "revisado": false
+    },
+    {
+      "id": "calculo-varias-guia-limite-multivariavel",
+      "tipo": "exercicio",
+      "assunto": "Limites de duas variáveis e teste por caminhos",
+      "titulo": "Limites de duas variáveis e teste por caminhos",
+      "enunciado": "Existe o limite de \\(xy/(x^2+y^2)\\) quando \\((x,y)\\to(0,0)\\)?",
+      "resolucao": "Pelo caminho \\(y=0\\), os valores são \\(0\\). Pelo caminho \\(y=x\\), são \\(1/2\\) para \\(x\\ne0\\). Como esses limites diferem, o limite de duas variáveis inexiste. Obter o mesmo resultado em alguns caminhos não basta para provar existência; para isso, use uma estimativa válida em toda vizinhança.",
+      "palavras": "limite duas variáveis caminhos retas y=x existência análise função várias variáveis",
+      "url": "/limite-duas-var/",
+      "revisado": false
+    },
+    {
+      "id": "calculo-varias-guia-parciais",
+      "tipo": "exercicio",
+      "assunto": "Derivadas parciais mantendo as demais variáveis fixas",
+      "titulo": "Derivadas parciais mantendo as demais variáveis fixas",
+      "enunciado": "Quais são \\(f_x\\) e \\(f_y\\) para \\(f(x,y)=x^2y+3y\\) no ponto \\((2,1)\\)?",
+      "resolucao": "Para \\(f_x\\), mantenha \\(y\\) fixo e obtenha \\(2xy\\); no ponto, vale \\(4\\). Para \\(f_y\\), mantenha \\(x\\) fixo e obtenha \\(x^2+3\\); no ponto, vale \\(7\\). O gradiente em \\((2,1)\\) é \\((4,7)\\).",
+      "palavras": "derivada parcial derivadas parciais constante outra variável taxa de variação gradiente",
+      "url": "/derivadas-parciais/",
+      "revisado": false
+    },
+    {
+      "id": "calculo-varias-guia-plano-tangente",
+      "tipo": "exercicio",
+      "assunto": "Plano tangente a uma superfície de nível",
+      "titulo": "Plano tangente a uma superfície de nível",
+      "enunciado": "Ache o plano tangente a \\(x^2+y^2+z^2=9\\) no ponto \\(P=(1,2,2)\\).",
+      "resolucao": "O ponto pertence à superfície. Um vetor normal é o gradiente de \\(F=x^2+y^2+z^2\\) em \\(P\\), isto é, \\((2,4,4)\\). Assim \\((2,4,4)\\cdot(x-1,y-2,z-2)=0\\), equivalente a \\(x+2y+2z=9\\).",
+      "palavras": "plano tangente nível gradiente vetor normal esfera ponto superfície",
+      "url": "/PlanoTangente/",
+      "revisado": false
+    },
+    {
+      "id": "calculo-varias-guia-cilindricas",
+      "tipo": "exercicio",
+      "assunto": "Coordenadas cilíndricas e jacobiano",
+      "titulo": "Coordenadas cilíndricas e jacobiano",
+      "enunciado": "Qual é o fator de volume em coordenadas cilíndricas e por que ele aparece?",
+      "resolucao": "Use \\(x=r\\cos\\theta\\), \\(y=r\\sin\\theta\\) e mantenha \\(z\\). Como a largura de um setor angular é proporcional a \\(r\\), o jacobiano em módulo é \\(r\\) e \\(dV=r\\,dr\\,d\\theta\\,dz\\). Para um cilindro \\(r\\le2\\), \\(0\\le z\\le3\\), a integral de \\(1\\) dá \\(12\\pi\\).",
+      "palavras": "coordenadas cilíndricas conversão jacobiano fator r elemento volume theta",
+      "url": "/coordenadas-cilindricas/",
+      "revisado": false
+    },
+    {
+      "id": "calculo-varias-guia-esfericas",
+      "tipo": "exercicio",
+      "assunto": "Coordenadas esféricas, convenção angular e jacobiano",
+      "titulo": "Coordenadas esféricas, convenção angular e jacobiano",
+      "enunciado": "Como fica o elemento de volume com \\(\\theta\\) polar e \\(\\phi\\) azimutal?",
+      "resolucao": "Com o ângulo polar \\(\\theta\\) medido a partir do eixo \\(z\\) positivo, tome \\(x=\\rho\\sin\\theta\\cos\\phi\\), \\(y=\\rho\\sin\\theta\\sin\\phi\\) e \\(z=\\rho\\cos\\theta\\). Assim \\(dV=\\rho^2\\sin\\theta\\,d\\rho\\,d\\theta\\,d\\phi\\). Na convenção que troca os nomes dos ângulos, o seno continua associado ao ângulo polar.",
+      "palavras": "coordenadas esféricas jacobiano polar azimutal rho theta phi elemento de volume",
+      "url": "/coordenadas-esfericas/",
+      "revisado": false
+    },
+    {
+      "id": "calculo-varias-guia-projecao-solidos",
+      "tipo": "exercicio",
+      "assunto": "Projeção de um sólido para montar uma integral tripla",
+      "titulo": "Projeção de um sólido para montar uma integral tripla",
+      "enunciado": "Qual é a projeção de \\(E=\\{(x,y,z):x^2+y^2\\le4,\\ 0\\le z\\le4-x^2-y^2\\}\\) no plano \\(xy\\)?",
+      "resolucao": "Um ponto \\((x,y)\\) está na projeção quando existe algum \\(z\\) entre os limites. Isso equivale a \\(4-x^2-y^2\\ge0\\). Logo a projeção é o disco \\(x^2+y^2\\le4\\); o limite inferior de \\(z\\) é \\(0\\) e o superior é \\(4-x^2-y^2\\).",
+      "palavras": "projeção de sólidos plano xy base domínio região integral tripla eliminar z",
+      "url": "/projecao/",
+      "revisado": false
+    },
+    {
+      "id": "calculo-varias-guia-projecao-superficies",
+      "tipo": "exercicio",
+      "assunto": "Projeções de superfícies nos planos coordenados",
+      "titulo": "Projeções de superfícies nos planos coordenados",
+      "enunciado": "Ao projetar \\(z=x+y\\), com \\(0\\le x,y\\le1\\), como ficam as projeções em \\(xy\\) e \\(xz\\)?",
+      "resolucao": "Em \\(xy\\), a projeção é o quadrado \\(0\\le x,y\\le1\\). Em \\(xz\\), fixe \\(x\\) e elimine \\(y\\) usando \\(0\\le z-x\\le1\\). A projeção satisfaz \\(0\\le x\\le1\\) e \\(x\\le z\\le x+1\\). Projeção guarda os pontos alcançados no plano, enquanto um corte impõe uma coordenada fixa.",
+      "palavras": "projeções de superfícies planos coordenados xy xz yz projeção ortogonal corte sombra",
+      "url": "/projecao/",
+      "revisado": false
+    },
+    {
+      "id": "calculo-varias-guia-riemann-3d",
+      "tipo": "exercicio",
+      "assunto": "Soma de Riemann dupla e área de cada célula",
+      "titulo": "Soma de Riemann dupla e área de cada célula",
+      "enunciado": "Como estimar \\(\\iint_{[0,1]^2}(x+y)\\,dA\\) com quatro células e os pontos médios?",
+      "resolucao": "Divida cada eixo em dois intervalos de comprimento \\(1/2\\). Cada célula tem \\(\\Delta A=1/4\\). As alturas nos quatro pontos médios são \\(1/2,1,1,3/2\\), então a soma é \\(1\\). Neste exemplo linear, a estimativa pelos pontos médios coincide com a integral.",
+      "palavras": "soma de Riemann 3D dupla células ponto médio volume colunas delta área",
+      "url": "/riemann-3d/",
+      "revisado": false
+    },
+    {
+      "id": "calculo-varias-guia-integral-dupla",
+      "tipo": "exercicio",
+      "assunto": "Integral dupla em regiões Tipo I e Tipo II",
+      "titulo": "Integral dupla em regiões Tipo I e Tipo II",
+      "enunciado": "Como escrever nas duas ordens a área do triângulo \\(x\\ge0,\\ y\\ge0,\\ x+y\\le2\\)?",
+      "resolucao": "No Tipo I, fixe \\(x\\) e use \\(0\\le x\\le2,\\ 0\\le y\\le2-x\\), o que dá \\(\\int_0^2\\int_0^{2-x}1\\,dy\\,dx\\). No Tipo II, fixe \\(y\\) e use \\(0\\le y\\le2,\\ 0\\le x\\le2-y\\), dando \\(\\int_0^2\\int_0^{2-y}1\\,dx\\,dy\\). Ambas as integrais valem \\(2\\). Ao trocar a ordem, redescreva os limites da mesma região.",
+      "palavras": "integral dupla tipo I tipo II região tipo 1 tipo 2 troca de ordem triângulo dydx dxdy limites",
+      "url": "/integral-dupla/",
+      "revisado": false
+    },
+    {
+      "id": "calculo-varias-guia-integral-tripla",
+      "tipo": "exercicio",
+      "assunto": "Integral tripla em um tetraedro",
+      "titulo": "Integral tripla em um tetraedro",
+      "enunciado": "Qual é o volume do sólido \\(x,y,z\\ge0,\\ x+y+z\\le2\\)?",
+      "resolucao": "Para integrar em \\(dz\\,dy\\,dx\\), use \\(0\\le x\\le2,\\ 0\\le y\\le2-x,\\ 0\\le z\\le2-x-y\\). Logo \\(V=\\int_0^2\\int_0^{2-x}\\int_0^{2-x-y}1\\,dz\\,dy\\,dx=4/3\\). Fixar \\(x,y\\) primeiro deixa um segmento vertical dentro do sólido.",
+      "palavras": "integral tripla tetraedro região sólida limites volume dz dy dx octante",
+      "url": "/integral-tripla/",
+      "revisado": false
+    },
+    {
+      "id": "calculo-varias-guia-integral-linha",
+      "tipo": "exercicio",
+      "assunto": "Integral de linha de um campo escalar",
+      "titulo": "Integral de linha de um campo escalar",
+      "enunciado": "Calcule \\(\\int_C x\\,ds\\) no segmento de \\((0,0)\\) a \\((3,4)\\).",
+      "resolucao": "Use \\(\\mathbf r(t)=(3t,4t)\\), \\(0\\le t\\le1\\). Então \\(x=3t\\) e \\(ds=\\|\\mathbf r'(t)\\|\\,dt=5\\,dt\\). Portanto \\(\\int_C x\\,ds=\\int_0^1 15t\\,dt=15/2\\). Para um campo escalar integrado em \\(ds\\), inverter a orientação conserva o valor.",
+      "palavras": "integral de linha campo escalar comprimento de arco densidade massa fio ds parametrização",
+      "url": "/integral-linha/",
+      "revisado": false
+    },
+    {
+      "id": "calculo-varias-guia-campo-vetorial",
+      "tipo": "exercicio",
+      "assunto": "Como interpretar um campo vetorial no plano",
+      "titulo": "Como interpretar um campo vetorial no plano",
+      "enunciado": "Que movimento as setas de \\(\\mathbf F(x,y)=(-y,x)\\) sugerem?",
+      "resolucao": "Em cada ponto, a seta é perpendicular a \\((x,y)\\), pois o produto escalar vale \\(0\\). Em \\((1,0)\\), a seta aponta para cima, indicando rotação anti-horária ao redor da origem. Seu módulo é \\(\\sqrt{x^2+y^2}\\). Se a visualização normaliza as setas, confira o módulo na expressão.",
+      "palavras": "campo vetorial setas sentidos direção módulo rotação anti-horário vetores",
+      "url": "/campo-vetorial/",
+      "revisado": false
+    },
+    {
+      "id": "calculo-varias-guia-campo-eletrico",
+      "tipo": "exercicio",
+      "assunto": "Campo elétrico de um dipolo por superposição",
+      "titulo": "Campo elétrico de um dipolo por superposição",
+      "enunciado": "Para onde aponta o campo elétrico no ponto médio entre duas cargas iguais em módulo, uma positiva e uma negativa?",
+      "resolucao": "Para cargas \\( +q \\) e \\( -q \\) à mesma distância \\(d\\) do ponto médio, cada campo tem módulo \\(kq/d^2\\). As duas contribuições apontam da carga positiva para a negativa e se somam, dando módulo \\(2kq/d^2\\). O potencial no mesmo ponto é zero, pois as contribuições escalares têm sinais opostos.",
+      "palavras": "campo elétrico dipolo carga positiva negativa campo resultante superposição ponto médio",
+      "url": "/campo-eletrico/",
+      "revisado": false
+    },
+    {
+      "id": "calculo-varias-guia-fluxo-plano",
+      "tipo": "exercicio",
+      "assunto": "Fluxo de um campo constante através de um plano",
+      "titulo": "Fluxo de um campo constante através de um plano",
+      "enunciado": "Qual é o fluxo de \\(\\mathbf F=(0,0,3)\\) por um retângulo horizontal de área \\(2\\) com normal para cima?",
+      "resolucao": "A normal unitária é \\(\\mathbf n=(0,0,1)\\), então \\(\\mathbf F\\cdot\\mathbf n=3\\). O fluxo é \\(\\iint_S\\mathbf F\\cdot\\mathbf n\\,dS=3\\cdot2=6\\). Ao inverter a normal, ele passa a \\(-6\\). Uma componente do campo paralela ao plano contribui zero.",
+      "palavras": "fluxo plano campo constante vetor normal área produto escalar orientação sinal",
+      "url": "/fluxo/",
+      "revisado": false
+    },
+    {
+      "id": "calculo-varias-guia-fluxo-parametrico",
+      "tipo": "exercicio",
+      "assunto": "Fluxo por uma superfície parametrizada",
+      "titulo": "Fluxo por uma superfície parametrizada",
+      "enunciado": "Como calcular o fluxo de \\(\\mathbf F=(0,0,1)\\) sobre \\(\\mathbf r(u,v)=(u,v,u+v)\\), com \\(0\\le u,v\\le1\\), orientada para cima?",
+      "resolucao": "O produto \\(\\mathbf r_u\\times\\mathbf r_v=(-1,-1,1)\\) tem componente \\(z>0\\) e já inclui o fator de área. Seu produto escalar com \\(\\mathbf F\\) vale \\(1\\) em todo o quadrado dos parâmetros. O fluxo é \\(1\\). Se usar normal unitária, multiplique separadamente por \\(dS\\).",
+      "palavras": "fluxo paramétrico superfície parametrizada orientação produto vetorial elemento de área normal fluxo campo",
+      "url": "/fluxo-parametrico/",
+      "revisado": false
+    },
+    {
+      "id": "calculo-varias-guia-stokes",
+      "tipo": "exercicio",
+      "assunto": "Teorema de Stokes e orientação da borda",
+      "titulo": "Teorema de Stokes e orientação da borda",
+      "enunciado": "Quando usar Stokes e como calcular a circulação de \\(\\mathbf F=(-y,x,0)\\) na circunferência unitária anti-horária vista de cima?",
+      "resolucao": "Stokes relaciona \\(\\oint_{\\partial S}\\mathbf F\\cdot d\\mathbf r\\) ao fluxo do rotacional por uma superfície orientada com essa borda. Escolha o disco com normal para cima, compatível com a regra da mão direita. Como \\(\\nabla\\times\\mathbf F=(0,0,2)\\) e a área é \\(\\pi\\), a circulação vale \\(2\\pi\\).",
+      "palavras": "teorema de Stokes rotacional circulação linha contorno borda aberto regra da mão direita Stokes versus divergência",
+      "url": "/stokes/",
+      "revisado": false
+    },
+    {
+      "id": "calculo-varias-guia-divergencia",
+      "tipo": "exercicio",
+      "assunto": "Teorema da Divergência para uma superfície fechada",
+      "titulo": "Teorema da Divergência para uma superfície fechada",
+      "enunciado": "Como calcular o fluxo de \\(\\mathbf F=(x,y,z)\\) que sai da esfera unitária?",
+      "resolucao": "Pelo teorema da divergência, o fluxo pela fronteira fechada, com normal exterior, iguala a integral de volume de \\(\\nabla\\cdot\\mathbf F\\). Aqui a divergência é \\(3\\) e o volume é \\(4\\pi/3\\), então o fluxo vale \\(4\\pi\\). Para usar o teorema com uma superfície aberta, feche-a com tampas e subtraia o fluxo delas.",
+      "palavras": "teorema da divergência Gauss superfície fechada fluxo exterior divergente volume diferença Stokes tampa",
+      "url": "/teorema-da-divergencia/",
+      "revisado": false
+    }
+  ]
+}

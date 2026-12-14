@@ -1,0 +1,131 @@
+{
+  "id": "algebra-guia",
+  "titulo": "Guia de estudo de Álgebra Linear",
+  "disciplina": "Álgebra Linear",
+  "origem": "Material de apoio autoral do Aula Assistente · Álgebra Linear",
+  "selo": "exemplo de estudo não revisado",
+  "aviso": "Explicações e exemplos originais. Os links apontam para as atividades relacionadas.",
+  "itens": [
+    {
+      "id": "algebra-guia-independencia",
+      "tipo": "exercicio",
+      "assunto": "Independência linear e coluna pivô",
+      "titulo": "Independência linear e coluna pivô",
+      "enunciado": "Os vetores \\((1,2)\\) e \\((2,4)\\) são linearmente independentes?",
+      "resolucao": "Monte a equação \\(a(1,2)+b(2,4)=(0,0)\\). Ela admite, por exemplo, \\(a=-2\\) e \\(b=1\\). Como existe uma relação com coeficientes não todos nulos, os vetores são dependentes. No escalonamento da matriz cujas colunas são os vetores, o posto é o número de colunas pivô.",
+      "palavras": "independência linear dependência LI LD combinação trivial coluna pivô posto de uma matriz escalonamento vetores paralelos",
+      "url": "/independencia-linear/",
+      "revisado": false
+    },
+    {
+      "id": "algebra-guia-lild",
+      "tipo": "exercicio",
+      "assunto": "Dependência e independência linear em dimensão n",
+      "titulo": "Dependência e independência linear em dimensão n",
+      "enunciado": "Como o número de vetores afeta a independência em \\(\\mathbb R^n\\)?",
+      "resolucao": "Uma família de \\(m\\) vetores é independente se a equação \\(Ac=0\\), com os vetores nas colunas, tem apenas a solução nula. Se \\(m>n\\), há variável livre e a família é dependente. Com \\(m\\le n\\), é preciso testar o posto. Por exemplo, os três vetores canônicos de \\(\\mathbb R^3\\) são independentes.",
+      "palavras": "LILD Rn dimensão quantidade de vetores posto base colunas sistema homogêneo dependência linear espaço",
+      "url": "/LILD/",
+      "revisado": false
+    },
+    {
+      "id": "algebra-guia-rotacao",
+      "tipo": "exercicio",
+      "assunto": "Matriz de rotação de vetores no plano",
+      "titulo": "Matriz de rotação de vetores no plano",
+      "enunciado": "Para onde vai \\((2,1)\\) ao girá-lo \\(90^\\circ\\) no sentido anti-horário?",
+      "resolucao": "Em eixos cartesianos usuais, \\(R_\\theta=\\begin{pmatrix}\\cos\\theta&-\\sin\\theta\\\\\\sin\\theta&\\cos\\theta\\end{pmatrix}\\). Para \\(\\theta=90^\\circ\\), \\(R_\\theta(x,y)=(-y,x)\\), portanto \\((2,1)\\) vai para \\((-1,2)\\). Uma matriz de rotação ortogonal preserva comprimentos e ângulos.",
+      "palavras": "rotação vetor matriz ângulo graus anti-horário seno cosseno transformação ortogonal",
+      "url": "/rotacao-de-vetores/",
+      "revisado": false
+    },
+    {
+      "id": "algebra-guia-operadores",
+      "tipo": "exercicio",
+      "assunto": "Operador linear e translação",
+      "titulo": "Operador linear e translação",
+      "enunciado": "A translação \\(T(x,y)=(x+3,y)\\) é um operador linear?",
+      "resolucao": "Uma transformação linear envia a origem para a origem. Aqui \\(T(0,0)=(3,0)\\), o que exclui a linearidade. A translação é afim e tem a forma \\(T(v)=Av+b\\), com \\(A=I\\) e \\(b=(3,0)\\). Em geral, para provar linearidade, verifique aditividade e homogeneidade.",
+      "palavras": "operadores lineares translação transformação afim origem aditividade homogeneidade",
+      "url": "/operadores-lineares/",
+      "revisado": false
+    },
+    {
+      "id": "algebra-guia-transformacoes",
+      "tipo": "exercicio",
+      "assunto": "Transformação linear, matriz e determinante",
+      "titulo": "Transformação linear, matriz e determinante",
+      "enunciado": "Que efeito a transformação \\(T(x,y)=(2x,y/2)\\) tem sobre a área e a orientação?",
+      "resolucao": "As imagens dos vetores canônicos são \\((2,0)\\) e \\((0,1/2)\\), as colunas da matriz de \\(T\\). O determinante é \\(1\\): a área e a orientação são preservadas. O efeito na forma é um alongamento horizontal e uma compressão vertical. Um determinante zero reduz a imagem a uma dimensão menor.",
+      "palavras": "transformações lineares determinante matriz cisalhamento escala área orientação imagem base canônica",
+      "url": "/transformacoes-lineares/",
+      "revisado": false
+    },
+    {
+      "id": "algebra-guia-soma-r2",
+      "tipo": "exercicio",
+      "assunto": "Soma direta em R² e unicidade da decomposição",
+      "titulo": "Soma direta em R² e unicidade da decomposição",
+      "enunciado": "Os eixos coordenados formam uma soma direta em \\(\\mathbb R^2\\)?",
+      "resolucao": "Sejam \\(U=\\{(x,0)\\}\\) e \\(W=\\{(0,y)\\}\\). Todo vetor \\((a,b)\\) se escreve como \\((a,0)+(0,b)\\). Como \\(U\\cap W=\\{0\\}\\), essa escrita é única e \\(\\mathbb R^2=U\\oplus W\\). Em geral, verifique que os subespaços somam todo o espaço e só compartilham a origem.",
+      "palavras": "soma direta R2 subespaços interseção trivial união eixos decomposição única",
+      "url": "/SomaDiretaR2/",
+      "revisado": false
+    },
+    {
+      "id": "algebra-guia-soma-r3",
+      "tipo": "exercicio",
+      "assunto": "Soma direta de um plano e uma reta em R³",
+      "titulo": "Soma direta de um plano e uma reta em R³",
+      "enunciado": "O plano \\(xy\\) e o eixo \\(z\\) decompõem \\(\\mathbb R^3\\) em soma direta?",
+      "resolucao": "Para \\((a,b,c)\\), a decomposição \\((a,b,0)+(0,0,c)\\) existe. O plano e a reta passam pela origem e a interseção é \\(\\{0\\}\\), então a decomposição é única. Uma reta contida no plano teria interseção não trivial e sua soma com o plano continuaria sendo só o plano.",
+      "palavras": "soma direta R3 reta plano eixos dimensão complementar subespaços interseção",
+      "url": "/SomaDiretaR3/",
+      "revisado": false
+    },
+    {
+      "id": "algebra-guia-conicas",
+      "tipo": "exercicio",
+      "assunto": "Seções cônicas e classificação pela equação",
+      "titulo": "Seções cônicas e classificação pela equação",
+      "enunciado": "Que cônica é \\(x^2/9+y^2/4=1\\)?",
+      "resolucao": "As parcelas ao quadrado têm sinais positivos e denominadores diferentes: é uma elipse centrada na origem, com semieixos \\(3\\) e \\(2\\). Na forma usual sem termos mistos, uma diferença de quadrados pode dar hipérbole, e uma variável linear com a outra ao quadrado pode dar parábola. Confira degenerações e soluções reais antes de classificar.",
+      "palavras": "seções cônicas elipse hipérbole parábola circunferência semieixo equação classificação",
+      "url": "/secoes-conicas/",
+      "revisado": false
+    },
+    {
+      "id": "algebra-guia-corte-cone",
+      "tipo": "exercicio",
+      "assunto": "Interseção de um plano com um cone duplo",
+      "titulo": "Interseção de um plano com um cone duplo",
+      "enunciado": "Que curva resulta ao cortar \\(x^2+y^2=z^2\\) pelo plano \\(z=2\\)?",
+      "resolucao": "Substitua \\(z=2\\), obtendo \\(x^2+y^2=4\\) no plano \\(z=2\\). É uma circunferência de raio \\(2\\). Com outros planos, a inclinação pode produzir elipse, parábola ou hipérbole. Planos pelo vértice podem produzir interseções degeneradas.",
+      "palavras": "interseção cone duplo plano seção cônica corte horizontal vértice circunferência",
+      "url": "/IntersecaoPlano/",
+      "revisado": false
+    },
+    {
+      "id": "algebra-guia-corte-quadricas",
+      "tipo": "exercicio",
+      "assunto": "Traços de quádricas em planos coordenados",
+      "titulo": "Traços de quádricas em planos coordenados",
+      "enunciado": "Como descrever o corte de \\(x^2+y^2-z^2=1\\) por \\(y=0\\)?",
+      "resolucao": "Fixe \\(y=0\\). A equação vira \\(x^2-z^2=1\\) no plano \\(xz\\), uma hipérbole com dois ramos. Pelo plano \\(z=0\\), a mesma superfície tem corte circular \\(x^2+y^2=1\\). O tipo de seção depende da coordenada fixada e do valor escolhido.",
+      "palavras": "interseção de quádricas traços plano coordenado corte xz hiperboloide uma folha",
+      "url": "/intersecao-quadricas/",
+      "revisado": false
+    },
+    {
+      "id": "algebra-guia-hiperboloide-folhas",
+      "tipo": "exercicio",
+      "assunto": "Hiperboloide de duas folhas e cortes horizontais",
+      "titulo": "Hiperboloide de duas folhas e cortes horizontais",
+      "enunciado": "Quais são os cortes de \\(z^2-x^2-y^2=1\\) por \\(z=k\\)?",
+      "resolucao": "A seção satisfaz \\(x^2+y^2=k^2-1\\). Para \\(|k|>1\\), é um círculo de raio \\(\\sqrt{k^2-1}\\). Para \\(|k|=1\\), é um ponto. Para \\(|k|<1\\), a seção é vazia, o que explica a separação das duas folhas.",
+      "palavras": "hiperboloide duas folhas interseção corte horizontal seção circular solução vazia parâmetro k",
+      "url": "/interseçao-hiperboloide2/",
+      "revisado": false
+    }
+  ]
+}

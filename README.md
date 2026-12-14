@@ -1,12 +1,20 @@
 # Aula Interativa
 
-Plataforma educacional para explorar **Álgebra Linear e Cálculo** com gráficos, animações e atividades interativas.
+Plataforma educacional da ECT/UFRN para explorar **Álgebra Linear, Cálculo e Equações Diferenciais e Transformadas**. O projeto reúne **53 atividades interativas**, com trilhas de estudo, quizzes com resolução e uma biblioteca de materiais em PDF.
 
-O catálogo desta versão reúne **43 atividades** de Cálculo e Álgebra Linear, com trilhas de estudo, quizzes com resolução e materiais em PDF.
+## Aula Assistente
+
+Abra o Aula Assistente pelo botão de chat do site ou use **Abrir em nova aba** para conversar em tela inteira.
+
+- Nas atividades, o chat usa a página aberta e os parâmetros exibidos para orientar o uso dos gráficos. Em **Integrais duplas**, por exemplo, “Como uso este gráfico?” explica o corte conforme o Tipo I ou Tipo II selecionado.
+- O chat explica conceitos, sugere próximos passos de estudo e resolve exercícios. Ele consulta os guias e exemplos do projeto e mostra as fontes que utilizou quando disponíveis.
+- É possível anexar ou colar até três imagens por pergunta. Com a IA ativada, o serviço externo recebe a pergunta, os anexos e os trechos usados para responder. Evite incluir dados pessoais.
+
+A orientação é voltada principalmente a estudantes de Ciências e Tecnologia da UFRN. Os guias e materiais exibem a indicação de revisão quando disponível.
 
 ## Atualização de 13/12/2026
 
-- A AulaGraph passou a desenhar os gráficos das atividades migradas. O link **Abrir versão original** dá acesso à construção anterior nas páginas que têm uma versão arquivada. [Guia da migração](docs/aulagraph-migracao.md)
+- A **AulaGraph**, biblioteca própria do projeto, desenha os gráficos das atividades migradas. [Guia da migração](docs/aulagraph-migracao.md)
 - Os gráficos 3D usam uma grade XY que deixa visíveis as partes da figura abaixo do plano. Na integral dupla, o corte e as setas mostram a ordem de integração dos Tipos I e II.
 - Entraram no catálogo **Superfícies Quádricas, Curvas de Nível, Superfícies de Nível, Derivadas Parciais e Teorema da Divergência**, com questões próprias nos quizzes.
 - O catálogo e os quizzes foram ajustados para telas pequenas. Os controles e o gráfico de Curvas Planas se reorganizam em uma coluna no celular.
@@ -16,14 +24,14 @@ O código da biblioteca, a demonstração e os testes próprios ficam no [reposi
 ## O que já está disponível
 
 - Catálogo de atividades organizado em Álgebra Linear e Cálculo, com busca por assunto.
-- Gráficos interativos com AulaGraph, Canvas e Three.js. As construções anteriores do GeoGebra estão disponíveis nas versões originais das atividades.
+- Gráficos interativos com AulaGraph, com renderização em Canvas e Three.js.
 - Textos introdutórios, exemplos e equações para acompanhar as explorações.
 - Controles de zoom e tela cheia, com ajustes de tamanho nas atividades de Cálculo.
 - Painel de parâmetros acessível na tela cheia, preservando os campos e controles das atividades.
 - Coordenadas esféricas: raio e ângulos editáveis, com opção de fixar θ ou φ durante o arraste e acompanhar as medidas em tempo real.
 - Coordenadas cilíndricas: explore a distância ao eixo, o ângulo e a altura mantendo duas coordenadas fixas.
 - Campos separados para coordenadas de vetores e preenchimento direto de funções e parâmetros.
-- Construções originais de Álgebra Linear preservadas, incluindo as animações de soma direta.
+- Visualizações de Álgebra Linear, incluindo as animações de soma direta.
 - Integração dupla por soma de Riemann com alteração das partições de x e y na tela cheia.
 - Conchas de Raup, com parâmetros D, T e W, exemplos e equação de evolução por escala e rotação.
 - Curvas polares em 3D: cardioides, espirais, rosáceas e uma superfície de revolução.
@@ -60,7 +68,7 @@ O navegador salva quais questões fixas foram respondidas e as próximas rodadas
 
 Foram revisados os textos de Seções Cônicas, Stokes, Transformações Lineares, Independência Linear, LILD, Operadores Lineares, Limite e Ciclóides. As melhorias didáticas incluem a **Ideia central** e exemplos de limites, as hipóteses e a orientação no Teorema de Stokes, a ressalva sobre séries de Taylor, o intervalo **(−2, 6)** da série estudada e a relação entre dimensões na soma direta.
 
-As 36 atividades carregam os novos arquivos `activity-extras.js` e `activity-extras.css`. Também foram revisados os atributos `alt` das imagens e adicionados metadados Open Graph para a prévia de compartilhamento da página inicial.
+Os arquivos compartilhados `activity-extras.js` e `activity-extras.css` foram incorporados às atividades. Também foram revisados os textos alternativos das imagens e adicionados metadados para a prévia de compartilhamento da página inicial.
 
 O [registro detalhado de 01/12](docs/ATUALIZACOES-2026-12-01.md) lista as correções por atividade, os recursos novos e o alcance das verificações.
 
@@ -74,8 +82,6 @@ O [registro detalhado de 01/12](docs/ATUALIZACOES-2026-12-01.md) lista as corre�
 - Corrigido o redimensionamento do campo elétrico ao trocar as combinações de cargas em tela cheia.
 - Ajustados o mapa de visitantes, o tratamento de origens não identificadas, a exibição de acessos locais e o carregamento de fórmulas.
 - Biografia de David Raup e contextualização do modelo de evolução incluídas na atividade de conchas; título da integral de linha e contato do projeto atualizados.
-
-O teste do assistente de IA foi encerrado e está desativado. A aplicação funciona sem modelo local nem chave de API. IA e RAG continuam como possibilidades futuras; anotações pessoais, modelos e dados de visitantes não acompanham este repositório.
 
 ## Atualização de 26/11/2026
 
@@ -104,33 +110,15 @@ As conversões, as restrições dos ângulos, os polos e a origem têm testes au
 
 ![Curva polar espacial e painel de parâmetros](docs/imagens/polares-3d.png)
 
-## Possíveis implementações futuras
-
-**Os recursos abaixo são planos para próximas versões e ainda não estão implementados.**
-
-### Assistente de inteligência artificial
-
-Um assistente para apoiar o estudo de Álgebra Linear e Cálculo, explicando conceitos, oferecendo dicas e desenvolvendo resoluções passo a passo. A proposta é que ele considere o assunto da atividade e, quando autorizado, as funções e os parâmetros escolhidos pelo aluno.
-
-### Base de resoluções do professor e RAG
-
-Organizar exercícios, resoluções e explicações revisadas pelo professor em uma base consultável. Com **RAG — Retrieval-Augmented Generation**, o assistente poderá buscar materiais relacionados à pergunta antes de elaborar a resposta, seguindo os métodos e a notação do professor.
-
-O objetivo é apresentar referências ao material utilizado e distinguir uma resolução revisada de uma solução nova gerada pelo assistente. A inclusão de novos documentos atualizará a base de consulta, sem exigir um novo treinamento do modelo a cada atualização.
-
-Também estão previstas a conferência de resultados com ferramentas de cálculo e a avaliação das respostas antes de disponibilizar o assistente aos alunos.
-
-Veja o [planejamento das próximas etapas](docs/ROADMAP.md).
-
 ## Executar localmente
 
-Requisitos:
+Requisitos
 
-- PHP 8 ou superior.
+- PHP 8 ou superior, com a extensão DOM para o Aula Assistente.
 - Extensão PDO SQLite para o contador de visitas.
 - Navegador com JavaScript habilitado. Algumas visualizações utilizam WebGL; as superfícies compatíveis possuem alternativa de renderização por Canvas.
 
-Na pasta do projeto, execute:
+Execute na pasta do projeto.
 
 ```sh
 php -S 127.0.0.1:8080 -t . tools/router.php
@@ -142,11 +130,22 @@ As bibliotecas principais já estão incluídas no repositório. Vídeos do YouT
 
 O contador cria sua própria base SQLite fora da pasta pública, em `../work/site-data`. É possível definir outro diretório pela variável de ambiente `AULA_ANALYTICS_DATA_DIR`. Nenhum histórico de visitantes acompanha este repositório.
 
-Este projeto utiliza PHP: o GitHub armazena o código, mas o GitHub Pages, sozinho, não executa o contador nem as páginas PHP. Para hospedar a aplicação completa, utilize um servidor com suporte a PHP e PDO SQLite.
+O chat e o contador de visitas precisam de um servidor PHP. O GitHub hospeda o código e o README.
+
+### Ativar as respostas do modelo
+
+O assistente abre em modo de demonstração e busca por termos quando roda sem chave. Para ativar as respostas do Nemotron, defina `NVIDIA_API_KEY` no ambiente do servidor. Também é possível copiar `assistente/config.local.example.php` para `assistente/config.local.php` e preencher a chave nesse arquivo. O Git ignora a configuração local e os índices gerados.
+
+A busca semântica é opcional. Com a chave configurada, gere os índices do acervo e dos materiais com os comandos abaixo. O indexador envia ao provedor de embeddings o texto dos itens selecionados para indexação.
+
+```sh
+php tools/assistente-indexar.php calc1-derivada
+php tools/assistente-indexar.php materiais
+```
 
 ## Verificação dos modelos matemáticos
 
-Com Node.js instalado, execute os testes do site e da integração com a AulaGraph. Por exemplo:
+Com Node.js instalado, execute os testes do site e da integração com a AulaGraph.
 
 ```sh
 node tests/check-surface.cjs
@@ -158,6 +157,8 @@ node tests/check-custom-integrals.cjs
 node tests/check-quiz.cjs
 node tests/check-aulagraph-core.cjs
 node tests/check-aulagraph-migracoes.cjs
+node tests/check-assistente.cjs
+php tests/check-assistente-anexos.php
 ```
 
 ## Organização
@@ -170,7 +171,8 @@ node tests/check-aulagraph-migracoes.cjs
 | `api/` | Registro e consulta das estatísticas de visita |
 | `imagens/` | Ilustrações e miniaturas |
 | `vendor/` | Bibliotecas e recursos de terceiros |
-| `tests/` | Testes dos modelos matemáticos |
+| `tests/` | Testes dos modelos matemáticos e do Aula Assistente |
+| `assistente/` | Chat em página inteira, API PHP e base de consulta |
 | `quiz/` | Página de autoavaliação por atividade |
 | `materiais/` | Biblioteca, livro, notas, slides e provas em PDF |
 | `docs/` | Imagens e planejamento de evolução |
@@ -178,10 +180,10 @@ node tests/check-aulagraph-migracoes.cjs
 ## Créditos
 
 - Projeto do professor **Hector Carrion**, da Escola de Ciências e Tecnologia da UFRN.
-- Desenvolvimento original por **Maciel Barbosa**: [repositório de origem](https://github.com/macielbarbosa/aulainterativa).
+- Desenvolvimento original por **Maciel Barbosa**. [Repositório de origem](https://github.com/macielbarbosa/aulainterativa)
 - Desenvolvimento e evolução desta versão por [**Luiz Felipe**](https://github.com/Luiz-OliveiraGomes).
 - Os créditos dos demais desenvolvedores permanecem nas respectivas atividades, incluindo os links de autoria já existentes.
 
-Referência do projeto: [Aula Interativa — ECT/UFRN](https://aulainterativa.ect.ufrn.br/).
+O projeto integra as atividades de ensino da ECT/UFRN. [Aula Interativa — ECT/UFRN](https://aulainterativa.ect.ufrn.br/)
 
-GeoGebra, Three.js, MathJax, Bootstrap, jQuery e os demais componentes mantêm seus próprios termos e avisos de licença. As construções e os materiais educacionais conservam a autoria indicada em cada atividade.
+Os componentes de terceiros mantêm seus próprios termos e avisos de licença. As atividades e os materiais educacionais conservam a autoria indicada.

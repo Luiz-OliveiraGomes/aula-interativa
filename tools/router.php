@@ -6,6 +6,13 @@ if (preg_match('~(?:^|/)\.~', $path)) {
     http_response_code(404);
     exit('Não encontrado');
 }
+// O servidor embutido não aplica o .htaccess.
+$assistentePath = preg_replace('~/+~', '/', str_replace(chr(92), '/', $path));
+if (preg_match('~^/assistente(?:/|$)~i', $assistentePath)
+    && !in_array($assistentePath, ['/assistente/api.php', '/assistente/chat.php'], true)) {
+    http_response_code(404);
+    exit('Não encontrado');
+}
 // O servidor embutido pode servir index.html sem acrescentar a barra final.
 // Sem ela, o navegador procura os JS/CSS relativos na pasta pai.
 if (substr($path, -1) !== '/' && is_dir($_SERVER['DOCUMENT_ROOT'] . $path)) {
@@ -14,7 +21,7 @@ if (substr($path, -1) !== '/' && is_dir($_SERVER['DOCUMENT_ROOT'] . $path)) {
     header('Location: ' . $requestPath . '/' . ($query !== null ? '?' . $query : ''), true, 308);
     exit;
 }
-if ($_SERVER['REQUEST_METHOD'] !== 'GET' && $_SERVER['REQUEST_METHOD'] !== 'HEAD' && $path !== '/api/visits.php') {
+if ($_SERVER['REQUEST_METHOD'] !== 'GET' && $_SERVER['REQUEST_METHOD'] !== 'HEAD' && !in_array($path, ['/api/visits.php', '/assistente/api.php'], true)) {
     http_response_code(503);
     header('Content-Type: text/html; charset=utf-8');
     exit('<h1>Ambiente local</h1><p>O envio de contato depende do banco de dados original e está desativado nesta cópia.</p><a href="/">Voltar ao site</a>');

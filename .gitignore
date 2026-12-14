@@ -21,3 +21,7 @@ node_modules/
 /outputs/
 /backups/
 /site-data/
+
+# Configuração local e índices do Aula Assistente
+/assistente/config.local.php
+/assistente/dados/

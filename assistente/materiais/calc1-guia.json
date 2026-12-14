@@ -1,0 +1,92 @@
+{
+  "id": "calc1-guia",
+  "titulo": "Guia de estudo de Cálculo I",
+  "disciplina": "Cálculo I",
+  "origem": "Material de apoio autoral do Aula Assistente · Cálculo I",
+  "selo": "exemplo de estudo não revisado",
+  "aviso": "Explicações e exemplos originais. Os links apontam para as atividades relacionadas.",
+  "itens": [
+    {
+      "id": "calc1-guia-limite-lateral",
+      "tipo": "exercicio",
+      "assunto": "Limites laterais e continuidade",
+      "titulo": "Limites laterais e continuidade",
+      "enunciado": "Como verifico se \\(f(x)=(x^2-1)/(x-1)\\), para \\(x\\ne1\\), pode ser estendida continuamente em \\(1\\)?",
+      "resolucao": "Fatore o numerador em \\((x-1)(x+1)\\). Para \\(x\\ne1\\), a função coincide com \\(x+1\\) e os dois limites laterais valem \\(2\\). Para a extensão ser contínua, defina \\(f(1)=2\\). Em uma função por partes, compare primeiro os dois limites laterais, depois compare o limite com o valor no ponto.",
+      "palavras": "limite lateral limites laterais continuidade descontinuidade removível lacuna fatoração função por partes",
+      "revisado": false
+    },
+    {
+      "id": "calc1-guia-derivada-definicao",
+      "tipo": "exercicio",
+      "assunto": "Derivada pela definição para a recíproca",
+      "titulo": "Derivada pela definição para a recíproca",
+      "enunciado": "Como calcular a derivada de \\(f(x)=1/x\\) pelo quociente incremental?",
+      "resolucao": "Para \\(a\\ne0\\), escreva \\(\\frac{1/(a+h)-1/a}{h}=-\\frac{1}{a(a+h)}\\) quando \\(h\\ne0\\) e \\(a+h\\ne0\\). Tomando \\(h\\to0\\), resulta \\(f'(a)=-1/a^2\\). A inclinação em \\(a=2\\) é \\(-1/4\\).",
+      "palavras": "quociente incremental recíproca 1/x inclinação definição derivar pela definição secante",
+      "url": "/calc1-derivada/",
+      "revisado": false
+    },
+    {
+      "id": "calc1-guia-taylor",
+      "tipo": "exercicio",
+      "assunto": "Polinômio de Taylor e Maclaurin",
+      "titulo": "Polinômio de Taylor e Maclaurin",
+      "enunciado": "Qual é o polinômio de Maclaurin de grau \\(3\\) para \\(e^x\\)?",
+      "resolucao": "Maclaurin é o Taylor em \\(a=0\\). Todas as derivadas de \\(e^x\\) valem \\(1\\) no centro. Pela fórmula \\(P_m(x)=\\sum_{k=0}^m f^{(k)}(a)(x-a)^k/k!\\), obtemos \\(P_3(x)=1+x+x^2/2+x^3/6\\). A qualidade da aproximação depende da distância ao centro e do resto.",
+      "palavras": "Taylor Maclaurin exponencial aproximação polinomial centrado grau truncamento resto fatorial",
+      "revisado": false
+    },
+    {
+      "id": "calc1-guia-otimizacao",
+      "tipo": "exercicio",
+      "assunto": "Otimização da área de uma caixa de volume fixo",
+      "titulo": "Otimização da área de uma caixa de volume fixo",
+      "enunciado": "Uma caixa fechada de base quadrada tem volume \\(8\\). Quais dimensões minimizam sua área?",
+      "resolucao": "Se o lado da base é \\(x>0\\), a altura é \\(8/x^2\\) e a área é \\(A(x)=2x^2+32/x\\). Resolva \\(A'(x)=4x-32/x^2=0\\), obtendo \\(x=2\\). Como \\(A''(x)=4+64/x^3>0\\), é um mínimo global. A altura também vale \\(2\\). Para caixa sem tampa, a área teria outro termo de base.",
+      "palavras": "otimização dimensões caixa volume fixo área mínima derivada ponto crítico máximo mínimo",
+      "revisado": false
+    },
+    {
+      "id": "calc1-guia-area-centroide",
+      "tipo": "exercicio",
+      "assunto": "Área entre curvas e centroide de uma região plana",
+      "titulo": "Área entre curvas e centroide de uma região plana",
+      "enunciado": "Qual é a área e o centroide entre \\(y=x\\) e \\(y=x^2\\), de \\(0\\) a \\(1\\)?",
+      "resolucao": "Nesse intervalo, \\(x\\) é a curva de cima. A área é \\(A=\\int_0^1(x-x^2)\\,dx=1/6\\). Para densidade uniforme, \\(\\bar x=A^{-1}\\int_0^1 x(x-x^2)\\,dx=1/2\\) e \\(\\bar y=(2A)^{-1}\\int_0^1(x^2-x^4)\\,dx=2/5\\).",
+      "palavras": "área entre curvas centroide centróide centro de massa área integrando diferença momentos curva superior",
+      "url": "/calc1-area-entre-curvas/",
+      "revisado": false
+    },
+    {
+      "id": "calc1-guia-arco",
+      "tipo": "exercicio",
+      "assunto": "Comprimento de arco de uma função",
+      "titulo": "Comprimento de arco de uma função",
+      "enunciado": "Como encontro o comprimento da reta \\(y=2x\\) de \\(x=0\\) a \\(x=3\\) por integração?",
+      "resolucao": "Para \\(f\\) continuamente diferenciável, \\(L=\\int_a^b\\sqrt{1+[f'(x)]^2}\\,dx\\). Aqui \\(f'(x)=2\\), então \\(L=3\\sqrt5\\), igual à distância entre \\((0,0)\\) e \\((3,6)\\). Para uma curva paramétrica suave, integre a norma do vetor velocidade no intervalo.",
+      "palavras": "comprimento de arco distância reta derivada norma velocidade curva paramétrica comprimento",
+      "revisado": false
+    },
+    {
+      "id": "calc1-guia-impropria",
+      "tipo": "exercicio",
+      "assunto": "Integral imprópria e critério da potência",
+      "titulo": "Integral imprópria e critério da potência",
+      "enunciado": "Para quais valores de \\(p\\) a integral \\(\\int_1^\\infty x^{-p}\\,dx\\) converge?",
+      "resolucao": "Integre primeiro até \\(R\\) e tome o limite \\(R\\to\\infty\\). Para \\(p\\ne1\\), resulta \\(\\lim_{R\\to\\infty}(R^{1-p}-1)/(1-p)\\), finito só para \\(p>1\\), quando vale \\(1/(p-1)\\). Para \\(p=1\\), aparece \\(\\ln R\\), que diverge. Para singularidade em \\(0\\), \\(\\int_0^1 x^{-p}\\,dx\\) converge quando \\(p<1\\).",
+      "palavras": "integral imprópria intervalo infinito integral p potência p teste convergência singularidade extremo",
+      "revisado": false
+    },
+    {
+      "id": "calc1-guia-volume-revolucao",
+      "tipo": "exercicio",
+      "assunto": "Volume de revolução por discos e arruelas",
+      "titulo": "Volume de revolução por discos e arruelas",
+      "enunciado": "Qual é o volume ao girar em torno do eixo \\(x\\) a região sob \\(y=\\sqrt{x}\\) entre \\(0\\) e \\(4\\)?",
+      "resolucao": "As seções perpendiculares ao eixo são discos de raio \\(\\sqrt{x}\\). Logo \\(V=\\pi\\int_0^4(\\sqrt{x})^2\\,dx=8\\pi\\). Quando há raio interno \\(r(x)\\), a área da seção é \\(\\pi(R(x)^2-r(x)^2)\\). O raio é a distância ao eixo de rotação.",
+      "palavras": "volume sólido revolução método dos discos arruelas raio externo interno rotação eixo",
+      "revisado": false
+    }
+  ]
+}
