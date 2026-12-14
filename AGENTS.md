@@ -2,7 +2,7 @@
 
 Esta passagem foi escrita em 13/12/2026, ao fim de uma sessão do Claude Code. O Luiz pediu que o Codex continue o trabalho. Responda em português do Brasil. O contexto geral da AulaGraph (migração das atividades, limites combinados) está em `CLAUDE.md`, e vale para você também.
 
-> **Tarefa nova (14/12/2026):** o Luiz pediu para juntar o repositório e a prévia do 8081 numa versão só. O Claude Code fez a comparação e o plano, sem copiar nada. Comece por `docs/consolidacao/README.md`: lá estão o que difere, os cuidados (a biblioteca está em pastas diferentes nas duas cópias) e o plano. O que ficou pronto em 14/12 está no fim desse arquivo e em `docs/area-do-professor.md`.
+> **Tarefa nova (14/12/2026):** o Luiz pediu para juntar o repositório e a prévia do 8081 numa versão só. O Claude Code fez a comparação e o plano, sem copiar nada. Comece por `docs/consolidacao/README.md`: lá estão o que difere, os cuidados (a biblioteca está em pastas diferentes nas duas cópias) e o plano. O que ficou pronto em 14/12 está no fim desse arquivo e em `docs/area-do-professor.md`. Esse documento também tem, na seção "Aprovado pelo Luiz, a fazer", a capa no estilo Google Imagens e as disciplinas e seções editáveis. Isso fica para depois da parte de Materiais da junção.
 
 ## Regras que não mudam
 
@@ -16,6 +16,8 @@ Esta passagem foi escrita em 13/12/2026, ao fim de uma sessão do Claude Code. O
 - **Preservar:** os `index-original.html` e os arquivos do GeoGebra ficam como estão.
 
 ## Duas cópias do site
+
+> **Após a consolidação em 14/12/2026:** 8081 e 8082 servem este repositório com `tools/router.php`. A pasta `previa-otimizada` é a cópia de retorno. A rotina de sincronização abaixo descreve o cenário anterior à troca. Para o trabalho atual e o roteiro de retorno, consulte `docs/consolidacao/README.md`.
 
 | Porta | Pasta | Roteador |
 |---|---|---|

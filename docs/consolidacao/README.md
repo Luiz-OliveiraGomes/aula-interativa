@@ -79,6 +79,7 @@ A comparação deixa de fora `.git`, `node_modules`, `assistente/dados`, `profes
 - A tela da área do professor funciona no repositório. A configuração local da conta da prévia continua na cópia antiga. Luiz vai recriar a conta no repositório pelo terminal.
 - A página inicial, Materiais e Integral Dupla também foram conferidas no Chrome a 390 px. O menu agrupado abriu no celular e as páginas não criaram rolagem horizontal.
 - Depois de conferir o 8082, Luiz aprovou a troca do 8081 com um segundo commit local antes da mudança e sem push. A entrada `previa-8081` de `.claude/launch.json` aponta para o repositório.
+- A consolidação foi registrada no commit local `6174e4b`. Em seguida, o PHP do 8081 passou a servir este repositório com `tools/router.php`. A página inicial, Materiais e o PDF do Livro, Listas, Professor, as integrais e a página do Aula Assistente responderam. A cópia anterior pode voltar ao 8081 pelo procedimento abaixo.
 
 ### Voltar temporariamente à prévia antiga
 

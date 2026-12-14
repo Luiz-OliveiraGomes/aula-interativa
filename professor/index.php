@@ -45,14 +45,14 @@ $versao = '20261214-site';
   <title><?= $conta ? 'Painel do professor' : 'Login' ?> · Aula Interativa</title>
   <link rel="icon" href="/icon/favicon.svg?v=20261201-modern" type="image/svg+xml">
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/css/home.css?v=20261213-cartoes">
+  <link rel="stylesheet" href="/css/home.css?v=20261214z">
   <link rel="stylesheet" href="/css/materiais.css?v=<?= $versao ?>">
   <link rel="stylesheet" href="/css/tema-escuro.css?v=20261201-tema">
   <link rel="stylesheet" href="/css/tema.css?v=20261201-tema">
   <link rel="stylesheet" href="/css/movimento.css?v=20261204-cabecalho2">
   <link rel="stylesheet" href="/css/artigos.css?v=20261204-catalogo">
   <link rel="stylesheet" href="/css/professor.css?v=<?= $versao ?>">
-  <script src="/js/navigation.js?v=<?= $versao ?>" defer></script>
+  <script src="/js/navigation.js?v=20261214z" defer></script>
   <script src="/js/tema.js?v=20261201-tema" defer></script>
   <script src="/js/movimento.js?v=20261204-cabecalho2" defer></script>
 <?php if ($conta): ?>

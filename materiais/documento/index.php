@@ -28,17 +28,17 @@ if ($id === '030-edo-lineares-de-primeira-ordem' && ($_GET['origem'] ?? '') === 
   <title><?= texto($titulo) ?> · Aula Interativa</title>
   <link rel="icon" href="../../icon/favicon.svg?v=20261201-modern" type="image/svg+xml">
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../../css/home.css?v=20261213-cartoes">
+  <link rel="stylesheet" href="../../css/home.css?v=20261214z">
   <link rel="stylesheet" href="../../css/materiais.css?v=20261214-prof">
   <link rel="stylesheet" href="../../css/tema-escuro.css?v=20261201-tema">
   <link rel="stylesheet" href="../../css/tema.css?v=20261201-tema">
   <link rel="stylesheet" href="../../css/movimento.css?v=20261204-cabecalho2">
   <link rel="stylesheet" href="../../css/artigos.css?v=20261204-catalogo">
-  <link rel="stylesheet" href="/css/ajuda.css">
+  <link rel="stylesheet" href="/css/ajuda.css?v=20261214z">
   <script src="/js/ajuda-dados.js" defer></script>
-  <script src="/js/ajuda-interface.js?v=20261213a" defer></script>
-  <script src="/js/ajuda.js" defer></script>
-  <script src="../../js/navigation.js?v=20261214-login" defer></script>
+  <script src="/js/ajuda-interface.js?v=20261214z" defer></script>
+  <script src="/js/ajuda.js?v=20261214z" defer></script>
+  <script src="../../js/navigation.js?v=20261214z" defer></script>
   <script src="../../js/tema.js?v=20261201-tema" defer></script>
   <script src="../../js/movimento.js?v=20261204-cabecalho2" defer></script>
 <link rel="stylesheet" href="/css/assistente.css?v=20261214d">

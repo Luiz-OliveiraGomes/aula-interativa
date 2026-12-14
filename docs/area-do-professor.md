@@ -98,6 +98,62 @@ O teste roda numa pasta temporária e num servidor próprio na porta 8093, sem t
   - não tem o link "Listas resolvidas", porque a página `listas/` ainda não está no repositório.
 - **Cache do menu:** no 8081, as 115 páginas pedem `navigation.js?v=20261214-login`. No repositório, 40 páginas ainda pedem `?v=20261204-aba` e 69 não pedem versão. Ao publicar, convém trocar a versão, para os navegadores buscarem o menu novo com o Login.
 
+## Aprovado pelo Luiz, a fazer: capa e seções (14/12/2026)
+
+O Luiz aprovou esta proposta em 14/12/2026. A implementação fica para depois que o Codex terminar a parte da página de Materiais na junção do repositório com o 8081 (`docs/consolidacao/README.md`), porque as duas mexem em `materiais/index.html` e no painel. Quem for fazer deve confirmar com o Luiz e seguir a regra das duas cópias, se a junção ainda não tiver terminado.
+
+### 1. Escolher a capa como no Google Imagens
+
+O campo "Trocar capa" vira uma caixa única, nos formulários de material novo e de material do site:
+
+```
+┌───────────────────────────────────────────────┐
+│   [prévia da capa atual]                      │
+│   Arraste uma imagem aqui, cole com Ctrl+V    │
+│   ou  escolha um arquivo do computador        │
+│ ─────────────────── OU ────────────────────── │
+│  [ Cole o link de uma imagem          ] [Usar]│
+│  Usar a 1ª página do PDF · Voltar à original  │
+└───────────────────────────────────────────────┘
+```
+
+- **Arrastar ou escolher arquivo:** o mesmo envio de hoje, dentro da caixa. A caixa muda de cor quando há um arquivo em cima dela.
+- **Ctrl+V:** aceita imagem colada (PNG, JPEG ou WebP), como no Aula Assistente (`paste` no painel, `getAsFile`). É o caminho para o Google: no Google Imagens, botão direito, "Copiar imagem", e colar na caixa.
+- **Link:** o professor cola o endereço da imagem, e o servidor baixa (o navegador não consegue por causa do CORS). Ação nova na `professor/api.php`, com CSRF e sessão como as outras. Regras:
+  - só `http` e `https`, porta padrão;
+  - resolver o nome e recusar endereços privados, de loopback, link-local e reservados (IPv4 e IPv6), contra SSRF; conferir de novo a cada redirecionamento, com no máximo 3;
+  - tempo limite curto (por exemplo 8 s) e no máximo 5 MB, cortando a leitura nesse ponto;
+  - aceitar só JPG, PNG ou WebP pela assinatura dos bytes, não pelo cabeçalho;
+  - gravar no mesmo lugar e do mesmo jeito que o envio de arquivo.
+
+  O PHP local não tem curl, gd nem fileinfo: use streams com `stream_context_create` e confira a assinatura à mão. Teste em `tests/check-professor.php`: endereço interno recusado, arquivo que não é imagem recusado, tamanho acima do limite recusado.
+- **1ª página do PDF:** desenha a página 1 do PDF num canvas (o painel já abre PDF para o assistente, com `abrirPdf`) e usa como capa.
+- **Voltar à original:** só nos materiais do site; equivale a tirar a capa do ajuste.
+- Linha curta embaixo da caixa: "Use imagens que você pode publicar."
+
+Pesquisar no Google de dentro do painel fica de fora: o Google não deixa embutir a busca de imagens, e a API de busca é paga e pede chave.
+
+### 2. Disciplina e Seção, as duas editáveis
+
+Hoje "disciplina" mistura a matéria com o lugar na página. Passam a ser dois campos:
+
+- **Disciplina:** a matéria (Cálculo I, II e III, EDT, Álgebra Linear, Outros). Serve para filtrar e para o assistente.
+- **Seção:** onde o material aparece em Materiais. São os botões do topo da página: Cálculo I; Cálculo II e III: notas e slides; Cálculo II e III: provas; Equações Diferenciais e Transformadas; Seminários; Listas resolvidas; Resoluções do livro; Álgebra Linear; além do Livro, que só o repositório tem.
+
+```
+Disciplina  [ Cálculo III           ▾ ]   (última opção: + Nova disciplina…)
+Seção       [ Seminários            ▾ ]   (última opção: + Nova seção…)
+```
+
+- "+ Nova disciplina…" e "+ Nova seção…" pedem o nome e criam na hora. Uma seção nova ganha um id sem acento (por exemplo `minicursos`) e vira um botão e um bloco no fim da página Materiais, montados por `js/materiais-professor.js`.
+- **Aba "Disciplinas e seções" no painel:** renomear, mudar a ordem com setas e esconder.
+- **Proteções:**
+  - não dá para apagar uma seção ou disciplina que ainda tem material;
+  - seções vazias não aparecem para os alunos.
+- **Seções que já existem:** continuam no HTML com os mesmos ids (`#calculo-1`, `#notas`, `#provas`, `#edt`, `#seminarios`, `#algebra-linear`, `#livro`…), para não quebrar links. O professor pode renomeá-las e reordená-las, mas o id não muda.
+- **Dados:** um arquivo novo, `professor/dados/secoes.json`, com escrita atômica e trava, como os outros. Ele guarda a lista de disciplinas e de seções, com nome, ordem e oculto. Os materiais enviados e os ajustes dos materiais do site ganham o campo `secao`. A validação (`prof_validar_campos`) passa a aceitar as disciplinas e seções desse arquivo em vez da lista fixa.
+- **Testes:** criar, renomear, reordenar e esconder seção; recusar apagar seção com material; nome vazio ou repetido recusado; HTML no nome escapado na página; material de seção nova aparece no bloco certo.
+
 ## Próximos passos possíveis
 
 - Transcrever e indexar os materiais enviados no Aula Assistente, pela rotina de `tools/assistente-transcricao.cjs` e `tools/assistente-indexar.php` (está com o Codex).
