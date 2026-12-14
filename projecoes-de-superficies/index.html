@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Projeções de superfícies nos planos coordenados · Aula Interativa</title>
+<link rel="stylesheet" href="/css/home.css?v=20261214z"><link rel="stylesheet" href="/css/tema.css">
+<link rel="stylesheet" href="/css/activity-extras.css?v=20261214z"><link rel="stylesheet" href="/_previa/projecoes/atividade.css?v=cores">
+<script src="/js/tema.js" defer></script><script src="/js/aula-expr.js" defer></script>
+<script src="/js/three/three.min.js" defer></script><script src="/js/three/OrbitControls.js" defer></script><script src="/js/teclado-orbita.js" defer></script>
+<script src="/_previa/projecoes/malha-implicita.js" defer></script><script src="/_previa/projecoes/atividade.js?v=cores" defer></script>
+<script src="/js/activity-extras.js?v=20261214z" defer></script><link rel="stylesheet" href="/css/pagina-enxuta.css?v=1"><script src="/js/pagina-enxuta.js?v=1" defer></script><link rel="stylesheet" href="/css/contas-calculo.css"><script src="/js/contas-calculo.js" defer></script><link rel="stylesheet" href="/css/manual-atividade.css"><script src="/js/manual-atividade.js?v=20261204" defer></script><link rel="stylesheet" href="/css/ajuda.css?v=20261214z"><script src="/js/ajuda-dados.js" defer></script><script src="/js/ajuda-interface.js?v=20261214z" defer></script><script src="/js/ajuda-quiz.js" defer></script><script src="/js/ajuda.js?v=20261214z" defer></script><link rel="stylesheet" href="/css/movimento.css?v=20261204-cabecalho2"><script src="/js/movimento.js?v=20261204-cabecalho2" defer></script><script src="/js/navigation.js?v=20261214z" defer></script><link rel="stylesheet" href="/css/assistente.css?v=20261214d">
+<link rel="stylesheet" href="/css/cabin-calculo.css?v=20261213">
+<link rel="stylesheet" href="/css/leitura.css?v=20261213c">
+</head>
+<body data-fonte="cabin" class="homepage activity-page" data-activity="projecoes-de-superficies" data-nav-section="calculo">
+<header class="home-header">
+    <div class="home-container header-inner">
+      <a class="home-brand" href="../index.php#myPage"><span class="brand-orbit" aria-hidden="true"></span>Aula Interativa</a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="home-navigation" aria-label="Abrir menu"><span></span><span></span><span></span></button>
+      <nav id="home-navigation" aria-label="Navegação principal" data-menu-agrupado>
+        <a href="../sobre-o-projeto/">Sobre</a>
+        <details class="previa-menu-grupo">
+          <summary>Disciplinas</summary>
+          <div>
+            <a href="../index.php#calculo-1">Cálculo I</a>
+            <a href="../index.php#calculo">Cálculo II e III</a>
+            <a href="../index.php#edt">EDT</a>
+            <a href="../index.php#algebra-linear">Álgebra Linear</a>
+          </div>
+        </details>
+        <details class="previa-menu-grupo">
+          <summary>Materiais</summary>
+          <div>
+            <a href="../materiais/">Materiais de estudo</a>
+            <a href="../materiais/#provas">Provas e gabaritos</a>
+            <a href="../listas/">Listas resolvidas</a>
+          </div>
+        </details>
+        <a href="../index.php#contato">Contato</a>
+        <a class="button button-small" href="../index.php#atividades">Explorar atividades</a>
+      </nav>
+    </div>
+  </header>
+<main class="home-container">
+<h1>Projeções de superfícies nos planos coordenados</h1>
+<p>Arraste a cena e clique numa sombra para ver a região projetada e sua fronteira. Você também pode selecionar o plano pelos botões.</p>
+<div class="proj-visual">
+<section class="proj-painel proj-cena"><h2>Cena 3D</h2><div id="proj-3d" aria-label="Superfícies com sombras nos três planos coordenados"></div><div class="proj-acoes"><button type="button" id="proj-restaurar">Restaurar vista</button><button type="button" id="proj-tela">Tela cheia</button></div></section>
+<section class="proj-painel proj-mapa" aria-labelledby="proj-2d-titulo" data-proj-plano="xy"><h2 id="proj-2d-titulo">Projeção no plano xy</h2>
+<div class="proj-acoes proj-planos" role="group" aria-label="Selecionar plano"><button type="button" data-plano="xy" aria-pressed="true">xy</button><button type="button" data-plano="xz" aria-pressed="false">xz</button><button type="button" data-plano="yz" aria-pressed="false">yz</button></div>
+<p id="proj-regiao" class="proj-regiao" aria-live="polite"></p>
+<canvas id="proj-2d" width="460" height="400" role="img" aria-label="Região projetada com eixos rotulados"></canvas>
+<p id="proj-fronteira" class="proj-fronteira"></p><p id="proj-estimativa"></p></section>
+</div>
+<section class="proj-painel proj-editor"><h2>Monte a superfície</h2>
+<label>Exemplo <select id="proj-exemplo"><option value="paraboloide">Paraboloide tampado por disco</option><option value="esfera">Esfera</option><option value="cilindro">Cilindro fechado</option><option value="cone">Cone com base</option><option value="elipsoide">Elipsoide</option><option value="dois">Sólido entre dois paraboloides</option></select></label>
+<form id="proj-form"><div id="proj-partes"></div>
+<div class="proj-acoes"><button type="button" id="proj-adicionar">Adicionar superfície</button><button type="submit" class="proj-aplicar">Atualizar projeções</button></div>
+<p id="proj-status" role="status"></p></form></section>
+<section class="proj-painel"><h2>Como interpretar a sombra</h2><p>Projetar em xy significa manter x e y e ignorar a altura. Um ponto (x,y) está na região se houver pelo menos um valor de z que dê um ponto da superfície. O mesmo vale para os outros planos, descartando a coordenada perpendicular.</p><p>No exemplo tampado por um disco, as duas superfícies projetam o mesmo disco em xy. Em xz, a tampa vira o segmento z = 0 e o paraboloide preenche a região até a curva z = 4 − x². A sombra é a união das projeções, mesmo onde há mais de um ponto da superfície sobre a mesma reta.</p></section>
+</main><footer class="home-container"><a href="/index.php#lista-calculo">Voltar para Cálculo II e III</a></footer>
+<script src="/js/assistente.js?v=20261214c" data-atividade="projecoes-de-superficies" data-modo="flutuante" defer></script>
+</body></html>

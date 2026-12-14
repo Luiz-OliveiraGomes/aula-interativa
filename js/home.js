@@ -45,7 +45,7 @@
     });
   });
 
-  navigation.querySelectorAll('a[href="#algebra-linear"], a[href="#calculo"]').forEach(function (link) {
+  navigation.querySelectorAll('a[href="#algebra-linear"], a[href="#calculo"], a[href="#calculo-1"], a[href="#edt"]').forEach(function (link) {
     link.addEventListener('click', function () {
       search.value = '';
       selectedCategory = 'all';

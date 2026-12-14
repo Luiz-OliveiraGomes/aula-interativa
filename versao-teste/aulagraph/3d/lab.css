@@ -1,4 +1,4 @@
-main { max-width: 76rem; }
+main { max-width: var(--aulagraph-wide-width, 76rem); }
 .lab-header { background: #193a52; }
 .lab-header nav { display: flex; gap: .55rem; font-size: .87rem; color: #b5d5e0; }
 .lab-header nav a { color: inherit; text-underline-offset: 3px; }

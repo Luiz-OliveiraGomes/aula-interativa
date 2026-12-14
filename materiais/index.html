@@ -10,13 +10,13 @@
   <meta property="og:image" content="https://aulainterativa.ect.ufrn.br/imagens/inicio/matematica.png">
   <link rel="icon" href="/icon/favicon.ico?v=20261201-modern" sizes="any"><link rel="icon" type="image/svg+xml" href="/icon/favicon.svg?v=20261201-modern"><link rel="icon" type="image/png" sizes="96x96" href="/icon/favicon-96.png?v=20261201-modern"><link rel="apple-touch-icon" sizes="180x180" href="/icon/apple-touch-icon.png?v=20261201-modern">
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/css/home.css?v=20261213-cartoes">
+  <link rel="stylesheet" href="/css/home.css?v=20261214z">
   <link rel="stylesheet" href="/css/materiais.css?v=20261214-prof">
   <link rel="stylesheet" href="/css/artigos.css?v=20261204-catalogo">
-  <script src="/js/navigation.js?v=20261214-login" defer></script>
-  <script src="/js/materiais.js?v=20261214-prof" defer></script><script src="/js/materiais-professor.js?v=20261214-site" defer></script>
+  <script src="/js/navigation.js?v=20261214z" defer></script>
+  <script src="/js/materiais.js?v=20261214z" defer></script><script src="/js/materiais-professor.js?v=20261214-site" defer></script>
   <!-- tema claro/escuro --><script>(function(){try{var t=localStorage.getItem("aula-tema");if(t!=="claro"&&t!=="escuro")t=window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"escuro":"claro";document.documentElement.setAttribute("data-tema",t)}catch(e){}})();</script><link rel="stylesheet" href="/css/tema-escuro.css?v=20261201-tema"><link rel="stylesheet" href="/css/tema.css?v=20261201-tema"><script src="/js/tema.js?v=20261201-tema" defer></script><!-- /tema -->
-<link rel="stylesheet" href="/css/ajuda.css"><script src="/js/ajuda-dados.js" defer></script><script src="/js/ajuda-interface.js?v=20261213a" defer></script><script src="/js/ajuda-quiz.js" defer></script><script src="/js/ajuda.js" defer></script><link rel="stylesheet" href="/css/movimento.css?v=20261204-cabecalho2"><script src="/js/movimento.js?v=20261204-cabecalho2" defer></script><link rel="stylesheet" href="/css/assistente.css?v=20261214d">
+<link rel="stylesheet" href="/css/ajuda.css?v=20261214z"><script src="/js/ajuda-dados.js" defer></script><script src="/js/ajuda-interface.js?v=20261214z" defer></script><script src="/js/ajuda-quiz.js" defer></script><script src="/js/ajuda.js?v=20261214z" defer></script><link rel="stylesheet" href="/css/movimento.css?v=20261204-cabecalho2"><script src="/js/movimento.js?v=20261204-cabecalho2" defer></script><link rel="stylesheet" href="/css/assistente.css?v=20261214d">
 <link rel="stylesheet" href="/css/cabin-calculo.css?v=20261213">
 <link rel="stylesheet" href="/css/leitura.css?v=20261213c">
 </head>
@@ -25,12 +25,27 @@
     <div class="home-container header-inner">
       <a class="home-brand" href="../index.php#myPage"><span class="brand-orbit" aria-hidden="true"></span>Aula Interativa</a>
       <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="home-navigation" aria-label="Abrir menu"><span></span><span></span><span></span></button>
-      <nav id="home-navigation" aria-label="Navegação principal">
-        <a href="../index.php#sobre">Sobre</a>
-        <a href="../index.php#algebra-linear">Álgebra Linear</a>
-        <a href="../index.php#calculo">Cálculo</a>
-        <a href="./" aria-current="page">Materiais</a>
+      <nav id="home-navigation" aria-label="Navegação principal" data-menu-agrupado>
+        <a href="../sobre-o-projeto/">Sobre</a>
+        <details class="previa-menu-grupo">
+          <summary>Disciplinas</summary>
+          <div>
+            <a href="../index.php#calculo-1">Cálculo I</a>
+            <a href="../index.php#calculo">Cálculo II e III</a>
+            <a href="../index.php#edt">EDT</a>
+            <a href="../index.php#algebra-linear">Álgebra Linear</a>
+          </div>
+        </details>
+        <details class="previa-menu-grupo">
+          <summary>Materiais</summary>
+          <div>
+            <a href="./" aria-current="page">Materiais de estudo</a>
+            <a href="#provas">Provas e gabaritos</a>
+            <a href="../listas/">Listas resolvidas</a>
+          </div>
+        </details>
         <a href="../index.php#contato">Contato</a>
+        <a class="button button-small" href="../index.php#atividades">Explorar atividades</a>
       </nav>
     </div>
   </header>

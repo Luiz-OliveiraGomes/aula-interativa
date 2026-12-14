@@ -66,3 +66,33 @@ A comparação deixa de fora `.git`, `node_modules`, `assistente/dados`, `profes
   - novo visual da página do chat em nova aba;
   - versões atuais `assistente.css?v=20261214d` e `assistente.js?v=20261214c` (também anotadas no `AGENTS.md`).
 - **Nada commitado.**
+
+## Consolidação local em 14/12/2026
+
+- O commit local `7ab3b39` na `main` registra o estado anterior à consolidação. Inclui 309 arquivos do trabalho que estava na cópia Git. As configurações locais, os índices do assistente, os dados da área do professor e os arquivos enviados ficaram fora do commit. Nenhum push foi feito.
+- Foram trazidos 43 arquivos novos do 8081, incluindo Listas resolvidas, Ajuda, Relatar erro, Sobre o projeto, Projeções de superfícies e o artigo sobre somas de Riemann. Luiz aprovou conservar os arquivos de `_previa/` usados pelas páginas. Dos quatro scripts Python, Luiz pediu que fossem trazidos apenas `gerar-tema-escuro.py` e `inserir-tema.py`. `gerar-atividades.py` e `gerar-materiais.py` ficaram na cópia antiga.
+- Os 158 arquivos compartilhados do inventário foram comparados com `git diff --no-index --ignore-cr-at-eol`. As 51 diferenças em `index-original.html` ficaram preservadas do lado do repositório. Os arquivos do GeoGebra, `vendor/` e o PDF do Livro de Cálculo III não foram alterados. As atividades atuais receberam as versões de recursos e os ajustes de navegação e interface aproveitados das duas cópias.
+- Luiz escolheu manter a AulaGraph diretamente em `js/aula-graph/`. Os módulos equivalentes das pastas `migracao/` e `fase2/` a `fase5/` foram aproveitados pela versão principal. O módulo `multiple-integrals-aulagraph.js` da prévia de 13/12 às 15h48 foi incorporado ao caminho principal. Na integral dupla, ele preenche os exemplos para cada ordem e recupera o rascunho da região personalizada ao voltar para a ordem em que ele foi editado.
+- Luiz aprovou o menu agrupado e o layout de tela larga após ver a página inicial. O catálogo da prévia passou para o repositório. Materiais preserva a seção Livro, o PDF e a integração com os materiais da área do professor.
+- O roteador do repositório recebeu a página de erro 404 para endereços inexistentes e a regra da cota local do Aula Assistente. Ele continua bloqueando o acesso direto aos dados e à configuração interna. A troca do 8081 depende da aprovação do Luiz.
+- A rodada local passou nos 17 testes Node e nas três suítes PHP. No Chrome, passaram 67 verificações, incluindo as 44 atividades do catálogo de migração, os laboratórios e as duas integrais. A integral dupla foi testada com a troca de ordem, o preenchimento dos limites e a recuperação do rascunho. No 8082, foram conferidos a página inicial, Materiais, Listas, a área do professor e o acesso ao PDF do livro.
+- A tela da área do professor funciona no repositório. A configuração local da conta da prévia continua na cópia antiga. Luiz vai recriar a conta no repositório pelo terminal.
+- A página inicial, Materiais e Integral Dupla também foram conferidas no Chrome a 390 px. O menu agrupado abriu no celular e as páginas não criaram rolagem horizontal.
+- Depois de conferir o 8082, Luiz aprovou a troca do 8081 com um segundo commit local antes da mudança e sem push. A entrada `previa-8081` de `.claude/launch.json` aponta para o repositório.
+
+### Voltar temporariamente à prévia antiga
+
+Se o PHP do 8081 estiver rodando no seu terminal, pressione **Ctrl+C** nesse terminal. O roteiro abaixo também encerra o processo da consolidação quando ele está rodando em segundo plano.
+
+```powershell
+$php = 'C:\Users\luizf\Documents\Codex\2026-11-18\https-aulainterativa-ect-ufrn-br-sobre-2\work\php\php.exe'
+$previaWork = 'C:\Users\luizf\Documents\Codex\2026-12-02\https-chatgpt-com-share-6b1099a0-3808\work'
+$servidor = @(Get-CimInstance Win32_Process -Filter "Name = 'php.exe'" | Where-Object {
+    $_.CommandLine -like '*127.0.0.1:8081*' -and $_.CommandLine -like '*aula-interativa-remote*tools*router.php*'
+})
+if ($servidor.Count -gt 1) { throw 'Há mais de um processo do repositório no 8081.' }
+if ($servidor.Count -eq 1) { Stop-Process -Id $servidor[0].ProcessId }
+& $php -S 127.0.0.1:8081 -t (Join-Path $previaWork 'previa-otimizada') (Join-Path $previaWork 'preview-router.php')
+```
+
+Acesse [a prévia no 8081](http://127.0.0.1:8081/). Esse procedimento troca o servidor em execução e permite manter os commits locais da consolidação.

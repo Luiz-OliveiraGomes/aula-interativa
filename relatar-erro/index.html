@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="pt-BR">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Encontrou um erro? · Aula Interativa</title>
+<link rel="stylesheet" href="/css/home.css?v=20261214z">
+<link rel="stylesheet" href="/css/tema.css">
+<script src="/js/tema.js" defer></script>
+<link rel="stylesheet" href="/css/movimento.css?v=20261204-cabecalho2"><script src="/js/movimento.js?v=20261204-cabecalho2" defer></script><link rel="stylesheet" href="/css/leitura.css?v=20261213c">
+<body class="leitura-relato">
+<main class="home-container">
+  <p><a href="/">← Voltar à capa</a></p>
+  <h1>Encontrou um erro?</h1>
+  <p>Conte em qual atividade ou página aconteceu e descreva os passos para reproduzir. O botão abre seu aplicativo de e-mail para você revisar e enviar.</p>
+  <form id="relato">
+    <label for="pagina">Atividade ou endereço da página</label>
+    <input id="pagina" name="pagina" required maxlength="300">
+    <label for="descricao">O que aconteceu?</label>
+    <textarea id="descricao" name="descricao" required rows="6" maxlength="1500"></textarea>
+    <button type="submit">Preparar e-mail</button>
+  </form>
+  <p>Você também pode escrever para <a href="mailto:leny.carrion@ufrn.br">leny.carrion@ufrn.br</a>.</p>
+</main>
+<script>
+  document.querySelector('#pagina').value = new URLSearchParams(location.search).get('pagina') || '';
+  document.querySelector('#relato').addEventListener('submit', function (event) {
+    event.preventDefault();
+    const dados = new FormData(event.currentTarget);
+    const mensagem = 'Página ou atividade: ' + dados.get('pagina') + '\n\n' + dados.get('descricao');
+    location.href = 'mailto:leny.carrion@ufrn.br?subject=' +
+      encodeURIComponent('Aula Interativa — relato de erro') + '&body=' + encodeURIComponent(mensagem);
+  });
+</script>
+</body>
+</html>

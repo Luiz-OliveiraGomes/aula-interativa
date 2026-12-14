@@ -4,6 +4,8 @@
  const choice=$('integral-example'),density={value:'one'},functionField=$('integral-function'),dimension=$('integral-size'),outer=$('integral-position'),inner=$('integral-inner-position'),status=$('integral-status');
  const boundFields=Object.fromEntries(['a','b','lower','upper','bottom','top'].map(key=>[key,$('integral-bound-'+key)]).filter(([,input])=>input));
  const customForms={};
+ let lastExample={id:Object.keys(M.examples[kind])[0],dimension:''};
+ let keepCustomBounds=false;
  const number=new Intl.NumberFormat('pt-BR',{maximumFractionDigits:5});
  const graph=$('applet_container');
  let api=null,r=null,cuts=[],frame=0,lastTime=0,playing=false,order='I',markerSize=.05,caixa={b:{xmin:0,xmax:1,ymin:0,ymax:1,zmin:0,zmax:1},size:1};
@@ -139,17 +141,26 @@
   corte();diagram();
  }
  function values(){return Object.fromEntries(Object.entries(boundFields).map(([key,input])=>[key,input.value.trim()||input.placeholder]));}
- function presetBounds(clear=false){
-  if(choice.value==='custom')return;const preset=M.region(kind,choice.value,dimension.value.trim().replace(',','.')||2,order),variable=kind==='double'&&order==='II'?'y':'x';
+ function presetBounds(preset,resetBounds){
+  const variable=kind==='double'&&order==='II'?'y':'x';
   const defaults={a:String(preset.a),b:String(preset.b),lower:preset.lo.replaceAll('u',variable),upper:preset.hi.replaceAll('u',variable),bottom:'0',top:preset.z};
-  for(const[key,input]of Object.entries(boundFields)){if(clear)input.value='';input.placeholder=defaults[key];}
+  for(const[key,input]of Object.entries(boundFields)){
+   input.placeholder=defaults[key];
+   if(kind==='double')input.value=defaults[key];
+   else if(resetBounds)input.value='';
+  }
   labels();
  }
  function labels(){const variable=kind==='double'&&order==='II'?'y':'x',dependent=variable==='x'?'y':'x';$('integral-bound-variables').textContent='Limites externos de '+variable+'; curvas de '+dependent+' em função de '+variable+'.'+(kind==='triple'?' Os limites de z podem usar x e y.':'');}
- function generate(){try{
-  presetBounds();const fields=values(),f=M.compile(functionField.value.trim()||functionField.placeholder,kind==='double'?['x','y']:['x','y','z']);
+ function generate(resetBounds=false){try{
+  const preset=choice.value==='custom'?null:M.region(kind,choice.value,dimension.value.trim().replace(',','.')||2,order);
+  if(preset){
+   lastExample={id:preset.id,dimension:dimension.value};
+   presetBounds(preset,resetBounds);
+  }
+  const f=M.compile(functionField.value.trim()||functionField.placeholder,kind==='double'?['x','y']:['x','y','z']);
   const normalized=f.expression.replace(/\s+/g,'');density.value=normalized==='1'?'one':normalized===(kind==='double'?'1+x^2+y^2':'1+x^2+y^2+z^2')?'weighted':'custom';
-  const candidate=choice.value==='custom'?M.custom(kind,order,{...fields,f:f.expression}):M.region(kind,choice.value,dimension.value.trim().replace(',','.')||2,order);
+  const candidate=preset??M.custom(kind,order,{...values(),f:f.expression});
   candidate.integrand=f;
   if(density.value==='custom'){candidate.custom=true;candidate.bounds=M.validate(candidate);}
   const result=M.exact(candidate,density.value);if(!Number.isFinite(result))throw Error('A integral não é finita nos limites escolhidos.');candidate.result=result;
@@ -162,18 +173,48 @@
  function animate(time){if(!playing)return;if(time-lastTime>60){outer.value=String((Number(outer.value)+1)%101);update();lastTime=time;}frame=requestAnimationFrame(animate);}
  for(const[id,item]of Object.entries(M.examples[kind])){const option=document.createElement('option');option.value=id;option.textContent=item.name;choice.append(option);}
  {const option=document.createElement('option');option.value='custom';option.textContent='Região personalizada';choice.append(option);}
- choice.addEventListener('change',()=>{pause();dimension.disabled=choice.value==='custom';if(choice.value!=='custom')presetBounds(true);labels();generate();});
- Object.values(boundFields).forEach(input=>input.addEventListener('input',()=>{choice.value='custom';dimension.disabled=true;}));
+ choice.addEventListener('change',()=>{
+  pause();
+  keepCustomBounds=choice.value==='custom';
+  dimension.disabled=keepCustomBounds;
+  labels();
+  generate(true);
+ });
+ Object.values(boundFields).forEach(input=>input.addEventListener('input',()=>{
+  choice.value='custom';
+  keepCustomBounds=true;
+  dimension.disabled=true;
+ }));
  $('integral-form').addEventListener('submit',e=>{e.preventDefault();pause();generate();});outer.addEventListener('input',update);inner?.addEventListener('input',update);
  document.querySelectorAll('[data-integral-order]').forEach(button=>button.addEventListener('click',()=>{
-  if(order===button.dataset.integralOrder)return;pause();const custom=choice.value==='custom';if(custom)customForms[order]=values();order=button.dataset.integralOrder;
-  document.querySelectorAll('[data-integral-order]').forEach(b=>b.setAttribute('aria-pressed',String(b===button)));labels();
-  if(custom){for(const[key,input]of Object.entries(boundFields)){input.value=customForms[order]?.[key]||'';input.placeholder='';}
-   if(!customForms[order]){r=null;$('integral-error').textContent='Digite os limites desta ordem e clique em Atualizar região. A inversão das curvas não é automática.';$('integral-formula').textContent='Informe os limites da nova ordem para atualizar a integral.';$('integral-order-note').textContent='O gráfico anterior serve apenas como referência até a atualização.';$('integral-value').textContent='—';$('integral-position-value').textContent='Aguardando limites';$('integral-cut-description').textContent='Atualize os limites para explorar os cortes nesta ordem.';return;}
-  }else presetBounds(true);generate();
+  if(order===button.dataset.integralOrder)return;
+  pause();
+  if(choice.value==='custom'){
+   customForms[order]=Object.fromEntries(Object.entries(boundFields).map(([key,input])=>[
+    key,{value:input.value,placeholder:input.placeholder}
+   ]));
+  }
+  order=button.dataset.integralOrder;
+  document.querySelectorAll('[data-integral-order]').forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
+
+  const draft=keepCustomBounds&&customForms[order];
+  if(draft){
+   choice.value='custom';
+   dimension.disabled=true;
+   for(const[key,input]of Object.entries(boundFields)){
+    input.value=draft[key].value;
+    input.placeholder=draft[key].placeholder;
+   }
+  }else if(keepCustomBounds){
+   choice.value=lastExample.id;
+   dimension.value=lastExample.dimension;
+   dimension.disabled=false;
+  }
+  labels();
+  generate();
  }));
  $('integral-animate').addEventListener('click',()=>{if(!r)return;if(playing)pause();else{playing=true;$('integral-animate').textContent='Pausar corte';frame=requestAnimationFrame(animate);}});
  $('integral-reset').addEventListener('click',()=>{pause();outer.value=50;if(inner)inner.value=50;update();view();});
  document.addEventListener('visibilitychange',()=>{if(document.hidden)pause();});
- presetBounds();generate();
+ generate();
 })();

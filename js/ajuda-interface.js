@@ -1,5 +1,5 @@
 /* Interface local da Ajuda. Não depende de bibliotecas nem de rede. */
-window.AulaAjudaIniciar=function(AJUDA_CONTATO){
+window.AulaAjudaIniciar=function(){
  'use strict';if(window.AulaAjuda)return;
  const D=window.AULA_AJUDA_DADOS;if(!D)return;
  const activity=document.body.classList.contains('activity-page');
@@ -21,8 +21,11 @@ window.AulaAjudaIniciar=function(AJUDA_CONTATO){
  const resources=make('div',undefined,'ajuda-grade');panel.append(make('h3','Explorar recursos'),resources);
  const guide=make('a','Guia do usuário');guide.href='/ajuda/';if(activity){const params=new URLSearchParams({origem:location.pathname+location.search+location.hash,atividade:query('h1')?.textContent.trim()||document.title});guide.href+='?'+params.toString();}resources.append(guide);
  [['functions','Funções suportadas'],['keys','Atalhos do teclado'],['faq','Perguntas frequentes']].forEach(([id,title])=>{const b=make('button',title);b.type='button';b.dataset.resource=id;b.onclick=()=>resource(id);resources.append(b);});
- const contact=make('details'),summary=make('summary','Fale conosco');contact.append(summary,make('p','Encontrou um erro ou tem uma sugestão?'));
- const link=make('a','Abrir formulário de exemplo');link.href=AJUDA_CONTATO;link.target='_blank';link.rel='noopener';contact.append(link,make('p','Este endereço é um exemplo; o formulário definitivo será configurado pelo responsável pelo site.'));
+ const report=make('a','Encontrou um erro?','ajuda-report');
+ report.href='/relatar-erro/?'+new URLSearchParams({pagina:location.pathname+location.search}).toString();
+ resources.append(report);
+ const contact=make('details'),summary=make('summary','Fale conosco');
+ contact.append(summary,make('p','Copie o endereço e o título da página para complementar seu relato.'));
  const context=make('textarea');context.readOnly=true;context.rows=3;context.setAttribute('aria-label','Página e atividade para copiar');context.value='Página: '+location.href+'\nAtividade: '+(query('h1')?.textContent||document.title);
  const copy=make('button','Copiar página e atividade');copy.type='button';const copied=make('p');copied.setAttribute('role','status');copy.onclick=async()=>{try{await navigator.clipboard.writeText(context.value);copied.textContent='Copiado.';}catch(_){context.focus();context.select();copied.textContent='Texto selecionado. Use Ctrl+C para copiar.';}};contact.append(context,copy,copied);panel.append(contact);
  const modal=make('section',undefined,'ajuda-modal ajuda-surface');modal.hidden=true;modal.setAttribute('role','dialog');modal.setAttribute('aria-modal','true');modal.setAttribute('aria-labelledby','ajuda-modal-titulo');
@@ -52,7 +55,7 @@ window.AulaAjudaIniciar=function(AJUDA_CONTATO){
   }else if(id==='keys'){
    modal.append(make('p','Feche esta janela antes de usar os atalhos da atividade. Clique no campo, no slider ou no gráfico indicado (ou chegue até ele com Tab). Sem foco nesse elemento, a tecla pode rolar a página ou acionar outro controle.'));
    const shortcuts={
-    Geral:D.atalhos.Geral.filter(r=>activity||!r[0].includes('Abrir Ajuda')),
+    Geral:[...D.atalhos.Geral],
     'Campos e sliders':[['Copiar texto selecionado em um campo','Ctrl+C'],['Colar em um campo de texto','Ctrl+V'],['Selecionar todo o texto do campo em foco','Ctrl+A']]
    };
    if([...document.querySelectorAll('input[type=range]:not(:disabled)')].some(visible))shortcuts['Campos e sliders'].push(['Ajustar o slider em foco (use Tab até ele)','← / →']);

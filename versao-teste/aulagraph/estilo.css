@@ -8,7 +8,7 @@
 }
 * { box-sizing: border-box; }
 body { margin: 0; }
-main { width: min(1320px, 100% - 48px); margin: 32px auto; }
+main { width: var(--aulagraph-wide-width, min(1320px, 100% - 48px)); margin: 32px auto; }
 header { padding: 24px 28px; border-radius: 14px; background: #183950; color: #fff; margin-bottom: 16px; }
 header p, h1, h2 { margin: 0; }
 header .eyebrow { font-size: .78rem; letter-spacing: .11em; color: #b2e1de; font-weight: 700; }
@@ -42,3 +42,8 @@ input[type="range"] { width: 100%; accent-color: var(--accent); }
 .graph:fullscreen #graph, .graph.local-graph-expanded #graph { height: 100%; min-height: 240px; }
 #readout { margin: 9px 0 0; color: #354e62; }
 @media (max-width: 740px) { main { width: calc(100% - 22px); } .workspace { grid-template-columns: 1fr; } }
+
+@media (min-width: 1280px) {
+  :root { --aulagraph-wide-width: min(1600px, calc(100% - 2 * clamp(24px, 2.2vw, 48px))); }
+  .workspace { grid-template-columns: minmax(290px, 380px) minmax(0, 1fr); }
+}

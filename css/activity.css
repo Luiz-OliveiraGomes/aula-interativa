@@ -10,7 +10,7 @@
   line-height: 1.6;
 }
 .activity-page > .container {
-  width: min(1280px, calc(100% - 64px));
+  width: var(--aula-wide-width, min(1280px, calc(100% - 64px)));
   margin: 28px auto 32px;
   padding: 30px;
   border-radius: 20px;
@@ -179,6 +179,7 @@
   .activity-page .raup-workspace { grid-template-columns: 1fr; }
   .activity-page .raup-right { margin-top: 0; }
   .activity-page .surface-sidebar { margin-bottom: 24px; }
+  .surface-explanation p.equacoes { overflow-x: auto; }
   .activity-page .coordinate-field { grid-template-columns: 65px minmax(0, 1fr); }
   .activity-page .raup-equations { padding: 18px; }
   .activity-page .raup-formula { font-size: 12px; }
@@ -223,3 +224,11 @@ html[data-tema="escuro"] .transformacoes-page #root :is([class*="text-emerald-"]
   color: #a8e5cb;
 }
 html[data-tema="escuro"] .transformacoes-page #root [role="tab"][aria-selected="true"] { color: #eedff8; background: #493355; }
+
+@media (min-width: 1280px) {
+  .activity-page > .container { box-sizing: border-box; max-width: 100%; }
+  .activity-page .raup-workspace { grid-template-columns: minmax(310px, 400px) minmax(0, 1fr); }
+  .activity-page :is(.learning-intro, .enxuta-conteudo, .manual-content) :is(p, li) {
+    max-width: 80ch;
+  }
+}

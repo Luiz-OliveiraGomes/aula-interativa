@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Como as somas de Riemann aproximam uma área? · Aula Interativa</title>
+  <meta name="description" content="Uma aproximação passo a passo da área sob a parábola y = x² usando somas de Riemann.">
+  <link rel="icon" href="/icon/favicon.svg?v=20261201-modern" type="image/svg+xml">
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/home.css?v=20261214z">
+  <link rel="stylesheet" href="/css/materiais.css?v=20261201-3">
+  <link rel="stylesheet" href="/css/tema-escuro.css?v=20261201-tema">
+  <link rel="stylesheet" href="/css/tema.css?v=20261201-tema">
+  <link rel="stylesheet" href="/css/movimento.css?v=20261204-cabecalho2">
+  <link rel="stylesheet" href="/css/artigos.css?v=20261204-1">
+  <link rel="stylesheet" href="/css/ajuda.css?v=20261214z">
+  <script src="/js/ajuda-dados.js" defer></script>
+  <script src="/js/ajuda-interface.js?v=20261214z" defer></script>
+  <script src="/js/ajuda.js?v=20261214z" defer></script>
+  <script src="/js/navigation.js?v=20261214z" defer></script>
+  <script src="/js/tema.js?v=20261201-tema" defer></script>
+  <script src="/js/movimento.js?v=20261204-cabecalho2" defer></script>
+<link rel="stylesheet" href="/css/assistente.css?v=20261214d">
+<link rel="stylesheet" href="/css/leitura.css?v=20261213c">
+</head>
+<body class="materials-page">
+  <a class="skip-link" href="#conteudo">Ir para o conteúdo</a>
+  <header class="home-header">
+    <div class="home-container header-inner">
+      <a class="home-brand" href="/"><span class="brand-orbit" aria-hidden="true"></span>Aula Interativa</a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="home-navigation" aria-label="Abrir menu"><span></span><span></span><span></span></button>
+      <nav id="home-navigation" aria-label="Navegação principal" data-menu-agrupado>
+        <a href="../../../sobre-o-projeto/">Sobre</a>
+        <details class="previa-menu-grupo">
+          <summary>Disciplinas</summary>
+          <div>
+            <a href="../../../index.php#calculo-1">Cálculo I</a>
+            <a href="../../../index.php#calculo">Cálculo II e III</a>
+            <a href="../../../index.php#edt">EDT</a>
+            <a href="../../../index.php#algebra-linear">Álgebra Linear</a>
+          </div>
+        </details>
+        <details class="previa-menu-grupo">
+          <summary>Materiais</summary>
+          <div>
+            <a href="../../">Materiais de estudo</a>
+            <a href="../../#provas">Provas e gabaritos</a>
+            <a href="../../../listas/">Listas resolvidas</a>
+          </div>
+        </details>
+        <a href="../../../index.php#contato">Contato</a>
+        <a class="button button-small" href="../../../index.php#atividades">Explorar atividades</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="conteudo" class="mat-main mat-leitura">
+    <a class="mat-artigo-voltar" href="../../#calculo-1"><span aria-hidden="true">←</span> Voltar a Materiais</a>
+    <p class="mat-artigo-tema">Cálculo I · Integral definida</p>
+    <h1>Como as somas de Riemann aproximam uma área?</h1>
+    <p class="mat-lead">Divida o intervalo em pedaços, desenhe um retângulo em cada um e some suas áreas. Vamos usar essa ideia para encontrar a área sob a parábola <var>y</var> = <var>x</var><sup>2</sup> entre 0 e 1.</p>
+
+    <figure class="mat-leitura-capa">
+      <img src="/imagens/inicio/riemann.png" width="800" height="480" alt="Retângulos laranja aproximam a região entre uma curva roxa e o eixo horizontal.">
+      <figcaption>Cada retângulo tem a largura de um subintervalo. A altura vem de um ponto da curva nesse subintervalo.</figcaption>
+    </figure>
+
+    <div class="mat-leitura-grade">
+      <nav class="mat-leitura-indice" aria-label="Neste artigo">
+        <p>Neste artigo</p>
+        <a href="#a-ideia">De onde vêm os retângulos?</a>
+        <a href="#exemplo">Exemplo com quatro retângulos</a>
+        <a href="#refinamento">O que acontece ao aumentar <var>n</var>?</a>
+      </nav>
+
+      <article class="mat-leitura-corpo">
+        <section id="a-ideia" aria-labelledby="a-ideia-titulo">
+          <h2 id="a-ideia-titulo">De onde vêm os retângulos?</h2>
+          <p>Divida o intervalo [0, 1] em <var>n</var> partes iguais. Cada retângulo terá largura 1/<var>n</var>. Para definir a altura, avalie a função no extremo esquerdo ou direito de cada parte.</p>
+          <p>Como <var>x</var><sup>2</sup> é crescente nesse intervalo, os extremos esquerdos dão uma área menor que a real. Os extremos direitos dão uma área maior.</p>
+        </section>
+
+        <section id="exemplo" aria-labelledby="exemplo-titulo">
+          <h2 id="exemplo-titulo">Exemplo com quatro retângulos</h2>
+          <p>Os subintervalos têm largura 1/4. Pelos extremos esquerdos, as alturas são 0, 1/16, 1/4 e 9/16.</p>
+          <details class="mat-artigo-conta">
+            <summary>Ver a montagem das duas somas</summary>
+            <div>
+              <p><strong>Esquerda</strong> · (1/4) × [0 + 1/16 + 1/4 + 9/16] = 7/32.</p>
+              <p><strong>Direita</strong> · (1/4) × [1/16 + 1/4 + 9/16 + 1] = 15/32.</p>
+            </div>
+          </details>
+        </section>
+
+        <section id="refinamento" aria-labelledby="refinamento-titulo">
+          <h2 id="refinamento-titulo">O que acontece ao aumentar <var>n</var>?</h2>
+          <p>A diferença entre as duas somas diminui. Ao usar cada vez mais retângulos, ambas convergem para a área exata, que é 1/3.</p>
+          <div class="mat-leitura-tabela">
+            <table>
+              <caption>Comparação das aproximações</caption>
+              <thead><tr><th scope="col">Retângulos</th><th scope="col">Pela esquerda</th><th scope="col">Pela direita</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">4</th><td>0,21875</td><td>0,46875</td></tr>
+                <tr><th scope="row">8</th><td>0,27344</td><td>0,39844</td></tr>
+                <tr><th scope="row">16</th><td>0,30273</td><td>0,36523</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="mat-leitura-pratica" aria-labelledby="pratica-titulo">
+          <h2 id="pratica-titulo">Experimente no gráfico</h2>
+          <p>Digite <code>x^2</code> com limites 0 e 1. Aumente o número de divisões e compare os valores da tabela.</p>
+          <a class="mat-btn" href="/riemann/">Abrir atividade Soma de Riemann <span aria-hidden="true">→</span></a>
+        </section>
+      </article>
+
+    </div>
+  </main>
+  <footer class="mat-footer">Aula Interativa · ECT/UFRN</footer>
+<script src="/js/assistente.js?v=20261214c" data-atividade="site" data-modo="flutuante" defer></script>
+</body>
+</html>

@@ -1,4 +1,4 @@
-main { max-width: 76rem; }
+main { max-width: var(--aulagraph-wide-width, 76rem); }
 nav, .lab-controls { display: flex; flex-wrap: wrap; align-items: center; gap: .65rem 1rem; }
 header { margin-bottom: 1.3rem; }
 header h1 { margin-block: .6rem; }

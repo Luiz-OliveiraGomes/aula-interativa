@@ -2,7 +2,7 @@
 .quiz-page{margin:0;background:#f0faf7;color:#361044;font:400 16px/1.6 "DM Sans",sans-serif;-webkit-font-smoothing:antialiased}
 .quiz-page *{box-sizing:border-box}
 .quiz-page a{color:inherit}
-.quiz-main{width:min(900px,calc(100% - 32px));margin:32px auto 48px}
+.quiz-main{width:var(--aula-wide-practice,min(900px,calc(100% - 32px)));margin:32px auto 48px}
 .quiz-back{display:inline-block;margin-bottom:12px;color:#5d1394;font-weight:600;text-decoration:none}
 .quiz-back:hover{text-decoration:underline}
 .quiz-title{font:700 clamp(26px,3vw,36px)/1.15 "Bricolage Grotesque","DM Sans",sans-serif;letter-spacing:-.03em;margin:0 0 8px}
@@ -47,3 +47,17 @@
 .quiz-bankinfo{margin:0 0 10px;font-size:14px;color:#685474}
 .quiz-source.is-gen{background:#fff4df;color:#6b4a0b}
 .quiz-finished{margin-top:20px;padding:18px;border-radius:14px;background:#e9f8f2;border:1px solid #5fb49c;color:#1d5b4b;font-size:16px}
+a.quiz-source{text-decoration:none}
+a.quiz-source:hover{text-decoration:underline}
+.quiz-source.is-list{background:#e8eefc;color:#26408b}
+.quiz-figure{margin:10px 0;text-align:center}
+.quiz-figure img{max-width:min(100%,460px);height:auto;border:1px solid #e3dcea;border-radius:8px;background:#fff}
+.quiz-figure figcaption{font-size:12.5px;color:#685474;margin-top:4px}
+.quiz-study .quiz-hint{font-size:14px;color:#4b3d57;background:#f7f3fb;border-radius:8px;padding:8px 10px;margin:6px 0}
+.quiz-origin{font-size:13px;color:#685474;font-style:italic}
+.quiz-obs{font-size:13.5px;background:#fff4df;border-left:3px solid #e0a43a;padding:6px 10px;border-radius:4px}
+
+@media (min-width: 1280px) {
+  .quiz-list { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
+  .quiz-main :is(.quiz-lead, .quiz-stmt, .quiz-steps) { max-width: 78ch; }
+}

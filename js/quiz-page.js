@@ -6,13 +6,12 @@
   'use strict';
 
   var ACTIVITIES = {
-    'superficies-quadricas': ['Superfícies quádricas', 'calculo'],
+    'projecoes-de-superficies': ['Projeções de superfícies nos planos coordenados', 'calculo'],
     'curvas-de-nivel': ['Curvas de nível', 'calculo'],
     'superficies-de-nivel': ['Superfícies de nível', 'calculo'],
     'derivadas-parciais': ['Derivadas parciais', 'calculo'],
     'teorema-da-divergencia': ['Teorema da Divergência', 'calculo'],
-    'calc1-derivada': ['Derivada: da secante à tangente', 'calculo'],
-    'calc1-area-entre-curvas': ['Área entre curvas e centroide', 'calculo'],
+    'superficies-quadricas': ['Superfícies quádricas', 'calculo'],
     'independencia-linear': ['Independência Linear', 'algebra'],
     'LILD': ['Dependência e Independência Linear em Rn', 'algebra'],
     'SomaDiretaR2': ['Soma Direta em R²', 'algebra'],
@@ -48,8 +47,35 @@
     'fluxo': ['Fluxo através de um plano', 'calculo'],
     'fluxo-parametrico': ['Fluxo em Superfícies Paramétricas', 'calculo'],
     'stokes': ['Teorema de Stokes', 'calculo'],
-    'conchas-raup': ['Conchas de Raup', 'calculo']
+    'conchas-raup': ['Conchas de Raup', 'calculo'],
+    'calc1-limites': ['Limites e continuidade', 'calc1'],
+    'calc1-derivada': ['Derivada: da secante à tangente', 'calc1'],
+    'calc1-taylor': ['Polinômios de Taylor', 'calc1'],
+    'calc1-otimizacao': ['Otimização: caixa de volume fixo', 'calc1'],
+    'calc1-area-entre-curvas': ['Área entre curvas e centroide', 'calc1'],
+    'calc1-volume-revolucao': ['Volume de sólidos de revolução', 'calc1'],
+    'calc1-comprimento-arco': ['Comprimento de arco', 'calc1'],
+    'calc1-integrais-improprias': ['Integrais impróprias', 'calc1'],
+    'edt-campo-direcoes': ['Campo de direções e EDOs de 1ª ordem', 'edt'],
+    'edt-segunda-ordem': ['Oscilador de 2ª ordem', 'edt'],
+    'edt-serie-solucao': ['Solução de EDO por séries', 'edt'],
+    'edt-laplace': ['Transformada de Laplace', 'edt'],
+    'edt-fourier': ['Séries de Fourier', 'edt'],
+    'edt-equacao-calor': ['Equação do calor', 'edt']
   };
+
+  // Questões das listas e provas (js/listas-data.js) que pertencem a uma atividade.
+  function listQuestions(slug) {
+    var data = window.AULA_LISTAS || { docs: [], questoes: [] }, docs = {};
+    data.docs.forEach(function (d) { docs[d.id] = d; });
+    return data.questoes.filter(function (q) { return q.atividade === slug; }).map(function (q) {
+      var d = docs[q.doc] || { titulo: q.doc };
+      return { id: 'l:' + q.id, text: q.enunciado || 'Exercício da lista (veja o enunciado no PDF).', options: [], answer: -1,
+        num: q.estudo || !q.valor ? null : q.valor, tex: '', respHtml: q.resposta, steps: q.passos || [], estudo: !!q.estudo || !q.valor,
+        source: d.titulo.replace(/ \(.*\)$/, '') + ', questão ' + q.num + (q.item ? q.item + ')' : '') + (q.pag ? ', pág. ' + q.pag : ''),
+        link: '../listas/?doc=' + q.doc + '#' + q.id, figura: q.figura, figuraLegenda: q.figuraLegenda, origem: q.origem, obs: q.obs, fromList: true };
+    });
+  }
 
   // ---------- banco ----------
   function parse(src) {
@@ -100,7 +126,7 @@
   function markSeen(slug, id) { var seen = loadSeen(slug); if (seen.indexOf(id) < 0) { seen.push(id); saveSeen(slug, seen); } }
 
   function buildRound(slug, fixed, gens) {
-    fixed.forEach(function (q) { q.id = 'f:' + hash(q.text); });
+    fixed.forEach(function (q) { if (!q.id) q.id = 'f:' + hash(q.text); });
     var seen = loadSeen(slug), restarted = false;
     var unseen = fixed.filter(function (q) { return seen.indexOf(q.id) < 0; });
     // ciclo das fixas completo: esta rodada vem só com questões geradas e o ciclo recomeça na próxima
@@ -133,7 +159,11 @@
     var bank = parse(window.AULA_QUIZ_SOURCE || '');
     var slug = slugFromUrl();
     var info = ACTIVITIES[slug];
-    var fixed = bank[slug] || [];
+    if (info) {
+      document.body.dataset.navSection = info[1];
+      document.dispatchEvent(new Event('aula:navegacao'));
+    }
+    var fixed = (bank[slug] || []).concat(listQuestions(slug));
     var gens = (window.AULA_QUIZ_GENERATORS || {})[slug] || [];
     var round = buildRound(slug, fixed, gens);
     var questions = round.questions;
@@ -165,11 +195,19 @@
     var finished = el('div', 'quiz-finished'); finished.hidden = true;
     function updateScore() {
       var done = state.filter(function (s) { return s !== null; }).length;
-      var right = state.filter(function (s) { return s === true; }).length;
-      score.textContent = done === 0 ? 'Nenhuma questão respondida ainda.' : 'Respondidas: ' + done + ' de ' + questions.length + ' · Acertos: ' + right;
+      var right = state.filter(function (s) { return s === true; }).length, studied = state.filter(function (s) { return s === 'estudo'; }).length;
+      score.textContent = done === 0 ? 'Nenhuma questão respondida ainda.' : 'Respondidas: ' + done + ' de ' + questions.length + ' · Acertos: ' + right + (studied ? ' · Estudadas (sem correção automática): ' + studied : '');
       if (done === questions.length && finished.hidden) {
         finished.hidden = false;
-        finished.replaceChildren(el('strong', '', 'Rodada concluída: ' + right + ' de ' + questions.length + ' acertos.'), el('span', '', ' A próxima rodada traz outras questões.'));
+        try {
+          var corrigidas = questions.length - studied;
+          if (corrigidas > 0) {
+            var chaveNota = 'aula-melhor-nota:' + slug;
+            var nota = Math.round(100 * right / corrigidas);
+            localStorage.setItem(chaveNota, String(Math.max(nota, Number(localStorage.getItem(chaveNota)) || 0)));
+          }
+        } catch (e) {}
+        finished.replaceChildren(el('strong', '', 'Rodada concluída: ' + right + ' acertos em ' + (questions.length - studied) + ' questões com correção automática' + (studied ? ' e ' + studied + ' estudadas' : '') + '.'), el('span', '', ' A próxima rodada traz outras questões.'));
         var again = el('button', 'quiz-btn', 'Nova rodada com outras questões'); again.type = 'button';
         again.addEventListener('click', function () { render(); window.scrollTo(0, 0); });
         finished.append(document.createElement('br'), again);
@@ -184,13 +222,29 @@
       var li = el('li', 'quiz-card');
       var head = el('div', 'quiz-head');
       head.append(el('span', 'quiz-num', 'Questão ' + (qi + 1)));
-      if (q.source) head.append(el('span', 'quiz-source' + (/^Livro/.test(q.source) ? ' is-book' : (q.generated ? ' is-gen' : '')), q.source));
+      if (q.source) {
+        var src = el(q.link ? 'a' : 'span', 'quiz-source' + (/^Livro/.test(q.source) ? ' is-book' : (q.generated ? ' is-gen' : (q.fromList ? ' is-list' : ''))), q.source);
+        if (q.link) { src.href = q.link; src.title = 'Ver esta questão na lista completa'; }
+        head.append(src);
+      }
       var stmt = el('p', 'quiz-stmt', q.text);
       li.append(head, stmt);
+      if (q.figura) {
+        var fig = el('figure', 'quiz-figure'); var img = el('img'); img.src = q.figura; img.alt = q.figuraLegenda || 'Figura original do exercício'; img.loading = 'lazy';
+        fig.append(img); if (q.figuraLegenda) fig.append(el('figcaption', '', q.figuraLegenda)); li.append(fig);
+      }
       var feedback = el('p', 'quiz-feedback'); feedback.hidden = true; feedback.setAttribute('role', 'status');
       var check = el('button', 'quiz-btn', 'Conferir'); check.type = 'button';
       var group;
-      if (q.num !== null) {
+      if (q.estudo) {
+        group = el('div', 'quiz-study');
+        group.append(el('p', 'quiz-hint', 'Exercício de estudo: a resposta é uma expressão ou depende de interpretação, então não há correção automática. Resolva no papel e compare com a resolução.'));
+        check.textContent = 'Marcar como estudada';
+        check.addEventListener('click', function () {
+          state[qi] = 'estudo'; answered(qi); updateScore();
+          feedback.hidden = false; feedback.textContent = 'Marcada como estudada. Abra a resolução para comparar.';
+        });
+      } else if (q.num !== null) {
         group = el('div', 'quiz-numeric');
         var label = el('label', '', 'Sua resposta: ');
         var input = el('input'); input.type = 'text'; input.inputMode = 'text'; input.autocomplete = 'off'; input.spellcheck = false;
@@ -207,7 +261,7 @@
           var ok = Math.abs(given - expected) <= Math.max(1e-6, 2e-3 * Math.abs(expected));
           state[qi] = ok; answered(qi); updateScore();
           feedback.classList.add(ok ? 'is-right' : 'is-wrong');
-          feedback.textContent = ok ? 'Correto! Resposta: \\(' + q.tex + '\\).' : 'Ainda não. Você respondeu ≈ ' + String(Number(given.toPrecision(6))).replace('.', ',') + '. Tente de novo ou veja a resolução.';
+          feedback.innerHTML = ''; feedback.textContent = ok ? (q.respHtml ? 'Correto! Resposta: ' + q.respHtml.replace(/<[^>]+>/g, '') : 'Correto! Resposta: \\(' + q.tex + '\\).') : 'Ainda não. Você respondeu ≈ ' + String(Number(given.toPrecision(6))).replace('.', ',') + '. Tente de novo ou veja a resolução.';
           typeset(feedback);
         });
       } else {
@@ -237,8 +291,12 @@
         det.append(sum);
         var steps = el('ol', 'quiz-steps');
         q.steps.forEach(function (s) { steps.append(el('li', '', s)); });
-        var ans = el('p', 'quiz-answer', 'Resposta: ' + (q.num !== null ? '\\(' + q.tex + '\\)' : q.options[q.answer]));
+        var ans = el('p', 'quiz-answer'); ans.innerHTML = 'Resposta: ' + (q.respHtml || (q.num !== null ? '\\(' + q.tex + '\\)' : q.options[q.answer]));
         det.append(steps, ans);
+        if (q.fromList) {
+          det.append(el('p', 'quiz-origin', q.origem === 'gabarito' ? 'A resposta confere com o gabarito do arquivo; passo a passo elaborado para a plataforma.' : q.origem === 'professor' ? 'Resolução do professor.' : 'Resolução elaborada para a plataforma.'));
+          if (q.obs) { var ob = el('p', 'quiz-obs'); ob.innerHTML = '<strong>Observação:</strong> ' + q.obs; det.append(ob); }
+        }
         li.append(det);
       }
       list.append(li);

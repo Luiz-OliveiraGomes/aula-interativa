@@ -24,13 +24,6 @@
         ['interseçao-hiperboloide2', 'Interseção com hiperboloide de duas folhas', 'interseção com quádricas']
       ]
     },
-    calc1: {
-      name: 'Cálculo I',
-      items: [
-        ['calc1-derivada', 'Derivada: da secante à tangente', 'limites, inclinação de uma reta'],
-        ['calc1-area-entre-curvas', 'Área entre curvas e centroide', 'integral definida, Teorema Fundamental']
-      ]
-    },
     calculo: {
       name: 'Cálculo',
       items: [
@@ -43,7 +36,12 @@
         ['funcoes-vetoriais', 'Funções Vetoriais', 'equações paramétricas, derivada'],
         ['cinematica', 'Cinemática de partícula no R³', 'funções vetoriais, derivada'],
         ['superficie-de-revolucao', 'Superfície de Revolução', 'gráficos de funções, rotação em torno de um eixo'],
+        ['superficies-quadricas', 'Superfícies quádricas', 'cônicas e coordenadas no espaço'],
+        ['curvas-de-nivel', 'Curvas de nível', 'funções de duas variáveis'],
+        ['superficies-de-nivel', 'Superfícies de nível', 'curvas de nível e coordenadas no espaço'],
+        ['projecoes-de-superficies', 'Projeções de superfícies nos planos coordenados', 'superfícies e planos coordenados'],
         ['limite-duas-var', 'Limite de Duas Variáveis', 'limite de uma variável, funções de duas variáveis'],
+        ['derivadas-parciais', 'Derivadas parciais', 'derivadas de uma variável'],
         ['PlanoTangente', 'Plano Tangente', 'derivadas parciais, equação do plano'],
         ['coordenadas-cilindricas', 'Coordenadas Cilíndricas', 'coordenadas polares'],
         ['coordenadas-esfericas', 'Coordenadas Esféricas', 'coordenadas cilíndricas'],
@@ -57,16 +55,37 @@
         ['super-parametrica', 'Superfícies Paramétricas', 'funções vetoriais, produto vetorial'],
         ['fluxo', 'Fluxo através de um plano', 'produto escalar, vetor normal'],
         ['fluxo-parametrico', 'Fluxo em Superfícies Paramétricas', 'fluxo em um plano, superfícies paramétricas'],
+        ['teorema-da-divergencia', 'Teorema da Divergência', 'fluxo e integrais triplas'],
         ['stokes', 'Teorema de Stokes', 'integral de linha, fluxo, rotacional'],
-        ['superficies-quadricas', 'Superfícies quádricas', 'Compare as superfícies quádricas e seus cortes nos planos coordenados.'],
-        ['curvas-de-nivel', 'Curvas de nível', 'Varie a altura do corte e acompanhe a curva e sua projeção no plano xy.'],
-        ['superficies-de-nivel', 'Superfícies de nível', 'Explore superfícies dadas por F(x, y, z) = k e seus cortes.'],
-        ['derivadas-parciais', 'Derivadas parciais', 'Mova o ponto e compare as tangentes nas direções x e y.'],
-        ['teorema-da-divergencia', 'Teorema da Divergência', 'Compare o fluxo pela superfície com a integral da divergência no sólido.'],
         ['conchas-raup', 'Conchas de Raup', 'superfícies paramétricas, crescimento exponencial']
+      ]
+    },
+    calc1: {
+      name: 'Cálculo I',
+      items: [
+        ['calc1-limites', 'Limites e continuidade', 'funções, gráficos'],
+        ['calc1-derivada', 'Derivada: da secante à tangente', 'limites, inclinação de retas'],
+        ['calc1-taylor', 'Polinômios de Taylor', 'derivadas de ordem superior'],
+        ['calc1-otimizacao', 'Otimização', 'derivada, pontos críticos'],
+        ['calc1-area-entre-curvas', 'Área entre curvas e centroide', 'integral definida, Teorema Fundamental'],
+        ['calc1-volume-revolucao', 'Volume de sólidos de revolução', 'área entre curvas'],
+        ['calc1-comprimento-arco', 'Comprimento de arco', 'integral definida, derivada'],
+        ['calc1-integrais-improprias', 'Integrais impróprias', 'integral definida, limites no infinito']
+      ]
+    },
+    edt: {
+      name: 'Equações Diferenciais',
+      items: [
+        ['edt-campo-direcoes', 'Campo de direções e EDOs de 1ª ordem', 'derivada, integral'],
+        ['edt-segunda-ordem', 'Oscilador de 2ª ordem', 'EDOs de 1ª ordem, números complexos'],
+        ['edt-serie-solucao', 'Solução por séries', 'séries de potências, EDOs de 2ª ordem'],
+        ['edt-laplace', 'Transformada de Laplace', 'integrais impróprias, EDOs lineares'],
+        ['edt-fourier', 'Séries de Fourier', 'integrais de seno e cosseno'],
+        ['edt-equacao-calor', 'Equação do calor', 'séries de Fourier, separação de variáveis']
       ]
     }
   };
+  var CATALOG_ANCHOR = { algebra: 'algebra-linear', calculo: 'calculo', calc1: 'calculo-1', edt: 'edt' };
 
   function currentSlug() {
     var parts = location.pathname.split('/').filter(Boolean).map(function (p) {
@@ -125,7 +144,10 @@
     if (found.index > 0) nav.append(link(items[found.index - 1], '← Anterior', 'aula-trail-prev'));
     else nav.append(el('span', 'aula-trail-spacer'));
     var catalog = el('a', 'aula-trail-catalog', 'Ver todas as atividades');
-    catalog.href = '/index.php#' + (found.key === 'algebra' ? 'algebra-linear' : 'calculo');
+    if (['superficies-quadricas','curvas-de-nivel','superficies-de-nivel','derivadas-parciais','teorema-da-divergencia'].includes(items[found.index][0])) {
+      catalog.textContent = 'Voltar para Cálculo II e III';
+      catalog.href = '/index.php#lista-calculo';
+    } else catalog.href = '/index.php#' + (CATALOG_ANCHOR[found.key] || 'calculo');
     nav.append(catalog);
     if (found.index < items.length - 1) nav.append(link(items[found.index + 1], 'Próxima →', 'aula-trail-next'));
     else nav.append(el('span', 'aula-trail-spacer'));
@@ -133,8 +155,15 @@
   }
 
   // Material de apoio por atividade (arquivos em /materiais/)
+  var LISTA_VI = ['../listas/?doc=lista-vi', 'Lista VI com resoluções'];
+  var EDT_GUIA = ['edt/guias.html', 'Guias de estudo de EDT'];
   var LIVRO = ['livro-calculo-iii-funcoes-de-varias-variaveis.pdf', 'Livro Cálculo III'];
   var MAT = {
+    'superficies-quadricas': [['cdi2-funcoes-de-varias-variaveis.pdf', 'Notas: Funções de Várias Variáveis']],
+    'curvas-de-nivel': [['cdi2-funcoes-de-varias-variaveis.pdf', 'Notas: Funções de Várias Variáveis']],
+    'superficies-de-nivel': [['cdi2-funcoes-de-varias-variaveis.pdf', 'Notas: Funções de Várias Variáveis']],
+    'derivadas-parciais': [['cdi2-funcoes-de-varias-variaveis.pdf', 'Notas: Funções de Várias Variáveis']],
+    'teorema-da-divergencia': [['campos-vetoriais-modulo-3.pdf', 'Slides: Campos Vetoriais, Módulo 3']],
     'riemann-3d': [['integral-dupla.pdf', 'Slides: Integral Dupla'], LIVRO],
     'integral-dupla': [['integral-dupla.pdf', 'Slides: Integral Dupla'], ['mudanca-de-coordenadas-integrais-duplas.pdf', 'Slides: Mudança de Coordenadas'], LIVRO],
     'curvasPlanas': [['cdi2-sistemas-de-coordenadas.pdf', 'Notas: Sistemas de Coordenadas'], ['mudanca-de-coordenadas-integrais-duplas.pdf', 'Slides: Mudança de Coordenadas (coordenadas polares)']],
@@ -155,7 +184,22 @@
     'super-parametrica': [['superficies-parametrizadas.pdf', 'Slides: Superfícies Parametrizadas'], LIVRO],
     'superficie-de-revolucao': [['superficies-parametrizadas.pdf', 'Slides: Superfícies Parametrizadas'], LIVRO],
     'PlanoTangente': [['cdi2-funcoes-de-varias-variaveis.pdf', 'Notas: Funções de Várias Variáveis'], ['superficies-parametrizadas.pdf', 'Slides: Superfícies Parametrizadas'], LIVRO],
-    'limite-duas-var': [['cdi2-funcoes-de-varias-variaveis.pdf', 'Notas: Funções de Várias Variáveis'], LIVRO]
+    'limite-duas-var': [['cdi2-funcoes-de-varias-variaveis.pdf', 'Notas: Funções de Várias Variáveis'], LIVRO],
+    'riemann': [['calc1/026-integral-definida-e-teorema-fundamental.pdf', 'Notas: Integral definida e TFC'], LISTA_VI],
+    'calc1-limites': [['calc1/limites-e-continuidade.pdf', 'Notas: Limites e continuidade'], ['calc1/provas/2025-provas-estrela-e-hexagono-gabarito.pdf', 'Provas Estrela e Hexágono']],
+    'calc1-derivada': [['calc1/aplicacoes-da-derivada-e-antiderivacao.pdf', 'Notas: Aplicações da derivada'], ['calc1/tabela-derivadas-e-integrais.pdf', 'Tabela de derivadas e integrais']],
+    'calc1-taylor': [['calc1/aplicacoes-da-derivada-e-antiderivacao.pdf', 'Notas: Aplicações da derivada'], ['calc1/provas/2025-provas-estrela-e-hexagono-gabarito.pdf', 'Provas Estrela e Hexágono']],
+    'calc1-otimizacao': [['calc1/aplicacoes-da-derivada-e-antiderivacao.pdf', 'Notas: Aplicações da derivada'], ['calc1/provas/2025-provas-estrela-e-hexagono-gabarito.pdf', 'Provas Estrela e Hexágono']],
+    'calc1-area-entre-curvas': [['calc1/027-calculo-de-areas.pdf', 'Notas: Cálculo de áreas'], ['calc1/030-centro-de-massa.pdf', 'Notas: Centro de massa'], LISTA_VI],
+    'calc1-volume-revolucao': [['calc1/028-solidos-de-revolucao.pdf', 'Notas: Sólidos de revolução'], LISTA_VI],
+    'calc1-comprimento-arco': [['calc1/029-comprimento-de-arco.pdf', 'Notas: Comprimento de arco'], LISTA_VI],
+    'calc1-integrais-improprias': [['calc1/listas/lista-ii-unidade-iii-integrais-improprias.pdf', 'Lista II: Integrais impróprias']],
+    'edt-campo-direcoes': [['calc1/030-edo-lineares-de-primeira-ordem.pdf', 'Notas: EDOs lineares de 1ª ordem'], EDT_GUIA],
+    'edt-segunda-ordem': [EDT_GUIA],
+    'edt-serie-solucao': [EDT_GUIA],
+    'edt-laplace': [EDT_GUIA],
+    'edt-fourier': [EDT_GUIA],
+    'edt-equacao-calor': [EDT_GUIA]
   };
 
   function addMenuLink() {
@@ -171,18 +215,22 @@
     section.setAttribute('aria-labelledby', 'aula-quiz-title');
     var h = el('h2', '', 'Teste o que você aprendeu');
     h.id = 'aula-quiz-title';
-    var p = el('p', 'aula-quiz-lead', 'Questões sobre esta atividade, com resposta conferida na hora e resolução passo a passo. Nas atividades de Cálculo III, há exercícios do livro do professor.');
+    var p = el('p', 'aula-quiz-lead', 'Questões sobre esta atividade, com resposta conferida na hora e resolução passo a passo. Algumas vêm do livro do professor ou das listas da disciplina; a fonte aparece em cada questão.');
     var a = el('a', 'aula-quiz-go', 'Fazer o quiz →');
     var version = activityVersion();
     a.href = '/quiz/?atividade=' + encodeURIComponent(slug)
       + (version ? '&versao=' + version : '');
     section.append(h, p, a);
+    try {
+      var melhor = localStorage.getItem('aula-melhor-nota:' + slug);
+      if (melhor !== null) section.append(el('p', '', 'Sua melhor nota neste navegador: ' + melhor + '%'));
+    } catch (e) {}
     var mats = MAT[slug];
     if (mats) {
       var box = el('div', 'aula-materials');
       box.append(el('strong', '', 'Material de apoio: '));
       mats.forEach(function (m, i) {
-        var link = el('a', '', m[1]); link.href = '/materiais/' + m[0]; link.target = '_blank'; link.rel = 'noopener';
+        var link = el('a', '', m[1]); link.href = '/materiais/' + m[0]; if (/\.pdf$/.test(m[0])) { link.target = '_blank'; link.rel = 'noopener'; }
         if (i) box.append(document.createTextNode(' · '));
         box.append(link);
       });
@@ -199,6 +247,7 @@
     if (document.querySelector('.aula-quiz, .aula-trail-nav')) return;
     var slug = currentSlug();
     var found = findTrail(slug);
+    try { if (slug) localStorage.setItem('aula-visitada:' + slug, '1'); } catch (e) {}
     var footer = document.querySelector('body > footer');
     var header = document.querySelector('body > header.home-header');
     var wrap = el('div', 'aula-extras');

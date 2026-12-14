@@ -4,7 +4,10 @@
 <head>
     <meta charset="UTF-8">
     <title>Interseção de cone duplo com um plano · AulaGraph</title>
-    <link rel="icon" href="/icon/favicon.ico">
+    <link rel="icon" href="/icon/favicon.ico?v=20261201-modern" sizes="any">
+  <link rel="icon" type="image/svg+xml" href="/icon/favicon.svg?v=20261201-modern">
+  <link rel="icon" type="image/png" sizes="96x96" href="/icon/favicon-96.png?v=20261201-modern">
+  <link rel="apple-touch-icon" sizes="180x180" href="/icon/apple-touch-icon.png?v=20261201-modern">
     <link rel="stylesheet" type="text/css" href="/css/estilo.css">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <link rel="stylesheet" href="/vendor/bootstrap/css/bootstrap.min.css">
@@ -35,16 +38,16 @@
 
 <script src="/js/visits.js" defer></script>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;600;700&amp;family=DM+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/css/home.css">
-  <link rel="stylesheet" href="/css/activity.css">
-  <script src="/js/navigation.js" defer></script>
+  <link rel="stylesheet" href="/css/home.css?v=20261214z">
+  <link rel="stylesheet" href="/css/activity.css?v=20261214z">
+  <script src="/js/navigation.js?v=20261214z" defer></script>
 
 <link rel="stylesheet" href="/css/learning.css?v=20261126-3">
 
-<link rel="stylesheet" href="/css/coordinate-controls.css?v=20261126-11">
+<link rel="stylesheet" href="/css/coordinate-controls.css?v=20261214z">
 <script src="/js/fullscreen-parameters.js?v=20261126-11" defer></script>
-<link rel="stylesheet" href="/css/activity-extras.css?v=20261201-1">
-<script src="/js/activity-extras.js?v=20261201-1" defer></script>
+<link rel="stylesheet" href="/css/activity-extras.css?v=20261214z">
+<script src="/js/activity-extras.js?v=20261214z" defer></script>
 <script src="/js/local-ui.js" defer></script><script src="/js/three/three.min.js" defer></script><script src="/js/canvas-renderer.js" defer></script><link rel="stylesheet" href="/css/aulagraph-migracoes.css"><link rel="stylesheet" href="/css/aula-atividade.css"><link rel="stylesheet" href="/css/aulagraph-2d.css?v=20261213j"><script src="/js/coordinate-model.js" defer></script><script src="/js/aula-graph/expr.js" defer></script><script src="/js/aula-graph/curvas-nivel.js" defer></script><script src="/js/aula-graph/plano.js" defer></script><script src="/js/aula-graph/campo-vetorial.js" defer></script><script src="/js/aula-graph/atividade-2d.js" defer></script><script src="/js/aula-graph/riemann-model.js" defer></script><script src="/js/aula-graph/malha-implicita.js" defer></script><script src="/js/aula-graph/espaco.js" defer></script><script src="/js/aula-graph/migracoes.js" defer></script><script src="/js/aula-graph/algebra-linear.js?v=20261213k" defer></script>
 <script src="/js/aula-graph/migracoes-algebra.js?v=20261213k" defer></script><script src="/js/aula-graph/migracoes-geometria.js" defer></script><script src="/js/aula-graph/migracoes-calculo.js" defer></script><link rel="stylesheet" href="/css/assistente.css?v=20261214d">
 <link rel="stylesheet" href="/css/leitura.css?v=20261213c">
@@ -54,11 +57,27 @@
     <div class="home-container header-inner">
       <a class="home-brand" href="/index.php#myPage"><span class="brand-orbit" aria-hidden="true"></span>Aula Interativa</a>
       <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="home-navigation" aria-label="Abrir menu"><span></span><span></span><span></span></button>
-      <nav id="home-navigation" aria-label="Navegação principal">
-        <a href="/index.php#sobre">Sobre</a>
-        <a href="/index.php#algebra-linear">Álgebra Linear</a>
-        <a href="/index.php#calculo">Cálculo</a>
+      <nav id="home-navigation" aria-label="Navegação principal" data-menu-agrupado>
+        <a href="/sobre-o-projeto/">Sobre</a>
+        <details class="previa-menu-grupo">
+          <summary>Disciplinas</summary>
+          <div>
+            <a href="/index.php#calculo-1">Cálculo I</a>
+            <a href="/index.php#calculo">Cálculo II e III</a>
+            <a href="/index.php#edt">EDT</a>
+            <a href="/index.php#algebra-linear">Álgebra Linear</a>
+          </div>
+        </details>
+        <details class="previa-menu-grupo">
+          <summary>Materiais</summary>
+          <div>
+            <a href="/materiais/">Materiais de estudo</a>
+            <a href="/materiais/#provas">Provas e gabaritos</a>
+            <a href="/listas/">Listas resolvidas</a>
+          </div>
+        </details>
         <a href="/index.php#contato">Contato</a>
+        <a class="button button-small" href="/index.php#atividades">Explorar atividades</a>
       </nav>
     </div>
   </header><main class="container migracao-app"><h1>Interseção de cone duplo com um plano</h1>
