@@ -7,4 +7,19 @@ require __DIR__ . '/../../professor/lib.php';
 header('Content-Type: application/json; charset=utf-8');
 header('Cache-Control: public, max-age=60');
 header('X-Content-Type-Options: nosniff');
-echo json_encode(['materiais' => array_values(prof_catalogo_publico()), 'ajustes' => (object) prof_ajustes_publicos()], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
+$t = prof_taxonomia();
+$ajustes = prof_ajustes_publicos();
+$classificacoes = [];
+foreach (prof_site_originais() as $id => $original) {
+    $c = prof_classificar(prof_site_aplicar($original, $ajustes[$id] ?? null), $t);
+    $c['mover'] = $c['secao'] !== prof_secao_principal($original['secao'] ?? '');
+    $classificacoes[$id] = $c;
+}
+$secoes = [];
+foreach ($t['secoes'] as $secao) {
+    $secao['renomeada'] = $secao['nome'] !== (PROF_SECOES_INICIAIS[$secao['id']] ?? '');
+    $secoes[] = $secao;
+}
+echo json_encode(['materiais' => array_values(prof_catalogo_publico()), 'ajustes' => (object) $ajustes,
+    'classificacoes' => (object) $classificacoes, 'secoes' => $secoes, 'disciplinas' => array_values($t['disciplinas'])],
+    JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG);

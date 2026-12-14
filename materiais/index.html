@@ -11,12 +11,12 @@
   <link rel="icon" href="/icon/favicon.ico?v=20261201-modern" sizes="any"><link rel="icon" type="image/svg+xml" href="/icon/favicon.svg?v=20261201-modern"><link rel="icon" type="image/png" sizes="96x96" href="/icon/favicon-96.png?v=20261201-modern"><link rel="apple-touch-icon" sizes="180x180" href="/icon/apple-touch-icon.png?v=20261201-modern">
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/css/home.css?v=20261214z">
-  <link rel="stylesheet" href="/css/materiais.css?v=20261214-prof">
+  <link rel="stylesheet" href="/css/materiais.css?v=20261214-capas-secoes">
   <link rel="stylesheet" href="/css/artigos.css?v=20261204-catalogo">
-  <script src="/js/navigation.js?v=20261214z" defer></script>
-  <script src="/js/materiais.js?v=20261214z" defer></script><script src="/js/materiais-professor.js?v=20261214-site" defer></script>
+  <script src="/js/navigation.js?v=20261214-aluno" defer></script>
+  <script src="/js/materiais.js?v=20261214-capas-secoes" defer></script><script src="/js/materiais-professor.js?v=20261214-capas-secoes" defer></script>
   <!-- tema claro/escuro --><script>(function(){try{var t=localStorage.getItem("aula-tema");if(t!=="claro"&&t!=="escuro")t=window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"escuro":"claro";document.documentElement.setAttribute("data-tema",t)}catch(e){}})();</script><link rel="stylesheet" href="/css/tema-escuro.css?v=20261201-tema"><link rel="stylesheet" href="/css/tema.css?v=20261201-tema"><script src="/js/tema.js?v=20261201-tema" defer></script><!-- /tema -->
-<link rel="stylesheet" href="/css/ajuda.css?v=20261214z"><script src="/js/ajuda-dados.js" defer></script><script src="/js/ajuda-interface.js?v=20261214z" defer></script><script src="/js/ajuda-quiz.js" defer></script><script src="/js/ajuda.js?v=20261214z" defer></script><link rel="stylesheet" href="/css/movimento.css?v=20261204-cabecalho2"><script src="/js/movimento.js?v=20261204-cabecalho2" defer></script><link rel="stylesheet" href="/css/assistente.css?v=20261214d">
+<link rel="stylesheet" href="/css/ajuda.css?v=20261214z"><script src="/js/ajuda-dados.js" defer></script><script src="/js/ajuda-interface.js?v=20261214z" defer></script><script src="/js/ajuda-quiz.js" defer></script><script src="/js/ajuda.js?v=20261214z" defer></script><link rel="stylesheet" href="/css/movimento.css?v=20261204-cabecalho2"><script src="/js/movimento.js?v=20261204-cabecalho2" defer></script><link rel="stylesheet" href="/css/assistente.css?v=20261214g">
 <link rel="stylesheet" href="/css/cabin-calculo.css?v=20261213">
 <link rel="stylesheet" href="/css/leitura.css?v=20261213c">
 </head>
@@ -57,6 +57,7 @@
       <a href="#calculo-1">Cálculo I</a><a href="#livro">Livro de Cálculo III</a><a href="#notas">Cálculo II e III: notas e slides</a><a href="#provas">Cálculo II e III: provas</a><a href="#edt">Equações Diferenciais e Transformadas</a><a href="#seminarios">Seminários</a>
       <a href="#resolucoes-hector">Resoluções do livro</a>
       <a href="#algebra-linear">Álgebra Linear</a>
+      <a href="#listas">Listas resolvidas</a>
     </nav>
 
     <section id="calculo-1" class="mat-section" aria-labelledby="calc1-title">
@@ -482,7 +483,13 @@
           </div>
         </a>
 
-        <article class="mat-card" id="resolucoes-hector" data-disc="calc3">
+      </div>
+    </section>
+
+    <section id="resolucoes-hector" class="mat-section" aria-labelledby="resolucoes-hector-title">
+      <h2 id="resolucoes-hector-title">Resoluções do livro</h2>
+      <div class="mat-grid">
+        <article class="mat-card" data-disc="calc3">
           <div class="mat-meta"><span class="mat-kind">Cálculo III</span><span>Resoluções e anotações</span></div>
           <h3>Teoria de Superfícies</h3>
           <p class="mat-author">Material complementar ao capítulo 8 do livro de Zavaleta e Carrion</p>
@@ -775,6 +782,10 @@
       </div>
     </section>
 
+    <section id="listas" class="mat-section" aria-labelledby="listas-title">
+      <h2 id="listas-title">Listas resolvidas</h2>
+      <a class="mat-btn" data-recurso-secao href="/listas/">Abrir listas resolvidas</a>
+    </section>
     <p class="mat-note">Os materiais pertencem aos seus autores e são disponibilizados para estudo. Para citar, use o nome dos autores e da ECT/UFRN.</p>
   </main>
   <footer class="mat-footer">
@@ -782,6 +793,6 @@
     <span>Escola de Ciências e Tecnologia · UFRN</span>
     <img src="/imagens/ufrn-logo.png" alt="UFRN" height="38">
   </footer>
-<script src="/js/assistente.js?v=20261214c" data-atividade="site" data-modo="flutuante" defer></script>
+<script src="/js/assistente.js?v=20261214g" data-atividade="site" data-modo="flutuante" defer></script>
 </body>
 </html>

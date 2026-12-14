@@ -90,3 +90,4 @@
 audio.mat-doc-midia{background:transparent;padding:16px;box-sizing:border-box}
 .mat-doc-video{position:relative;border-top:1px solid var(--artigo-borda,#e6e0ea);background:#000}
 .mat-doc-leitor .mat-doc-video iframe{height:auto;aspect-ratio:16/9;border:0}
+.mat-section[hidden], .mat-index [hidden], .mat-section [hidden], .mat-section [data-filtro-oculto] { display: none !important; }

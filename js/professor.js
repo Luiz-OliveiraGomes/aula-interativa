@@ -2,11 +2,10 @@
 const painel = document.getElementById('painel');
 let token = painel.dataset.csrf;
 const nomeConta = painel.dataset.nome;
-const DISCIPLINAS = JSON.parse(painel.dataset.disciplinas);
+let taxonomia = JSON.parse(painel.dataset.taxonomia);
 const TIPOS = JSON.parse(painel.dataset.tipos);
 const PARTE = Number(painel.dataset.parte);
 const LIMITES = JSON.parse(painel.dataset.limites);
-const DISC = { 'Cálculo I': 'calc1', 'Cálculo II': 'calc2', 'Cálculo III': 'calc3', 'EDT': 'edt', 'Álgebra Linear': 'algebra' };
 const ENVIO = {
   pdf: { rotulo: 'PDF', aceita: 'application/pdf,.pdf', tipo: 'Slides' },
   link: { rotulo: 'Link de vídeo', tipo: 'Vídeo' },
@@ -89,6 +88,45 @@ async function protegido(acao) {
   }
 }
 
+function nomeDisciplina(id) {
+  return taxonomia.disciplinas.find(d => d.id === id)?.nome || '';
+}
+
+function seletorTaxonomia(grupo, valor, aoAlterar) {
+  const tipo = grupo === 'secoes' ? 'seção' : 'disciplina';
+  const select = el('select', { required: true, 'data-taxonomia': grupo });
+  function preencher(id) {
+    select.replaceChildren(el('option', { value: '' }, 'Escolha…'), ...taxonomia[grupo].map(item =>
+      el('option', { value: item.id }, item.nome + (item.oculto ? ' (oculta)' : ''))),
+    el('option', { value: '__nova' }, '+ Nova ' + tipo + '…'));
+    select.value = taxonomia[grupo].some(item => item.id === id) ? id : '';
+  }
+  preencher(valor);
+  let anterior = select.value;
+  select.addEventListener('atualizar-taxonomia', () => { preencher(select.value); anterior = select.value; aoAlterar?.(); });
+  select.addEventListener('change', async () => {
+    if (select.value === '__nova') {
+      const nome = prompt('Nome da nova ' + tipo);
+      select.value = anterior;
+      if (nome === null) return;
+      select.disabled = true;
+      try {
+        const r = await protegido(() => api('secoes_alterar', { grupo, operacao: 'criar', nome }));
+        if (!r.ok) throw new Error(r.mensagem || 'Não foi possível criar.');
+        taxonomia = r.taxonomia;
+        preencher(r.id);
+      } catch (e) {
+        status.textContent = e.message;
+      } finally {
+        select.disabled = false;
+      }
+    }
+    anterior = select.value;
+    aoAlterar?.();
+  });
+  return select;
+}
+
 /* ---------- Capas e leitura de PDF (no navegador) ---------- */
 
 let pdfjs = null;
@@ -120,9 +158,11 @@ function capaDeImagem(fonte, larguraFonte, alturaFonte, { topo = true } = {}) {
   return c.toDataURL('image/jpeg', 0.85);
 }
 
-async function abrirPdf(file) {
+async function comPdf(file, usar) {
   const lib = await carregarPdfjs();
-  return lib.getDocument({ data: new Uint8Array(await file.arrayBuffer()) }).promise;
+  const tarefa = lib.getDocument({ data: new Uint8Array(await file.arrayBuffer()) });
+  try { return await usar(await tarefa.promise); }
+  finally { await tarefa.destroy(); }
 }
 
 async function renderizar(pdf, numero, largura) {
@@ -196,12 +236,113 @@ function capaDesenhada(titulo, simbolo) {
 
 function capaDeArquivoImagem(file) {
   return new Promise((resolve, reject) => {
+    if (!file || file.size > 5 * 1024 * 1024) { reject(new Error('A imagem passa do limite de 5 MB.')); return; }
     const img = new Image();
     const url = URL.createObjectURL(file);
-    img.onload = () => { URL.revokeObjectURL(url); resolve(capaDeImagem(img, img.naturalWidth, img.naturalHeight, { topo: false })); };
+    img.onload = () => {
+      URL.revokeObjectURL(url);
+      if (!img.naturalWidth || img.naturalWidth * img.naturalHeight > 40000000) { reject(new Error('A imagem tem dimensões muito grandes.')); return; }
+      try { resolve(capaDeImagem(img, img.naturalWidth, img.naturalHeight, { topo: false })); }
+      catch { reject(new Error('Não foi possível abrir a imagem.')); }
+    };
     img.onerror = () => { URL.revokeObjectURL(url); reject(new Error('Não foi possível abrir a imagem.')); };
     img.src = url;
   });
+}
+
+function editorCapa({ estado, imagem, previa, pdf, original, formulario }) {
+  const tipos = new Set(['image/jpeg', 'image/png', 'image/webp']);
+  const arquivo = el('input', { type: 'file', accept: 'image/jpeg,image/png,image/webp' });
+  const url = el('input', { type: 'text', inputmode: 'url', autocomplete: 'off', placeholder: 'Cole o link de uma imagem', 'aria-label': 'Link de imagem' });
+  const feedback = el('p', { class: 'prof-status prof-capa-status', role: 'status' });
+  let emCurso = false;
+  async function escolher(acao) {
+    if (emCurso) return;
+    emCurso = true;
+    caixa.setAttribute('aria-busy', 'true');
+    feedback.textContent = 'Preparando a capa…';
+    try {
+      const nova = await acao();
+      estado.capa = nova;
+      estado.capaOriginal = false;
+      estado.capaManual = true;
+      imagem.src = nova;
+      previa();
+      feedback.textContent = 'Capa pronta para salvar.';
+    } catch (e) {
+      feedback.textContent = e.message || 'Não foi possível preparar a imagem.';
+    } finally {
+      emCurso = false;
+      caixa.removeAttribute('aria-busy');
+    }
+  }
+  function escolherImagem(file) {
+    if (!file) return;
+    if (file.type && !tipos.has(file.type)) { feedback.textContent = 'Escolha uma imagem JPG, PNG ou WebP.'; return; }
+    escolher(() => capaDeArquivoImagem(file));
+  }
+  async function usarLink() {
+    if (!url.value.trim()) { feedback.textContent = 'Cole o link de uma imagem.'; url.focus(); return; }
+    await escolher(async () => {
+      const r = await protegido(() => api('capa_link', { url: url.value.trim() }));
+      if (!r.ok) throw new Error(r.mensagem || 'Não foi possível baixar a imagem.');
+      const blob = await (await fetch(r.capa)).blob();
+      return capaDeArquivoImagem(blob);
+    });
+  }
+  const doPdf = el('button', { type: 'button', class: 'mat-btn mat-btn-ghost', onclick: () => escolher(async () => {
+    const arquivoPdf = await pdf();
+    if (!arquivoPdf) throw new Error('Escolha um PDF primeiro.');
+    return comPdf(arquivoPdf, capaDePdf);
+  }) }, 'Usar a 1ª página do PDF');
+  const voltar = original === undefined ? null : el('button', { type: 'button', class: 'mat-btn mat-btn-ghost', onclick: () => {
+    if (emCurso) return;
+    estado.capa = null;
+    estado.capaOriginal = true;
+    if (original) imagem.src = original; else imagem.removeAttribute('src');
+    previa();
+    feedback.textContent = 'A capa original volta ao salvar.';
+  } }, 'Voltar à original');
+  const alvo = el('div', { class: 'prof-capa-soltar' },
+    el('span', {}, 'Arraste uma imagem aqui ou cole com Ctrl+V.'),
+    el('label', { class: 'prof-capa-arquivo' }, 'Escolher arquivo de imagem', arquivo));
+  const caixa = el('section', { class: 'prof-campo prof-capa-caixa', 'aria-label': 'Capa do material' },
+    el('span', { class: 'prof-rotulo' }, 'Capa'), imagem, alvo,
+    el('div', { class: 'prof-capa-link' }, url, el('button', { type: 'button', class: 'mat-btn mat-btn-ghost', onclick: usarLink }, 'Usar link')),
+    el('div', { class: 'prof-capa-acoes' }, doPdf, voltar),
+    el('small', {}, 'Use imagens que você pode publicar.'), feedback);
+
+  arquivo.addEventListener('change', () => { escolherImagem(arquivo.files[0]); arquivo.value = ''; });
+  url.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); usarLink(); } });
+  caixa.addEventListener('dragover', e => {
+    if (!Array.from(e.dataTransfer.types).includes('Files')) return;
+    e.preventDefault();
+    caixa.classList.add('prof-capa-arrastando');
+  });
+  caixa.addEventListener('dragleave', e => {
+    if (!caixa.contains(e.relatedTarget)) caixa.classList.remove('prof-capa-arrastando');
+  });
+  caixa.addEventListener('drop', e => {
+    e.preventDefault();
+    caixa.classList.remove('prof-capa-arrastando');
+    escolherImagem(e.dataTransfer.files[0]);
+  });
+  function ativar() {
+    formulario().addEventListener('paste', e => {
+      const file = Array.from(e.clipboardData?.items || []).find(item => tipos.has(item.type))?.getAsFile();
+      if (!file) return;
+      e.preventDefault();
+      escolherImagem(file);
+    });
+  }
+  return { caixa, ativar, pdfDisponivel: disponivel => { doPdf.hidden = !disponivel; }, ocupado: () => emCurso };
+}
+
+async function pdfDoSite(url) {
+  if (!url) return null;
+  const resposta = await fetch('/materiais/' + url);
+  if (!resposta.ok) throw new Error('Não foi possível abrir o PDF deste material.');
+  return resposta.blob();
 }
 
 /* ---------- Envio em partes ---------- */
@@ -300,7 +441,11 @@ function abrirFormulario(material = null) {
   const progresso = el('progress', { max: 1, value: 0, hidden: true });
   const progressoTexto = el('span', { class: 'mat-meta' });
   const nota = el('textarea', { rows: 2, maxlength: 500, placeholder: 'Ex.: aula sobre integrais triplas em coordenadas esféricas, com exemplos.' });
-  const disciplina = el('select', { required: true }, el('option', { value: '' }, 'Escolha…'), DISCIPLINAS.map(d => el('option', { value: d, selected: material?.disciplina === d }, d)));
+  const disciplina = seletorTaxonomia('disciplinas', material?.disciplina_id, () => {
+    if (!secao.value) secao.value = taxonomia.disciplinas.find(d => d.id === disciplina.value)?.padrao || '';
+    atualizarPrevia();
+  });
+  const secao = seletorTaxonomia('secoes', material?.secao);
   const tipo = el('select', { required: true }, el('option', { value: '' }, 'Escolha…'), TIPOS.map(t => el('option', { value: t, selected: material?.tipo === t }, t)));
   const titulo = el('input', { required: true, minlength: 3, maxlength: 120, value: material?.titulo || '' });
   const autor = el('input', { maxlength: 120, value: material?.autor || nomeConta, placeholder: nomeConta });
@@ -310,7 +455,6 @@ function abrirFormulario(material = null) {
   const topicos = el('input', { value: (material?.topicos || []).join(', '), placeholder: 'Jacobiano, coordenadas esféricas, volume' });
   const relacionados = el('div', { class: 'prof-relacionados' });
   const capaImg = el('img', { alt: 'Capa do cartão', width: 320, height: 200, src: material?.capa ? '/materiais/' + material.capa : '' });
-  const trocarCapa = el('input', { type: 'file', accept: 'image/jpeg,image/png' });
   const previa = el('div', { class: 'prof-previa' });
   const assistente = el('button', { class: 'mat-btn', type: 'button' }, '✦ Preencher com o Aula Assistente');
   const publicar = el('button', { class: 'mat-btn prof-btn-principal', type: 'submit' }, editando ? 'Salvar alterações' : 'Publicar');
@@ -344,7 +488,7 @@ function abrirFormulario(material = null) {
 
   function atualizarPrevia() {
     const cartao = window.AulaCartao.montar({
-      id: material?.id || 'previa', disciplina: disciplina.value || 'Disciplina', disc: DISC[disciplina.value] || '',
+      id: material?.id || 'previa', disciplina: nomeDisciplina(disciplina.value) || 'Disciplina', disc: disciplina.value,
       tipo: tipo.value || 'Tipo', titulo: titulo.value || 'Título do material', autor: autor.value || nomeConta,
       resumo: resumo.value || 'O resumo aparece aqui.', capaUrl: estado.capa || capaImg.getAttribute('src') || '', novo: !editando,
     });
@@ -358,24 +502,30 @@ function abrirFormulario(material = null) {
     const v = envioAtual();
     if (file.size > LIMITES[v]) { statusForm.textContent = `O arquivo passa do limite de ${tamanho(LIMITES[v])}.`; arquivo.value = ''; return; }
     Object.assign(estado, { envio: null, proxima: 0, arquivo: file, texto: '', imagens: [], paginas: 0 });
+    capa.pdfDisponivel(v === 'pdf');
     statusForm.textContent = 'Preparando a capa…';
     try {
+      let candidata;
       if (v === 'pdf') {
-        const pdf = await abrirPdf(file);
-        estado.paginas = pdf.numPages;
-        estado.capa = await capaDePdf(pdf);
-        estado.texto = await textoDePdf(pdf);
-        estado.imagens = await imagensDePdf(pdf);
+        const leitura = await comPdf(file, async pdf => ({
+          capa: await capaDePdf(pdf), paginas: pdf.numPages, texto: await textoDePdf(pdf), imagens: await imagensDePdf(pdf),
+        }));
+        if (estado.arquivo !== file) return;
+        const { capa: capaPdf, ...dados } = leitura;
+        candidata = capaPdf;
+        Object.assign(estado, dados);
       } else if (v === 'mp4') {
-        estado.capa = await capaDeVideo(file);
+        candidata = await capaDeVideo(file);
       } else {
-        estado.capa = capaDesenhada(titulo.value || file.name.replace(/\.[^.]+$/, ''), '♪');
+        candidata = capaDesenhada(titulo.value || file.name.replace(/\.[^.]+$/, ''), '♪');
       }
-      capaImg.src = estado.capa;
+      if (estado.arquivo !== file) return;
+      if (!estado.capaManual) { estado.capa = candidata; capaImg.src = candidata; }
       statusForm.textContent = '';
     } catch (e) {
-      statusForm.textContent = (e.message || 'Não foi possível gerar a capa.') + ' Você pode escolher uma imagem em "Trocar capa".';
+      statusForm.textContent = (e.message || 'Não foi possível gerar a capa.') + ' Você pode escolher outra imagem na caixa de capa.';
     }
+    if (estado.arquivo !== file) return;
     atualizarPrevia();
     enviar();
   }
@@ -402,9 +552,11 @@ function abrirFormulario(material = null) {
     const r = await protegido(() => api('miniatura', { link: estado.link }));
     if (!r) return;
     if (r.erro === 'campos') { statusForm.textContent = r.mensagem; return; }
-    estado.capa = r.ok ? r.capa : capaDesenhada(titulo.value || 'Vídeo', '▶');
+    if (!estado.capaManual) {
+      estado.capa = r.ok ? r.capa : capaDesenhada(titulo.value || 'Vídeo', '▶');
+      capaImg.src = estado.capa;
+    }
     if (r.ok && r.titulo && !titulo.value) { titulo.value = r.titulo; marcar(titulo); }
-    capaImg.src = estado.capa;
     atualizarPrevia();
   }
 
@@ -420,7 +572,12 @@ function abrirFormulario(material = null) {
     if (!r.ok) { statusForm.textContent = 'Não foi possível gerar sugestões agora; preencha os campos.'; return; }
     const s = r.sugestao;
     const por = (input, valor) => { if (valor) { input.value = valor; marcar(input); } };
-    por(disciplina, s.disciplina); por(tipo, s.tipo); por(titulo, s.titulo); por(resumo, s.resumo);
+    const sugestaoDisc = taxonomia.disciplinas.find(d => d.nome === s.disciplina);
+    if (sugestaoDisc) {
+      por(disciplina, sugestaoDisc.id);
+      if (!secao.value && sugestaoDisc.padrao) secao.value = sugestaoDisc.padrao;
+    }
+    por(tipo, s.tipo); por(titulo, s.titulo); por(resumo, s.resumo);
     por(autor, s.autor);
     if (s.topicos?.length) { topicos.value = s.topicos.join(', '); marcar(topicos); }
     estado.relacionados = (s.relacionados || []).map(g => Object.assign(g, { ativo: true }));
@@ -432,6 +589,10 @@ function abrirFormulario(material = null) {
 
   async function enviarFormulario(ev) {
     ev.preventDefault();
+    if (capa.ocupado() || disciplina.disabled || secao.disabled) {
+      statusForm.textContent = 'Aguarde a preparação da capa ou da classificação.';
+      return;
+    }
     const v = envioAtual();
     if (!editando && v !== 'link' && !estado.arquivo) { statusForm.textContent = 'Escolha o arquivo.'; return; }
     if (v === 'link' && !linkInput.value.trim() && !(editando && arquivoAtual?.formato === 'link')) { statusForm.textContent = 'Cole o link do vídeo.'; return; }
@@ -444,7 +605,7 @@ function abrirFormulario(material = null) {
       catch (e) { publicar.disabled = false; if (!(e instanceof SessaoExpirada)) statusForm.textContent = e.message; return; }
     }
     const dados = {
-      id: material?.id, disciplina: disciplina.value, tipo: tipo.value, titulo: titulo.value.trim(), autor: autor.value.trim(),
+      id: material?.id, disciplina_id: disciplina.value, secao: secao.value, tipo: tipo.value, titulo: titulo.value.trim(), autor: autor.value.trim(),
       resumo: resumo.value.trim(), topicos: listaTopicos(),
       relacionados: estado.relacionados.filter(g => g.ativo !== false).map(g => g.map(({ rotulo, url }) => ({ rotulo, url }))),
       arquivo: arquivoId, paginas: estado.paginas, capa: estado.capa || undefined,
@@ -463,16 +624,20 @@ function abrirFormulario(material = null) {
     lista.scrollIntoView({ behavior: 'smooth' });
   }
 
-  tipoEnvio.addEventListener('change', () => { atualizarTipoEnvio(); Object.assign(estado, { arquivo: null, envio: null }); arquivo.value = ''; atualizarPrevia(); });
+  const capa = editorCapa({ estado, imagem: capaImg, previa: atualizarPrevia, formulario: () => form,
+    pdf: () => estado.arquivo || pdfDoSite(arquivoAtual?.formato === 'pdf' ? arquivoAtual.url : '') });
+  capa.pdfDisponivel(arquivoAtual?.formato === 'pdf');
+  tipoEnvio.addEventListener('change', () => {
+    atualizarTipoEnvio();
+    Object.assign(estado, { arquivo: null, envio: null });
+    arquivo.value = '';
+    capa.pdfDisponivel(envioAtual() === 'pdf' && arquivoAtual?.formato === 'pdf');
+    atualizarPrevia();
+  });
   arquivo.addEventListener('change', escolherArquivo);
   linkInput.addEventListener('change', lerLink);
   assistente.addEventListener('click', preencher);
   tipo.addEventListener('change', () => { tipoManual = true; });
-  trocarCapa.addEventListener('change', async () => {
-    if (!trocarCapa.files[0]) return;
-    try { estado.capa = await capaDeArquivoImagem(trocarCapa.files[0]); capaImg.src = estado.capa; atualizarPrevia(); }
-    catch (e) { statusForm.textContent = e.message; }
-  });
   for (const input of [disciplina, tipo, titulo, autor, resumo, topicos]) {
     input.addEventListener('input', () => { desmarcar(input); contar(); atualizarPrevia(); });
     input.addEventListener('change', () => { desmarcar(input); atualizarPrevia(); });
@@ -485,14 +650,15 @@ function abrirFormulario(material = null) {
     el('div', { class: 'prof-assistente' }, assistente, el('small', {}, 'O assistente lê as primeiras páginas e sugere os campos. Você confere tudo antes de publicar.')),
     el('div', { class: 'prof-colunas' },
       el('div', {},
-        campo('Disciplina', disciplina), campo('Tipo', tipo), campo('Título', titulo), campo('Autor', autor),
+        campo('Disciplina', disciplina), campo('Seção', secao), campo('Tipo', tipo), campo('Título', titulo), campo('Autor', autor),
         campo('Resumo', resumo, contador), campo('Tópicos (separe por vírgula, até 6)', topicos),
         campo('Atividades relacionadas (sugeridas)', relacionados),
-        el('div', { class: 'prof-campo' }, el('span', { class: 'prof-rotulo' }, 'Capa'), capaImg, el('label', { class: 'prof-trocar-capa' }, 'Trocar capa (JPG ou PNG) ', trocarCapa))),
+        capa.caixa),
       previa),
     statusForm, el('div', { class: 'prof-form-fim' }, publicar));
 
   area.replaceChildren(form);
+  capa.ativar();
   atualizarTipoEnvio();
   contar();
   desenharRelacionados();
@@ -502,17 +668,6 @@ function abrirFormulario(material = null) {
 }
 
 /* ---------- Materiais que já estavam no site (materiais.json) ---------- */
-// O arquivo e a disciplina ficam como estão; o resto se edita. O original continua guardado: "Restaurar original" volta a ele.
-
-// Grupos do painel, na ordem da página de Materiais; cada um junta as seções do catálogo que começam pelos prefixos.
-const SECOES_SITE = [
-  ['Cálculo I', ['calculo-1']],
-  ['Cálculo II e III: notas e slides', ['notas']],
-  ['Cálculo II e III: provas', ['provas', 'sem-']],
-  ['Equações Diferenciais e Transformadas', ['edt']],
-  ['Seminários e outros', ['']],
-];
-const grupoDaSecao = (secao) => SECOES_SITE.findIndex(([, prefixos]) => prefixos.some(p => (secao || '').startsWith(p)));
 const listaSite = el('section', { class: 'prof-lista prof-lista-site', 'aria-labelledby': 'prof-site-titulo' });
 let tiposSite = TIPOS;
 let buscaSite = '';
@@ -523,8 +678,8 @@ async function carregarSite() {
   tiposSite = r.tipos || TIPOS;
   const itens = r.materiais || [];
   const busca = el('input', { type: 'search', placeholder: 'Buscar pelo título, tipo ou disciplina', value: buscaSite, 'aria-label': 'Buscar nos materiais do site' });
-  const grupos = SECOES_SITE.map(([nome], i) => {
-    const todos = itens.filter(m => grupoDaSecao(m.secao) === i);
+  const grupos = taxonomia.secoes.map(({ nome, id }) => {
+    const todos = itens.filter(m => m.secao === id);
     return todos.length && el('details', { class: 'prof-site-grupo', open: Boolean(buscaSite) },
       el('summary', {}, `${nome} (${todos.length})`), el('ul', {}, todos.map(itemDoSite)));
   }).filter(Boolean);
@@ -585,7 +740,8 @@ function abrirFormularioSite(m) {
   const desmarcar = (input) => input.closest('.prof-campo')?.classList.remove('prof-sugerido');
 
   const tipos = tiposSite.includes(m.tipo) ? tiposSite : [m.tipo, ...tiposSite];
-  const disciplina = el('input', { value: m.disciplina, readonly: true });
+  const disciplina = seletorTaxonomia('disciplinas', m.disciplina_id, atualizarPrevia);
+  const secao = seletorTaxonomia('secoes', m.secao);
   const tipo = el('select', { required: true }, tipos.map(t => el('option', { value: t, selected: t === m.tipo }, t)));
   const titulo = el('input', { required: true, minlength: 3, maxlength: 120, value: m.titulo });
   const autor = el('input', { maxlength: 120, value: m.autor || '' });
@@ -595,9 +751,8 @@ function abrirFormularioSite(m) {
   const topicos = el('input', { value: (m.topicos || []).join(', ') });
   const relacionados = el('div', { class: 'prof-relacionados' });
   const capaImg = el('img', { alt: 'Capa do cartão', width: 320, height: 200, src: m.capa ? '/materiais/' + m.capa : '' });
-  const trocarCapa = el('input', { type: 'file', accept: 'image/jpeg,image/png' });
   const previa = el('div', { class: 'prof-previa' });
-  const pdf = m.arquivos?.[0]?.formato === 'pdf' ? m.arquivos[0].url : '';
+  const pdf = m.arquivos?.find(a => a.formato === 'pdf')?.url || '';
   const assistente = el('button', { class: 'mat-btn', type: 'button', hidden: !pdf }, '✦ Preencher com o Aula Assistente');
   const salvar = el('button', { class: 'mat-btn prof-btn-principal', type: 'submit' }, 'Salvar alterações');
   const statusForm = el('p', { class: 'prof-status', role: 'status', 'aria-live': 'polite' });
@@ -614,7 +769,7 @@ function abrirFormularioSite(m) {
 
   function atualizarPrevia() {
     const cartao = window.AulaCartao.montar({
-      id: m.id, disciplina: m.disciplina, tipo: tipo.value, titulo: titulo.value || 'Título do material', autor: autor.value,
+      id: m.id, disciplina: nomeDisciplina(disciplina.value), tipo: tipo.value, titulo: titulo.value || 'Título do material', autor: autor.value,
       resumo: resumo.value || 'O resumo aparece aqui.', capaUrl: estado.capa || capaImg.getAttribute('src') || '',
     });
     cartao.removeAttribute('href');
@@ -626,12 +781,11 @@ function abrirFormularioSite(m) {
     try {
       if (!estado.lido) {
         statusForm.textContent = 'Abrindo o PDF do material…';
-        const resposta = await fetch('/materiais/' + pdf);
-        if (!resposta.ok) throw new Error('Não foi possível abrir o PDF deste material.');
-        const doc = await abrirPdf(await resposta.blob());
-        estado.texto = await textoDePdf(doc);
-        estado.imagens = await imagensDePdf(doc);
-        estado.lido = true;
+        await comPdf(await pdfDoSite(pdf), async doc => {
+          estado.texto = await textoDePdf(doc);
+          estado.imagens = await imagensDePdf(doc);
+          estado.lido = true;
+        });
       }
     } catch (e) {
       assistente.disabled = false;
@@ -639,7 +793,7 @@ function abrirFormularioSite(m) {
       return;
     }
     statusForm.textContent = 'O Aula Assistente está lendo o material… (pode levar meio minuto)';
-    const r = await protegido(() => api('sugerir', { texto: estado.texto, imagens: estado.imagens, nota: `Material de ${m.disciplina}.`, link: '', nome_arquivo: pdf.split('/').pop() }));
+    const r = await protegido(() => api('sugerir', { texto: estado.texto, imagens: estado.imagens, nota: `Material de ${nomeDisciplina(disciplina.value)}.`, link: '', nome_arquivo: pdf.split('/').pop() }));
     assistente.disabled = false;
     if (!r) return;
     if (!r.ok) { statusForm.textContent = 'Não foi possível gerar sugestões agora; edite os campos.'; return; }
@@ -656,12 +810,17 @@ function abrirFormularioSite(m) {
 
   async function enviarFormulario(ev) {
     ev.preventDefault();
+    if (capa.ocupado() || disciplina.disabled || secao.disabled) {
+      statusForm.textContent = 'Aguarde a preparação da capa ou da classificação.';
+      return;
+    }
     salvar.disabled = true;
     statusForm.textContent = 'Salvando…';
     const r = await protegido(() => api('site_salvar', {
-      id: m.id, tipo: tipo.value, titulo: titulo.value.trim(), autor: autor.value.trim(), resumo: resumo.value.trim(), topicos: listaTopicos(),
+      id: m.id, disciplina_id: disciplina.value, secao: secao.value, tipo: tipo.value, titulo: titulo.value.trim(), autor: autor.value.trim(), resumo: resumo.value.trim(), topicos: listaTopicos(),
       relacionados: estado.relacionados.filter(g => g.ativo !== false).map(g => g.map(({ rotulo, url }) => ({ rotulo, url }))),
       capa: estado.capa || undefined,
+      capa_original: estado.capaOriginal || undefined,
     }));
     salvar.disabled = false;
     if (!r) return;
@@ -669,17 +828,15 @@ function abrirFormularioSite(m) {
     area.replaceChildren();
     status.replaceChildren('Alterações salvas. ',
       el('a', { href: `/materiais/documento/?id=${encodeURIComponent(m.id)}`, target: '_blank', rel: 'noopener' }, 'Ver a página do material ↗'), ' · ',
-      el('a', { href: `/materiais/#${m.secao}`, target: '_blank', rel: 'noopener' }, 'Ver o cartão em Materiais ↗'));
+      el('a', { href: `/materiais/#${secao.value}`, target: '_blank', rel: 'noopener' }, 'Ver o cartão em Materiais ↗'));
     carregarSite();
     listaSite.scrollIntoView({ behavior: 'smooth' });
   }
 
   assistente.addEventListener('click', preencher);
-  trocarCapa.addEventListener('change', async () => {
-    if (!trocarCapa.files[0]) return;
-    try { estado.capa = await capaDeArquivoImagem(trocarCapa.files[0]); capaImg.src = estado.capa; atualizarPrevia(); }
-    catch (e) { statusForm.textContent = e.message; }
-  });
+  const capa = editorCapa({ estado, imagem: capaImg, previa: atualizarPrevia, formulario: () => form, pdf: () => pdfDoSite(pdf),
+    original: m.capa_original ? '/materiais/' + m.capa_original : '' });
+  capa.pdfDisponivel(Boolean(pdf));
   for (const input of [tipo, titulo, autor, resumo, topicos]) {
     input.addEventListener('input', () => { desmarcar(input); contar(); atualizarPrevia(); });
     input.addEventListener('change', () => { desmarcar(input); atualizarPrevia(); });
@@ -692,14 +849,15 @@ function abrirFormularioSite(m) {
     el('div', { class: 'prof-assistente' }, assistente, pdf && el('small', {}, 'O assistente lê as primeiras páginas do PDF e sugere os campos. Você confere tudo antes de salvar.')),
     el('div', { class: 'prof-colunas' },
       el('div', {},
-        campo('Disciplina', disciplina, 'Fica como está.'), campo('Tipo', tipo), campo('Título', titulo), campo('Autor', autor),
+        campo('Disciplina', disciplina), campo('Seção', secao), campo('Tipo', tipo), campo('Título', titulo), campo('Autor', autor),
         campo('Resumo', resumo, contador), campo('Tópicos (separe por vírgula, até 8)', topicos),
         campo('Atividades relacionadas', relacionados),
-        el('div', { class: 'prof-campo' }, el('span', { class: 'prof-rotulo' }, 'Capa'), capaImg, el('label', { class: 'prof-trocar-capa' }, 'Trocar capa (JPG ou PNG) ', trocarCapa))),
+        capa.caixa),
       previa),
     statusForm, el('div', { class: 'prof-form-fim' }, salvar));
 
   area.replaceChildren(form);
+  capa.ativar();
   contar();
   desenharRelacionados();
   atualizarPrevia();
@@ -707,6 +865,73 @@ function abrirFormularioSite(m) {
   titulo.focus({ preventScroll: true });
 }
 
-painel.replaceChildren(aviso, status, area, lista, listaSite);
+const gestao = el('section', { class: 'prof-gestao', id: 'prof-gestao', 'aria-label': 'Disciplinas e seções', hidden: true });
+const materiaisPainel = el('div', { id: 'prof-materiais' }, area, lista, listaSite);
+
+async function alterarTaxonomia(dados) {
+  const r = await protegido(() => api('secoes_alterar', dados));
+  if (!r.ok) throw new Error(r.mensagem || 'Não foi possível salvar a alteração.');
+  taxonomia = r.taxonomia;
+  desenharGestao();
+  status.textContent = 'Alteração salva.';
+  area.querySelectorAll('select[data-taxonomia]').forEach(s => s.dispatchEvent(new Event('atualizar-taxonomia')));
+  carregarLista();
+  carregarSite();
+}
+
+function desenharGestao() {
+  const grupos = [['disciplinas', 'Disciplinas', 'disciplina'], ['secoes', 'Seções', 'seção']];
+  gestao.replaceChildren(el('h2', {}, 'Disciplinas e seções'), ...grupos.map(([grupo, titulo, termo]) => {
+    const mensagem = el('p', { class: 'prof-status', role: 'status' });
+    async function executar(dados) {
+      const botoes = [...gestao.querySelectorAll('button')].filter(b => !b.disabled);
+      botoes.forEach(b => { b.disabled = true; });
+      try { await alterarTaxonomia({ grupo, ...dados }); }
+      catch (e) { mensagem.textContent = e.message; }
+      finally { botoes.forEach(b => { b.disabled = false; }); }
+    }
+    const criar = el('button', { type: 'button', class: 'mat-btn', onclick: () => {
+      const nome = prompt('Nome da nova ' + termo);
+      if (nome !== null) executar({ operacao: 'criar', nome });
+    } }, '+ Nova ' + termo);
+    const itens = taxonomia[grupo];
+    const linhas = itens.map((item, indice) => {
+      const nome = el('input', { value: item.nome, maxlength: 80, required: true, 'aria-label': 'Nome de ' + item.nome });
+      const botao = (texto, operacao, args = {}, desabilitado = false, rotulo = texto) => el('button',
+        { type: 'button', class: 'mat-btn mat-btn-ghost', disabled: desabilitado, 'aria-label': rotulo + ' ' + item.nome,
+          onclick: () => executar({ id: item.id, operacao, ...args }) }, texto);
+      const form = el('form', { class: 'prof-form prof-gestao-nome', onsubmit: ev => {
+        ev.preventDefault();
+        executar({ id: item.id, operacao: 'renomear', nome: nome.value });
+      } }, nome, el('button', { type: 'submit', class: 'mat-btn mat-btn-ghost' }, 'Renomear'));
+      return el('li', { class: 'prof-gestao-item' }, form,
+        el('span', { class: 'mat-meta' }, `${item.materiais} ${item.materiais === 1 ? 'material' : 'materiais'}${item.oculto ? ' · Oculta' : ''}`),
+        el('div', { class: 'prof-gestao-acoes' },
+          botao('↑', 'ordenar', { direcao: 'subir' }, indice === 0, 'Subir'),
+          botao('↓', 'ordenar', { direcao: 'descer' }, indice === itens.length - 1, 'Descer'),
+          botao(item.oculto ? 'Mostrar' : 'Ocultar', 'ocultar', { oculto: !item.oculto }),
+          !item.fixa && el('button', { type: 'button', class: 'mat-btn mat-btn-ghost prof-perigo', disabled: item.materiais > 0, onclick: () => {
+            if (confirm(`Apagar “${item.nome}”?`)) executar({ id: item.id, operacao: 'apagar' });
+          } }, 'Apagar')));
+    });
+    return el('div', { class: 'prof-gestao-grupo' },
+      el('div', { class: 'prof-lista-topo' }, el('h3', {}, titulo), criar), mensagem, el('ol', {}, linhas));
+  }));
+}
+
+const abaMateriais = el('button', { type: 'button', class: 'mat-btn mat-btn-ghost', 'aria-controls': 'prof-materiais', 'aria-pressed': 'true',
+  onclick: () => alternarAba(false) }, 'Materiais');
+const abaGestao = el('button', { type: 'button', class: 'mat-btn mat-btn-ghost', 'aria-controls': 'prof-gestao', 'aria-pressed': 'false',
+  onclick: () => alternarAba(true) }, 'Disciplinas e seções');
+function alternarAba(editarTaxonomia) {
+  materiaisPainel.hidden = editarTaxonomia;
+  gestao.hidden = !editarTaxonomia;
+  abaMateriais.setAttribute('aria-pressed', String(!editarTaxonomia));
+  abaGestao.setAttribute('aria-pressed', String(editarTaxonomia));
+  if (editarTaxonomia) desenharGestao();
+}
+
+painel.replaceChildren(aviso, status, el('div', { class: 'prof-abas', role: 'group', 'aria-label': 'Área do professor' }, abaMateriais, abaGestao),
+  materiaisPainel, gestao);
 carregarLista();
 carregarSite();

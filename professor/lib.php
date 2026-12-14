@@ -1,6 +1,7 @@
 <?php
 // Área do professor: regras comuns (contas, bloqueio, tipos de arquivo, links, catálogo).
 declare(strict_types=1);
+require_once __DIR__ . '/secoes.php';
 
 const PROF_RAIZ = __DIR__ . '/..';
 // Hash de uma senha aleatória descartada: usuário inexistente também passa por password_verify,
@@ -31,6 +32,7 @@ function prof_caminho(string $qual): string
         'enviados' => $base ? "$base/enviados" : PROF_RAIZ . '/materiais/enviados',
         'catalogo' => $base ? "$base/professor.json" : __DIR__ . '/dados/catalogo.json',
         'ajustes' => $base ? "$base/ajustes.json" : __DIR__ . '/dados/ajustes.json',
+        'secoes' => $base ? "$base/secoes.json" : __DIR__ . '/dados/secoes.json',
         'config_local' => $base ? "$base/config.local.php" : __DIR__ . '/config.local.php',
         default => throw new InvalidArgumentException("caminho desconhecido: $qual"),
     };
@@ -54,15 +56,25 @@ function prof_json_ler(string $arquivo): array
 function prof_json_gravar(string $arquivo, array $dados): void
 {
     $temporario = $arquivo . '.' . bin2hex(random_bytes(4)) . '.tmp';
-    file_put_contents($temporario, json_encode($dados, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_PRETTY_PRINT));
-    rename($temporario, $arquivo);
+    $json = json_encode($dados, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_PRETTY_PRINT | JSON_THROW_ON_ERROR);
+    if (file_put_contents($temporario, $json) !== strlen($json) || !rename($temporario, $arquivo)) {
+        if (is_file($temporario)) unlink($temporario);
+        throw new RuntimeException('Não foi possível salvar os dados.');
+    }
+}
+
+/** @return resource */
+function prof_abrir_trava(string $nome)
+{
+    $trava = fopen(prof_caminho('dados') . "/$nome.lock", 'c');
+    if ($trava === false || !flock($trava, LOCK_EX)) throw new RuntimeException('Não foi possível travar os dados.');
+    return $trava;
 }
 
 /** Roda $f com a trava exclusiva de um arquivo em dados/. */
 function prof_com_trava(string $nome, callable $f): mixed
 {
-    $trava = fopen(prof_caminho('dados') . "/$nome.lock", 'c');
-    flock($trava, LOCK_EX);
+    $trava = prof_abrir_trava($nome);
     try {
         return $f();
     } finally {
@@ -171,13 +183,9 @@ function prof_slug(string $titulo, array $idsExistentes): string
 /** Nome da disciplina => seção da página de Materiais e valor do filtro (data-disc). */
 function prof_disciplinas(): array
 {
-    return [
-        'Cálculo I' => ['secao' => 'calculo-1', 'disc' => 'calc1'],
-        'Cálculo II' => ['secao' => 'notas', 'disc' => 'calc2'],
-        'Cálculo III' => ['secao' => 'notas', 'disc' => 'calc3'],
-        'EDT' => ['secao' => 'edt', 'disc' => 'edt'],
-        'Álgebra Linear' => ['secao' => 'algebra-linear', 'disc' => 'algebra'],
-    ];
+    $disciplinas = [];
+    foreach (prof_taxonomia()['disciplinas'] as $id => $d) $disciplinas[$d['nome']] = ['secao' => $d['padrao'] ?? '', 'disc' => $id];
+    return $disciplinas;
 }
 
 function prof_tipos(): array
@@ -358,28 +366,68 @@ function prof_tamanho_legivel(int $bytes): string
     return str_replace('.', ',', (string) round($bytes / 1024 / 1024 / 1024, 1)) . ' GB';
 }
 
-/** Bytes de uma capa enviada como dataURL JPEG ou PNG (no máximo 1 MB); null se não for imagem. */
+function prof_capa_tipo(string $bytes): ?string
+{
+    if (str_starts_with($bytes, "\xFF\xD8\xFF")) return 'jpeg';
+    if (str_starts_with($bytes, "\x89PNG\r\n\x1A\n")) return 'png';
+    if (str_starts_with($bytes, 'RIFF') && substr($bytes, 8, 4) === 'WEBP') return 'webp';
+    return null;
+}
+
+/** O painel normaliza as capas no navegador antes de salvar. */
 function prof_capa_bytes(string $dataUrl): ?string
 {
-    if (!preg_match('~^data:image/(?:jpeg|png);base64,([A-Za-z0-9+/]+={0,2})$~', $dataUrl, $m)) return null;
-    $bytes = base64_decode($m[1], true);
-    if ($bytes === false || strlen($bytes) > 1024 * 1024) return null;
-    $jpeg = str_starts_with($bytes, "\xFF\xD8\xFF");
-    $png = str_starts_with($bytes, "\x89PNG\r\n\x1A\n");
-    return ($jpeg || $png) ? $bytes : null;
+    if (strlen($dataUrl) > 1400000 || !preg_match('~^data:image/(jpeg|png|webp);base64,([A-Za-z0-9+/]+={0,2})$~D', $dataUrl, $m)) return null;
+    $bytes = base64_decode($m[2], true);
+    return $bytes !== false && strlen($bytes) <= 1024 * 1024 && prof_capa_tipo($bytes) === $m[1] ? $bytes : null;
+}
+
+function prof_capa_apagar(string $base): void
+{
+    foreach (['jpg', 'png', 'webp'] as $ext) {
+        if (is_file("$base.$ext")) unlink("$base.$ext");
+    }
+}
+
+function prof_capa_gravar(string $base, string $bytes): string
+{
+    $tipo = prof_capa_tipo($bytes);
+    $ext = $tipo === 'jpeg' ? 'jpg' : $tipo;
+    if ($ext === null) throw new InvalidArgumentException('Imagem inválida.');
+    $temporario = $base . '.' . bin2hex(random_bytes(6)) . '.tmp';
+    if (file_put_contents($temporario, $bytes) !== strlen($bytes) || !rename($temporario, "$base.$ext")) {
+        if (is_file($temporario)) unlink($temporario);
+        throw new RuntimeException('Não foi possível salvar a capa.');
+    }
+    foreach (array_diff(['jpg', 'png', 'webp'], [$ext]) as $antiga) {
+        if (is_file("$base.$antiga")) unlink("$base.$antiga");
+    }
+    return $ext . '?v=' . substr(hash('sha256', $bytes), 0, 12);
 }
 
 /**
  * Confere os campos de publicar. Devolve [campos normalizados, mensagem de erro ou ''].
- * Para os materiais do site: $opcoes = ['sem_disciplina' => true, 'tipos' => prof_site_tipos(), 'max_topicos' => 8].
+ * O material atual fornece a classificação para clientes que ainda omitem esses campos.
  */
 function prof_validar_campos(array $d, array $opcoes = []): array
 {
     $maxTopicos = $opcoes['max_topicos'] ?? 6;
     $texto = fn($c) => trim(is_string($d[$c] ?? null) ? $d[$c] : '');
     $c = ['disciplina' => $texto('disciplina'), 'tipo' => $texto('tipo'), 'titulo' => $texto('titulo'), 'autor' => $texto('autor'), 'resumo' => $texto('resumo')];
-    if (!empty($opcoes['sem_disciplina'])) unset($c['disciplina']);
-    elseif (!isset(prof_disciplinas()[$c['disciplina']])) return [$c, 'Escolha a disciplina.'];
+    $t = prof_taxonomia();
+    $anterior = isset($opcoes['atual']) ? prof_classificar($opcoes['atual'], $t) : [];
+    $disc = $texto('disciplina_id') ?: $c['disciplina'] ?: ($anterior['disciplina_id'] ?? '');
+    $id = prof_disciplina_id($disc, $t['disciplinas']);
+    if ($id === '') return [$c, 'Escolha a disciplina.'];
+    $secao = prof_secao_principal($texto('secao') ?: ($anterior['secao'] ?? $t['disciplinas'][$id]['padrao'] ?? ''));
+    if (!isset($t['secoes'][$secao])) return [$c, 'Escolha a seção.'];
+    $c['secao'] = $secao;
+    $c['disciplina_id'] = $id;
+    $c['disciplina'] = $t['disciplinas'][$id]['nome'];
+    if (!empty($opcoes['site']) && $id === ($anterior['disciplina_id'] ?? '')) {
+        unset($c['disciplina_id'], $c['disciplina']);
+    }
+    if (!empty($opcoes['site']) && $secao === ($anterior['secao'] ?? '')) unset($c['secao']);
     if (!in_array($c['tipo'], $opcoes['tipos'] ?? prof_tipos(), true)) return [$c, 'Escolha o tipo.'];
     $n = prof_caracteres($c['titulo']);
     if ($n < 3 || $n > 120) return [$c, 'O título precisa ter de 3 a 120 caracteres.'];
@@ -416,10 +464,14 @@ function prof_catalogo_publico(): array
     $originais = prof_json_ler(PROF_RAIZ . '/materiais/documento/materiais.json');
     $limiteNovo = time() - prof_config()['novo_dias'] * 86400;
     $lista = [];
+    $t = prof_taxonomia();
     foreach (prof_catalogo_ler() as $id => $e) {
-        if (!empty($e['oculto']) || isset($originais[$id]) || !isset(prof_disciplinas()[$e['disciplina'] ?? ''])) continue;
+        $c = prof_classificar($e, $t);
+        if ($c['oculto'] || isset($originais[$id])) continue;
         $publico = array_intersect_key($e, array_flip(['id', 'titulo', 'disciplina', 'tipo', 'autor', 'resumo', 'metadados', 'topicos', 'relacionados', 'secao', 'arquivos', 'capa', 'criado_em']));
-        $publico['disc'] = prof_disciplinas()[$e['disciplina']]['disc'];
+        $publico['disciplina'] = $c['disciplina'];
+        $publico['secao'] = $c['secao'];
+        $publico['disc'] = $c['disciplina_id'];
         $publico['novo'] = strtotime($e['criado_em'] ?? '') >= $limiteNovo;
         $lista[$id] = $publico;
     }
@@ -430,7 +482,7 @@ function prof_catalogo_publico(): array
 // ---------- Materiais do site (materiais/documento/materiais.json) ----------
 // O arquivo original nunca é alterado: as edições do painel ficam em dados/ajustes.json, aplicadas por cima.
 
-const PROF_CAMPOS_AJUSTE = ['tipo', 'titulo', 'autor', 'resumo', 'topicos', 'relacionados', 'capa', 'oculto'];
+const PROF_CAMPOS_AJUSTE = ['disciplina', 'disciplina_id', 'secao', 'tipo', 'titulo', 'autor', 'resumo', 'topicos', 'relacionados', 'capa', 'oculto'];
 
 function prof_site_originais(): array
 {
@@ -474,9 +526,11 @@ function prof_site_publico(): array
 {
     $ajustes = prof_ajustes_ler();
     $lista = [];
+    $t = prof_taxonomia();
     foreach (prof_site_originais() as $id => $e) {
         $m = prof_site_aplicar($e, $ajustes[$id] ?? null);
-        if (empty($m['oculto'])) $lista[$id] = $m;
+        $c = prof_classificar($m, $t);
+        if (!$c['oculto']) $lista[$id] = array_replace($m, ['disciplina' => $c['disciplina']]);
     }
     return $lista;
 }

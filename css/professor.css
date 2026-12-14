@@ -1,7 +1,7 @@
 /* Área do professor: entrada e painel de materiais. */
 .prof-main { max-width: 1100px; }
 .prof-entrada { max-width: 420px; margin: 24px auto 48px; }
-.prof-form { display: grid; gap: 14px; }
+.prof-form { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }
 .prof-entrada .prof-form label, .prof-campo { display: grid; gap: 6px; font-weight: 600; color: #3a2347; }
 .prof-campo small { font-weight: 400; color: #6b5a75; }
 .prof-form input:not([type="radio"]):not([type="checkbox"]):not([type="file"]),
@@ -41,9 +41,9 @@
 .prof-assistente { display: grid; gap: 4px; justify-items: start; }
 .prof-assistente small { color: #6b5a75; }
 .prof-colunas { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 24px; align-items: start; }
-.prof-colunas > div:first-child { display: grid; gap: 14px; }
+.prof-colunas > div:first-child { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }
 .prof-previa { position: sticky; top: 90px; }
-.prof-previa .mat-grid { grid-template-columns: 1fr; }
+.prof-previa .mat-grid { grid-template-columns: minmax(0, 1fr); }
 .prof-previa .mat-card { pointer-events: none; }
 .prof-campo > img { width: 320px; max-width: 100%; height: auto; aspect-ratio: 8 / 5; object-fit: cover; border-radius: 8px; border: 1px solid #e6dcec; background: #f4f1f7; }
 .prof-campo > img:not([src]), .prof-campo > img[src=""] { visibility: hidden; }
@@ -55,7 +55,7 @@
 .prof-form-fim { display: flex; justify-content: flex-end; }
 
 @media (max-width: 760px) {
-  .prof-colunas { grid-template-columns: 1fr; }
+  .prof-colunas { grid-template-columns: minmax(0, 1fr); }
   .prof-previa { position: static; }
   .prof-item { grid-template-columns: 96px 1fr; }
   .prof-item img { width: 96px; height: 60px; }
@@ -84,3 +84,54 @@ html[data-tema="escuro"] .prof-site-grupo { background: #1a1220; border-color: #
 html[data-tema="escuro"] .prof-site-grupo > summary { color: #eadff2; }
 html[data-tema="escuro"] .prof-lista-site > input[type="search"] { background: #1d1424; color: #f3ecf7; border-color: #4a3857; }
 html[data-tema="escuro"] .prof-campo input[readonly] { background: #241a2c; color: #c7b8d2; }
+
+.prof-capa-caixa {
+  grid-template-columns: minmax(0, 1fr);
+  padding: 16px;
+  border: 1px solid #d8c8e4;
+  border-radius: 12px;
+  background: #fff;
+  gap: 12px;
+  min-width: 0;
+}
+.prof-capa-caixa > img { justify-self: center; }
+.prof-capa-caixa > img:not([src]), .prof-capa-caixa > img[src=""] { display: none; }
+.prof-capa-soltar {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+  gap: 10px;
+  padding: 16px 12px;
+  text-align: center;
+  border: 2px dashed #cbb5dd;
+  border-radius: 10px;
+  background: #f7f1fc;
+}
+.prof-capa-arrastando .prof-capa-soltar { border-color: #8117cb; background: #eee0fb; }
+.prof-capa-arquivo { font-weight: 500; display: grid; grid-template-columns: minmax(0, 1fr); gap: 6px; min-width: 0; max-width: 100%; }
+.prof-capa-arquivo input { width: 100%; min-width: 0; font: inherit; font-size: .9rem; }
+.prof-capa-link { display: flex; flex-wrap: wrap; gap: 8px; }
+.prof-capa-link input { flex: 1 1 170px; min-width: 0; }
+.prof-capa-acoes, .prof-gestao-acoes, .prof-abas { display: flex; flex-wrap: wrap; gap: 8px; }
+.prof-capa-status { margin: 0; font-weight: 400; }
+.prof-capa-caixa [hidden], #prof-gestao[hidden], #prof-materiais[hidden] { display: none !important; }
+.prof-abas { margin: 16px 0; }
+.prof-abas [aria-pressed="true"] { color: #fff; background: #7620ae; }
+.prof-gestao-grupo { margin: 16px 0 32px; }
+.prof-gestao-grupo ol { display: grid; gap: 8px; padding: 0; list-style: none; }
+.prof-gestao-item { display: grid; grid-template-columns: minmax(160px, 1fr) auto auto; align-items: center; gap: 8px 12px; padding: 12px; border: 1px solid #e6dcec; border-radius: 10px; }
+.prof-gestao-nome { grid-template-columns: minmax(0, 1fr) auto; gap: 8px; }
+.prof-gestao-item :disabled { opacity: .55; }
+@media (max-width: 760px) {
+  .prof-gestao-item { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 410px) {
+  .prof-gestao-nome { grid-template-columns: minmax(0, 1fr); }
+  .prof-material { padding: 12px; }
+  .prof-capa-link { display: grid; grid-template-columns: minmax(0, 1fr); }
+}
+html[data-tema="escuro"] .prof-capa-caixa { background: #241a2c; border-color: #4a3857; }
+html[data-tema="escuro"] .prof-capa-soltar { background: #1d1424; border-color: #6d4e82; }
+html[data-tema="escuro"] .prof-capa-arrastando .prof-capa-soltar { background: #3a2050; border-color: #c98fff; }
+html[data-tema="escuro"] .prof-gestao-item { border-color: #4a3857; }
+html[data-tema="escuro"] .prof-abas [aria-pressed="true"] { color: #fff; background: #7620ae; }

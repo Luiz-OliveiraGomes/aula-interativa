@@ -34,7 +34,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 }
 $conta = $usuario ? prof_conta($usuario) : null;
 $csrf = prof_csrf();
-$versao = '20261214-site';
+$versao = '20261214-capas-secoes2';
 ?>
 <!doctype html>
 <html lang="pt-BR">
@@ -52,7 +52,8 @@ $versao = '20261214-site';
   <link rel="stylesheet" href="/css/movimento.css?v=20261204-cabecalho2">
   <link rel="stylesheet" href="/css/artigos.css?v=20261204-catalogo">
   <link rel="stylesheet" href="/css/professor.css?v=<?= $versao ?>">
-  <script src="/js/navigation.js?v=20261214z" defer></script>
+  <link rel="stylesheet" href="/css/aluno.css?v=20261214a3">
+  <script src="/js/navigation.js?v=20261214-aluno" defer></script>
   <script src="/js/tema.js?v=20261201-tema" defer></script>
   <script src="/js/movimento.js?v=20261204-cabecalho2" defer></script>
 <?php if ($conta): ?>
@@ -95,7 +96,11 @@ $versao = '20261214-site';
 <?php if (!$conta): ?>
     <section class="prof-entrada" aria-labelledby="entrada-titulo">
       <h1 id="entrada-titulo">Login</h1>
-      <p class="mat-lead">Área dos professores, para publicar materiais na página de Materiais.</p>
+      <nav class="login-abas" aria-label="Tipo de conta">
+        <a href="/aluno/">Aluno</a>
+        <a href="/professor/" aria-current="page">Professor</a>
+      </nav>
+      <p class="mat-lead">Área dos professores, para publicar materiais e acompanhar as turmas.</p>
       <?php if ($erro): ?><p class="prof-erro" role="alert"><?= prof_texto($erro) ?></p><?php endif; ?>
       <form method="post" action="/professor/" class="prof-form">
         <input type="hidden" name="csrf" value="<?= prof_texto($csrf) ?>">
@@ -109,7 +114,11 @@ $versao = '20261214-site';
       <div>
         <p class="mat-artigo-tema">Área do professor</p>
         <h1>Seus materiais</h1>
-        <p class="mat-lead">Olá, <?= prof_texto($conta['nome']) ?>. O que você publicar aqui aparece na página de Materiais, na disciplina escolhida.</p>
+        <p class="mat-lead">Olá, <?= prof_texto($conta['nome']) ?>. Escolha a disciplina e a seção de cada material que publicar.</p>
+        <nav class="prof-links" aria-label="Outras páginas do professor">
+          <a href="/professor/turmas.php">Turmas e progresso dos alunos</a>
+          <a href="/professor/uso.php">Uso do site</a>
+        </nav>
       </div>
       <form method="post" action="/professor/">
         <input type="hidden" name="csrf" value="<?= prof_texto($csrf) ?>">
@@ -118,7 +127,7 @@ $versao = '20261214-site';
       </form>
     </div>
     <div id="painel" data-csrf="<?= prof_texto($csrf) ?>" data-usuario="<?= prof_texto($usuario) ?>" data-nome="<?= prof_texto($conta['nome']) ?>"
-         data-disciplinas="<?= prof_texto(json_encode(array_keys(prof_disciplinas()), JSON_UNESCAPED_UNICODE)) ?>"
+         data-taxonomia="<?= prof_texto(json_encode(prof_taxonomia_painel(prof_taxonomia()), JSON_UNESCAPED_UNICODE)) ?>"
          data-tipos="<?= prof_texto(json_encode(prof_tipos(), JSON_UNESCAPED_UNICODE)) ?>"
          data-parte="<?= (int) prof_config()['parte'] ?>"
          data-limites="<?= prof_texto(json_encode(prof_config()['limites'])) ?>">

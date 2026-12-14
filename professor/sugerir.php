@@ -86,7 +86,7 @@ function prof_sugestao_ler(string $resposta, array $atividades = []): array
     if (!is_array($dados)) return PROF_CAMPOS_SUGESTAO;
     $texto = fn($c, $max) => is_string($dados[$c] ?? null) ? prof_cortar(trim($dados[$c]), $max) : '';
     $s = PROF_CAMPOS_SUGESTAO;
-    $s['disciplina'] = isset(prof_disciplinas()[$texto('disciplina', 40)]) ? $texto('disciplina', 40) : '';
+    $s['disciplina'] = isset(prof_disciplinas()[$texto('disciplina', 80)]) ? $texto('disciplina', 80) : '';
     $s['tipo'] = in_array($texto('tipo', 40), prof_tipos(), true) ? $texto('tipo', 40) : '';
     $s['titulo'] = $texto('titulo', 120);
     $s['autor'] = $texto('autor', 120);

@@ -16,7 +16,7 @@ function texto($valor) {
 
 $titulo = $material['titulo'] ?? 'Material não encontrado';
 $secao = $material['secao'] ?? 'calculo-1';
-if ($id === '030-edo-lineares-de-primeira-ordem' && ($_GET['origem'] ?? '') === 'edt') {
+if ($id === '030-edo-lineares-de-primeira-ordem' && $secao === 'calculo-1' && ($_GET['origem'] ?? '') === 'edt') {
     $secao = 'edt';
 }
 ?>
@@ -38,10 +38,10 @@ if ($id === '030-edo-lineares-de-primeira-ordem' && ($_GET['origem'] ?? '') === 
   <script src="/js/ajuda-dados.js" defer></script>
   <script src="/js/ajuda-interface.js?v=20261214z" defer></script>
   <script src="/js/ajuda.js?v=20261214z" defer></script>
-  <script src="../../js/navigation.js?v=20261214z" defer></script>
+  <script src="../../js/navigation.js?v=20261214-aluno" defer></script>
   <script src="../../js/tema.js?v=20261201-tema" defer></script>
   <script src="../../js/movimento.js?v=20261204-cabecalho2" defer></script>
-<link rel="stylesheet" href="/css/assistente.css?v=20261214d">
+<link rel="stylesheet" href="/css/assistente.css?v=20261214g">
 <?php $calculoAvancado = in_array($material['disciplina'] ?? '', ['Cálculo II', 'Cálculo III'], true) || in_array($secao, ['provas-calculo-3', 'sem-2024-2', 'sem-2025-2'], true); ?>
 <?php if ($calculoAvancado): ?>
 <link rel="stylesheet" href="/css/cabin-calculo.css?v=20261213">
@@ -177,6 +177,6 @@ if ($id === '030-edo-lineares-de-primeira-ordem' && ($_GET['origem'] ?? '') === 
     <?php endif; ?>
   </main>
   <footer class="mat-footer">Aula Interativa · ECT/UFRN</footer>
-<script src="/js/assistente.js?v=20261214c" data-atividade="site" data-modo="flutuante" defer></script>
+<script src="/js/assistente.js?v=20261214g" data-atividade="site" data-modo="flutuante" defer></script>
 </body>
 </html>

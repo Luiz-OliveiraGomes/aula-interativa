@@ -50,23 +50,16 @@
   window.AulaCartao = { montar: montar };
 
   /** Grupo "Enviados pelo professor" de uma disciplina dentro da seção. */
-  function grupo(secao, disc, nomeDisciplina) {
-    const chave = 'prof-' + disc;
+  function grupo(secao, disc, nomeDisciplina, enviado = true) {
+    const chave = (enviado ? 'prof-' : 'site-') + disc;
     let grade = secao.querySelector('.mat-grid[data-grupo="' + chave + '"]');
     if (grade) return grade;
-    const varias = secao.querySelector('.mat-filter') !== null;
-    const titulo = el('h3', 'mat-subtitle', varias ? 'Enviados pelo professor · ' + nomeDisciplina : 'Enviados pelo professor');
+    const titulo = el('h3', 'mat-subtitle', enviado ? 'Enviados pelo professor' : 'Materiais da seção');
     grade = el('div', 'mat-grid');
     grade.dataset.grupo = chave;
-    if (varias) { titulo.dataset.disc = disc; grade.dataset.disc = disc; }
-    // Com filtro, entra logo depois do último grupo da mesma disciplina; senão, no fim da seção.
-    const grupos = varias ? secao.querySelectorAll('.mat-grid[data-disc="' + disc + '"]') : [];
-    const depois = grupos.length ? grupos[grupos.length - 1] : null;
-    if (depois) depois.after(titulo, grade);
-    else secao.append(titulo, grade);
-    // Respeita o filtro que estiver ligado.
-    const ativo = secao.querySelector('.mat-filter [aria-pressed="true"]');
-    if (varias && ativo && ativo.dataset.filter !== 'all' && ativo.dataset.filter !== disc) titulo.hidden = grade.hidden = true;
+    titulo.dataset.disc = grade.dataset.disc = disc;
+    if (nomeDisciplina) titulo.textContent += ' · ' + nomeDisciplina;
+    secao.append(titulo, grade);
     return grade;
   }
 
@@ -79,12 +72,26 @@
   }
 
   /** Edições feitas no painel sobre os cartões que já estão na página (materiais.json). */
-  function ajustar(ajustes) {
+  function ajustar(ajustes, classificacoes, secoes) {
+    const movidos = new Set();
     document.querySelectorAll('a.mat-doc-card[href*="documento/?id="]').forEach(function (a) {
       const id = new URL(a.href, location.href).searchParams.get('id');
       const aj = id && Object.prototype.hasOwnProperty.call(ajustes, id) ? ajustes[id] : null;
+      const c = Object.hasOwn(classificacoes, id) ? classificacoes[id] : null;
+      if (aj?.oculto || c?.oculto) { a.hidden = true; return; }
+      if (c) {
+        const antigo = a.dataset.disc;
+        a.dataset.disc = c.disciplina_id;
+        const etiqueta = a.querySelector('.mat-kind');
+        if (etiqueta && c.disciplina) etiqueta.textContent = c.disciplina;
+        const trocouDisciplina = aj?.disciplina_id && antigo !== c.disciplina_id && a.closest('.mat-section')?.id === c.secao;
+        if ((c.mover || trocouDisciplina) && secoes.has(c.secao)) {
+          if (movidos.has(id)) { a.remove(); return; }
+          movidos.add(id);
+          grupo(secoes.get(c.secao), c.disciplina_id, c.disciplina, false).append(a);
+        }
+      }
       if (!aj) return;
-      if (aj.oculto) { a.hidden = true; return; }
       const h3 = a.querySelector('h3');
       if (h3 && aj.titulo) h3.textContent = aj.titulo;
       const tipo = a.querySelector('.mat-meta > span:nth-child(2)');
@@ -101,13 +108,89 @@
     });
   }
 
-  if (document.querySelector('.mat-section') && !document.querySelector('.professor-page')) {
+  function organizar(dados) {
+    const indice = document.querySelector('.mat-index');
+    if (!indice || !Array.isArray(dados.secoes)) return;
+    const fim = document.querySelector('.mat-note');
+    const secoes = new Map();
+    const disciplinas = dados.disciplinas || [];
+    const originais = Object.fromEntries([...indice.querySelectorAll('a[href^="#"]')].map(a => [a.hash.slice(1), a]));
+    // Insere as novas seções antes de mover os cartões, sem reescrever os blocos didáticos do HTML.
+    for (const item of dados.secoes) {
+      let secao = document.getElementById(item.id);
+      let titulo = secao?.querySelector(':scope > h2');
+      if (!secao) {
+        secao = el('section', 'mat-section');
+        secao.id = item.id;
+        titulo = el('h2', '', item.nome);
+        secao.setAttribute('aria-label', item.nome);
+        secao.append(titulo);
+      }
+      if (item.renomeada && titulo) titulo.textContent = item.nome;
+      fim.before(secao);
+      secoes.set(item.id, secao);
+    }
+    ajustar(dados.ajustes || {}, dados.classificacoes || {}, secoes);
+    inserir(dados.materiais || []);
+    const porId = new Map(disciplinas.map(d => [d.id, d]));
+    for (const item of dados.secoes) {
+      const secao = secoes.get(item.id);
+      const cartoes = [...secao.querySelectorAll('.mat-card')];
+      for (const card of cartoes) {
+        const id = card.dataset.disc || (item.id === 'algebra-linear' ? 'algebra' : '');
+        const d = porId.get(id);
+        if (d?.oculto) card.hidden = true;
+        if (d && id) card.dataset.disc = id;
+      }
+      for (const grade of secao.querySelectorAll('.mat-grid')) {
+        if (grade.querySelector('.mat-card:not([hidden])')) continue;
+        grade.hidden = true;
+        let anterior = grade.previousElementSibling;
+        while (anterior?.matches('.mat-subtitle, .mat-tip')) {
+          anterior.hidden = true;
+          if (anterior.classList.contains('mat-subtitle')) break;
+          anterior = anterior.previousElementSibling;
+        }
+      }
+      const ocupadas = new Set(cartoes.filter(c => !c.hidden && c.dataset.disc).map(c => c.dataset.disc));
+      let filtros = secao.querySelector('.mat-filter');
+      if (filtros || ocupadas.size > 1) {
+        if (!filtros) {
+          filtros = el('div', 'mat-filter');
+          filtros.setAttribute('role', 'group');
+          filtros.setAttribute('aria-label', 'Filtrar por disciplina');
+          secao.querySelector('h2').after(filtros);
+        }
+        const ativo = filtros.querySelector('[aria-pressed="true"]')?.dataset.filter;
+        const manter = ocupadas.has(ativo) ? ativo : 'all';
+        filtros.replaceChildren(...[{ id: 'all', nome: 'Todas' }, ...disciplinas.filter(d => ocupadas.has(d.id))].map(d => {
+          const botao = el('button', '', d.nome);
+          botao.type = 'button';
+          botao.dataset.filter = d.id;
+          botao.setAttribute('aria-pressed', String(d.id === manter));
+          return botao;
+        }));
+        filtros.hidden = ocupadas.size < 2;
+        if (manter !== 'all') filtros.querySelector('[aria-pressed="true"]')?.click();
+      }
+      secao.hidden = item.oculto || (!cartoes.some(c => !c.hidden) && !secao.querySelector('[data-recurso-secao]'));
+      if (!secao.hidden) {
+        const link = originais[item.id] || el('a', '', item.nome);
+        if (item.renomeada) link.textContent = item.nome;
+        link.href = '#' + item.id;
+        indice.append(link);
+      } else {
+        originais[item.id]?.remove();
+      }
+    }
+    const alvo = location.hash.slice(1);
+    if (!originais[alvo] && secoes.has(alvo) && !secoes.get(alvo).hidden) secoes.get(alvo).scrollIntoView();
+  }
+
+  if (document.querySelector('.mat-index') && !document.querySelector('.professor-page')) {
     fetch('/materiais/documento/professor.php', { headers: { Accept: 'application/json' } })
       .then(function (r) { return r.ok ? r.json() : {}; })
-      .then(function (dados) {
-        if (dados && dados.ajustes) ajustar(dados.ajustes);
-        if (dados && Array.isArray(dados.materiais)) inserir(dados.materiais);
-      })
+      .then(organizar)
       .catch(function () { /* sem catálogo do professor: a página segue com os cartões de sempre */ });
   }
 })();

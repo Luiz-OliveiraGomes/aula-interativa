@@ -122,7 +122,8 @@ roda_senha(['--remover', 'dani'], '');
 confere(roda_senha(['--remover', 'cleo'], '') === 0 && !isset((require prof_caminho('config_local'))['contas']['cleo']), 'comando remove a conta');
 
 $disc = prof_disciplinas();
-confere(($disc['Cálculo I']['secao'] ?? '') === 'calculo-1' && ($disc['Cálculo III']['disc'] ?? '') === 'calc3' && count($disc) === 5, 'mapa de disciplinas');
+confere(($disc['Cálculo I']['secao'] ?? '') === 'calculo-1' && ($disc['Cálculo III']['disc'] ?? '') === 'calc3'
+    && ($disc['Outros']['disc'] ?? '') === 'outros', 'mapa de disciplinas, inclusive Outros');
 
 // Concorrência: 20 processos acrescentam um id cada ao catálogo.
 $processos = [];
@@ -465,7 +466,102 @@ api('site_restaurar', $jarA, $tokenA, ['id' => 'cdi2-2024-2-p1']);
 confere(prof_ajustes_ler() === [], 'sem ajustes depois de restaurar');
 confere(http('GET', '/professor/dados/ajustes.json')[0] === 404, 'arquivo de ajustes não é servido');
 
-// TAREFAS_SEGUINTES
+// ---------- Capa por link: rede simulada, mais a rejeição de endereços internos na API ----------
+require_once $raiz . '/professor/capa-remota.php';
+$png = base64_decode('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+/l2sAAAAASUVORK5CYII=', true);
+function capa_resposta(array $headers, string $body = ''): array
+{
+    $stream = fopen('php://temp', 'w+b');
+    fwrite($stream, $body);
+    rewind($stream);
+    return [$headers, $stream];
+}
+function capa_recusada(callable $f, string $mensagem): bool
+{
+    try { $f(); } catch (ProfCapaInvalida $e) { return str_contains($e->getMessage(), $mensagem); }
+    return false;
+}
+$publicoDns = fn($host) => ['93.184.216.34'];
+$acessos = [];
+$transporte = function ($origem, $ip) use (&$acessos, $png) {
+    $acessos[] = [$origem['host'], $ip, $origem['caminho']];
+    return count($acessos) === 1
+        ? capa_resposta(['HTTP/1.1 302 Found', 'Location: /imagem.png'])
+        : capa_resposta(['HTTP/1.1 200 OK', 'Content-Type: text/html'], $png);
+};
+confere(prof_capa_baixar('https://imagens.example/primeira', $publicoDns, $transporte) === $png
+    && $acessos[1] === ['imagens.example', '93.184.216.34', '/imagem.png'], 'capa valida os bytes e fixa o IP a cada salto');
+$semConexao = function () { throw new LogicException('A validação não deveria abrir uma conexão.'); };
+foreach (['127.0.0.1', '10.1.2.3', '169.254.10.1', '100.64.0.1', '192.0.2.1', '224.0.0.1',
+    '::1', 'fe80::1', 'fc00::1', '::ffff:127.0.0.1', '2001:db8::1'] as $ip) {
+    confere(!prof_capa_ip_publico($ip), "endereço não público recusado: $ip");
+}
+confere(prof_capa_ip_publico('2606:4700::1111') && prof_capa_ip_publico('93.184.216.34'), 'aceita destinos globais IPv6 e IPv4');
+confere(capa_recusada(fn() => prof_capa_baixar('https://imagens.example/', fn() => ['93.184.216.34', '10.0.0.5'], $semConexao), 'não é público'),
+    'DNS com endereço misto é recusado antes da conexão');
+$redirectInterno = fn($origem) => capa_resposta(['HTTP/1.1 302 Found', 'Location: https://privado.example/imagem.png']);
+confere(capa_recusada(fn() => prof_capa_baixar('https://imagens.example/', fn($host) => $host === 'privado.example' ? ['10.0.0.5'] : ['93.184.216.34'], $redirectInterno),
+    'não é público'), 'redirecionamento confere novamente o destino');
+$sempreRedireciona = fn() => capa_resposta(['HTTP/1.1 302 Found', 'Location: /outra']);
+confere(capa_recusada(fn() => prof_capa_baixar('https://imagens.example/', $publicoDns, $sempreRedireciona), 'redirecionamentos'),
+    'cadeia com mais de três redirecionamentos é recusada');
+$falso = fn() => capa_resposta(['HTTP/1.1 200 OK', 'Content-Type: image/png'], '<h1>Texto</h1>');
+confere(capa_recusada(fn() => prof_capa_baixar('https://imagens.example/', $publicoDns, $falso), 'imagem JPG, PNG ou WebP'), 'tipo declarado não substitui os bytes');
+$grande = fn() => capa_resposta(['HTTP/1.1 200 OK'], str_repeat('x', PROF_CAPA_MAX + 1));
+confere(capa_recusada(fn() => prof_capa_baixar('https://imagens.example/', $publicoDns, $grande), '5 MB'), 'corta leitura acima de 5 MB mesmo sem Content-Length');
+[$st, $r] = api('capa_link', $jarA, $tokenA, ['url' => 'http://127.0.0.1/imagem.png']);
+confere($st === 400 && ($r['erro'] ?? '') === 'capa', 'endpoint de capa recusa endereço interno');
+
+// ---------- Classificação e persistência das capas ----------
+function mudar_classificacao(string $grupo, string $operacao, array $campos = []): array
+{
+    global $jarA, $tokenA;
+    return api('secoes_alterar', $jarA, $tokenA, ['grupo' => $grupo, 'operacao' => $operacao] + $campos);
+}
+[$st, $res] = mudar_classificacao('secoes', 'criar', ['nome' => 'Minicursos']);
+$secaoNova = $res['id'] ?? '';
+confere($st === 200 && $secaoNova === 'minicursos', 'cria seção com id estável');
+confere(mudar_classificacao('secoes', 'criar', ['nome' => '  MINICURSOS  '])[0] === 400
+    && mudar_classificacao('secoes', 'criar', ['nome' => ''])[0] === 400, 'recusa nomes repetidos e vazios');
+[$st, $res] = mudar_classificacao('secoes', 'renomear', ['id' => $secaoNova, 'nome' => 'Minicursos <b>2026</b>']);
+confere($st === 200 && $res['id'] === $secaoNova, 'renomear não troca o id');
+[$st, $res] = mudar_classificacao('secoes', 'ordenar', ['id' => $secaoNova, 'direcao' => 'subir']);
+confere($st === 200 && array_slice(array_column($res['taxonomia']['secoes'], 'id'), -2) === [$secaoNova, 'resolucoes-hector'], 'move a seção para cima');
+[$st, $res] = mudar_classificacao('disciplinas', 'criar', ['nome' => 'Computação']);
+$discNova = $res['id'] ?? '';
+confere($st === 200 && $discNova === 'computacao', 'cria disciplina independente da seção');
+[$st, $res] = api('publicar', $jarA, $tokenA, ['disciplina_id' => $discNova, 'secao' => $secaoNova,
+    'link' => 'https://youtu.be/dQw4w9WgXcQ', 'titulo' => 'Teste de minicursos'] + $campos);
+$idNovo = $res['id'] ?? '';
+confere($st === 200 && ($res['material']['secao'] ?? '') === $secaoNova && ($res['material']['disciplina_id'] ?? '') === $discNova,
+    'publica com disciplina e seção separadas');
+confere(mudar_classificacao('secoes', 'apagar', ['id' => $secaoNova])[0] === 400
+    && mudar_classificacao('disciplinas', 'apagar', ['id' => $discNova])[0] === 400, 'bloqueia apagar seção ou disciplina com material');
+$json = http('GET', '/materiais/documento/professor.php')[2];
+$p = json_decode($json, true);
+$classificados = array_column($p['materiais'], null, 'id');
+confere(($classificados[$idNovo]['secao'] ?? '') === $secaoNova && !str_contains($json, '<b>2026</b>'), 'catálogo envia o material à seção certa e escapa HTML no nome');
+confere(mudar_classificacao('secoes', 'ocultar', ['id' => $secaoNova])[0] === 200
+    && http('GET', "/materiais/documento/?id=$idNovo")[0] === 404, 'esconder seção remove materiais da vista pública');
+mudar_classificacao('secoes', 'ocultar', ['id' => $secaoNova, 'oculto' => false]);
+confere(mudar_classificacao('disciplinas', 'renomear', ['id' => $discNova, 'nome' => 'Computação aplicada'])[0] === 200
+    && str_contains(http('GET', "/materiais/documento/?id=$idNovo")[2], 'Computação aplicada'), 'renomear disciplina atualiza material já publicado');
+[$st, $r] = api('site_salvar', $jarA, $tokenA, ['disciplina_id' => $discNova, 'secao' => $secaoNova] + $ajuste);
+confere($st === 200, 'muda a classificação de material do site');
+$publicados = json_decode(http('GET', '/materiais/documento/professor.php')[2], true);
+confere(($publicados['classificacoes']['limites-e-continuidade']['mover'] ?? false)
+    && $publicados['classificacoes']['limites-e-continuidade']['secao'] === $secaoNova, 'cartão original deve ser movido para a seção nova');
+$semCapa = $ajuste;
+unset($semCapa['capa']);
+[$st, $r] = api('site_salvar', $jarA, $tokenA, ['capa_original' => true] + $semCapa);
+$aj = prof_ajustes_ler()['limites-e-continuidade'];
+confere($st === 200 && !is_file($capaSite) && !isset($aj['capa']) && $aj['secao'] === $secaoNova && $aj['titulo'] === $ajuste['titulo'],
+    'voltar à capa original mantém o texto e a classificação');
+api('site_restaurar', $jarA, $tokenA, ['id' => 'limites-e-continuidade']);
+api('apagar', $jarA, $tokenA, ['id' => $idNovo]);
+confere(mudar_classificacao('secoes', 'apagar', ['id' => $secaoNova])[0] === 200
+    && mudar_classificacao('disciplinas', 'apagar', ['id' => $discNova])[0] === 200, 'apaga classificações criadas quando vazias');
+confere(http('GET', '/professor/dados/secoes.json')[0] === 404 && is_file(prof_caminho('secoes')), 'seções são persistidas em área privada');
 
 // Sessão expirada (o servidor de teste usa PROF_SESSAO_SEGUNDOS=4).
 [$jarX, $tokenX] = entra('ana', $senhaA);

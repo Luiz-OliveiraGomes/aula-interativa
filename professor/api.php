@@ -27,6 +27,8 @@ session_write_close();
 
 $acao = (string) ($_GET['acao'] ?? '');
 $conta = prof_conta($usuario);
+// Validação e gravação do material usam a mesma classificação, mesmo com outro administrador editando as seções.
+if (in_array($acao, ['publicar', 'site_salvar', 'site_restaurar'], true)) $travaSecoes = prof_abrir_trava('secoes');
 
 /** Corpo JSON da requisição (exceto em acao=parte, que é binário). */
 function corpo_json(): array
@@ -38,6 +40,26 @@ function corpo_json(): array
 switch ($acao) {
     case 'estado':
         responde(200, ['ok' => true, 'usuario' => $usuario, 'nome' => $conta['nome'], 'csrf' => $_SESSION['csrf']]);
+    case 'secoes_estado':
+        responde(200, ['ok' => true, 'taxonomia' => prof_taxonomia_painel(prof_taxonomia())]);
+    case 'secoes_alterar':
+        $d = corpo_json();
+        try {
+            $resultado = prof_taxonomia_alterar($d);
+        } catch (InvalidArgumentException $e) {
+            falha(400, 'secoes', $e->getMessage());
+        }
+        prof_registrar($usuario, 'taxonomia-' . $d['operacao'], $resultado['id']);
+        responde(200, ['ok' => true] + $resultado);
+    case 'capa_link':
+        require __DIR__ . '/capa-remota.php';
+        $url = corpo_json()['url'] ?? '';
+        try {
+            $bytes = prof_capa_baixar_com_prazo(is_string($url) ? trim($url) : '');
+        } catch (ProfCapaInvalida $e) {
+            falha(400, 'capa', $e->getMessage());
+        }
+        responde(200, ['ok' => true, 'capa' => 'data:image/' . prof_capa_tipo($bytes) . ';base64,' . base64_encode($bytes)]);
     case 'iniciar':
         prof_limpar_envios();
         $d = corpo_json();
@@ -102,13 +124,13 @@ switch ($acao) {
     case 'publicar':
         prof_limpar_envios();
         $d = corpo_json();
-        [$campos, $erro] = prof_validar_campos($d);
-        if ($erro !== '') falha(400, 'campos', $erro);
-        if ($campos['autor'] === '') $campos['autor'] = $conta['nome'];
         $id = is_string($d['id'] ?? null) ? $d['id'] : '';
         $existente = $id !== '' ? (prof_catalogo_ler()[$id] ?? null) : null;
         if ($id !== '' && $existente === null) falha(404, 'naoencontrado', 'Material não encontrado.');
         if ($existente && $existente['conta'] !== $usuario) falha(403, 'dono', 'Este material é de outra conta.');
+        [$campos, $erro] = prof_validar_campos($d, ['atual' => $existente]);
+        if ($erro !== '') falha(400, 'campos', $erro);
+        if ($campos['autor'] === '') $campos['autor'] = $conta['nome'];
 
         $envio = is_string($d['arquivo'] ?? null) && $d['arquivo'] !== '' ? prof_envio_info($d['arquivo'], $usuario) : null;
         if (!empty($d['arquivo']) && ($envio === null || !$envio['concluido'])) falha(400, 'campos', 'O envio do arquivo não terminou.');
@@ -121,7 +143,7 @@ switch ($acao) {
         $capa = null;
         if (is_string($d['capa'] ?? null) && $d['capa'] !== '') {
             $capa = prof_capa_bytes($d['capa']);
-            if ($capa === null) falha(400, 'campos', 'A capa precisa ser uma imagem JPG ou PNG de até 1 MB.');
+            if ($capa === null) falha(400, 'campos', 'A capa precisa ser uma imagem JPG, PNG ou WebP de até 1 MB.');
         }
         if (!$existente && $capa === null) falha(400, 'campos', 'Falta a capa.');
 
@@ -132,7 +154,8 @@ switch ($acao) {
             if (!is_dir($pasta)) mkdir($pasta, 0775, true);
             $agora = date('c');
             $e = ($existente ?? ['id' => $id, 'conta' => $usuario, 'oculto' => false, 'criado_em' => $agora]);
-            $e = array_replace($e, $campos, ['secao' => prof_disciplinas()[$campos['disciplina']]['secao'], 'atualizado_em' => $agora]);
+            $e = array_replace($e, $campos, ['atualizado_em' => $agora]);
+            if ($capa !== null) $e['capa'] = "enviados/$id/capa." . prof_capa_gravar("$pasta/capa", $capa);
             if ($envio || $link) {
                 foreach (glob("$pasta/arquivo.*") ?: [] as $velho) unlink($velho);
             }
@@ -155,10 +178,6 @@ switch ($acao) {
                 $e['arquivos'] = [['url' => $link['url'], 'formato' => 'link', 'rotulo' => "Vídeo ($nome)", 'incorporar' => $link['incorporar']]];
                 $e['metadados'] = "Vídeo do $nome";
             }
-            if ($capa !== null) {
-                file_put_contents("$pasta/capa.jpg", $capa);
-                $e['capa'] = "enviados/$id/capa.jpg?v=" . time();
-            }
             $cat[$id] = $e;
             return $cat;
         });
@@ -168,6 +187,12 @@ switch ($acao) {
     case 'listar':
         prof_limpar_envios();
         $meus = array_values(array_filter(prof_catalogo_ler(), fn($e) => ($e['conta'] ?? '') === $usuario));
+        $t = prof_taxonomia();
+        $meus = array_map(function ($m) use ($t) {
+            $c = prof_classificar($m, $t);
+            unset($c['oculto']);
+            return array_replace($m, $c);
+        }, $meus);
         usort($meus, fn($a, $b) => strcmp($b['criado_em'], $a['criado_em']));
         responde(200, ['ok' => true, 'materiais' => $meus]);
 
@@ -196,15 +221,17 @@ switch ($acao) {
     // ---------- Materiais que já estavam no site: qualquer conta de administrador edita ----------
     case 'site_listar':
         $ajustes = prof_ajustes_ler();
+        $t = prof_taxonomia();
         $lista = [];
         foreach (prof_site_originais() as $id => $e) {
             $a = is_array($ajustes[$id] ?? null) ? $ajustes[$id] : null;
             $m = prof_site_aplicar($e, $a);
+            $c = prof_classificar($m, $t);
             $capaOriginal = preg_match('/^[a-z0-9-]+$/', (string) $id) && is_file(PROF_RAIZ . "/materiais/capas/$id.jpg") ? "capas/$id.jpg" : '';
             $lista[] = [
-                'id' => $id, 'titulo' => $m['titulo'] ?? '', 'disciplina' => $e['disciplina'] ?? '', 'tipo' => $m['tipo'] ?? '',
+                'id' => $id, 'titulo' => $m['titulo'] ?? '', 'disciplina' => $c['disciplina'], 'disciplina_id' => $c['disciplina_id'], 'tipo' => $m['tipo'] ?? '',
                 'autor' => $m['autor'] ?? '', 'resumo' => $m['resumo'] ?? '', 'topicos' => $m['topicos'] ?? [], 'relacionados' => $m['relacionados'] ?? [],
-                'secao' => $e['secao'] ?? '', 'metadados' => $e['metadados'] ?? '', 'arquivos' => $e['arquivos'] ?? [],
+                'secao' => $c['secao'], 'metadados' => $e['metadados'] ?? '', 'arquivos' => $e['arquivos'] ?? [],
                 'capa' => $m['capa'] ?? $capaOriginal, 'capa_original' => $capaOriginal,
                 'oculto' => !empty($a['oculto']), 'ajustado' => $a !== null,
                 'atualizado_em' => $a['atualizado_em'] ?? null,
@@ -218,22 +245,24 @@ switch ($acao) {
     case 'site_restaurar':
         $d = corpo_json();
         $id = is_string($d['id'] ?? null) ? $d['id'] : '';
-        if ($id === '' || !isset(prof_site_originais()[$id]) || !preg_match('/^[a-z0-9-]+$/', $id)) falha(404, 'naoencontrado', 'Material não encontrado.');
-        $capaSite = prof_caminho('enviados') . "/_site/$id.jpg";
+        $original = prof_site_originais()[$id] ?? null;
+        if ($original === null || !preg_match('/^[a-z0-9-]+$/D', $id)) falha(404, 'naoencontrado', 'Material não encontrado.');
+        $capaSite = prof_caminho('enviados') . "/_site/$id";
         $campos = null;
         $capa = null;
         if ($acao === 'site_salvar') {
-            [$campos, $erro] = prof_validar_campos($d, ['sem_disciplina' => true, 'tipos' => prof_site_tipos(), 'max_topicos' => 8]);
+            $atual = prof_site_aplicar($original, prof_ajustes_ler()[$id] ?? null);
+            [$campos, $erro] = prof_validar_campos($d, ['site' => true, 'atual' => $atual, 'tipos' => prof_site_tipos(), 'max_topicos' => 8]);
             if ($erro !== '') falha(400, 'campos', $erro);
             if (is_string($d['capa'] ?? null) && $d['capa'] !== '') {
                 $capa = prof_capa_bytes($d['capa']);
-                if ($capa === null) falha(400, 'campos', 'A capa precisa ser uma imagem JPG ou PNG de até 1 MB.');
+                if ($capa === null) falha(400, 'campos', 'A capa precisa ser uma imagem JPG, PNG ou WebP de até 1 MB.');
             }
         }
         prof_ajustes_alterar(function (array $ajustes) use ($acao, $id, $d, $campos, $capa, $capaSite, $usuario) {
             if ($acao === 'site_restaurar') {
                 unset($ajustes[$id]);
-                if (is_file($capaSite)) unlink($capaSite);
+                prof_capa_apagar($capaSite);
                 return $ajustes;
             }
             $a = is_array($ajustes[$id] ?? null) ? $ajustes[$id] : ['oculto' => false];
@@ -243,8 +272,10 @@ switch ($acao) {
                 $a = array_replace($a, $campos);
                 if ($capa !== null) {
                     if (!is_dir(dirname($capaSite))) mkdir(dirname($capaSite), 0775, true);
-                    file_put_contents($capaSite, $capa);
-                    $a['capa'] = "enviados/_site/$id.jpg?v=" . time();
+                    $a['capa'] = "enviados/_site/$id." . prof_capa_gravar($capaSite, $capa);
+                } elseif (!empty($d['capa_original'])) {
+                    unset($a['capa']);
+                    prof_capa_apagar($capaSite);
                 }
             }
             $ajustes[$id] = array_replace($a, ['conta' => $usuario, 'atualizado_em' => date('c')]);

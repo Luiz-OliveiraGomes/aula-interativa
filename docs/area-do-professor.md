@@ -8,11 +8,11 @@ O botão **Preencher com o Aula Assistente** lê as primeiras páginas do PDF (t
 
 Abaixo de "Publicados por você", o painel lista em **Materiais do site** os 43 cartões de `materiais/documento/materiais.json`, agrupados como na página de Materiais e com busca. Qualquer conta de administrador pode:
 
-- **Editar:** muda tipo, título, autor, resumo, tópicos (até 8), atividades relacionadas e capa. A disciplina e o arquivo ficam como estão. O Aula Assistente também funciona aqui: ele abre o PDF do próprio site.
+- **Editar** permite mudar disciplina, seção, tipo, título, autor, resumo, tópicos (até 8), atividades relacionadas e capa. O Aula Assistente usa o PDF original.
 - **Ocultar ou mostrar:** o cartão some da página e o documento passa a dar 404.
 - **Restaurar original:** apaga as edições e a capa nova, e volta ao cartão de antes.
 
-O `materiais.json` e o HTML da página não mudam. As edições ficam em `professor/dados/ajustes.json` e entram por cima: a página do documento as aplica no servidor, e `js/materiais-professor.js` aplica nos cartões ao carregar a página de Materiais. Sem JavaScript, o visitante vê o cartão original. Ficam de fora o cartão do Livro, as resoluções do livro e os PDFs de Álgebra Linear, que não estão no `materiais.json`.
+As edições ficam em `professor/dados/ajustes.json`. A página do documento aplica os ajustes no servidor e `js/materiais-professor.js` atualiza os cartões em Materiais. Os cartões estáticos do Livro, das resoluções e dos PDFs de Álgebra Linear acompanham a visibilidade da seção e da disciplina. A edição individual usa o catálogo `materiais.json`.
 
 Desenho: `docs/superpowers/specs/2026-12-14-area-do-professor-design.md`. Plano: `docs/superpowers/plans/2026-12-14-area-do-professor.md`.
 
@@ -57,9 +57,10 @@ Os limites ficam em `professor/config.php`:
 | `professor/config.local.php` | Contas: nome, papel e hash da senha |
 | `professor/dados/catalogo.json` | Catálogo dos materiais enviados, com a conta de cada um |
 | `professor/dados/ajustes.json` | Edições nos materiais do site (por id), com a conta e a data |
-| `materiais/enviados/_site/<id>.jpg` | Capas novas dos materiais do site |
+| `professor/dados/secoes.json` | Disciplinas, seções, ordem e visibilidade |
+| `materiais/enviados/_site/<id>.<ext>` | Capas novas dos materiais do site |
 | `professor/dados/` (resto) | Sessões, bloqueios, registro e envios em andamento (apagados após 24 h) |
-| `materiais/enviados/<id>/` | Arquivo (`arquivo.pdf`, `.mp4` ou `.mp3`) e capa (`capa.jpg`) de cada material |
+| `materiais/enviados/<id>/` | Arquivo (`arquivo.pdf`, `.mp4` ou `.mp3`) e capa de cada material |
 
 Um `git pull` não apaga essas pastas. Uma cópia do site por cima, em vez de `git pull`, precisa preservá-las.
 
@@ -67,6 +68,7 @@ Um `git pull` não apaga essas pastas. Uma cópia do site por cima, em vez de `g
 
 - **PHP 8.1 ou mais novo**, com sessões. O site usa `match`, `never` e `str_starts_with`. Não precisa de `gd`, `fileinfo` nem `mbstring`.
 - **`allow_url_fopen` ligado:** para o Aula Assistente e para buscar título e miniatura de links do YouTube e do Vimeo.
+- **Capa por link** usa o PHP CLI, `proc_open`, streams HTTP e OpenSSL para HTTPS. O processo auxiliar impõe o prazo total, inclusive durante a resolução DNS. No servidor web, o executável `php` deve estar no PATH do processo.
 - **Permissão de escrita** em `professor/` (para `config.local.php` e `dados/`) e em `materiais/enviados/`.
 - **Apache respeitando `.htaccess`** (`AllowOverride`). Em nginx, é preciso repetir as regras: negar `/professor/dados/`, `lib.php`, `config*.php` e `sugerir.php`, e não executar PHP em `/materiais/enviados/`.
 - **HTTPS** no site publicado, para o cookie da sessão sair com `Secure`.
@@ -98,9 +100,9 @@ O teste roda numa pasta temporária e num servidor próprio na porta 8093, sem t
   - não tem o link "Listas resolvidas", porque a página `listas/` ainda não está no repositório.
 - **Cache do menu:** no 8081, as 115 páginas pedem `navigation.js?v=20261214-login`. No repositório, 40 páginas ainda pedem `?v=20261204-aba` e 69 não pedem versão. Ao publicar, convém trocar a versão, para os navegadores buscarem o menu novo com o Login.
 
-## Aprovado pelo Luiz, a fazer: capa e seções (14/12/2026)
+## Capa e seções aprovadas pelo Luiz em 14/12/2026
 
-O Luiz aprovou esta proposta em 14/12/2026. A implementação fica para depois que o Codex terminar a parte da página de Materiais na junção do repositório com o 8081 (`docs/consolidacao/README.md`), porque as duas mexem em `materiais/index.html` e no painel. Quem for fazer deve confirmar com o Luiz e seguir a regra das duas cópias, se a junção ainda não tiver terminado.
+Os dois formulários usam o mesmo controle de capa. A imagem é preparada no navegador e passa a valer ao publicar ou salvar. Em **Materiais do site**, **Voltar à original** restaura apenas a capa. **Restaurar original** na lista restaura o cartão inteiro.
 
 ### 1. Escolher a capa como no Google Imagens
 
@@ -119,15 +121,15 @@ O campo "Trocar capa" vira uma caixa única, nos formulários de material novo e
 
 - **Arrastar ou escolher arquivo:** o mesmo envio de hoje, dentro da caixa. A caixa muda de cor quando há um arquivo em cima dela.
 - **Ctrl+V:** aceita imagem colada (PNG, JPEG ou WebP), como no Aula Assistente (`paste` no painel, `getAsFile`). É o caminho para o Google: no Google Imagens, botão direito, "Copiar imagem", e colar na caixa.
-- **Link:** o professor cola o endereço da imagem, e o servidor baixa (o navegador não consegue por causa do CORS). Ação nova na `professor/api.php`, com CSRF e sessão como as outras. Regras:
+- **Link** solicita o download ao servidor pela ação `capa_link`, protegida por sessão e CSRF.
   - só `http` e `https`, porta padrão;
   - resolver o nome e recusar endereços privados, de loopback, link-local e reservados (IPv4 e IPv6), contra SSRF; conferir de novo a cada redirecionamento, com no máximo 3;
   - tempo limite curto (por exemplo 8 s) e no máximo 5 MB, cortando a leitura nesse ponto;
   - aceitar só JPG, PNG ou WebP pela assinatura dos bytes, não pelo cabeçalho;
   - gravar no mesmo lugar e do mesmo jeito que o envio de arquivo.
 
-  O PHP local não tem curl, gd nem fileinfo: use streams com `stream_context_create` e confira a assinatura à mão. Teste em `tests/check-professor.php`: endereço interno recusado, arquivo que não é imagem recusado, tamanho acima do limite recusado.
-- **1ª página do PDF:** desenha a página 1 do PDF num canvas (o painel já abre PDF para o assistente, com `abrirPdf`) e usa como capa.
+  O download conecta ao IP público que passou pela validação e mantém a verificação TLS pelo nome de origem. A suíte `tests/check-professor.php` cobre destinos internos, DNS com respostas mistas, redirecionamentos, tamanho e tipo real por bytes. [Guia de prevenção de SSRF da OWASP](https://cheatsheetseries.owasp.org/cheatsheets/Server_Side_Request_Forgery_Prevention_Cheat_Sheet.html)
+- **1ª página do PDF** desenha a primeira página num canvas e usa o resultado como capa.
 - **Voltar à original:** só nos materiais do site; equivale a tirar a capa do ajuste.
 - Linha curta embaixo da caixa: "Use imagens que você pode publicar."
 
@@ -135,7 +137,7 @@ Pesquisar no Google de dentro do painel fica de fora: o Google não deixa embuti
 
 ### 2. Disciplina e Seção, as duas editáveis
 
-Hoje "disciplina" mistura a matéria com o lugar na página. Passam a ser dois campos:
+Cada material tem dois campos.
 
 - **Disciplina:** a matéria (Cálculo I, II e III, EDT, Álgebra Linear, Outros). Serve para filtrar e para o assistente.
 - **Seção:** onde o material aparece em Materiais. São os botões do topo da página: Cálculo I; Cálculo II e III: notas e slides; Cálculo II e III: provas; Equações Diferenciais e Transformadas; Seminários; Listas resolvidas; Resoluções do livro; Álgebra Linear; além do Livro, que só o repositório tem.
@@ -153,6 +155,10 @@ Seção       [ Seminários            ▾ ]   (última opção: + Nova seção�
 - **Seções que já existem:** continuam no HTML com os mesmos ids (`#calculo-1`, `#notas`, `#provas`, `#edt`, `#seminarios`, `#algebra-linear`, `#livro`…), para não quebrar links. O professor pode renomeá-las e reordená-las, mas o id não muda.
 - **Dados:** um arquivo novo, `professor/dados/secoes.json`, com escrita atômica e trava, como os outros. Ele guarda a lista de disciplinas e de seções, com nome, ordem e oculto. Os materiais enviados e os ajustes dos materiais do site ganham o campo `secao`. A validação (`prof_validar_campos`) passa a aceitar as disciplinas e seções desse arquivo em vez da lista fixa.
 - **Testes:** criar, renomear, reordenar e esconder seção; recusar apagar seção com material; nome vazio ou repetido recusado; HTML no nome escapado na página; material de seção nova aparece no bloco certo.
+
+As seções originais podem ser renomeadas, reordenadas e ocultadas. Seus identificadores continuam reservados para os links existentes. As seções criadas no painel podem ser apagadas depois de mover seus materiais. Os períodos das provas continuam identificados nos cartões já publicados.
+
+A suíte do professor cobre a publicação em seção nova, a proteção de disciplinas e seções com materiais e a restauração da capa preservando os outros ajustes. No Chrome, a conta de teste publicou um cartão de exemplo na seção certa. No painel autenticado do 8081, foram conferidos a capa gerada pela primeira página de um PDF do site, o retorno à capa original e o formulário de material novo em modo escuro a 375 px.
 
 ## Próximos passos possíveis
 
