@@ -6,7 +6,7 @@
 //      não o têm, insere o CSS antes de </head> e o script antes de </body>, com
 //      data-atividade = nome da pasta. Outras páginas usam data-atividade="site" e
 //      são incluídas à mão (veja docs/assistente.md, "O site inteiro").
-// Não toca em vendor/, node_modules/, .git/ nem em arquivos *original*.
+// Ignora arquivos originais, configurações locais e pastas de dependências ou dados privados.
 const fs = require('fs');
 const path = require('path');
 const [raiz, CSS_V, JS_V] = process.argv.slice(2);
@@ -14,7 +14,7 @@ if (!raiz || !/^\w+$/.test(CSS_V || '') || !/^\w+$/.test(JS_V || '')) {
   console.error('Uso: node tools/assistente-paginas.cjs <raiz> <versão do css> <versão do js>');
   process.exit(1);
 }
-const IGNORAR = new Set(['vendor', 'node_modules', '.git', '.claude']);
+const IGNORAR = new Set(['vendor', 'node_modules', '.git', '.claude', 'dados', 'enviados', 'config.local.php']);
 const resumo = { atualizadas: 0, inseridas: [], ignoradas: [] };
 
 function percorrer(dir, funcao) {
@@ -37,6 +37,7 @@ percorrer(raiz, (arq) => {
 
 // 2. Atividades sem o assistente
 for (const nome of fs.readdirSync(raiz)) {
+  if (IGNORAR.has(nome)) continue;
   const arq = path.join(raiz, nome, 'index.html');
   if (!fs.existsSync(arq)) continue;
   let h = fs.readFileSync(arq, 'utf8');

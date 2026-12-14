@@ -161,6 +161,16 @@
       var d = E.derivar(arvore, 'x');
       return { expressao: E.paraTexto(arvore), derivada: E.paraTexto(d), latex: E.paraLatex(d) };
     },
+    desenhar_grafico: function (args, extras) {
+      return garantirGraficos().then(function (graficos) {
+        var receita = graficos.validar(args);
+        return garantirRenderizador(receita).then(function () {
+          if (receita.tipo === '3d') graficos.preparar3d(receita);
+          if (extras && extras.grafico) extras.grafico(receita);
+          return { resumo: graficos.resumir(receita) };
+        });
+      });
+    },
     avaliar: function (args) {
       var E = expr();
       var x = Number(args.x);
@@ -181,8 +191,70 @@
       return extras.buscar(String(args.consulta || '')).catch(function (e) { return { erro: e.message }; });
     }
     if (!Object.prototype.hasOwnProperty.call(ferramentas, nome)) return Promise.resolve({ erro: 'Ferramenta desconhecida: ' + nome });
-    return garantirExpr().then(function () { return ferramentas[nome](args); })
+    var preparar = nome === 'desenhar_grafico' ? Promise.resolve() : garantirExpr();
+    return preparar.then(function () { return ferramentas[nome](args, extras); })
       .catch(function (e) { return { erro: e.message }; });
+  }
+
+  // Os gráficos e o renderizador 3D só são baixados quando uma receita precisa deles.
+  var scriptsGraficos = new Map();
+  function carregarScript(caminho, pronto) {
+    if (pronto()) return Promise.resolve();
+    if (!scriptsGraficos.has(caminho)) {
+      var carregando = new Promise(function (ok, falha) {
+        var doc = raiz.document;
+        var existente = Array.from(doc.scripts).find(function (s) {
+          return s.src && new URL(s.src).pathname === caminho.split('?')[0];
+        });
+        function verificar() {
+          if (pronto()) ok();
+          else falha(new Error('Não foi possível carregar a AulaGraph.'));
+        }
+        // O script pode estar sendo carregado pela atividade, antes de DOMContentLoaded.
+        if (existente && doc.readyState === 'loading') {
+          doc.addEventListener('DOMContentLoaded', function () {
+            if (pronto()) ok();
+            else inserir();
+          }, { once: true });
+        } else inserir();
+        function inserir() {
+          var s = doc.createElement('script');
+          s.src = caminho;
+          s.onload = verificar;
+          s.onerror = verificar;
+          doc.head.appendChild(s);
+        }
+      }).catch(function (e) { scriptsGraficos.delete(caminho); throw e; });
+      scriptsGraficos.set(caminho, carregando);
+    }
+    return scriptsGraficos.get(caminho);
+  }
+
+  function garantirGraficos() {
+    if (typeof module === 'object' && module.exports) return Promise.resolve(require('./assistente-graficos.js'));
+    return garantirExpr().then(function () {
+      expr(); // Dá o erro do interpretador antes de tentar iniciar o módulo.
+      return carregarScript('/js/assistente-graficos.js?v=20261214g', function () { return raiz.AulaAssistenteGraficos; });
+    }).then(function () { return raiz.AulaAssistenteGraficos; });
+  }
+
+  function garantirRenderizador(receita) {
+    if (!raiz.document) return Promise.resolve();
+    function modulo(nome, chave) {
+      return carregarScript('/js/aula-graph/' + nome + '.js', function () { return raiz.AulaGraph && raiz.AulaGraph[chave]; });
+    }
+    if (receita.tipo === '2d') {
+      return Promise.all([
+        carregarScript('/js/aula-graph/plano.js?v=20261214g', function () { return raiz.AulaGraph?.plano?.descartavel; }),
+        receita.camadas.some(function (c) { return c.tipo === 'niveis'; }) && modulo('curvas-nivel', 'curvasNivel')
+      ]);
+    }
+    return Promise.all([
+      modulo('espaco', 'espaco'),
+      carregarScript('/js/three/three.min.js', function () { return raiz.THREE; }).then(function () {
+        return carregarScript('/js/canvas-renderer.js', function () { return raiz.createLocalRenderer; });
+      })
+    ]);
   }
 
   // MathJax 2 local, carregado só nas páginas que ainda não o têm (página inicial, materiais...).
@@ -418,6 +490,9 @@
     var geral = atividade === 'site'; // fora das atividades: guia do site
     var historico = [];
     var registros = [];
+    var destroemGraficos = [];
+    var receitasSalvas = [];
+    var chaveGraficos = 'aula-assistente:graficos:' + raiz.location.pathname + ':' + atividade;
     var ocupado = false;
     var envio = Promise.resolve();
     var tituloPagina = String(opcoes.tituloPagina || doc.title || '').replace(/\s*[·|].*$/, '').slice(0, 120);
@@ -593,23 +668,73 @@
       return nome;
     }
 
-    function rodada(n, notas) {
+    function guardarGraficos(receitas) {
+      receitasSalvas = receitasSalvas.concat(receitas).slice(-12);
+      try {
+        if (receitasSalvas.length) raiz.sessionStorage.setItem(chaveGraficos, JSON.stringify(receitasSalvas));
+        else raiz.sessionStorage.removeItem(chaveGraficos);
+      } catch (e) { /* A conversa continua disponível em memória. */ }
+    }
+
+    function mostrarGraficos(local, receitas) {
+      if (!receitas || !receitas.length) return;
+      var alvo = doc.createElement('div');
+      alvo.className = 'assistente-graficos';
+      var meta = local.querySelector('.assistente-meta');
+      local.insertBefore(alvo, meta);
+      receitas.forEach(function (receita) {
+        var caixa = doc.createElement('div');
+        alvo.append(caixa);
+        garantirGraficos().then(function (graficos) {
+          var validada = graficos.validar(receita);
+          return garantirRenderizador(validada).then(function () {
+            if (!conversa.contains(caixa)) return;
+            var pertoDoFim = conversa.scrollHeight - conversa.clientHeight - conversa.scrollTop < 40;
+            destroemGraficos.push(graficos.montar(caixa, validada));
+            if (pertoDoFim) conversa.scrollTop = conversa.scrollHeight;
+          });
+        }).catch(function () {
+          caixa.textContent = 'Não foi possível exibir este gráfico.';
+        });
+      });
+    }
+
+    function restaurarGraficos() {
+      try {
+        var salvas = JSON.parse(raiz.sessionStorage.getItem(chaveGraficos) || '[]');
+        if (Array.isArray(salvas) && salvas.length) {
+          receitasSalvas = salvas.slice(-12);
+          registros.push({ papel: 'graficos', receitas: receitasSalvas });
+          mostrarGraficos(bolha('assistente', ''), receitasSalvas);
+        }
+      } catch (e) { /* O histórico da aba pode estar indisponível. */ }
+    }
+
+    function rodada(n, notas, receitas) {
       return postar({ acao: 'conversar', mensagens: historico, estado: geral ? [] : (opcoes.emPagina ? estadoCapturado : estadoDaPagina(doc, painel)) }).then(function (d) {
         d.fontes.forEach(function (f) { fontesDaRodada[f.id] = f; });
         var msg = d.mensagem;
         historico.push(msg);
         if (msg.tool_calls && msg.tool_calls.length && n < MAX_RODADAS) {
           return Promise.all(msg.tool_calls.map(function (c) {
-            return executarFerramenta(c.function.name, c.function.arguments, { buscar: buscar }).then(function (res) {
-              notas.push(descreverFerramenta(c.function.name, c.function.arguments, res));
-              historico.push({ role: 'tool', tool_call_id: c.id, content: JSON.stringify(res) });
+            var receita;
+            return executarFerramenta(c.function.name, c.function.arguments, {
+              buscar: buscar, grafico: function (validada) { receita = validada; }
+            }).then(function (res) { return { receita: receita, resultado: res }; });
+          })).then(function (resultados) {
+            resultados.forEach(function (r, i) {
+              var chamada = msg.tool_calls[i];
+              if (r.receita) receitas.push(r.receita);
+              else notas.push(descreverFerramenta(chamada.function.name, chamada.function.arguments, r.resultado));
+              historico.push({ role: 'tool', tool_call_id: chamada.id, content: JSON.stringify(r.resultado) });
             });
-          })).then(function () { return rodada(n + 1, notas); });
+            return rodada(n + 1, notas, receitas);
+          });
         }
         if (msg.tool_calls && msg.tool_calls.length && !msg.content) {
-          msg.content = 'Não consegui concluir a resposta. Tente reformular a pergunta.';
+          msg.content = receitas.length ? 'Veja os gráficos abaixo.' : 'Não consegui concluir a resposta. Tente reformular a pergunta.';
         }
-        return { dados: d, notas: notas };
+        return { dados: d, notas: notas, receitas: receitas };
       });
     }
 
@@ -642,7 +767,9 @@
       }
       if (d.modo === 'sem-modelo') meta.push('Modo de demonstração, sem modelo de IA.');
       if (meta.length) html += '<div class="assistente-meta">' + meta.join(' · ') + '</div>';
-      tipografar(bolha('assistente', html));
+      var resposta = bolha('assistente', html);
+      tipografar(resposta);
+      mostrarGraficos(resposta, r.receitas);
     }
 
     function mostrarAluno(texto, imagens) {
@@ -668,14 +795,21 @@
         ? [{ type: 'text', text: texto }].concat(imagens.map(function (u) { return { type: 'image_url', image_url: { url: u } }; }))
         : texto });
       var espera = bolha('espera', '<p>Pensando…</p>');
-      envio = rodada(0, []).then(function (r) {
+      var receitas = [];
+      envio = rodada(0, [], receitas).then(function (r) {
         mostrarResposta(r, fontesDaRodada);
         registros.push({ papel: 'assistente', resposta: r, fontes: fontesDaRodada });
+        if (receitas.length) guardarGraficos(receitas);
       }, function (e) {
         // Desfaz a rodada inteira, inclusive pedidos de ferramenta sem resposta.
         historico.length = inicio;
         registros.push({ papel: 'erro', texto: e.message });
         bolha('erro', '<p>' + escapar(e.message) + '</p>');
+        if (receitas.length) {
+          registros.push({ papel: 'graficos', receitas: receitas });
+          mostrarGraficos(bolha('assistente', ''), receitas);
+          guardarGraficos(receitas);
+        }
       }).then(function () {
         espera.remove();
         ocupado = false;
@@ -693,6 +827,9 @@
       if (ocupado) return;
       historico = [];
       registros = [];
+      destroemGraficos.splice(0).forEach(function (destruir) { destruir(); });
+      receitasSalvas = [];
+      guardarGraficos([]);
       conversa.innerHTML = '';
       campo.focus();
     });
@@ -705,6 +842,7 @@
         receberDaAba().then(function (dados) {
           if (!dados) {
             bolha('erro', '<p>Não foi possível carregar a conversa da outra aba. Você pode começar por aqui.</p>');
+            restaurarGraficos();
             return;
           }
           historico = dados.historico;
@@ -715,7 +853,9 @@
             if (registro.papel === 'aluno') mostrarAluno(registro.texto, registro.imagens);
             if (registro.papel === 'assistente') mostrarResposta(registro.resposta, registro.fontes);
             if (registro.papel === 'erro') bolha('erro', '<p>' + escapar(registro.texto) + '</p>');
+            if (registro.papel === 'graficos') mostrarGraficos(bolha('assistente', ''), registro.receitas);
           });
+          guardarGraficos(registros.flatMap(function (r) { return r.resposta?.receitas || r.receitas || []; }));
           campo.value = dados.rascunho;
           anexos = dados.anexos;
           mostrarAnexos();
@@ -724,8 +864,9 @@
           controles.forEach(function (el) { el.disabled = false; });
           campo.focus();
         });
-      }
+      } else restaurarGraficos();
     } else {
+      restaurarGraficos();
       painel.querySelector('.assistente-nova-aba').addEventListener('click', function () {
         var estado = geral ? [] : estadoDaPagina(doc, painel);
         var destino = '/assistente/chat.php?atividade=' + encodeURIComponent(atividade) + '#conversa';

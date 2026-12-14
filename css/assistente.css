@@ -406,3 +406,194 @@ html[data-tema="escuro"] .assistente-em-pagina .assistente-enviar { color: #fff 
   .assistente-pagina .tema-toggle.tema-flutuante { right: 12px; }
   .assistente-em-pagina .assistente-form { margin-inline: 8px; }
 }
+
+/* ---------- Painel flutuante nas atividades (botão "Aula Assistente") ----------
+   Mesmo visual da página própria: cabeçalho na cor do site, balões arredondados e campo flutuante. */
+.assistente.assistente-flutuante {
+  --as-borda: #e2d6ee;
+  --as-fundo: #f7f5fb;
+  --as-texto: #2a1636;
+  --as-suave: #6b5a78;
+  --as-aluno: #ece2fb;
+  --as-destaque: #6d28d9;
+  padding: 0; overflow: hidden; border-color: var(--as-borda); border-radius: 18px;
+  background: radial-gradient(700px 320px at 50% -150px, #efe4fb 0%, rgba(239, 228, 251, 0) 70%), #f7f5fb;
+  font-family: "DM Sans", system-ui, sans-serif;
+  box-shadow: 0 18px 48px rgba(53, 16, 69, .28), 0 2px 8px rgba(53, 16, 69, .12);
+}
+html[data-tema="escuro"] .assistente.assistente-flutuante {
+  --as-borda: #3a2c47;
+  --as-fundo: #120d17;
+  --as-texto: #ece4f3;
+  --as-suave: #b8a8c6;
+  --as-aluno: #34204a;
+  --as-destaque: #c4a5ff;
+  background: radial-gradient(700px 320px at 50% -150px, #2a1640 0%, rgba(42, 22, 64, 0) 70%), #120d17;
+  box-shadow: 0 18px 48px rgba(0, 0, 0, .55);
+}
+.assistente-flutuante > :not(.assistente-cabecalho):not(.assistente-form) { padding-inline: 16px; }
+
+/* Cabeçalho */
+.assistente-flutuante .assistente-cabecalho {
+  flex-wrap: nowrap; padding: 10px 12px 10px 14px; background: #351045; color: #fff;
+  box-shadow: 0 6px 18px rgba(53, 16, 69, .18);
+}
+html[data-tema="escuro"] .assistente-flutuante .assistente-cabecalho { background: #1f0c2b; }
+.assistente-flutuante h2 {
+  display: flex; align-items: center; gap: 9px; margin: 0; white-space: nowrap; color: #fff;
+  font: 700 18px/1.2 "Bricolage Grotesque", "DM Sans", system-ui, sans-serif; letter-spacing: -.01em;
+}
+.assistente-flutuante h2::before {
+  content: "✦"; display: inline-grid; place-items: center; flex: 0 0 auto;
+  width: 30px; height: 30px; border-radius: 9px; font-size: 15px;
+  background: linear-gradient(135deg, #7b2ff7 0%, #4f46e5 55%, #2563eb 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .3);
+}
+.assistente-flutuante .assistente-acoes { gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
+.assistente-flutuante .assistente-cabecalho button {
+  padding: 6px 12px; border: 1px solid rgba(255, 255, 255, .28); border-radius: 999px;
+  background: rgba(255, 255, 255, .06); color: #f3e8ff; font-size: 13px; font-weight: 600;
+  transition: background .15s ease, border-color .15s ease;
+}
+.assistente-flutuante .assistente-cabecalho button:hover:not(:disabled) { background: rgba(255, 255, 255, .14); border-color: #e4b7ff; }
+.assistente-flutuante .assistente-cabecalho button:focus-visible { outline: 2px solid #e4b7ff; outline-offset: 2px; }
+.assistente-flutuante .assistente-cabecalho .assistente-fechar {
+  display: inline-grid; place-items: center; width: 32px; height: 32px; padding: 0 !important;
+  font-size: 18px !important; line-height: 1;
+}
+
+/* Aviso */
+.assistente-flutuante .assistente-aviso { margin: 10px 0 0; font-size: 12.5px; line-height: 1.45; color: var(--as-suave); }
+.assistente-flutuante .assistente-aviso-aba { margin: 6px 0 0; font-size: 13px; }
+
+/* Conversa */
+.assistente-flutuante .assistente-conversa { gap: 12px; padding-block: 12px; }
+.assistente.assistente-flutuante .assistente-conversa:empty { flex-direction: column; gap: 8px; padding: 12px 36px; }
+.assistente.assistente-flutuante .assistente-conversa:empty::before {
+  content: "Como posso ajudar?";
+  padding-top: 68px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%237b2ff7'/%3E%3Cstop offset='.55' stop-color='%234f46e5'/%3E%3Cstop offset='1' stop-color='%232563eb'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='20' fill='url(%23g)'/%3E%3Cpath d='M32 15l4.2 12.8L49 32l-12.8 4.2L32 49l-4.2-12.8L15 32l12.8-4.2z' fill='%23fff'/%3E%3C/svg%3E") no-repeat top center / 54px 54px;
+  color: var(--as-texto);
+  font: 700 20px/1.3 "Bricolage Grotesque", "DM Sans", system-ui, sans-serif;
+}
+.assistente.assistente-flutuante .assistente-conversa:empty::after {
+  content: "Tire dúvidas sobre esta atividade, peça uma dica ou envie a foto da sua resolução.";
+  max-width: 380px; color: var(--as-suave); font-size: 15px; line-height: 1.55;
+}
+.assistente.assistente-geral.assistente-flutuante .assistente-conversa:empty::after {
+  content: "Pergunte qual atividade estudar ou tire uma dúvida de Cálculo, Álgebra Linear ou Equações Diferenciais.";
+}
+.assistente-flutuante .assistente-msg { padding: 10px 14px; border-radius: 16px; line-height: 1.55; }
+.assistente-flutuante .assistente-aluno { border-bottom-right-radius: 6px; color: var(--as-texto); }
+.assistente-flutuante .assistente-assistente {
+  max-width: 100%; border-color: var(--as-borda); border-bottom-left-radius: 6px;
+  background: #fff; box-shadow: 0 2px 10px rgba(53, 16, 69, .06);
+}
+html[data-tema="escuro"] .assistente-flutuante .assistente-assistente { background: #1c1524; box-shadow: none; }
+
+/* Sugestões, anexos e campo */
+.assistente-flutuante .assistente-sugestoes { justify-content: center; margin: 0 0 10px; }
+.assistente-flutuante .assistente-sugestoes button {
+  padding: 7px 13px; border-color: var(--as-borda); border-radius: 999px; background: #fff; color: var(--as-texto);
+  font-size: 13.5px; box-shadow: 0 1px 3px rgba(53, 16, 69, .06);
+}
+html[data-tema="escuro"] .assistente-flutuante .assistente-sugestoes button { background: #1c1524; }
+.assistente-flutuante .assistente-sugestoes button:hover:not(:disabled) { border-color: var(--as-destaque); color: var(--as-destaque); }
+.assistente-flutuante .assistente-anexos:not(:empty) { margin-bottom: 8px; }
+.assistente-flutuante .assistente-form {
+  margin: 0 12px 12px; padding: 6px; gap: 4px;
+  border: 1px solid var(--as-borda); border-radius: 16px; background: #fff;
+  box-shadow: 0 8px 24px rgba(53, 16, 69, .12);
+}
+html[data-tema="escuro"] .assistente-flutuante .assistente-form { background: #1c1524; box-shadow: 0 8px 24px rgba(0, 0, 0, .4); }
+.assistente-flutuante .assistente-form:focus-within { border-color: var(--as-destaque); }
+.assistente-flutuante .assistente-form textarea { min-height: 44px; border: 0; padding: 10px 6px; resize: none; outline: none; }
+.assistente-flutuante .assistente-anexar { border: 0 !important; border-radius: 12px !important; color: var(--as-suave); }
+.assistente-flutuante .assistente-anexar:hover { background: var(--as-aluno) !important; color: var(--as-destaque); }
+.assistente-flutuante .assistente-enviar {
+  align-self: flex-end; min-height: 42px; padding: 0 16px !important; border: 0 !important; border-radius: 12px !important;
+  background: linear-gradient(135deg, #7b2ff7 0%, #4f46e5 55%, #2563eb 100%) !important; color: #fff !important;
+}
+html[data-tema="escuro"] .assistente-flutuante .assistente-enviar { color: #fff !important; }
+.assistente-flutuante .assistente-enviar:hover:not(:disabled) { filter: brightness(1.08); }
+
+@media (max-width: 600px) {
+  .assistente-flutuante .assistente-cabecalho { flex-wrap: wrap; }
+  .assistente-flutuante .assistente-cabecalho button { padding: 5px 10px; font-size: 12.5px; }
+  .assistente.assistente-flutuante .assistente-conversa:empty { padding-inline: 16px; }
+}
+.assistente-graficos { margin-block: 12px; }
+.assistente-graficos > div + div { margin-top: 16px; }
+.assistente-grafico {
+  margin: 0;
+  min-width: 0;
+  overflow: hidden;
+  color: var(--as-texto, #211933);
+  background: var(--as-fundo-grafico, #fff);
+  border: 1px solid var(--as-borda, #d8cde4);
+  border-radius: 12px;
+}
+.assistente-grafico-visor {
+  position: relative;
+  overflow: hidden;
+  height: clamp(260px, 39vh, 320px);
+  background: var(--as-fundo-grafico, #fff);
+}
+.assistente-em-pagina .assistente-grafico-visor { height: clamp(320px, 52vh, 560px); }
+.assistente-grafico-visor > canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  cursor: grab;
+}
+.assistente-grafico-visor > canvas:active { cursor: grabbing; }
+.assistente-grafico figcaption { padding: 10px 12px 4px; font-size: 14px; }
+.assistente-grafico figcaption ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  list-style: none;
+  margin: 4px 0 0;
+  padding: 0;
+  font-size: 13px;
+}
+.assistente-grafico figcaption li { display: flex; align-items: baseline; gap: 6px; min-width: 0; }
+.assistente-grafico figcaption li span { flex: 0 0 .7em; height: .7em; border-radius: 50%; }
+.assistente-grafico-controles { display: flex; gap: 6px; flex-wrap: wrap; padding: 4px 12px 10px; }
+.assistente-grafico-controles button,
+.assistente-grafico-dialogo > button {
+  appearance: none;
+  min-width: 32px;
+  min-height: 32px;
+  border: 1px solid var(--as-borda, #cfc2df);
+  border-radius: 7px;
+  background: var(--as-fundo-grafico, #f8f4fc);
+  color: inherit;
+  padding: 4px 9px;
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+}
+.assistente-grafico-controles button:hover,
+.assistente-grafico-dialogo > button:hover { border-color: currentColor; }
+.assistente-grafico-dialogo {
+  box-sizing: border-box;
+  width: min(960px, calc(100% - 20px));
+  max-height: calc(100dvh - 20px);
+  overflow: auto;
+  overflow-wrap: anywhere;
+  padding: clamp(8px, 2vw, 16px);
+  border: 1px solid var(--as-borda, #d8cde4);
+  border-radius: 14px;
+  background: var(--as-fundo-grafico, #fff);
+  color: var(--as-texto, #211933);
+}
+.assistente-grafico-dialogo::backdrop { background: rgb(15 12 28 / .65); }
+.assistente-grafico-dialogo > button { display: block; margin: 0 0 8px auto; }
+.assistente-grafico-dialogo .assistente-grafico-visor { height: clamp(260px, 65dvh, 720px); }
+html[data-tema="escuro"] :is(.assistente-grafico, .assistente-grafico-dialogo) {
+  --as-fundo-grafico: #18212f;
+  --as-borda: #58657b;
+  --as-texto: #f0e9ff;
+}

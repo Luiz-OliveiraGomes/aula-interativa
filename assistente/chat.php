@@ -21,9 +21,9 @@ $escapar = static fn(string $valor): string => htmlspecialchars($valor, ENT_QUOT
   <link rel="icon" href="/icon/favicon.svg" type="image/svg+xml">
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/css/tema.css">
-  <link rel="stylesheet" href="/css/assistente.css?v=20261214d">
+  <link rel="stylesheet" href="/css/assistente.css?v=20261214g">
   <script src="/js/tema.js" defer></script>
-  <script src="/js/assistente.js?v=20261214c" data-modo="pagina"
+  <script src="/js/assistente.js?v=20261214g" data-modo="pagina"
     data-atividade="<?= $escapar($atividade) ?>"
     data-titulo-pagina="<?= $escapar($titulo) ?>"
     data-voltar="<?= $escapar($voltar) ?>" defer></script>

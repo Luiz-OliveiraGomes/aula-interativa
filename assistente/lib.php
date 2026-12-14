@@ -547,6 +547,12 @@ function assistente_ferramentas(bool $comAcervo = true): array
     ]];
     $busca = $f('buscar_acervo', 'Busca nos materiais do curso (slides, explicações e exercícios resolvidos) e no acervo da atividade. Use antes de explicar um assunto ou resolver um exercício que ainda não está nos trechos recebidos.',
         ['consulta' => ['type' => 'string', 'description' => 'O que procurar, em português, como "teste de Leibniz" ou "convergência condicional".']], ['consulta']);
+    $numero = ['type' => 'number', 'minimum' => -1000000, 'maximum' => 1000000];
+    $sequencia = fn($min, $max) => ['type' => 'array', 'items' => $numero, 'minItems' => $min, 'maxItems' => $max];
+    $par = $sequencia(2, 2);
+    $trio = $sequencia(3, 3);
+    $expressao = ['type' => 'string', 'maxLength' => 200];
+    $coordenada = ['anyOf' => [$numero, $expressao, $par]];
     return array_merge($comAcervo ? [$busca] : [], [
         $f('derivar', 'Calcula simbolicamente a derivada de uma expressão em x. Use para conferir derivadas antes de afirmá-las.',
             ['expressao' => ['type' => 'string', 'description' => 'Expressão em x, como x^3 - 3x, sen(x^2) ou exp(x)/x.']], ['expressao']),
@@ -555,6 +561,25 @@ function assistente_ferramentas(bool $comAcervo = true): array
         $f('analisar_serie', 'Analisa numericamente a série de termo geral a_n: primeiros termos, se os sinais alternam, |a_n| para n grande, se |a_n| decresce, a razão |a_(n+1)/a_n|, somas parciais de a_n e de |a_n|. Use para conferir a conclusão de um exercício de séries. É evidência numérica, não prova.',
             ['termo' => ['type' => 'string', 'description' => 'Termo geral em n, como (-1)^(n+1)/n, (-1)^n*2^n/n!, cos(n)/n^2 ou exp(-n). Aceita n! para fatorial.'],
              'inicio' => ['type' => 'integer', 'description' => 'Primeiro índice da soma (padrão 1).']], ['termo']),
+        $f('desenhar_grafico', 'Desenha gráficos matemáticos interativos com a AulaGraph no balão da resposta. Use até 8 camadas. Expressões são fórmulas de até 200 caracteres, com * para multiplicar, ^ para potência e sem LaTeX. Use coordenadas numéricas finitas de -1000000 a 1000000 e intervalos crescentes. Título e rótulos são texto de até 100 caracteres. Se receber um erro, corrija a receita.',
+            ['tipo' => ['type' => 'string', 'enum' => ['2d', '3d']],
+             'titulo' => ['type' => 'string', 'maxLength' => 100],
+             'vista' => ['type' => 'object', 'properties' => ['x' => $par, 'y' => $par, 'z' => $par],
+                         'description' => 'Janela opcional com x e y, e z em 3D, cada eixo como [min, max]. Em 2D o padrão é [-5, 5] por eixo. Em 3D o enquadramento padrão é calculado pelas camadas.'],
+             'camadas' => ['type' => 'array', 'minItems' => 1, 'maxItems' => 8, 'items' => [
+                 'type' => 'object',
+                 'properties' => [
+                     'tipo' => ['type' => 'string', 'enum' => ['funcao', 'parametrica', 'polar', 'area', 'tangente', 'ponto', 'segmento', 'texto', 'campo', 'niveis', 'superficie', 'curva', 'vetor']],
+                     'rotulo' => ['type' => 'string', 'maxLength' => 100],
+                     'expr' => $expressao, 'f' => $expressao, 'g' => $expressao, 'r' => $expressao,
+                     'x' => $coordenada, 'y' => $coordenada, 'z' => ['anyOf' => [$numero, $expressao]],
+                     'a' => $numero, 'b' => $numero, 'x0' => $numero, 't' => $par,
+                     'de' => $par, 'ate' => $par, 'em' => $par, 'texto' => ['type' => 'string', 'maxLength' => 100],
+                     'niveis' => $sequencia(1, 8), 'origem' => $trio, 'componentes' => $trio,
+                 ],
+                 'required' => ['tipo'],
+                 'description' => 'Use só os campos da camada escolhida, além de tipo e rotulo opcional. Em 2D: funcao usa expr em x; parametrica usa expressões x,y em t e intervalo t:[min,max]; polar usa r em t e intervalo t; area usa f,g em x (g opcional, padrão 0) e números a,b com a<b; tangente usa f em x e número x0; ponto usa números x,y; segmento usa de,ate como pares; texto usa em como par e texto como string; campo usa expressões x,y em x e y; niveis usa expr em x e y e lista niveis com 1 a 8 números. Em 3D: superficie usa expr em x e y e intervalos x,y; curva usa expressões x,y,z em t e intervalo t; ponto usa números x,y,z; vetor usa origem e componentes, cada um com três números.',
+             ]]], ['tipo', 'camadas']),
     ]);
 }
 
@@ -595,6 +620,7 @@ Como agente de estudo, você explica assuntos e resolve exercícios:
 - Se o aluno pedir só uma dica ou ajuda para começar, dê uma dica e ofereça a resolução completa.
 - Se os trechos recebidos não bastarem, chame buscar_acervo. Se ainda assim não houver material, responda com o seu conhecimento, sem citar nada. Nunca cite trechos que não recebeu.
 - Confira as contas antes de afirmar resultados: derivar e avaliar para funções de x; analisar_serie para séries (termos, somas parciais, razão, decrescimento). Os números de analisar_serie são evidência, não prova: a justificativa precisa usar um teste.
+- Use desenhar_grafico quando o aluno pedir um gráfico ou quando ele ajudar na explicação, por exemplo em regiões de integração, tangentes, curvas de nível, superfícies e campos vetoriais. Use os mesmos limites, pontos de interseção e fórmulas da resposta. Envie só a receita JSON para a ferramenta e escreva a explicação no texto da resposta. Identifique as camadas com rótulos matemáticos curtos e sem dados pessoais.
 TXT;
 }
 

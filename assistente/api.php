@@ -83,8 +83,10 @@ function mensagens_validas($mensagens): array
             foreach (array_slice(is_array($m['tool_calls'] ?? null) ? $m['tool_calls'] : [], 0, 6) as $c) {
                 $nome = $c['function']['name'] ?? '';
                 if (!in_array($nome, $nomes, true)) continue;
+                // Uma receita pode ter oito camadas, cada uma com até três expressões.
+                $limiteArgumentos = $nome === 'desenhar_grafico' ? 16000 : 2000;
                 $chamadas[] = ['id' => texto_limitado($c['id'] ?? '', 80), 'type' => 'function', 'function' => [
-                    'name' => $nome, 'arguments' => texto_limitado($c['function']['arguments'] ?? '{}', 2000)]];
+                    'name' => $nome, 'arguments' => texto_limitado($c['function']['arguments'] ?? '{}', $limiteArgumentos)]];
             }
             if ($chamadas) $msg['tool_calls'] = $chamadas;
             $limpas[] = $msg;

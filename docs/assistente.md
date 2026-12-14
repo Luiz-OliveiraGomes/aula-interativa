@@ -10,7 +10,7 @@ O protótipo começou na atividade Derivada. Agora o painel atende Cálculo I, C
 - `assistente/lib.php`: busca por termos (BM25 com radical simples, sem mbstring), busca semântica opcional e combinação das duas, montagem do prompt e chamada ao serviço.
 - `assistente/api.php`: endpoint `POST`. Descarta mensagens de sistema vindas do navegador, limita o tamanho das mensagens e aceita só as ferramentas conhecidas. O limite é de 60 solicitações por hora por IP. O roteador local do 8081 usa um contador próprio de 180 solicitações por hora para conexões da própria máquina. Ao atingir a cota, a resposta informa o tempo até a próxima vaga. Sem chave, responde em modo de demonstração com os trechos encontrados.
 - `js/assistente.js` e `css/assistente.css`: painel aberto por um ícone no canto da página (`data-modo="flutuante"`, usado na prévia) ou embutido no fim da atividade (sem o atributo). Quando a página tem os botões fixos de Ajuda e de tema, o ícone fica logo acima deles. O painel tem sugestões, citações `[id]` ligadas às fontes, selo de revisão de cada material, conferências feitas e MathJax. O painel envia o estado da atividade (campos, caixas marcadas e resultado mostrado).
-- Ferramentas do agente: `buscar_acervo` (no servidor), `derivar` e `avaliar` (no navegador, com o interpretador da AulaGraph). O modelo pede a ferramenta, o painel executa e devolve o resultado, até 4 rodadas. Se o modelo recusar ferramentas, o servidor repete o pedido só com o RAG.
+- O servidor executa `buscar_acervo`. O painel executa `derivar`, `avaliar`, `analisar_serie` e `desenhar_grafico` no navegador com a AulaGraph, em até cinco rodadas de ferramentas. Se o modelo recusar ferramentas, o servidor repete o pedido só com o RAG.
 - `assistente/.htaccess`: no Apache, só `api.php` fica acessível.
 
 ## Todas as atividades
@@ -33,6 +33,12 @@ O botão também aparece nas páginas que não são atividades, com `data-ativid
 
 O botão **Abrir em nova aba** abre o chat em /assistente/chat.php. A nova aba recebe a conversa, o rascunho e um retrato do estado da atividade da aba de origem no momento da abertura. A transferência acontece no navegador entre as duas abas e o conteúdo fica em memória.
 
+### Gráficos nas respostas
+
+`desenhar_grafico` recebe uma receita matemática em JSON. A AulaGraph valida as expressões e desenha as camadas 2D ou 3D na resposta, com legenda, zoom e botão **Ampliar**. Os gráficos podem ser arrastados em 2D e girados em 3D. O modelo recebe apenas um resumo curto ou um erro de validação. Veja os exemplos em [Gráficos exatos no Aula Assistente](assistente-graficos.md).
+
+A nova aba recebe as receitas junto com as respostas. O armazenamento de sessão preserva até 12 receitas por aba e atividade para redesenhá-las ao recarregar a página. A conversa, o rascunho e os anexos ficam em memória. **Nova conversa** apaga as receitas daquela aba e atividade.
+
 O visual dessa página foi feito em 14/12/2026, a pedido do Luiz. Ele fica no bloco "Página própria do chat", no fim de `css/assistente.css`:
 - cabeçalho roxo do site com a marca do assistente;
 - coluna central de até 860 px;
@@ -42,6 +48,15 @@ O visual dessa página foi feito em 14/12/2026, a pedido do Luiz. Ele fica no bl
 - tema escuro e celular.
 
 A `chat.php` passou a carregar as fontes do site (DM Sans e Bricolage Grotesque).
+
+**Painel flutuante nas atividades (14/12, `assistente.css?v=20261214e`):** o painel aberto pelo botão "Aula Assistente" ganhou o mesmo visual da página própria. As regras ficam no bloco "Painel flutuante nas atividades", no fim de `css/assistente.css`:
+- cabeçalho roxo com o selo ✦ e botões em pílula;
+- convite "Como posso ajudar?" com ícone na conversa vazia;
+- balões arredondados e sugestões em pílula;
+- campo de pergunta numa caixa branca com o botão em gradiente;
+- tema escuro e celular.
+
+O HTML e o JS do painel não mudaram.
 
 ## Serviço de reserva
 
@@ -230,6 +245,7 @@ Com a chave configurada, `php tools/assistente-indexar.php calc1-derivada` gera 
 
 - `php tests/check-assistente.php`: estrutura e cobertura dos guias, links das fontes, 12 consultas da Derivada, 27 de Séries Alternadas, 24 das quatro disciplinas, 10 de Cálculo III e 12 de Cálculo II (com prefixo, LaTeX fechado e ausência de dados pessoais nos itens `c3-` e `c2-`). Os testes conferem se a fonte esperada aparece entre os dois primeiros resultados.
 - `node tests/check-assistente.cjs`: ferramentas de conta, incluindo `analisar_serie` (harmônica alternada, fatoriais, índice k, erros), e formatação (escape de HTML, citações, fórmulas protegidas, links).
+- `node tests/check-assistente-graficos.cjs` verifica as receitas 2D e 3D, os limites de entrada, o bloqueio de expressões inválidas e o resumo enviado ao modelo.
 
 ## Pendências
 

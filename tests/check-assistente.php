@@ -245,7 +245,11 @@ confere($fonte['url'] === '/materiais/cdi2-series-alternadas.pdf' && str_contain
 $geral = assistente_prompt_geral([], 'Início', assistente_buscar(ASSISTENTE_GERAL, 'teste de Leibniz')[0]);
 confere(str_contains($geral, '[sa-leibniz]') && str_contains($geral, 'resolva por completo') && str_contains($geral, 'analisar_serie'), 'prompt geral com trechos e regras do agente');
 $nomes = array_map(fn($f) => $f['function']['name'], assistente_ferramentas(true));
-confere($nomes === ['buscar_acervo', 'derivar', 'avaliar', 'analisar_serie'], 'ferramentas do agente: ' . implode(', ', $nomes));
+confere($nomes === ['buscar_acervo', 'derivar', 'avaliar', 'analisar_serie', 'desenhar_grafico'], 'ferramentas do agente: ' . implode(', ', $nomes));
+confere(str_contains($geral, 'Use desenhar_grafico') && str_contains(assistente_regras_agente(), 'pontos de interseção'), 'prompt orienta quando desenhar gráficos');
+$ferramentasSemAcervo = assistente_ferramentas(false);
+$grafico = end($ferramentasSemAcervo)['function'];
+confere($grafico['name'] === 'desenhar_grafico' && $grafico['parameters']['properties']['camadas']['maxItems'] === 8, 'gráfico também disponível sem acervo, com até oito camadas');
 
 // Cosseno
 $casosPdfs = [
