@@ -4,9 +4,9 @@
 <link rel="stylesheet" href="/css/activity-extras.css?v=20261214z">
 <script type="text/x-mathjax-config">MathJax.Hub.Config({showMathMenu:false,messageStyle:'none',tex2jax:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']],processEscapes:true},CommonHTML:{linebreaks:{automatic:false}}});</script>
 <script src="/vendor/mathjax/MathJax.js?config=TeX-MML-AM_CHTML" async></script>
-<script src="/js/local-ui.js?v=20261128-integrais" defer></script><script src="/js/navigation.js?v=20261214z" defer></script><script src="/js/visits.js?v=20261128-integrais" defer></script><script src="/js/fullscreen-parameters.js" defer></script>
+<script src="/js/local-ui.js?v=20261128-integrais" defer></script><script src="/js/navigation.js?v=20261214-aluno" defer></script><script src="/js/visits.js?v=20261128-integrais" defer></script><script src="/js/fullscreen-parameters.js" defer></script>
 <script src="/js/aula-expr.js?v=20261201-2" defer></script><script src="/js/aula-plot.js?v=20261201-2" defer></script><script src="/js/parametro-digitado.js?v=20261201-1" defer></script><script src="/js/aula-atividade.js?v=20261201-2" defer></script><script src="/js/three/three.min.js"></script><script src="/js/canvas-renderer.js?v=20261126-6"></script><script src="/js/aula-graph/expr.js?v=20261213c"></script><script src="/js/aula-graph/curvas-nivel.js?v=20261213c"></script><script src="/js/aula-graph/malha-implicita.js?v=20261213c"></script><script src="/js/aula-graph/espaco.js?v=20261213c"></script><script src="/js/three/OrbitControls.js"></script>
-<script src="/js/activity-extras.js?v=20261214z" defer></script>
+<script src="/js/activity-extras.js?v=20261214a2" defer></script>
   <!-- tema claro/escuro --><script>(function(){try{var t=localStorage.getItem("aula-tema");if(t!=="claro"&&t!=="escuro")t=window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"escuro":"claro";document.documentElement.setAttribute("data-tema",t)}catch(e){}})();</script><link rel="stylesheet" href="/css/tema-escuro.css?v=20261201-tema"><link rel="stylesheet" href="/css/tema.css?v=20261201-tema"><script src="/js/tema.js?v=20261201-tema" defer></script><!-- /tema -->
 <style>
 .quad-canvas{display:block;border-radius:10px;border:1px solid #eee3f5;touch-action:none;cursor:grab;background:#fff}
@@ -53,7 +53,17 @@ html[data-tema="escuro"] .nivel-lab:fullscreen,html[data-tema="escuro"] .nivel-l
   .nivel-ferramentas { display:flex; flex-wrap:wrap; gap:8px }
   .nivel-lab svg[tabindex] { touch-action:pan-y }
 }
-</style><link rel="stylesheet" href="/css/pagina-enxuta.css?v=1"><script src="/js/pagina-enxuta.js?v=1" defer></script><link rel="stylesheet" href="/css/contas-calculo.css"><script src="/js/nerdamer/nerdamer.core.js" defer></script><script src="/js/nerdamer/Calculus.js" defer></script><script src="/js/nerdamer/Extra.js" defer></script><script src="/js/contas-calculo.js" defer></script><link rel="stylesheet" href="/css/manual-atividade.css"><script src="/js/manual-atividade.js?v=20261204" defer></script><link rel="stylesheet" href="/css/ajuda.css?v=20261214z"><script src="/js/ajuda-dados.js" defer></script><script src="/js/ajuda-interface.js?v=20261214z" defer></script><script src="/js/ajuda-quiz.js" defer></script><script src="/js/ajuda.js?v=20261214z" defer></script><link rel="stylesheet" href="/css/movimento.css?v=20261204-cabecalho2"><script src="/js/movimento.js?v=20261204-cabecalho2" defer></script><link rel="stylesheet" href="/css/assistente.css?v=20261214d">
+/* Como nas demais atividades: parâmetros numa coluna à esquerda, gráfico à direita (14/12/2026). */
+.nivel-lado>.nivel-controles { grid-template-columns:minmax(0,1fr) }
+.nivel-lado>[role=status]:empty { display:none }
+@media (min-width:901px) {
+  .nivel-lab[data-grafico-nivel="divergencia"] { display:grid; grid-template-columns:minmax(270px,340px) minmax(0,1fr); grid-template-rows:auto auto auto 1fr; column-gap:24px; align-items:start }
+  .nivel-lab[data-grafico-nivel="divergencia"]>* { grid-column:2; min-width:0 }
+  .nivel-lab[data-grafico-nivel="divergencia"]>.nivel-lado { grid-column:1; grid-row:1 / span 4 }
+  .nivel-lab[data-grafico-nivel="divergencia"]>p:not([role]) { margin:0 0 8px }
+  .nivel-lab[data-grafico-nivel="divergencia"]>output { margin-top:0 }
+}
+</style><link rel="stylesheet" href="/css/pagina-enxuta.css?v=1"><script src="/js/pagina-enxuta.js?v=1" defer></script><link rel="stylesheet" href="/css/contas-calculo.css"><script src="/js/nerdamer/nerdamer.core.js" defer></script><script src="/js/nerdamer/Calculus.js" defer></script><script src="/js/nerdamer/Extra.js" defer></script><script src="/js/contas-calculo.js" defer></script><link rel="stylesheet" href="/css/manual-atividade.css"><script src="/js/manual-atividade.js?v=20261204" defer></script><link rel="stylesheet" href="/css/ajuda.css?v=20261214z"><script src="/js/ajuda-dados.js" defer></script><script src="/js/ajuda-interface.js?v=20261214z" defer></script><script src="/js/ajuda-quiz.js" defer></script><script src="/js/ajuda.js?v=20261214z" defer></script><link rel="stylesheet" href="/css/movimento.css?v=20261204-cabecalho2"><script src="/js/movimento.js?v=20261204-cabecalho2" defer></script><link rel="stylesheet" href="/css/assistente.css?v=20261214g">
 <link rel="stylesheet" href="/css/cabin-calculo.css?v=20261213">
 <link rel="stylesheet" href="/css/leitura.css?v=20261213c">
 </head><body data-fonte="cabin" class="activity-page calculus-page act2d-page" data-activity="teorema-da-divergencia" data-nav-section="calculo"><header class="home-header">
@@ -89,7 +99,7 @@ html[data-tema="escuro"] .nivel-lab:fullscreen,html[data-tema="escuro"] .nivel-l
 <section class="learning-intro"><p>Se \(\mathbf F\) é continuamente diferenciável numa região que contém o sólido \(\Omega\), o fluxo pela sua fronteira fechada \(S=\partial\Omega\), orientada pela normal exterior, é igual à integral da divergência no volume.</p><p>\[\mathop{\unicode{x222F}}_{S}\mathbf F\cdot\mathbf n\,dS=\iiint_\Omega\nabla\cdot\mathbf F\,dV.\]</p>
 <h2>Explore no gráfico</h2>
 <div class="nivel-lab" data-grafico-nivel="divergencia">
-<div class="nivel-controles"><label>Campo vetorial <select data-modelo><option value="saida">(x, y, z) — saída radial</option><option value="entrada">(−x, −y, −z) — entrada radial</option><option value="uniforme">(1, 0, 0) — campo uniforme</option><option value="rotacao">(−y, x, 0) — rotação</option></select></label><label>Raio R <input data-valor type="range" min=".5" max="3" step=".1" value="2"></label><label>Exibição <select data-modo><option value="malha">Malha</option><option value="sem-malha">Sem malha (translúcida)</option><option value="macico">Maciço (opaco)</option></select></label></div>
+<div class="nivel-lado"><div class="nivel-controles"><label>Campo vetorial <select data-modelo><option value="saida">(x, y, z) — saída radial</option><option value="entrada">(−x, −y, −z) — entrada radial</option><option value="uniforme">(1, 0, 0) — campo uniforme</option><option value="rotacao">(−y, x, 0) — rotação</option></select></label><label>Raio R <input data-valor type="range" min=".5" max="3" step=".1" value="2"></label><label>Exibição <select data-modo><option value="malha">Malha</option><option value="sem-malha">Sem malha (translúcida)</option><option value="macico">Maciço (opaco)</option></select></label></div></div>
 <p id="instrucoes-3d">Arraste o gráfico para girar. Com o gráfico em foco, use as setas para girar, + ou − para ajustar o zoom e 0 para restaurar a vista.</p>
 <svg role="img" aria-label="Esfera fechada e vetores do campo na fronteira" aria-describedby="instrucoes-3d" tabindex="0" viewBox="0 0 640 345"></svg>
 <div class="nivel-ferramentas"><label class="nivel-plano"><input type="checkbox" data-plano checked> Plano xy</label><button type="button" class="btn btn-default" data-menos aria-label="Diminuir zoom">−</button><button type="button" class="btn btn-default" data-mais aria-label="Aumentar zoom">+</button><button type="button" class="btn btn-default" data-reset>Restaurar vista</button><button type="button" class="btn btn-default" data-tela-cheia aria-pressed="false">Tela cheia</button></div>
@@ -101,5 +111,5 @@ html[data-tema="escuro"] .nivel-lab:fullscreen,html[data-tema="escuro"] .nivel-l
         <img alt="ECT" src="../imagens/ect-logo.png">
         Escola de Ciências e Tecnologia - UFRN
         <img alt="UFRN" src="../imagens/ufrn-logo.png">
-    </footer><script src="js/divergencia-aulagraph.js?v=20261213d" defer></script><script src="/js/assistente.js?v=20261214c" data-atividade="teorema-da-divergencia" data-modo="flutuante" defer></script>
+    </footer><script src="js/divergencia-aulagraph.js?v=20261214a" defer></script><script src="/js/assistente.js?v=20261214g" data-atividade="teorema-da-divergencia" data-modo="flutuante" defer></script>
 </body></html>

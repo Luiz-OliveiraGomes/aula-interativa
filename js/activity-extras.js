@@ -116,6 +116,97 @@
     return location.pathname.endsWith('/index-original.html') ? 'original' : '';
   }
 
+  // Progresso do aluno: só com login (conta do aluno com código da turma, docs/login-aluno.md).
+  // js/aluno-progresso.js traz da conta as atividades abertas e as melhores notas e registra esta abertura.
+  // Sem login, nada é pedido nem guardado, e a página fica como antes.
+  var progresso = null;
+
+  function visitada(slug) {
+    return !!(progresso && progresso.atividades && progresso.atividades[slug.normalize('NFC')]);
+  }
+
+  // Carrega js/aluno-progresso.js só quando há a marca de aluno logado.
+  function carregarAluno() {
+    return new Promise(function (pronto) {
+      if (window.AulaAluno) return pronto(window.AulaAluno);
+      if (!/(?:^|;\s*)aula_aluno_logado=1(?:;|$)/.test(document.cookie)) return pronto(null);
+      var s = document.createElement('script');
+      s.src = '/js/aluno-progresso.js?v=20261214a1';
+      s.onload = function () { pronto(window.AulaAluno || null); };
+      s.onerror = function () { pronto(null); };
+      document.head.append(s);
+    });
+  }
+
+  // Depois de carregar o progresso: "Você já abriu X de N", ✓ em Anterior/Próxima e a melhor nota no quiz.
+  function mostrarProgresso(found, slug) {
+    if (!found) return;
+    var pos = document.querySelector('.aula-trail-top .aula-trail-pos');
+    if (pos && !pos.querySelector('.aula-trail-feito')) {
+      var feitas = found.trail.items.filter(function (i) { return visitada(i[0]); }).length;
+      var feito = el('span', 'aula-trail-feito', 'Você já abriu ' + feitas + ' de ' + found.trail.items.length);
+      feito.title = 'Guardado na sua conta';
+      pos.append(feito);
+    }
+    document.querySelectorAll('.aula-trail-nav a[data-atividade]').forEach(function (a) {
+      if (!visitada(a.dataset.atividade) || a.querySelector('.aula-trail-visto')) return;
+      var visto = el('span', 'aula-trail-visto', '✓');
+      visto.title = 'Você já abriu esta atividade';
+      visto.setAttribute('aria-label', 'já aberta');
+      (a.querySelector('.aula-trail-title') || a).append(visto);
+    });
+    var melhor = progresso.notas ? progresso.notas[slug] : undefined;
+    var card = document.querySelector('.aula-quiz-card');
+    if (card && typeof melhor === 'number' && !card.querySelector('.aula-quiz-melhor')) {
+      card.querySelector('.aula-quiz-go').after(el('p', 'aula-quiz-melhor', 'Sua melhor nota: ' + melhor + '%'));
+    }
+  }
+
+  function registrarVisita(slug, found) {
+    carregarAluno().then(function (aluno) {
+      if (!aluno) return null;
+      return aluno.estado().then(function (e) {
+        if (!e) return;
+        progresso = e;
+        aluno.enviar({ tipo: 'abertura', atividade: slug });
+        if (!progresso.atividades[slug]) progresso.atividades[slug] = { vezes: 1, ultima: Date.now() };
+        mostrarProgresso(found, slug);
+      });
+    });
+  }
+
+  // Contador somado para o painel do professor (api/uso.php): uma abertura por atividade e por sessão da aba.
+  // Não manda nada que identifique o aluno.
+  function contarAbertura(slug) {
+    try {
+      var chave = 'aula-uso-aberta:' + slug;
+      if (sessionStorage.getItem(chave)) return;
+      sessionStorage.setItem(chave, '1');
+      fetch('/api/uso.php', { method: 'POST', keepalive: true, credentials: 'omit',
+        headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ tipo: 'abertura', atividade: slug }) }).catch(function () {});
+    } catch (e) {}
+  }
+
+  function estilosProgresso() {
+    if (document.getElementById('aula-progresso-estilos')) return;
+    var s = document.createElement('style');
+    s.id = 'aula-progresso-estilos';
+    s.textContent = '.aula-trail-feito{display:inline-block;margin-left:8px;padding:1px 9px;border-radius:999px;background:#e8f6ef;color:#1d6b46;font-size:.92em;font-weight:600}'
+      + 'html[data-tema="escuro"] .aula-trail-feito{background:#173527;color:#9ce0bd}'
+      + '.aula-trail-visto{margin-left:6px;color:#1d6b46;font-weight:700}'
+      + 'html[data-tema="escuro"] .aula-trail-visto{color:#9ce0bd}';
+    document.head.append(s);
+  }
+
+  function carregarProjetor() {
+    if (document.querySelector('script[data-modo-projetor]')) return;
+    var s = document.createElement('script');
+    s.src = '/js/modo-projetor.js?v=20261214p8';
+    s.defer = true;
+    s.setAttribute('data-modo-projetor', '');
+    document.head.append(s);
+  }
+
   function link(item, label, cls) {
     var a = el('a', cls);
     var version = AULAGRAPH_PREVIEW.has(item[0]) ? activityVersion() : '';
@@ -124,6 +215,7 @@
     var small = el('span', 'aula-trail-dir', label);
     var title = el('span', 'aula-trail-title', item[1]);
     a.append(small, title);
+    a.dataset.atividade = item[0];
     return a;
   }
 
@@ -221,10 +313,6 @@
     a.href = '/quiz/?atividade=' + encodeURIComponent(slug)
       + (version ? '&versao=' + version : '');
     section.append(h, p, a);
-    try {
-      var melhor = localStorage.getItem('aula-melhor-nota:' + slug);
-      if (melhor !== null) section.append(el('p', '', 'Sua melhor nota neste navegador: ' + melhor + '%'));
-    } catch (e) {}
     var mats = MAT[slug];
     if (mats) {
       var box = el('div', 'aula-materials');
@@ -244,10 +332,12 @@
   function init() {
     if (!document.body || !document.body.classList.contains('activity-page')) return;
     addMenuLink();
+    carregarProjetor();
     if (document.querySelector('.aula-quiz, .aula-trail-nav')) return;
     var slug = currentSlug();
     var found = findTrail(slug);
-    try { if (slug) localStorage.setItem('aula-visitada:' + slug, '1'); } catch (e) {}
+    if (slug && !/\/index-original\.html$/.test(location.pathname)) contarAbertura(slug);
+    estilosProgresso();
     var footer = document.querySelector('body > footer');
     var header = document.querySelector('body > header.home-header');
     var wrap = el('div', 'aula-extras');
@@ -260,6 +350,7 @@
       var top = buildTrailTop(found);
       if (header) header.after(top); else document.body.prepend(top);
     }
+    if (slug) registrarVisita(slug, found);
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);

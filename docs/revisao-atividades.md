@@ -20,6 +20,17 @@ O que essa passada **não** cobre:
 - Gráficos 3D (WebGL) não foram checados quanto a ficarem em branco.
 - A comparação visual, dos pontos arrastáveis e das legendas fica para a 2ª passada.
 
+## Ajustes pedidos pelo Luiz
+
+- **Teorema da Divergência (14/12/2026):** os parâmetros ficavam em cima do gráfico, fora do padrão do site. Agora ficam numa coluna à esquerda e o gráfico à direita, em telas a partir de 901 px. Mudanças:
+  - **HTML:** `.nivel-lado` envolve os controles;
+  - **CSS:** no `<style>` da página;
+  - **Script:** `divergencia-aulagraph.js?v=20261214a` põe o editor P, Q, R dentro da coluna.
+
+  No celular, os controles continuam em cima. O modo projetor também mantém os parâmetros ao lado.
+
+  Curvas de nível, Superfícies de nível e Derivadas parciais usam o mesmo `.nivel-lab` com controles em cima. O Luiz pediu para mudar **só** a Divergência.
+
 ## 2ª passada: comparação visual, atividade por atividade (a fazer)
 
 Para cada atividade, abrir a nova e a original lado a lado e conferir:

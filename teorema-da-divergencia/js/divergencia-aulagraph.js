@@ -34,7 +34,7 @@
   const erro = document.createElement('p');
   erro.setAttribute('role', 'status');
   editor.append(aplicar);
-  painel.prepend(editor, erro);
+  (painel.querySelector('.nivel-lado') || painel).prepend(editor, erro);
   editor.addEventListener('submit', ev => {
     ev.preventDefault();
     try {
