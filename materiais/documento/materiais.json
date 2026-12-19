@@ -1783,5 +1783,495 @@
         "metadados": "8 páginas · PDF"
       }
     ]
+  },
+  "algebra-espacos-vetoriais": {
+    "id": "algebra-espacos-vetoriais",
+    "titulo": "Espaços vetoriais",
+    "disciplina": "Álgebra Linear",
+    "tipo": "Notas de aula",
+    "autor": "",
+    "resumo": "Capítulo 4 · Subespaços, bases, dimensão, soma direta e mudança de base.",
+    "metadados": "8 páginas · PDF · 0,2 MB",
+    "topicos": [],
+    "relacionados": [],
+    "secao": "algebra-linear",
+    "arquivos": [
+      {
+        "url": "algebra-linear/espacos-vetoriais.pdf",
+        "formato": "pdf",
+        "rotulo": "PDF original"
+      }
+    ]
+  },
+  "algebra-exercicios-capitulo-4": {
+    "id": "algebra-exercicios-capitulo-4",
+    "titulo": "Exercícios do capítulo 4",
+    "disciplina": "Álgebra Linear",
+    "tipo": "Lista",
+    "autor": "",
+    "resumo": "Subespaços, combinação linear, bases e mudança de coordenadas.",
+    "metadados": "4 páginas · PDF · 0,1 MB",
+    "topicos": [],
+    "relacionados": [],
+    "secao": "algebra-linear",
+    "arquivos": [
+      {
+        "url": "algebra-linear/exercicios-capitulo-4.pdf",
+        "formato": "pdf",
+        "rotulo": "PDF original"
+      }
+    ]
+  },
+  "algebra-transformacoes-lineares": {
+    "id": "algebra-transformacoes-lineares",
+    "titulo": "Transformações lineares",
+    "disciplina": "Álgebra Linear",
+    "tipo": "Notas de aula",
+    "autor": "",
+    "resumo": "Capítulo 5 · Núcleo, imagem, representação matricial e mudança de base.",
+    "metadados": "9 páginas · PDF · 0,2 MB",
+    "topicos": [],
+    "relacionados": [],
+    "secao": "algebra-linear",
+    "arquivos": [
+      {
+        "url": "algebra-linear/transformacoes-lineares.pdf",
+        "formato": "pdf",
+        "rotulo": "PDF original"
+      }
+    ]
+  },
+  "algebra-exercicios-capitulo-5": {
+    "id": "algebra-exercicios-capitulo-5",
+    "titulo": "Exercícios do capítulo 5",
+    "disciplina": "Álgebra Linear",
+    "tipo": "Lista",
+    "autor": "",
+    "resumo": "Linearidade, composição, núcleo, imagem e transformações no plano.",
+    "metadados": "6 páginas · PDF · 0,1 MB",
+    "topicos": [],
+    "relacionados": [],
+    "secao": "algebra-linear",
+    "arquivos": [
+      {
+        "url": "algebra-linear/exercicios-capitulo-5.pdf",
+        "formato": "pdf",
+        "rotulo": "PDF original"
+      }
+    ]
+  },
+  "algebra-produtos-internos": {
+    "id": "algebra-produtos-internos",
+    "titulo": "Produtos internos",
+    "disciplina": "Álgebra Linear",
+    "tipo": "Notas de aula",
+    "autor": "",
+    "resumo": "Seção 6.1 · Definição, norma e produtos internos definidos por matrizes.",
+    "metadados": "13 páginas · PDF · 1,0 MB",
+    "topicos": [],
+    "relacionados": [],
+    "secao": "algebra-linear",
+    "arquivos": [
+      {
+        "url": "algebra-linear/produtos-internos.pdf",
+        "formato": "pdf",
+        "rotulo": "PDF original"
+      }
+    ]
+  },
+  "algebra-angulo-e-ortogonalidade": {
+    "id": "algebra-angulo-e-ortogonalidade",
+    "titulo": "Ângulo e ortogonalidade",
+    "disciplina": "Álgebra Linear",
+    "tipo": "Notas de aula",
+    "autor": "",
+    "resumo": "Seção 6.2 · Cauchy–Schwarz, distância e complemento ortogonal.",
+    "metadados": "17 páginas · PDF · 1,0 MB",
+    "topicos": [],
+    "relacionados": [],
+    "secao": "algebra-linear",
+    "arquivos": [
+      {
+        "url": "algebra-linear/angulo-e-ortogonalidade.pdf",
+        "formato": "pdf",
+        "rotulo": "PDF original"
+      }
+    ]
+  },
+  "algebra-gram-schmidt": {
+    "id": "algebra-gram-schmidt",
+    "titulo": "Bases ortogonais e Gram–Schmidt",
+    "disciplina": "Álgebra Linear",
+    "tipo": "Notas de aula",
+    "autor": "",
+    "resumo": "Seção 6.3 · Coordenadas, projeção ortogonal e ortonormalização.",
+    "metadados": "21 páginas · PDF · 1,5 MB",
+    "topicos": [],
+    "relacionados": [],
+    "secao": "algebra-linear",
+    "arquivos": [
+      {
+        "url": "algebra-linear/gram-schmidt.pdf",
+        "formato": "pdf",
+        "rotulo": "PDF original"
+      }
+    ]
+  },
+  "algebra-autovalores-e-autovetores": {
+    "id": "algebra-autovalores-e-autovetores",
+    "titulo": "Autovalores e autovetores",
+    "disciplina": "Álgebra Linear",
+    "tipo": "Notas de aula",
+    "autor": "",
+    "resumo": "Seção 7.1 · Polinômio característico, autoespaços e autovalores complexos.",
+    "metadados": "15 páginas · PDF · 0,9 MB",
+    "topicos": [],
+    "relacionados": [],
+    "secao": "algebra-linear",
+    "arquivos": [
+      {
+        "url": "algebra-linear/autovalores-e-autovetores.pdf",
+        "formato": "pdf",
+        "rotulo": "PDF original"
+      }
+    ]
+  },
+  "algebra-diagonalizacao": {
+    "id": "algebra-diagonalizacao",
+    "titulo": "Diagonalização",
+    "disciplina": "Álgebra Linear",
+    "tipo": "Notas de aula",
+    "autor": "",
+    "resumo": "Seção 7.2 · Base de autovetores e critérios de diagonalização.",
+    "metadados": "14 páginas · PDF · 0,4 MB",
+    "topicos": [],
+    "relacionados": [],
+    "secao": "algebra-linear",
+    "arquivos": [
+      {
+        "url": "algebra-linear/diagonalizacao.pdf",
+        "formato": "pdf",
+        "rotulo": "PDF original"
+      }
+    ]
+  },
+  "algebra-diagonalizacao-ortogonal": {
+    "id": "algebra-diagonalizacao-ortogonal",
+    "titulo": "Diagonalização ortogonal",
+    "disciplina": "Álgebra Linear",
+    "tipo": "Notas de aula",
+    "autor": "",
+    "resumo": "Seção 7.3 · Matrizes simétricas, autovetores ortonormais e aplicações.",
+    "metadados": "15 páginas · PDF · 0,5 MB",
+    "topicos": [],
+    "relacionados": [],
+    "secao": "algebra-linear",
+    "arquivos": [
+      {
+        "url": "algebra-linear/diagonalizacao-ortogonal.pdf",
+        "formato": "pdf",
+        "rotulo": "PDF original"
+      }
+    ]
+  },
+  "algebra-semelhanca": {
+    "id": "algebra-semelhanca",
+    "titulo": "Semelhança",
+    "disciplina": "Álgebra Linear",
+    "tipo": "Notas de aula",
+    "autor": "",
+    "resumo": "Seção 8.5 · Matrizes do mesmo operador em bases diferentes.",
+    "metadados": "9 páginas · PDF · 0,4 MB",
+    "topicos": [],
+    "relacionados": [],
+    "secao": "algebra-linear",
+    "arquivos": [
+      {
+        "url": "algebra-linear/semelhanca.pdf",
+        "formato": "pdf",
+        "rotulo": "PDF original"
+      }
+    ]
+  },
+  "algebra-formas-quadraticas": {
+    "id": "algebra-formas-quadraticas",
+    "titulo": "Formas quadráticas e seções cônicas",
+    "disciplina": "Álgebra Linear",
+    "tipo": "Notas de aula",
+    "autor": "",
+    "resumo": "Seções 9.5 e 9.6 · Classificação por autovalores e rotação de eixos.",
+    "metadados": "15 páginas · PDF · 0,8 MB",
+    "topicos": [],
+    "relacionados": [],
+    "secao": "algebra-linear",
+    "arquivos": [
+      {
+        "url": "algebra-linear/formas-quadraticas.pdf",
+        "formato": "pdf",
+        "rotulo": "PDF original"
+      }
+    ]
+  },
+  "algebra-lista-3": {
+    "id": "algebra-lista-3",
+    "titulo": "Lista 3 · Produto interno e autovalores",
+    "disciplina": "Álgebra Linear",
+    "tipo": "Lista",
+    "autor": "",
+    "resumo": "Produtos internos, projeções, Gram–Schmidt e diagonalização, com gabarito.",
+    "metadados": "4 páginas · PDF · 0,2 MB",
+    "topicos": [],
+    "relacionados": [],
+    "secao": "algebra-linear",
+    "arquivos": [
+      {
+        "url": "algebra-linear/lista-3.pdf",
+        "formato": "pdf",
+        "rotulo": "PDF original"
+      }
+    ]
+  },
+  "algebra-lista-4": {
+    "id": "algebra-lista-4",
+    "titulo": "Lista 4 · Diagonalização e cônicas",
+    "disciplina": "Álgebra Linear",
+    "tipo": "Lista",
+    "autor": "",
+    "resumo": "Diagonalização ortogonal, semelhança e formas quadráticas, com gabarito. O cabeçalho do PDF diz Lista 3.",
+    "metadados": "4 páginas · PDF · 0,2 MB",
+    "topicos": [],
+    "relacionados": [],
+    "secao": "algebra-linear",
+    "arquivos": [
+      {
+        "url": "algebra-linear/lista-4.pdf",
+        "formato": "pdf",
+        "rotulo": "PDF original"
+      }
+    ]
+  },
+  "algebra-solucao-avaliacao-1": {
+    "id": "algebra-solucao-avaliacao-1",
+    "titulo": "Solução da Avaliação 1",
+    "disciplina": "Álgebra Linear",
+    "tipo": "Gabarito",
+    "autor": "",
+    "resumo": "Base de subespaço, mudanças de coordenadas e transformações lineares.",
+    "metadados": "3 páginas · PDF · 0,2 MB",
+    "topicos": [],
+    "relacionados": [],
+    "secao": "algebra-linear",
+    "arquivos": [
+      {
+        "url": "algebra-linear/solucao-avaliacao-1.pdf",
+        "formato": "pdf",
+        "rotulo": "PDF original"
+      }
+    ]
+  },
+  "algebra-solucao-avaliacao-2": {
+    "id": "algebra-solucao-avaliacao-2",
+    "titulo": "Solução da Avaliação 2",
+    "disciplina": "Álgebra Linear",
+    "tipo": "Gabarito",
+    "autor": "",
+    "resumo": "Matrizes em bases distintas, complemento ortogonal e autovalores.",
+    "metadados": "4 páginas · PDF · 0,1 MB",
+    "topicos": [],
+    "relacionados": [],
+    "secao": "algebra-linear",
+    "arquivos": [
+      {
+        "url": "algebra-linear/solucao-avaliacao-2.pdf",
+        "formato": "pdf",
+        "rotulo": "PDF original"
+      }
+    ]
+  },
+  "algebra-solucao-avaliacao-3": {
+    "id": "algebra-solucao-avaliacao-3",
+    "titulo": "Solução da Avaliação 3",
+    "disciplina": "Álgebra Linear",
+    "tipo": "Gabarito",
+    "autor": "",
+    "resumo": "Diagonalização, forma quadrática e mudança de eixos de uma cônica.",
+    "metadados": "5 páginas · PDF · 0,2 MB",
+    "topicos": [],
+    "relacionados": [],
+    "secao": "algebra-linear",
+    "arquivos": [
+      {
+        "url": "algebra-linear/solucao-avaliacao-3.pdf",
+        "formato": "pdf",
+        "rotulo": "PDF original"
+      }
+    ]
+  },
+  "teoria-de-superficies-resolucoes": {
+    "id": "teoria-de-superficies-resolucoes",
+    "titulo": "Teoria de Superfícies",
+    "disciplina": "Cálculo III",
+    "tipo": "Resoluções e anotações",
+    "autor": "Material complementar ao capítulo 8 do livro de Zavaleta e Carrion",
+    "resumo": "Exercícios resolvidos de integrais de superfície, fluxo e teoremas de Stokes e da Divergência.",
+    "metadados": "38 páginas · PDF · 3,4 MB",
+    "topicos": [],
+    "relacionados": [],
+    "secao": "resolucoes-hector",
+    "arquivos": [
+      {
+        "url": "calculo-3/teoria-de-superficies-resolucoes.pdf",
+        "formato": "pdf",
+        "rotulo": "PDF original"
+      }
+    ]
+  },
+  "livro-calculo-iii": {
+    "id": "livro-calculo-iii",
+    "titulo": "Cálculo III: Funções de Várias Variáveis",
+    "disciplina": "Cálculo III",
+    "tipo": "Livro",
+    "autor": "David A. Zavaleta Villanueva e Hector L. Carrion Salazar (UFRN)",
+    "resumo": "Livro completo da disciplina, com teoria, exemplos resolvidos, exercícios propostos e respostas no capítulo 9. É a referência principal para limites, derivadas, máximos e mínimos, integrais múltiplas, campos vetoriais, superfícies e integrais de superfície.",
+    "metadados": "490 páginas · PDF · 24,7 MB",
+    "topicos": [
+      "Topologia básica em Rⁿ",
+      "Limite e continuidade",
+      "Derivadas parciais e direcionais",
+      "Máximos, mínimos e Lagrange",
+      "Integrais múltiplas",
+      "Campos vetoriais e Green",
+      "Teoria de superfícies",
+      "Integrais de superfície, Gauss e Stokes"
+    ],
+    "relacionados": [
+      [
+        {
+          "rotulo": "Limite de Duas Variáveis",
+          "url": "../limite-duas-var/"
+        },
+        {
+          "rotulo": "quiz",
+          "url": "../quiz/?atividade=limite-duas-var"
+        }
+      ],
+      [
+        {
+          "rotulo": "Plano Tangente",
+          "url": "../PlanoTangente/"
+        },
+        {
+          "rotulo": "quiz",
+          "url": "../quiz/?atividade=PlanoTangente"
+        }
+      ],
+      [
+        {
+          "rotulo": "Integrais duplas",
+          "url": "../integral-dupla/"
+        },
+        {
+          "rotulo": "quiz",
+          "url": "../quiz/?atividade=integral-dupla"
+        }
+      ],
+      [
+        {
+          "rotulo": "Integrais triplas",
+          "url": "../integral-tripla/"
+        },
+        {
+          "rotulo": "quiz",
+          "url": "../quiz/?atividade=integral-tripla"
+        }
+      ],
+      [
+        {
+          "rotulo": "Coordenadas Cilíndricas",
+          "url": "../coordenadas-cilindricas/"
+        },
+        {
+          "rotulo": "quiz",
+          "url": "../quiz/?atividade=coordenadas-cilindricas"
+        }
+      ],
+      [
+        {
+          "rotulo": "Coordenadas Esféricas",
+          "url": "../coordenadas-esfericas/"
+        },
+        {
+          "rotulo": "quiz",
+          "url": "../quiz/?atividade=coordenadas-esfericas"
+        }
+      ],
+      [
+        {
+          "rotulo": "Campo vetorial",
+          "url": "../campo-vetorial/"
+        },
+        {
+          "rotulo": "quiz",
+          "url": "../quiz/?atividade=campo-vetorial"
+        }
+      ],
+      [
+        {
+          "rotulo": "Integral de linha",
+          "url": "../integral-linha/"
+        },
+        {
+          "rotulo": "quiz",
+          "url": "../quiz/?atividade=integral-linha"
+        }
+      ],
+      [
+        {
+          "rotulo": "Superfícies Paramétricas",
+          "url": "../super-parametrica/"
+        },
+        {
+          "rotulo": "quiz",
+          "url": "../quiz/?atividade=super-parametrica"
+        }
+      ],
+      [
+        {
+          "rotulo": "Teorema de Stokes",
+          "url": "../stokes/"
+        },
+        {
+          "rotulo": "quiz",
+          "url": "../quiz/?atividade=stokes"
+        }
+      ]
+    ],
+    "secao": "livro",
+    "arquivos": [
+      {
+        "url": "livro-calculo-iii-funcoes-de-varias-variaveis.pdf",
+        "formato": "pdf",
+        "rotulo": "PDF original"
+      }
+    ]
+  },
+  "guias-de-estudo-edt": {
+    "id": "guias-de-estudo-edt",
+    "titulo": "Guias de estudo de EDT em português",
+    "disciplina": "EDT",
+    "tipo": "Guias de estudo",
+    "autor": "Elaborados para a plataforma Aula Interativa",
+    "resumo": "Um roteiro para cada um dos 9 tópicos do guia de conteúdos, com as fórmulas centrais, os métodos passo a passo, as seções correspondentes do livro de referência e um glossário inglês → português. Não é uma tradução do livro.",
+    "metadados": "9 roteiros · página do site",
+    "topicos": [],
+    "relacionados": [],
+    "secao": "edt",
+    "arquivos": [],
+    "acoes": [
+      {
+        "rotulo": "Abrir os nove guias",
+        "url": "edt/guias.html"
+      }
+    ]
   }
 }

@@ -227,11 +227,17 @@ O prompt pede LaTeX em toda expressão. O painel preserva as fórmulas ao format
 ## Tempo limite
 
 Resolver um exercício faz o modelo raciocinar por 20 a 40 s. O PHP cortava em 30 s, e o painel mostrava "erro 500". Agora `api.php` define `set_time_limit` para três esperas de `tempo_limite` (90 s cada) mais uma folga: o serviço principal, a reserva e uma nova tentativa sem ferramentas.
-## Anexos de imagem
+## Ditado e anexos de imagem
 
-O botão de clipe anexa até 3 imagens PNG, JPEG ou WebP por pergunta. Elas servem, por exemplo, para enviar a foto de uma resolução. O navegador redesenha cada imagem num canvas: o lado maior fica com até 1600 px, a saída é JPEG de até ~1,4 MB e os metadados da foto, como a localização, caem. O servidor (`conteudo_do_aluno` em `api.php`) aceita só data URLs `image/jpeg|png|webp` em base64 e recusa endereços externos, SVG e imagens grandes demais. Só a última mensagem do aluno leva as imagens ao modelo; nas anteriores fica uma nota, para poupar tokens. O modelo `nemotron-3.5-super-vl` lê as imagens. O prompt pede que ele diga em uma frase o que entendeu e aponte só o primeiro erro.
+O chat abre em português. O seletor **Idioma** alterna a interface, o ditado e as respostas entre português e espanhol. A preferência fica no navegador, separada entre o chat público e o Painel do professor.
 
-Também dá para colar uma imagem com **Ctrl+V** com o painel do assistente em foco, por exemplo logo depois de tirar uma captura de tela (pedido do Luiz em 14/12/2026). O evento `paste` do painel pega só arquivos `image/png|jpeg|webp` da área de transferência e segue pelo mesmo caminho do clipe (`anexarArquivos`: redução, miniatura, limite de 3). Texto colado continua normal. As imagens que ainda estão sendo reduzidas contam no limite, para colagens seguidas não passarem de 3.
+O microfone aparece quando o navegador oferece reconhecimento de voz em um contexto seguro. O ditado continua durante pausas na fala, mesmo quando o navegador encerra e reinicia o reconhecimento. Durante o ditado, a barra reage ao som e o seletor de imagens fica oculto. Use **×** para descartar a fala, **■** para parar e revisar a transcrição ou a seta para enviar. Os anexos escolhidos antes da gravação entram junto na mensagem. O navegador pode processar a fala em um serviço remoto. A API do Aula Assistente recebe a pergunta em texto.
+
+Enquanto o assistente responde, a seta vira um botão de parar. Ele interrompe a espera no navegador e devolve o texto e os anexos para revisão e reenvio. Dados que já chegaram ao servidor ou ao provedor continuam sujeitos ao processamento deles.
+
+O botão **+** anexa até 3 imagens PNG, JPEG ou WebP por pergunta, inclusive no chat do professor. O navegador redesenha cada imagem num canvas com até 1600 px no lado maior e gera um JPEG sem os metadados da foto. O servidor (`conteudo_do_aluno` em `api.php`) aceita anexos rasterizados em data URLs base64. Só a última mensagem leva imagens ao modelo. Nas anteriores fica uma nota para poupar tokens.
+
+Também dá para colar uma imagem com **Ctrl+V** com o painel em foco. O evento `paste` reconhece imagens PNG, JPEG e WebP na área de transferência e segue o mesmo fluxo do seletor de arquivos. Texto colado continua normal. As imagens que ainda estão sendo reduzidas contam no limite.
 
 PDF e outros arquivos ainda não são aceitos: o modelo não os lê diretamente.
 

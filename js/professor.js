@@ -1,4 +1,6 @@
 /* Aula Interativa: painel da área do professor (lista, envio, sugestões do Aula Assistente e publicação). */
+import { textoParaArte, desenharArte } from '/js/professor-arte.js?v=20261216-cor';
+
 const painel = document.getElementById('painel');
 let token = painel.dataset.csrf;
 const nomeConta = painel.dataset.nome;
@@ -90,6 +92,38 @@ async function protegido(acao) {
 
 function nomeDisciplina(id) {
   return taxonomia.disciplinas.find(d => d.id === id)?.nome || '';
+}
+
+const COR_PADRAO = '#8117cb'; // roxo do site (PROF_COR_PADRAO)
+/** Cor das capas da disciplina, escolhida na aba "Disciplinas e seções". */
+function corDisciplina(id) {
+  return taxonomia.disciplinas.find(d => d.id === id)?.cor || COR_PADRAO;
+}
+
+/** Campo de cor: a paleta do navegador e o código (#rrggbb) para digitar, sempre iguais. */
+function campoCor(valor, aoEscolher, rotulo) {
+  const paleta = el('input', { type: 'color', class: 'prof-cor-paleta', value: valor, 'aria-label': rotulo });
+  const codigo = el('input', { type: 'text', class: 'prof-cor-codigo', value: valor, maxlength: 7, spellcheck: 'false', autocomplete: 'off',
+    placeholder: '#1d4ed8', 'aria-label': rotulo + ' (código #rrggbb)' });
+  const normal = v => {
+    v = v.trim().toLowerCase();
+    if (/^[0-9a-f]{6}$/.test(v)) v = '#' + v;
+    return /^#[0-9a-f]{6}$/.test(v) ? v : null;
+  };
+  paleta.addEventListener('input', () => { codigo.value = paleta.value; codigo.removeAttribute('aria-invalid'); });
+  paleta.addEventListener('change', () => aoEscolher?.(paleta.value));
+  codigo.addEventListener('change', () => {
+    const v = normal(codigo.value);
+    if (!v) { codigo.setAttribute('aria-invalid', 'true'); return; }
+    codigo.removeAttribute('aria-invalid');
+    codigo.value = v; paleta.value = v;
+    aoEscolher?.(v);
+  });
+  return {
+    caixa: el('span', { class: 'prof-cor' }, paleta, codigo),
+    valor: () => paleta.value,
+    definir: v => { paleta.value = v; codigo.value = v; codigo.removeAttribute('aria-invalid'); },
+  };
 }
 
 function seletorTaxonomia(grupo, valor, aoAlterar) {
@@ -250,17 +284,19 @@ function capaDeArquivoImagem(file) {
   });
 }
 
-function editorCapa({ estado, imagem, previa, pdf, original, formulario }) {
+// dica (opcional): () => ({ titulo, disciplina }) do formulário, para orientar a arte do Aula Assistente.
+// corPadrao (opcional): () => cor da disciplina escolhida, que a "Cor da arte" segue até o professor trocá-la.
+function editorCapa({ estado, imagem, previa, pdf, original, formulario, dica, corPadrao = () => COR_PADRAO }) {
   const tipos = new Set(['image/jpeg', 'image/png', 'image/webp']);
   const arquivo = el('input', { type: 'file', accept: 'image/jpeg,image/png,image/webp' });
   const url = el('input', { type: 'text', inputmode: 'url', autocomplete: 'off', placeholder: 'Cole o link de uma imagem', 'aria-label': 'Link de imagem' });
   const feedback = el('p', { class: 'prof-status prof-capa-status', role: 'status' });
   let emCurso = false;
-  async function escolher(acao) {
+  async function escolher(acao, aguarde = 'Preparando a capa…') {
     if (emCurso) return;
     emCurso = true;
     caixa.setAttribute('aria-busy', 'true');
-    feedback.textContent = 'Preparando a capa…';
+    feedback.textContent = aguarde;
     try {
       const nova = await acao();
       estado.capa = nova;
@@ -282,7 +318,18 @@ function editorCapa({ estado, imagem, previa, pdf, original, formulario }) {
     escolher(() => capaDeArquivoImagem(file));
   }
   async function usarLink() {
-    if (!url.value.trim()) { feedback.textContent = 'Cole o link de uma imagem.'; url.focus(); return; }
+    const valor = url.value.trim();
+    if (!valor) { feedback.textContent = 'Cole o link de uma imagem.'; url.focus(); return; }
+    // "Copiar endereço da imagem" numa miniatura do Google devolve a própria imagem em texto (data:image/…;base64,…).
+    // Ela já está aqui: não há o que baixar, então vira capa no navegador, como um arquivo escolhido.
+    if (/^data:/i.test(valor)) {
+      if (!/^data:image\/(?:png|jpe?g|webp);base64,[A-Za-z0-9+/=\s]+$/i.test(valor)) {
+        feedback.textContent = 'Essa imagem copiada não é JPG, PNG ou WebP. Salve a imagem no computador e escolha o arquivo.';
+        return;
+      }
+      await escolher(async () => capaDeArquivoImagem(await (await fetch(valor.replace(/\s+/g, ''))).blob()));
+      return;
+    }
     await escolher(async () => {
       const r = await protegido(() => api('capa_link', { url: url.value.trim() }));
       if (!r.ok) throw new Error(r.mensagem || 'Não foi possível baixar a imagem.');
@@ -295,6 +342,35 @@ function editorCapa({ estado, imagem, previa, pdf, original, formulario }) {
     if (!arquivoPdf) throw new Error('Escolha um PDF primeiro.');
     return comPdf(arquivoPdf, capaDePdf);
   }) }, 'Usar a 1ª página do PDF');
+  // ✦ Arte do Aula Assistente: o modelo lê o PDF inteiro e devolve um projeto; o navegador desenha.
+  // A capa entra na prévia como as outras e só é gravada ao salvar o material.
+  // A cor vem da disciplina; se o professor trocar aqui, vale só para este material.
+  let corManual = false;
+  let ultima = null; // { arte, capa }: a última arte, para redesenhar com outra cor sem chamar o modelo de novo
+  const cor = campoCor(corPadrao(), novaCor => {
+    corManual = true;
+    if (ultima && estado.capa === ultima.capa && !emCurso) {
+      escolher(async () => (ultima.capa = await desenharArte(ultima.arte, novaCor)), 'Redesenhando com a nova cor…');
+    }
+  }, 'Cor da arte');
+  /** Acompanha a cor da disciplina escolhida, enquanto o professor não escolheu outra. */
+  function seguirDisciplina() {
+    if (!corManual) cor.definir(corPadrao());
+  }
+  const arte = el('button', { type: 'button', class: 'mat-btn prof-btn-arte', onclick: () => escolher(async () => {
+    seguirDisciplina();
+    const arquivoPdf = await pdf();
+    if (!arquivoPdf) throw new Error('Escolha um PDF primeiro.');
+    const leitura = await comPdf(arquivoPdf, textoParaArte);
+    if (!leitura.texto) throw new Error('Este PDF não tem texto que o Aula Assistente consiga ler (pode ser só imagem). Use outra opção de capa.');
+    const r = await protegido(() => api('capa_arte', { ...leitura, ...(dica?.() || {}) }));
+    if (!r.ok) throw new Error(r.mensagem || 'O Aula Assistente não conseguiu criar a arte agora. Use outra opção de capa.');
+    ultima = { arte: r.arte, capa: await desenharArte(r.arte, cor.valor()) };
+    return ultima.capa;
+  }, 'O Aula Assistente está lendo o PDF inteiro e criando a arte… (pode levar até um minuto)') }, '✦ Arte do Aula Assistente');
+  const linhaArte = el('div', { class: 'prof-capa-arte' },
+    el('label', { class: 'prof-cor-rotulo' }, el('span', {}, 'Cor da arte'), cor.caixa), arte,
+    el('small', {}, 'A cor vem da disciplina (aba "Disciplinas e seções"). Trocar aqui vale só para este material.'));
   const voltar = original === undefined ? null : el('button', { type: 'button', class: 'mat-btn mat-btn-ghost', onclick: () => {
     if (emCurso) return;
     estado.capa = null;
@@ -307,8 +383,9 @@ function editorCapa({ estado, imagem, previa, pdf, original, formulario }) {
     el('span', {}, 'Arraste uma imagem aqui ou cole com Ctrl+V.'),
     el('label', { class: 'prof-capa-arquivo' }, 'Escolher arquivo de imagem', arquivo));
   const caixa = el('section', { class: 'prof-campo prof-capa-caixa', 'aria-label': 'Capa do material' },
-    el('span', { class: 'prof-rotulo' }, 'Capa'), imagem, alvo,
+    el('span', { class: 'prof-rotulo' }, 'Capa'), imagem, el('div', { class: 'mat-doc-capa-vazia prof-capa-sem-imagem', 'aria-hidden': 'true' }), alvo,
     el('div', { class: 'prof-capa-link' }, url, el('button', { type: 'button', class: 'mat-btn mat-btn-ghost', onclick: usarLink }, 'Usar link')),
+    linhaArte,
     el('div', { class: 'prof-capa-acoes' }, doPdf, voltar),
     el('small', {}, 'Use imagens que você pode publicar.'), feedback);
 
@@ -335,7 +412,8 @@ function editorCapa({ estado, imagem, previa, pdf, original, formulario }) {
       escolherImagem(file);
     });
   }
-  return { caixa, ativar, pdfDisponivel: disponivel => { doPdf.hidden = !disponivel; }, ocupado: () => emCurso };
+  return { caixa, ativar, seguirDisciplina, ocupado: () => emCurso,
+    pdfDisponivel: disponivel => { doPdf.hidden = !disponivel; linhaArte.hidden = !disponivel; } };
 }
 
 async function pdfDoSite(url) {
@@ -347,22 +425,35 @@ async function pdfDoSite(url) {
 
 /* ---------- Envio em partes ---------- */
 
+/** O professor tirou o arquivo (botão ×) ou escolheu outro: o envio para sem aviso. */
+class EnvioDescartado extends Error {}
+
+/** Apaga no servidor um envio que não vai ser publicado (sem esperar 24 h). */
+function descartarEnvio(envio) {
+  if (envio) api('descartar', { envio }).catch(() => {});
+}
+
 async function enviarEmPartes(file, tipo, aoProgresso, estado) {
+  const descartado = () => estado.arquivo !== file;
   if (!estado.envio) {
     const r = await api('iniciar', { nome: file.name, tamanho: file.size, tipo });
     if (!r.ok) throw new Error(r.mensagem || 'Não foi possível começar o envio.');
+    if (descartado()) { descartarEnvio(r.envio); throw new EnvioDescartado(); }
     estado.envio = r.envio;
     estado.proxima = 0;
   }
+  const envio = estado.envio;
   const total = Math.ceil(file.size / PARTE);
   for (let i = estado.proxima; i < total; i++) {
     let r;
     for (let tentativa = 1; ; tentativa++) {
       try {
-        r = await api('parte', {}, { corpo: file.slice(i * PARTE, (i + 1) * PARTE), consulta: `&envio=${estado.envio}&indice=${i}` });
+        r = await api('parte', {}, { corpo: file.slice(i * PARTE, (i + 1) * PARTE), consulta: `&envio=${envio}&indice=${i}` });
+        if (descartado()) throw new EnvioDescartado();
         if (r.ok) break;
         throw new Error(r.mensagem || 'A parte não foi aceita.');
       } catch (e) {
+        if (e instanceof EnvioDescartado || descartado()) throw new EnvioDescartado();
         if (e instanceof SessaoExpirada || tentativa >= 3) { estado.proxima = i; throw e; }
         await new Promise(ok => setTimeout(ok, 1000 * tentativa));
       }
@@ -370,7 +461,8 @@ async function enviarEmPartes(file, tipo, aoProgresso, estado) {
     aoProgresso((i + 1) / total);
   }
   estado.proxima = total;
-  const fim = await api('concluir', { envio: estado.envio, total });
+  const fim = await api('concluir', { envio, total });
+  if (descartado()) { descartarEnvio(envio); throw new EnvioDescartado(); }
   if (!fim.ok) { estado.envio = null; throw new Error(fim.mensagem || 'O arquivo não foi aceito.'); }
   return fim.arquivo;
 }
@@ -430,8 +522,15 @@ function abrirFormulario(material = null) {
   const estado = { envio: null, proxima: 0, arquivo: null, envioPronto: null, capa: null, paginas: 0, texto: '', imagens: [], relacionados: material?.relacionados || [], link: '' };
 
   const campo = (rotulo, controle, ajuda) => el('label', { class: 'prof-campo' }, el('span', { class: 'prof-rotulo' }, rotulo), controle, ajuda && el('small', {}, ajuda));
-  const sugerido = new Set();
-  const marcar = (input) => { sugerido.add(input); input.closest('.prof-campo').classList.add('prof-sugerido'); };
+  // Campos preenchidos a partir do arquivo ou do link (marca "sugerido"), com o valor que tinham antes.
+  // Se o arquivo ou o link sai, eles voltam a esse valor; o que o professor digitou fica.
+  const sugerido = new Map();
+  const sugerir = (input, valor) => {
+    if (!valor) return;
+    if (!sugerido.has(input)) sugerido.set(input, input.value);
+    input.value = valor;
+    input.closest('.prof-campo').classList.add('prof-sugerido');
+  };
   const desmarcar = (input) => { sugerido.delete(input); input.closest('.prof-campo')?.classList.remove('prof-sugerido'); };
 
   const tipoEnvio = el('fieldset', { class: 'prof-tipo-envio' }, el('legend', {}, editando ? 'Material' : 'O que você vai enviar?'),
@@ -462,7 +561,9 @@ function abrirFormulario(material = null) {
 
   const envioAtual = () => tipoEnvio.querySelector('input:checked').value;
   let tipoManual = editando; // o tipo acompanha o arquivo até o professor escolher outro
-  const blocoArquivo = campo(editando ? 'Trocar o arquivo (opcional)' : 'Arquivo', arquivo);
+  const tirar = el('button', { type: 'button', class: 'prof-tirar-arquivo', hidden: true, 'aria-label': 'Tirar o arquivo escolhido',
+    title: 'Tirar o arquivo', onclick: () => { tirarArquivo(); arquivo.focus(); } }, '×');
+  const blocoArquivo = campo(editando ? 'Trocar o arquivo (opcional)' : 'Arquivo', el('div', { class: 'prof-arquivo-linha' }, arquivo, tirar));
   const blocoLink = campo('Link do vídeo', linkInput, 'YouTube, Google Drive ou Vimeo.');
   const blocoNota = campo('Do que trata? (ajuda o Aula Assistente)', nota);
 
@@ -500,8 +601,13 @@ function abrirFormulario(material = null) {
     const file = arquivo.files[0];
     if (!file) return;
     const v = envioAtual();
-    if (file.size > LIMITES[v]) { statusForm.textContent = `O arquivo passa do limite de ${tamanho(LIMITES[v])}.`; arquivo.value = ''; return; }
-    Object.assign(estado, { envio: null, proxima: 0, arquivo: file, texto: '', imagens: [], paginas: 0 });
+    if (file.size > LIMITES[v]) { statusForm.textContent = `O arquivo passa do limite de ${tamanho(LIMITES[v])}.`; tirarArquivo(true); return; }
+    descartarEnvio(estado.envio); // o arquivo anterior, se havia, não fica no servidor
+    fonteMudou(); // e o que foi preenchido a partir dele também sai
+    Object.assign(estado, { envio: null, envioPronto: null, proxima: 0, arquivo: file, texto: '', imagens: [], paginas: 0 });
+    tirar.hidden = false;
+    progresso.hidden = true;
+    progressoTexto.textContent = '';
     capa.pdfDisponivel(v === 'pdf');
     statusForm.textContent = 'Preparando a capa…';
     try {
@@ -520,7 +626,7 @@ function abrirFormulario(material = null) {
         candidata = capaDesenhada(titulo.value || file.name.replace(/\.[^.]+$/, ''), '♪');
       }
       if (estado.arquivo !== file) return;
-      if (!estado.capaManual) { estado.capa = candidata; capaImg.src = candidata; }
+      if (!estado.capaManual) { estado.capa = candidata; estado.capaDaFonte = true; capaImg.src = candidata; }
       statusForm.textContent = '';
     } catch (e) {
       statusForm.textContent = (e.message || 'Não foi possível gerar a capa.') + ' Você pode escolher outra imagem na caixa de capa.';
@@ -538,6 +644,7 @@ function abrirFormulario(material = null) {
       progresso.value = p;
       progressoTexto.textContent = p < 1 ? `${Math.round(p * 100)}% enviado (${tamanho(file.size)})` : `Arquivo enviado (${tamanho(file.size)}).`;
     }, estado).catch((e) => {
+      if (e instanceof EnvioDescartado || estado.arquivo !== file) throw e; // o × já limpou a tela
       estado.envioPronto = null;
       if (e instanceof SessaoExpirada) sessaoExpirada(enviar);
       else progressoTexto.textContent = e.message + ' Escolha o arquivo de novo para tentar outra vez.';
@@ -546,17 +653,56 @@ function abrirFormulario(material = null) {
     estado.envioPronto.catch(() => {});
   }
 
+  /** Botão ×: tira o arquivo escolhido, para o envio e apaga do servidor o que já subiu.
+      silencioso: sem a mensagem de confirmação (troca de tipo, arquivo grande demais). */
+  function tirarArquivo(silencioso = false) {
+    const tinha = estado.arquivo;
+    descartarEnvio(estado.envio);
+    Object.assign(estado, { arquivo: null, envio: null, envioPronto: null, proxima: 0, texto: '', imagens: [], paginas: 0 });
+    arquivo.value = '';
+    tirar.hidden = true;
+    progresso.hidden = true;
+    progresso.value = 0;
+    progressoTexto.textContent = '';
+    capa.pdfDisponivel(envioAtual() === 'pdf' && arquivoAtual?.formato === 'pdf');
+    if (tinha) fonteMudou(); // capa e sugestões tiradas do arquivo saem junto
+    if (!silencioso && tinha) statusForm.textContent = editando ? 'Arquivo retirado. O arquivo atual do material continua.' : 'Arquivo retirado. Escolha outro arquivo.';
+    atualizarPrevia();
+  }
+
+  /** O arquivo ou o link mudou: sai o que veio do anterior (sugestões não editadas e a capa tirada dele). */
+  function fonteMudou() {
+    for (const [input, antes] of sugerido) { input.value = antes; desmarcar(input); }
+    if (estado.relacionadosSugeridos) {
+      estado.relacionados = material?.relacionados || [];
+      estado.relacionadosSugeridos = false;
+      desenharRelacionados();
+    }
+    if (estado.capaDaFonte && !estado.capaManual) {
+      // Volta a capa salva do material, ou "Sem imagem".
+      estado.capa = null;
+      if (material?.capa) capaImg.src = '/materiais/' + material.capa; else capaImg.removeAttribute('src');
+    }
+    estado.capaDaFonte = false;
+    contar();
+    atualizarPrevia();
+  }
+
   async function lerLink() {
-    estado.link = linkInput.value.trim();
-    if (!estado.link) return;
-    const r = await protegido(() => api('miniatura', { link: estado.link }));
-    if (!r) return;
+    const link = linkInput.value.trim();
+    if (link === estado.link) return;
+    fonteMudou();
+    estado.link = link;
+    if (!link) return;
+    const r = await protegido(() => api('miniatura', { link }));
+    if (!r || estado.link !== link) return;
     if (r.erro === 'campos') { statusForm.textContent = r.mensagem; return; }
     if (!estado.capaManual) {
       estado.capa = r.ok ? r.capa : capaDesenhada(titulo.value || 'Vídeo', '▶');
+      estado.capaDaFonte = true;
       capaImg.src = estado.capa;
     }
-    if (r.ok && r.titulo && !titulo.value) { titulo.value = r.titulo; marcar(titulo); }
+    if (r.ok && r.titulo && !titulo.value) sugerir(titulo, r.titulo);
     atualizarPrevia();
   }
 
@@ -571,16 +717,17 @@ function abrirFormulario(material = null) {
     if (!r) return;
     if (!r.ok) { statusForm.textContent = 'Não foi possível gerar sugestões agora; preencha os campos.'; return; }
     const s = r.sugestao;
-    const por = (input, valor) => { if (valor) { input.value = valor; marcar(input); } };
     const sugestaoDisc = taxonomia.disciplinas.find(d => d.nome === s.disciplina);
     if (sugestaoDisc) {
-      por(disciplina, sugestaoDisc.id);
-      if (!secao.value && sugestaoDisc.padrao) secao.value = sugestaoDisc.padrao;
+      sugerir(disciplina, sugestaoDisc.id);
+      capa.seguirDisciplina();
+      if (!secao.value && sugestaoDisc.padrao) sugerir(secao, sugestaoDisc.padrao);
     }
-    por(tipo, s.tipo); por(titulo, s.titulo); por(resumo, s.resumo);
-    por(autor, s.autor);
-    if (s.topicos?.length) { topicos.value = s.topicos.join(', '); marcar(topicos); }
+    sugerir(tipo, s.tipo); sugerir(titulo, s.titulo); sugerir(resumo, s.resumo);
+    sugerir(autor, s.autor);
+    if (s.topicos?.length) sugerir(topicos, s.topicos.join(', '));
     estado.relacionados = (s.relacionados || []).map(g => Object.assign(g, { ativo: true }));
+    estado.relacionadosSugeridos = true;
     desenharRelacionados();
     contar();
     atualizarPrevia();
@@ -625,27 +772,31 @@ function abrirFormulario(material = null) {
   }
 
   const capa = editorCapa({ estado, imagem: capaImg, previa: atualizarPrevia, formulario: () => form,
-    pdf: () => estado.arquivo || pdfDoSite(arquivoAtual?.formato === 'pdf' ? arquivoAtual.url : '') });
+    pdf: () => estado.arquivo || pdfDoSite(arquivoAtual?.formato === 'pdf' ? arquivoAtual.url : ''),
+    dica: () => ({ titulo: titulo.value.trim(), disciplina: nomeDisciplina(disciplina.value) }),
+    corPadrao: () => corDisciplina(disciplina.value) });
   capa.pdfDisponivel(arquivoAtual?.formato === 'pdf');
+  disciplina.addEventListener('change', () => capa.seguirDisciplina());
   tipoEnvio.addEventListener('change', () => {
+    // Trocar PDF, link, vídeo ou áudio descarta o arquivo e o link anteriores e o que veio deles.
+    tirarArquivo(true);
+    linkInput.value = arquivoAtual?.formato === 'link' ? arquivoAtual.url : '';
+    if (estado.link) { estado.link = ''; fonteMudou(); }
     atualizarTipoEnvio();
-    Object.assign(estado, { arquivo: null, envio: null });
-    arquivo.value = '';
-    capa.pdfDisponivel(envioAtual() === 'pdf' && arquivoAtual?.formato === 'pdf');
     atualizarPrevia();
   });
   arquivo.addEventListener('change', escolherArquivo);
   linkInput.addEventListener('change', lerLink);
   assistente.addEventListener('click', preencher);
   tipo.addEventListener('change', () => { tipoManual = true; });
-  for (const input of [disciplina, tipo, titulo, autor, resumo, topicos]) {
+  for (const input of [disciplina, secao, tipo, titulo, autor, resumo, topicos]) {
     input.addEventListener('input', () => { desmarcar(input); contar(); atualizarPrevia(); });
     input.addEventListener('change', () => { desmarcar(input); atualizarPrevia(); });
   }
 
   const form = el('form', { class: 'prof-form prof-material', onsubmit: enviarFormulario, novalidate: false },
     el('div', { class: 'prof-form-topo' }, el('h2', {}, editando ? 'Editar material' : 'Novo material'),
-      el('button', { class: 'mat-btn mat-btn-ghost', type: 'button', onclick: () => area.replaceChildren() }, 'Cancelar')),
+      el('button', { class: 'mat-btn mat-btn-ghost', type: 'button', onclick: () => { tirarArquivo(true); area.replaceChildren(); } }, 'Cancelar')),
     tipoEnvio, blocoArquivo, blocoLink, el('div', { class: 'prof-progresso' }, progresso, progressoTexto), blocoNota,
     el('div', { class: 'prof-assistente' }, assistente, el('small', {}, 'O assistente lê as primeiras páginas e sugere os campos. Você confere tudo antes de publicar.')),
     el('div', { class: 'prof-colunas' },
@@ -677,11 +828,19 @@ async function carregarSite() {
   if (!r) return;
   tiposSite = r.tipos || TIPOS;
   const itens = r.materiais || [];
+  // Itens escritos direto na página de Materiais (PDFs de Álgebra Linear, Livro, Listas…): o servidor lê a
+  // própria página a cada carga, então uma seção ou PDF novo no HTML aparece aqui sem outro passo.
+  const pagina = r.pagina || [];
   const busca = el('input', { type: 'search', placeholder: 'Buscar pelo título, tipo ou disciplina', value: buscaSite, 'aria-label': 'Buscar nos materiais do site' });
-  const grupos = taxonomia.secoes.map(({ nome, id }) => {
+  const nomes = new Map(taxonomia.secoes.map(s => [s.id, s.nome]));
+  const ids = [...new Set([...taxonomia.secoes.map(s => s.id), ...pagina.map(p => p.secao)])];
+  const grupos = ids.map(id => {
     const todos = itens.filter(m => m.secao === id);
-    return todos.length && el('details', { class: 'prof-site-grupo', open: Boolean(buscaSite) },
-      el('summary', {}, `${nome} (${todos.length})`), el('ul', {}, todos.map(itemDoSite)));
+    const fixos = pagina.filter(p => p.secao === id);
+    const nome = nomes.get(id) || fixos[0]?.secao_nome || id;
+    const total = todos.length + fixos.length;
+    return total && el('details', { class: 'prof-site-grupo', open: Boolean(buscaSite) },
+      el('summary', {}, `${nome} (${total})`), el('ul', {}, [...todos.map(itemDoSite), ...fixos.map(itemDaPagina)]));
   }).filter(Boolean);
   function filtrar() {
     buscaSite = busca.value.trim().toLowerCase();
@@ -698,7 +857,7 @@ async function carregarSite() {
   busca.addEventListener('input', filtrar);
   listaSite.replaceChildren(
     el('div', { class: 'prof-lista-topo' }, el('h2', { id: 'prof-site-titulo' }, 'Materiais do site')),
-    el('p', { class: 'mat-meta' }, 'Os cartões que já estavam na página de Materiais. As edições valem para o cartão e para a página do material; o arquivo original continua guardado.'),
+    el('p', { class: 'mat-meta' }, 'Tudo o que está na página de Materiais, por seção. Os cartões podem ser editados e ocultados; as edições valem para o cartão e para a página do material, e o arquivo original continua guardado. Os itens marcados "Escrito na página" aparecem aqui sozinhos quando entram na página de Materiais.'),
     busca, ...grupos);
   filtrar();
 }
@@ -731,6 +890,19 @@ function itemDoSite(m) {
       el('p', { class: 'mat-meta' }, `${m.disciplina} · ${m.tipo}${m.metadados ? ' · ' + m.metadados : ''}`),
       el('p', { class: 'mat-meta' }, situacao)),
     el('div', { class: 'prof-acoes' }, acoes));
+}
+
+/** Item escrito direto na página de Materiais: só consulta (o texto mora no HTML da página). */
+function itemDaPagina(p) {
+  const formato = /\.pdf$/i.test(p.url) ? 'PDF' : 'Página';
+  return el('li', { class: 'prof-item prof-item-pagina', 'data-busca': `${p.titulo} ${p.grupo} ${p.secao_nome} ${formato}`.toLowerCase() },
+    el('div', { class: 'mat-doc-capa-vazia prof-capa-vazia' }),
+    el('div', {},
+      el('h3', {}, p.titulo),
+      el('p', { class: 'mat-meta' }, [p.grupo, formato].filter(Boolean).join(' · ')),
+      el('p', { class: 'mat-meta' }, 'Escrito na página de Materiais. Para mudar o texto ou tirar o item, é preciso editar a página.')),
+    el('div', { class: 'prof-acoes' },
+      p.url && el('a', { class: 'mat-btn mat-btn-ghost', href: p.url, target: '_blank', rel: 'noopener' }, 'Ver ↗')));
 }
 
 function abrirFormularioSite(m) {
@@ -835,8 +1007,11 @@ function abrirFormularioSite(m) {
 
   assistente.addEventListener('click', preencher);
   const capa = editorCapa({ estado, imagem: capaImg, previa: atualizarPrevia, formulario: () => form, pdf: () => pdfDoSite(pdf),
-    original: m.capa_original ? '/materiais/' + m.capa_original : '' });
+    original: m.capa_original ? '/materiais/' + m.capa_original : '',
+    dica: () => ({ titulo: titulo.value.trim(), disciplina: nomeDisciplina(disciplina.value) }),
+    corPadrao: () => corDisciplina(disciplina.value) });
   capa.pdfDisponivel(Boolean(pdf));
+  disciplina.addEventListener('change', () => capa.seguirDisciplina());
   for (const input of [tipo, titulo, autor, resumo, topicos]) {
     input.addEventListener('input', () => { desmarcar(input); contar(); atualizarPrevia(); });
     input.addEventListener('change', () => { desmarcar(input); atualizarPrevia(); });
@@ -879,14 +1054,111 @@ async function alterarTaxonomia(dados) {
   carregarSite();
 }
 
+/* ---------- Arrastar para mudar a ordem de disciplinas e seções ----------
+   O item pego segue o ponteiro (mouse ou dedo) e os outros deslizam para abrir espaço (animação FLIP).
+   Ao soltar, a posição final vai para o servidor. Pelo teclado, as setas na alça fazem o mesmo. */
+const semMovimento = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/** Anima cada item da posição antiga (topo guardado em `antes`) até a nova. */
+function deslizar(itens, antes, duracao = 180) {
+  if (semMovimento()) return;
+  for (const li of itens) {
+    const dy = (antes.get(li) ?? 0) - li.getBoundingClientRect().top;
+    if (Math.abs(dy) > 0.5) li.animate([{ transform: `translateY(${dy}px)` }, { transform: 'none' }], { duration: duracao, easing: 'cubic-bezier(.2, .7, .3, 1)' });
+  }
+}
+
+function tornarArrastavel(ol, aoSoltar) {
+  ol.addEventListener('pointerdown', ev => {
+    const alca = ev.target.closest('.prof-alca');
+    if (!alca || alca.disabled || ev.button !== 0) return;
+    ev.preventDefault();
+    const li = alca.closest('li');
+    const inicial = [...ol.children].indexOf(li);
+    const pegada = ev.clientY - li.getBoundingClientRect().top;
+    let y = ev.clientY, desloc = 0, quadro = 0, ativo = true;
+    // Escuta no documento, não na alça: mover o <li> na lista desfaz a captura do ponteiro.
+    const ponteiro = ev.pointerId;
+    li.classList.add('prof-arrastando');
+    document.body.classList.add('prof-arrastando-pagina');
+
+    function moverPara(proximo) {
+      const outros = [...ol.children].filter(x => x !== li);
+      const antes = new Map(outros.map(x => [x, x.getBoundingClientRect().top]));
+      ol.insertBefore(li, proximo);
+      deslizar(outros, antes);
+    }
+    function posicionar() {
+      const topoOl = ol.getBoundingClientRect().top;
+      // Centro do item arrastado, em coordenadas da lista (offsetTop ignora as animações em curso).
+      const centro = y - topoOl - pegada + li.offsetHeight / 2;
+      const alvo = [...ol.children].find(x => x !== li && centro < x.offsetTop + x.offsetHeight / 2) || null;
+      if (alvo !== li.nextElementSibling) moverPara(alvo);
+      desloc = y - pegada - (topoOl + li.offsetTop);
+      li.style.transform = `translateY(${desloc}px)`;
+    }
+    function rolar() {
+      // Perto da borda da janela, a página rola sozinha para dar para levar o item mais longe.
+      const borda = 70;
+      const passo = y < borda ? -Math.ceil((borda - y) / 5) : y > innerHeight - borda ? Math.ceil((y - innerHeight + borda) / 5) : 0;
+      if (passo) { scrollBy(0, passo); posicionar(); }
+      quadro = requestAnimationFrame(rolar);
+    }
+    function mover(e) { if (e.pointerId === ponteiro) { y = e.clientY; posicionar(); } }
+    function tecla(e) { if (e.key === 'Escape') { e.preventDefault(); terminar(false); } }
+    function terminar(salvar) {
+      if (!ativo) return;
+      ativo = false;
+      cancelAnimationFrame(quadro);
+      document.removeEventListener('pointermove', mover);
+      document.removeEventListener('pointerup', soltar);
+      document.removeEventListener('pointercancel', cancelar);
+      document.removeEventListener('keydown', tecla, true);
+      const visual = li.getBoundingClientRect().top; // onde o item está na tela agora
+      if (!salvar) moverPara([...ol.children].filter(x => x !== li)[inicial] || null); // Esc: volta ao lugar
+      const final = [...ol.children].indexOf(li);
+      li.style.transform = '';
+      desloc = visual - li.getBoundingClientRect().top;
+      document.body.classList.remove('prof-arrastando-pagina');
+      // O item "assenta" no lugar novo; só depois a ordem é salva (o redesenho não corta a animação).
+      const assentar = semMovimento() || Math.abs(desloc) < 0.5 ? null
+        : li.animate([{ transform: `translateY(${desloc}px)` }, { transform: 'none' }], { duration: 160, easing: 'ease-out' });
+      let feito = false;
+      const fim = () => {
+        if (feito) return;
+        feito = true;
+        li.classList.remove('prof-arrastando');
+        if (salvar && final !== inicial) aoSoltar(li.dataset.id, final, li);
+      };
+      // O prazo garante o fim mesmo se a animação não rodar (aba em segundo plano).
+      if (assentar) { assentar.finished.then(fim, fim); setTimeout(fim, 400); } else fim();
+    }
+    const soltar = e => { if (e.pointerId === ponteiro) terminar(true); };
+    const cancelar = e => { if (e.pointerId === ponteiro) terminar(false); };
+    document.addEventListener('pointermove', mover);
+    document.addEventListener('pointerup', soltar);
+    document.addEventListener('pointercancel', cancelar);
+    document.addEventListener('keydown', tecla, true);
+    quadro = requestAnimationFrame(rolar);
+  });
+}
+
 function desenharGestao() {
   const grupos = [['disciplinas', 'Disciplinas', 'disciplina'], ['secoes', 'Seções', 'seção']];
   gestao.replaceChildren(el('h2', {}, 'Disciplinas e seções'), ...grupos.map(([grupo, titulo, termo]) => {
     const mensagem = el('p', { class: 'prof-status', role: 'status' });
-    async function executar(dados) {
+    // depois: alça a focar e aviso a mostrar quando a lista for redesenhada (a ordem mudou pelo teclado)
+    async function executar(dados, depois = null) {
       const botoes = [...gestao.querySelectorAll('button')].filter(b => !b.disabled);
       botoes.forEach(b => { b.disabled = true; });
-      try { await alterarTaxonomia({ grupo, ...dados }); }
+      mensagem.textContent = dados.operacao === 'ordenar' ? 'Salvando a nova ordem…' : '';
+      try {
+        await alterarTaxonomia({ grupo, ...dados });
+        if (depois) {
+          gestao.querySelector(`[data-grupo="${grupo}"] .prof-status`).textContent = depois.aviso;
+          gestao.querySelector(`[data-grupo="${grupo}"] li[data-id="${CSS.escape(dados.id)}"] .prof-alca`)?.focus();
+        }
+      }
       catch (e) { mensagem.textContent = e.message; }
       finally { botoes.forEach(b => { b.disabled = false; }); }
     }
@@ -904,34 +1176,86 @@ function desenharGestao() {
         ev.preventDefault();
         executar({ id: item.id, operacao: 'renomear', nome: nome.value });
       } }, nome, el('button', { type: 'submit', class: 'mat-btn mat-btn-ghost' }, 'Renomear'));
-      return el('li', { class: 'prof-gestao-item' }, form,
+      // Alça: arrastar com o mouse ou o dedo; no teclado, setas para cima e para baixo.
+      const alca = el('button', { type: 'button', class: 'prof-alca', 'aria-label': `Mover ${item.nome}: arraste ou use as setas para cima e para baixo`,
+        title: 'Arraste para mudar a ordem', onkeydown: ev => {
+          const passo = { ArrowUp: -1, ArrowDown: 1 }[ev.key];
+          if (!passo) return;
+          ev.preventDefault();
+          const nova = indice + passo;
+          if (nova < 0 || nova >= itens.length) return;
+          const ol = alca.closest('ol');
+          const li = alca.closest('li');
+          const antes = new Map([...ol.children].map(x => [x, x.getBoundingClientRect().top]));
+          ol.insertBefore(li, passo < 0 ? li.previousElementSibling : li.nextElementSibling.nextElementSibling);
+          deslizar([...ol.children], antes);
+          executar({ id: item.id, operacao: 'ordenar', posicao: nova },
+            { aviso: `${item.nome} agora é ${nova + 1}º de ${itens.length}.` });
+        } });
+      return el('li', { class: 'prof-gestao-item', 'data-id': item.id }, alca, form,
         el('span', { class: 'mat-meta' }, `${item.materiais} ${item.materiais === 1 ? 'material' : 'materiais'}${item.oculto ? ' · Oculta' : ''}`),
         el('div', { class: 'prof-gestao-acoes' },
-          botao('↑', 'ordenar', { direcao: 'subir' }, indice === 0, 'Subir'),
-          botao('↓', 'ordenar', { direcao: 'descer' }, indice === itens.length - 1, 'Descer'),
+          // Cor das capas feitas pelo Aula Assistente para esta disciplina.
+          grupo === 'disciplinas' && el('label', { class: 'prof-cor-rotulo', title: 'Cor das capas feitas pelo Aula Assistente' },
+            el('span', {}, 'Cor'),
+            campoCor(item.cor || COR_PADRAO, cor => executar({ id: item.id, operacao: 'cor', cor }), 'Cor das capas de ' + item.nome).caixa),
           botao(item.oculto ? 'Mostrar' : 'Ocultar', 'ocultar', { oculto: !item.oculto }),
           !item.fixa && el('button', { type: 'button', class: 'mat-btn mat-btn-ghost prof-perigo', disabled: item.materiais > 0, onclick: () => {
             if (confirm(`Apagar “${item.nome}”?`)) executar({ id: item.id, operacao: 'apagar' });
           } }, 'Apagar')));
     });
-    return el('div', { class: 'prof-gestao-grupo' },
-      el('div', { class: 'prof-lista-topo' }, el('h3', {}, titulo), criar), mensagem, el('ol', {}, linhas));
+    const ol = el('ol', {}, linhas);
+    tornarArrastavel(ol, (id, posicao, li) => executar({ id, operacao: 'ordenar', posicao },
+      { aviso: `${li.querySelector('input').value} agora é ${posicao + 1}º de ${itens.length}.` }));
+    return el('div', { class: 'prof-gestao-grupo', 'data-grupo': grupo },
+      el('div', { class: 'prof-lista-topo' }, el('h3', {}, titulo), criar),
+      el('p', { class: 'mat-meta prof-gestao-dica' }, 'Para mudar a ordem, arraste pela alça ⋮⋮ à esquerda.'), mensagem, ol);
   }));
 }
 
-const abaMateriais = el('button', { type: 'button', class: 'mat-btn mat-btn-ghost', 'aria-controls': 'prof-materiais', 'aria-pressed': 'true',
-  onclick: () => alternarAba(false) }, 'Materiais');
-const abaGestao = el('button', { type: 'button', class: 'mat-btn mat-btn-ghost', 'aria-controls': 'prof-gestao', 'aria-pressed': 'false',
-  onclick: () => alternarAba(true) }, 'Disciplinas e seções');
-function alternarAba(editarTaxonomia) {
-  materiaisPainel.hidden = editarTaxonomia;
-  gestao.hidden = !editarTaxonomia;
-  abaMateriais.setAttribute('aria-pressed', String(!editarTaxonomia));
-  abaGestao.setAttribute('aria-pressed', String(editarTaxonomia));
-  if (editarTaxonomia) desenharGestao();
+// Uma aba de cada vez (pedido do Luiz em 19/12/2026: menos coisa na tela). O formulário de publicar/editar
+// (`area`) fica acima das listas e continua visível em qualquer aba de materiais.
+const abas = {
+  publicados: el('button', { type: 'button', class: 'mat-btn mat-btn-ghost', 'aria-controls': 'prof-materiais', 'aria-pressed': 'true',
+    onclick: () => alternarAba('publicados') }, 'Publicados por você'),
+  site: el('button', { type: 'button', class: 'mat-btn mat-btn-ghost', 'aria-controls': 'prof-materiais', 'aria-pressed': 'false',
+    onclick: () => alternarAba('site') }, 'Materiais do site'),
+  secoes: el('button', { type: 'button', class: 'mat-btn mat-btn-ghost', 'aria-controls': 'prof-gestao', 'aria-pressed': 'false',
+    onclick: () => alternarAba('secoes') }, 'Disciplinas e seções'),
+};
+let abaAtual = 'publicados';
+function alternarAba(qual) {
+  if (qual === true) qual = 'secoes';
+  if (qual === false || !abas[qual]) qual = 'publicados';
+  abaAtual = qual;
+  materiaisPainel.hidden = qual === 'secoes';
+  lista.hidden = qual !== 'publicados';
+  listaSite.hidden = qual !== 'site';
+  gestao.hidden = qual !== 'secoes';
+  for (const [nome, botao] of Object.entries(abas)) botao.setAttribute('aria-pressed', String(nome === qual));
+  if (qual === 'secoes') desenharGestao();
 }
+// Os atalhos das categorias (#novo, #publicados, #site, #secoes) abrem a aba certa.
+function abrirPeloEndereco() {
+  const alvo = location.hash.slice(1);
+  if (!['novo', 'publicados', 'site', 'secoes'].includes(alvo)) return;
+  alternarAba(alvo === 'novo' ? 'publicados' : alvo);
+  if (alvo === 'novo') abrirFormulario();
+  else areaMateriais.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+window.addEventListener('hashchange', abrirPeloEndereco);
+document.addEventListener('click', ev => {
+  // Clicar de novo no mesmo atalho (o endereço não muda) também abre.
+  const a = ev.target.closest('a[data-aba]');
+  if (a && location.hash === a.getAttribute('href')) { ev.preventDefault(); abrirPeloEndereco(); }
+});
 
-painel.replaceChildren(aviso, status, el('div', { class: 'prof-abas', role: 'group', 'aria-label': 'Área do professor' }, abaMateriais, abaGestao),
+const areaMateriais = el('section', { class: 'prof-area', id: 'prof-area', 'aria-labelledby': 'prof-area-titulo' },
+  el('h2', { id: 'prof-area-titulo', class: 'prof-area-titulo' }, 'Materiais'),
+  el('div', { class: 'prof-abas', role: 'group', 'aria-label': 'Materiais' }, abas.publicados, abas.site, abas.secoes),
   materiaisPainel, gestao);
+painel.replaceChildren(aviso, status, areaMateriais);
+alternarAba('publicados');
 carregarLista();
 carregarSite();
+abrirPeloEndereco();

@@ -1,0 +1,507 @@
+{
+  "atividade": "painel-professor",
+  "titulo": "Guia do Painel do professor",
+  "publico": "professor",
+  "itens": [
+    {
+      "id": "painel-professor-publicar-pdf",
+      "publico": "professor",
+      "tipo": "guia",
+      "assunto": "publicação de PDF",
+      "titulo": "Publicar um PDF",
+      "enunciado": "Como publico um PDF, uma lista de exercícios ou um slide no painel?",
+      "resolucao": "1. No [Painel do professor](/professor/), abra **Materiais**. Em **Publicados por você**, clique em **+ Novo material**.\n2. Em **O que você vai enviar?**, selecione **PDF** e escolha o documento em **Arquivo**. Aguarde o fim do envio e confira a capa gerada.\n3. Selecione **Disciplina**, **Seção** e **Tipo**. Preencha **Título** e confira autor, resumo e tópicos. Se usar as sugestões do formulário, revise os campos antes de publicar.\n4. Confira a prévia, clique em **Publicar** e abra o material pelo link mostrado após a publicação.",
+      "palavras": "publicar pdf novo material arquivo enviar upload slide lista apostila publicar pdf",
+      "es": {
+        "titulo": "Publicar un PDF",
+        "enunciado": "¿Cómo publico un PDF, una guía de ejercicios o una presentación?",
+        "resolucao": "1. En el [panel docente](/professor/), abre **Materiais**. En **Publicados por você**, haz clic en **+ Novo material**.\n2. Elige **PDF** en **O que você vai enviar?**. Selecciona el documento en **Arquivo**, espera a que termine la carga y revisa la portada.\n3. Selecciona **Disciplina**, **Seção** y **Tipo**. Escribe el **Título** y revisa autor, resumen y temas.\n4. Revisa la vista previa, haz clic en **Publicar** y abre el material con el enlace que aparece al terminar.",
+        "palavras": "publicar pdf subir cargar archivo guía apuntes presentación nuevo material",
+        "selo": "guía del panel"
+      },
+      "selo": "guia do painel",
+      "revisado": false,
+      "url": "/professor/"
+    },
+    {
+      "id": "painel-professor-publicar-video",
+      "publico": "professor",
+      "tipo": "guia",
+      "assunto": "publicação de vídeo",
+      "titulo": "Publicar um vídeo por link ou MP4",
+      "enunciado": "Como publico vídeo do YouTube, Drive, Vimeo ou do meu computador?",
+      "resolucao": "1. Em **Materiais** → **Publicados por você**, clique em **+ Novo material**.\n2. Para YouTube, Google Drive ou Vimeo, escolha **Link de vídeo** e cole a URL em **Link do vídeo**. Confira se o público pode abrir o vídeo na origem. Para um arquivo do computador, escolha **Vídeo MP4** e use **Arquivo**. Aguarde o envio.\n3. Preencha a classificação, o título e os demais campos relevantes. Confira a capa e a prévia. Clique em **Publicar** e abra o material para conferir a reprodução.",
+      "palavras": "vídeo youtube vimeo drive mp4 endereço link incorporar gravação publicar vídeo",
+      "es": {
+        "titulo": "Publicar un video por enlace o MP4",
+        "enunciado": "¿Cómo publico un video de YouTube, Drive o Vimeo, o un MP4 de mi computadora?",
+        "resolucao": "1. En **Materiais** → **Publicados por você**, haz clic en **+ Novo material**.\n2. Si el video está en YouTube, Google Drive o Vimeo, elige **Link de vídeo** y pega la URL en **Link do vídeo**. Verifica que el público pueda abrirlo. Para un archivo, elige **Vídeo MP4** y selecciónalo en **Arquivo**. Espera a que termine la carga.\n3. Completa la clasificación y el título, revisa la portada y haz clic en **Publicar**. Comprueba que el video se reproduzca desde la página del material.",
+        "palavras": "publicar video subir video youtube vimeo drive mp4 enlace url grabación",
+        "selo": "guía del panel"
+      },
+      "selo": "guia do painel",
+      "revisado": false,
+      "url": "/professor/"
+    },
+    {
+      "id": "painel-professor-publicar-audio",
+      "publico": "professor",
+      "tipo": "guia",
+      "assunto": "publicação de áudio",
+      "titulo": "Publicar um áudio MP3",
+      "enunciado": "Como envio um áudio ou uma gravação em MP3?",
+      "resolucao": "1. Em **Materiais** → **Publicados por você**, clique em **+ Novo material**.\n2. Escolha **Áudio MP3** em **O que você vai enviar?** e selecione o MP3 em **Arquivo**. Aguarde o fim do envio.\n3. Escolha **Disciplina**, **Seção** e **Tipo**, preencha o **Título** e confira a capa. Clique em **Publicar** e teste a reprodução pela página do material.",
+      "palavras": "áudio som gravação podcast mp3 publicar enviar áudio",
+      "es": {
+        "titulo": "Publicar un audio MP3",
+        "enunciado": "¿Cómo subo un audio o una grabación en MP3?",
+        "resolucao": "1. En **Materiais** → **Publicados por você**, haz clic en **+ Novo material**.\n2. Elige **Áudio MP3**, selecciona el archivo en **Arquivo** y espera a que termine la carga.\n3. Elige **Disciplina**, **Seção** y **Tipo**. Completa el **Título**, revisa la portada y haz clic en **Publicar**. Comprueba la reproducción desde la página del material.",
+        "palavras": "publicar audio subir sonido grabación podcast mp3 archivo",
+        "selo": "guía del panel"
+      },
+      "selo": "guia do painel",
+      "revisado": false,
+      "url": "/professor/"
+    },
+    {
+      "id": "painel-professor-capa",
+      "publico": "professor",
+      "tipo": "guia",
+      "assunto": "editor de capa",
+      "titulo": "Escolher ou trocar a capa",
+      "enunciado": "Como troco a capa, uso a primeira página do PDF ou colo uma miniatura copiada do Google Imagens?",
+      "resolucao": "1. Abra **+ Novo material** ou clique em **Editar** num cartão e localize **Capa**.\n2. Você pode arrastar uma imagem JPG, PNG ou WebP, colá-la com **Ctrl+V** ou clicar em **Escolher arquivo de imagem**. Se copiou o endereço da imagem, cole-o no campo de link e clique em **Usar link**. O campo aceita links de imagem e endereços de imagem copiados no formato `data:image/…`. Use uma imagem que você pode publicar.\n3. Para um PDF disponível no formulário, **Usar a 1ª página do PDF** gera outra capa. Quando aparecer, **Voltar à original** recupera a imagem original do cartão ao salvar.\n4. Confira a prévia e clique em **Publicar** ou **Salvar alterações**.",
+      "palavras": "trocar capa miniatura google imagens usar link data image ctrl v primeira página pdf arquivo jpeg jpg png webp capa original",
+      "es": {
+        "titulo": "Elegir o cambiar la portada",
+        "enunciado": "¿Cómo cambio la portada, uso la primera página de un PDF o pego una miniatura copiada de Google Imágenes?",
+        "resolucao": "1. Abre **+ Novo material** o **Editar** y busca **Capa**.\n2. Arrastra una imagen JPG, PNG o WebP, pégala con **Ctrl+V** o usa **Escolher arquivo de imagem**. Si copiaste la dirección de la imagen, pégala en el campo del enlace y haz clic en **Usar link**. También se aceptan direcciones en formato `data:image/…`.\n3. Para un PDF disponible en el formulario, puedes usar **Usar a 1ª página do PDF**. Cuando aparece, **Voltar à original** recupera la portada original al guardar.\n4. Revisa la vista previa y haz clic en **Publicar** o **Salvar alterações**.",
+        "palavras": "cambiar portada carátula cubierta miniatura imagen google enlace primera página pdf pegar",
+        "selo": "guía del panel"
+      },
+      "selo": "guia do painel",
+      "revisado": false,
+      "url": "/professor/"
+    },
+    {
+      "id": "painel-professor-editar-ocultar",
+      "publico": "professor",
+      "tipo": "guia",
+      "assunto": "edição e visibilidade de materiais",
+      "titulo": "Editar, ocultar ou mostrar um material",
+      "enunciado": "Como edito ou escondo um material? Por que alguns materiais do site só têm o botão Ver?",
+      "resolucao": "1. No painel, abra **Materiais**. Em **Publicados por você**, localize seu envio. Em **Materiais do site**, abra o grupo da seção ou use o campo de busca.\n2. Nos cartões com **Editar**, abra o formulário, revise os campos e clique em **Salvar alterações**. **Ocultar** retira o cartão da página de Materiais. **Mostrar** o torna visível novamente.\n3. Itens identificados como **Escrito na página**, como referências de Álgebra Linear, Livro, Listas ou Resoluções, oferecem apenas **Ver**. O botão abre o item para consulta.",
+      "palavras": "editar ocultar esconder mostrar visibilidade salvar alteração materiais do site escrito na página álgebra linear livro listas resoluções botão ver",
+      "es": {
+        "titulo": "Editar, ocultar o mostrar un material",
+        "enunciado": "¿Cómo edito u oculto un material? ¿Por qué algunas referencias solo tienen el botón Ver?",
+        "resolucao": "1. En **Materiais**, localiza tu publicación en **Publicados por você** o busca un elemento en **Materiais do site**.\n2. Si el elemento tiene **Editar**, abre el formulario y haz clic en **Salvar alterações** cuando termines. **Ocultar** lo retira de la página de materiales. **Mostrar** lo vuelve a hacer visible.\n3. Las referencias identificadas como **Escrito na página**, por ejemplo Álgebra Lineal, Libro, Listas o Resoluciones, tienen **Ver** para consultarlas.",
+        "palavras": "editar modificar ocultar esconder mostrar visibilidad guardar cambios material escrito página álgebra libro",
+        "selo": "guía del panel"
+      },
+      "selo": "guia do painel",
+      "revisado": false,
+      "url": "/professor/"
+    },
+    {
+      "id": "painel-professor-disciplinas-secoes",
+      "publico": "professor",
+      "tipo": "guia",
+      "assunto": "organização de materiais",
+      "titulo": "Criar e organizar disciplinas e seções",
+      "enunciado": "Como crio, renomeio, reordeno ou oculto uma disciplina ou seção?",
+      "resolucao": "1. No Painel do professor, abra **Disciplinas e seções**.\n2. Clique em **+ Nova disciplina** ou **+ Nova seção**, conforme o grupo, e informe o nome. Para mudar um nome, edite o campo na linha e clique em **Renomear**.\n3. Use as setas **↑** e **↓** para mudar a ordem. Use **Ocultar** ou **Mostrar** para ajustar a visibilidade. A opção **Apagar** só fica disponível para entradas removíveis sem materiais.",
+      "palavras": "disciplinas seções criar seção categoria renomear reordenar ordem ocultar nova disciplina nova seção",
+      "es": {
+        "titulo": "Crear y organizar disciplinas y secciones",
+        "enunciado": "¿Cómo creo, renombro, ordeno u oculto una disciplina o sección?",
+        "resolucao": "1. Abre **Disciplinas e seções**.\n2. Usa **+ Nova disciplina** o **+ Nova seção** e introduce el nombre. Para cambiarlo, edita el campo de la fila y usa **Renomear**.\n3. Usa las flechas **↑** y **↓** para cambiar el orden, y **Ocultar** o **Mostrar** para ajustar la visibilidad. **Apagar** se ofrece para las entradas que pueden eliminarse y que no contienen materiales.",
+        "palavras": "crear disciplina asignatura sección categoría ordenar renombrar nuevo",
+        "selo": "guía del panel"
+      },
+      "selo": "guia do painel",
+      "revisado": false,
+      "url": "/professor/"
+    },
+    {
+      "id": "painel-professor-criar-turma",
+      "publico": "professor",
+      "tipo": "guia",
+      "assunto": "turmas e códigos de cadastro",
+      "titulo": "Criar uma turma e encontrar o código",
+      "enunciado": "Como crio uma turma e onde encontro o código para os alunos?",
+      "resolucao": "1. No painel, clique em [Turmas e progresso dos alunos](/professor/turmas.php).\n2. Preencha **Nome da turma** e clique em **Criar turma**. Na tela da turma, consulte **Código da turma** e compartilhe o código diretamente com seus alunos.\n3. O aluno usa **Login → Aluno → Criar conta**. Na tela da turma, **Gerar outro código** substitui o código para novos cadastros. **Encerrar turma** pausa novos cadastros e mantém os dados. **Reabrir turma** volta a aceitar cadastros.",
+      "palavras": "criar turma classe código matrícula cadastro alunos nova turma gerar outro código encerrar reabrir turmas",
+      "es": {
+        "titulo": "Crear un curso y encontrar su código",
+        "enunciado": "¿Cómo creo un curso, una clase o un grupo y dónde encuentro el código para los alumnos?",
+        "resolucao": "1. Haz clic en [Turmas e progresso dos alunos](/professor/turmas.php).\n2. Escribe el nombre en **Nome da turma** y haz clic en **Criar turma**. Allí encontrarás **Código da turma** para compartirlo directamente con tus estudiantes.\n3. Los alumnos usan **Login → Aluno → Criar conta**. **Gerar outro código** sustituye el código para nuevas inscripciones. **Encerrar turma** pausa las inscripciones y conserva los datos. **Reabrir turma** vuelve a habilitarlas.",
+        "palavras": "crear curso clase grupo turma matrícula inscripción código estudiantes profesores",
+        "selo": "guía del panel"
+      },
+      "selo": "guia do painel",
+      "revisado": false,
+      "url": "/professor/turmas.php"
+    },
+    {
+      "id": "painel-professor-progresso-turma",
+      "publico": "professor",
+      "tipo": "guia",
+      "assunto": "progresso da turma",
+      "titulo": "Consultar o progresso de uma turma",
+      "enunciado": "Onde vejo as atividades abertas, notas e respostas dos alunos, ou exporto o CSV?",
+      "resolucao": "1. Abra [Turmas](/professor/turmas.php) e clique no nome da turma em **Suas turmas**.\n2. Consulte os alunos da turma e as tabelas de atividades e questões mais erradas. Nas questões geradas, o enunciado é um exemplo do modelo. Os números podem variar de aluno para aluno.\n3. Clique em **Exportar CSV** para baixar o arquivo da turma. Consulte dados dos alunos no painel e mantenha-os fora da conversa.",
+      "palavras": "progresso aluno turma atividades abertas notas quiz respostas desempenho exportar csv",
+      "es": {
+        "titulo": "Consultar el progreso de un curso",
+        "enunciado": "¿Dónde veo las calificaciones, respuestas y actividades abiertas de los estudiantes o exporto el CSV?",
+        "resolucao": "1. Abre [Turmas](/professor/turmas.php) y selecciona el curso en **Suas turmas**.\n2. Consulta la lista de estudiantes y las tablas de actividades y preguntas con más errores. En preguntas generadas, el enunciado es un ejemplo y los valores pueden variar entre estudiantes.\n3. Usa **Exportar CSV** para descargar los datos del curso. Consulta los datos personales en el panel.",
+        "palavras": "progreso curso estudiantes notas calificaciones respuestas errores cuestionario exportar csv seguimiento",
+        "selo": "guía del panel"
+      },
+      "selo": "guia do painel",
+      "revisado": false,
+      "url": "/professor/turmas.php"
+    },
+    {
+      "id": "painel-professor-uso",
+      "publico": "professor",
+      "tipo": "guia",
+      "assunto": "métricas do site",
+      "titulo": "Ler os números de Uso do site",
+      "enunciado": "O que significam aberturas, últimos 30 dias, respostas e percentual de erros?",
+      "resolucao": "1. No painel, abra [Uso do site](/professor/uso.php). Em **Atividades mais abertas**, compare os totais dos **Últimos 30 dias**, de **7 dias** e do **Total**. Cada aba conta uma abertura por atividade, então esses números medem aberturas.\n2. Em **Questões do quiz que mais derrubam a turma**, veja o percentual de primeiras respostas erradas. A tabela mostra questões com pelo menos três respostas e agrupa as questões geradas pelo modelo.\n3. **Uso do site** apresenta números agregados dos visitantes. Para acompanhar uma turma específica e seus alunos, abra **Turmas**.",
+      "palavras": "uso do site métricas estatísticas números visualizações visitas aberturas 7 30 dias erros respostas quiz dados agregados",
+      "es": {
+        "titulo": "Interpretar las cifras de uso del sitio",
+        "enunciado": "¿Cómo leo las estadísticas de visitas, aperturas, respuestas y porcentaje de errores?",
+        "resolucao": "1. Abre [Uso do site](/professor/uso.php). En **Atividades mais abertas**, compara **Últimos 30 dias**, **7 dias** y **Total**. Cada pestaña cuenta una apertura por actividad.\n2. En **Questões do quiz que mais derrubam a turma**, revisa el porcentaje de primeras respuestas incorrectas. Aparecen las preguntas con tres respuestas como mínimo y las preguntas generadas se agrupan por modelo.\n3. Esas cifras reúnen a todos los visitantes. Para consultar un curso específico, usa **Turmas**.",
+        "palavras": "uso sitio estadísticas métricas visitas aperturas últimos días porcentaje respuestas incorrectas cuestionario",
+        "selo": "guía del panel"
+      },
+      "selo": "guia do painel",
+      "revisado": false,
+      "url": "/professor/uso.php"
+    },
+    {
+      "id": "painel-professor-quiz-criar",
+      "publico": "professor",
+      "tipo": "guia",
+      "assunto": "quiz da aula",
+      "titulo": "Criar um quiz da aula com tempo",
+      "enunciado": "Como crio um quiz com tempo para a turma responder no fim da aula?",
+      "resolucao": "1. No [Painel do professor](/professor/), clique em **Quiz da aula (com tempo)** ou abra [Quiz da aula](/professor/quizzes.php) no menu do alto.\n2. Clique em **+ Novo quiz** e preencha **Título**, **Turma** (pode ficar \"Escolher depois\" no rascunho), **Tempo para responder (minutos)**, de 1 a 180, e, se quiser, **Instruções para os alunos**. A caixa **Embaralhar a ordem das questões e das alternativas para cada aluno** vem marcada.\n3. Em cada questão, escreva o **Enunciado** e as alternativas (de 2 a 8), marque o círculo da alternativa correta e dê os **Pontos** (aceita vírgula, como 1,5). Use **+ Alternativa**, **+ Questão**, as setas para mudar a ordem e **Remover questão**.\n4. Clique em **Salvar rascunho**. Os alunos ainda não veem nada. A página mostra o que falta para publicar.\nLimites: até 50 questões por quiz, 8 alternativas por questão e 300 quizzes por professor.",
+      "palavras": "quiz da aula criar novo quiz tempo cronometrado prova relampago teste rapido multipla escolha questoes alternativas pontos ponto extra fim da aula turma rascunho",
+      "es": {
+        "selo": "guía del panel",
+        "titulo": "Crear un quiz de clase con tiempo",
+        "enunciado": "¿Cómo creo un quiz con tiempo para el final de la clase?",
+        "resolucao": "1. En el [panel docente](/professor/), haz clic en **Quiz da aula (com tempo)**.\n2. Haz clic en **+ Novo quiz** y completa **Título**, **Turma**, **Tempo para responder (minutos)** (de 1 a 180) y, si quieres, **Instruções para os alunos**.\n3. En cada pregunta escribe el **Enunciado** y las alternativas (de 2 a 8), marca el círculo de la correcta y define los **Pontos** (acepta coma, como 1,5).\n4. Haz clic en **Salvar rascunho**: los alumnos todavía no lo ven.",
+        "palavras": "crear quiz examen rápido tiempo cronometrado preguntas alternativas puntos borrador"
+      },
+      "selo": "guia do painel",
+      "revisado": false,
+      "url": "/professor/quizzes.php?novo"
+    },
+    {
+      "id": "painel-professor-quiz-publicar",
+      "publico": "professor",
+      "tipo": "guia",
+      "assunto": "quiz da aula",
+      "titulo": "Publicar, despublicar ou corrigir um quiz",
+      "enunciado": "Como publico o quiz para os alunos? Dá para mudar depois de publicado?",
+      "resolucao": "1. Abra [Quiz da aula](/professor/quizzes.php). Na lista, o rascunho tem o botão **Publicar**. No editor, use **Salvar e publicar agora**.\n2. Para publicar, o quiz precisa de turma e de questões completas: enunciado, pelo menos duas alternativas e a correta marcada. O editor lista o que falta em **Falta para publicar**.\n3. **Depois de publicado, o quiz não muda mais.** Para corrigir, clique em **Duplicar**: sai um rascunho igual, que você edita e publica. Se nenhum aluno começou ainda, **Voltar para rascunho** também serve.\n4. Publique no momento em que quiser que a turma responda, por exemplo com 10 minutos de aula sobrando. O tempo de cada aluno só começa quando ele clica em **Começar**.",
+      "palavras": "publicar quiz quiz quiz subir subo sobe subindo para o site liberar disponibilizar colocar no ar despublicar voltar para rascunho corrigir questao errada duplicar editar quiz publicado",
+      "es": {
+        "selo": "guía del panel",
+        "titulo": "Publicar o corregir un quiz",
+        "enunciado": "¿Cómo publico el quiz? ¿Puedo cambiarlo después?",
+        "resolucao": "1. En [Quiz da aula](/professor/quizzes.php), usa **Publicar** en la lista o **Salvar e publicar agora** en el editor.\n2. Necesita grupo y preguntas completas; el editor muestra **Falta para publicar**.\n3. Publicado, ya no cambia: usa **Duplicar** para hacer una copia editable. Si nadie empezó, **Voltar para rascunho** también sirve.",
+        "palavras": "publicar liberar subir quiz despublicar corregir duplicar borrador"
+      },
+      "selo": "guia do painel",
+      "revisado": false,
+      "url": "/professor/quizzes.php"
+    },
+    {
+      "id": "painel-professor-quiz-acompanhar",
+      "publico": "professor",
+      "tipo": "guia",
+      "assunto": "quiz da aula",
+      "titulo": "Acompanhar o quiz e ver as notas",
+      "enunciado": "Como vejo quem já respondeu e as notas do quiz da aula?",
+      "resolucao": "1. Em [Quiz da aula](/professor/quizzes.php), clique no título do quiz.\n2. Enquanto ele está **No ar**, a página se atualiza sozinha a cada 20 segundos. No alto aparecem quantos **terminaram**, quantos estão **respondendo agora**, quantos **não começaram** e a **Média**.\n3. A tabela **Notas dos alunos** mostra **Aluno**, **Situação** (Respondendo…, Entregou, Tempo esgotado), **Pontos**, **Acertos**, **Começou** e **Terminou**.\n4. Em **Questões**, cada alternativa mostra quantos alunos a marcaram. Assim você vê qual erro a turma mais cometeu e pode comentar em sala.",
+      "palavras": "acompanhar quiz ver notas resultado quem respondeu quem entregou media acertos alunos respondendo situacao alternativa mais marcada estatistica",
+      "es": {
+        "selo": "guía del panel",
+        "titulo": "Seguir el quiz y ver las notas",
+        "enunciado": "¿Cómo veo quién respondió y las notas?",
+        "resolucao": "1. En [Quiz da aula](/professor/quizzes.php), haz clic en el título.\n2. Publicado, la página se actualiza cada 20 segundos y muestra cuántos terminaron, están respondiendo y no empezaron, y el promedio.\n3. La tabla **Notas dos alunos** muestra situación, puntos, aciertos e inicio y fin.\n4. En **Questões** ves cuántos alumnos marcaron cada alternativa.",
+        "palavras": "seguir resultados notas promedio quién respondió aciertos estadística"
+      },
+      "selo": "guia do painel",
+      "revisado": false,
+      "url": "/professor/quizzes.php"
+    },
+    {
+      "id": "painel-professor-quiz-encerrar",
+      "publico": "professor",
+      "tipo": "guia",
+      "assunto": "quiz da aula",
+      "titulo": "Encerrar, reabrir ou apagar um quiz",
+      "enunciado": "Como encerro o quiz? E se eu precisar reabrir?",
+      "resolucao": "1. Na página do quiz, clique em **Encerrar quiz**. Ninguém mais responde. Quem ainda estava respondendo fica com as respostas já salvas, e o gabarito passa a aparecer para os alunos.\n2. Se encerrou cedo demais, clique em **Reabrir**. Quem não tinha entregado e ainda tem tempo volta a responder.\n3. **Apagar** (na lista ou na página) apaga o quiz e todas as respostas dele, e não dá para desfazer. Baixe o CSV antes.\nSe o professor não encerrar, cada aluno termina quando o tempo dele acaba, mas o gabarito só aparece depois do **Encerrar quiz**.",
+      "palavras": "encerrar quiz fechar terminar parar finalizar reabrir apagar excluir deletar gabarito liberar gabarito",
+      "es": {
+        "selo": "guía del panel",
+        "titulo": "Cerrar, reabrir o borrar un quiz",
+        "enunciado": "¿Cómo cierro el quiz? ¿Y si necesito reabrirlo?",
+        "resolucao": "1. En la página del quiz, haz clic en **Encerrar quiz**: nadie más responde y los alumnos ven la clave de respuestas.\n2. **Reabrir** deshace el cierre.\n3. **Apagar** borra el quiz y todas las respuestas, sin vuelta atrás; descarga el CSV antes.",
+        "palavras": "cerrar terminar reabrir borrar eliminar clave respuestas"
+      },
+      "selo": "guia do painel",
+      "revisado": false,
+      "url": "/professor/quizzes.php"
+    },
+    {
+      "id": "painel-professor-quiz-csv",
+      "publico": "professor",
+      "tipo": "guia",
+      "assunto": "quiz da aula",
+      "titulo": "Baixar as notas do quiz em CSV e calcular o ponto extra",
+      "enunciado": "Como baixo a planilha com as notas do quiz para dar ponto extra?",
+      "resolucao": "1. Na página do quiz, clique em **Baixar notas (CSV)**. O arquivo abre direto no Excel em português (separador ponto e vírgula, vírgula decimal).\n2. Colunas: **Nome**, **Usuário**, **Situação**, **Pontos**, **Total**, **Nota (%)**, **Acertos**, **Início**, **Fim** e uma coluna por questão (Q1 (1,5 pt), Q2…) com os pontos obtidos. Alunos da turma que não fizeram aparecem como \"Não fez\".\n3. O site não converte a nota em ponto extra. Na planilha, por exemplo, para um quiz que vale até 0,5 na média: ponto extra = Pontos ÷ Total × 0,5. Com Pontos na coluna D e Total na E, a fórmula é `=D2/E2*0,5`.",
+      "palavras": "baixar notas csv planilha excel exportar arquivo ponto extra nota final lista de notas download relatorio",
+      "es": {
+        "selo": "guía del panel",
+        "titulo": "Descargar las notas en CSV",
+        "enunciado": "¿Cómo descargo la planilla con las notas del quiz?",
+        "resolucao": "1. En la página del quiz, haz clic en **Baixar notas (CSV)**; abre en Excel (punto y coma, coma decimal).\n2. Columnas: nombre, usuario, situación, puntos, total, nota (%), aciertos, inicio, fin y una columna por pregunta.\n3. El punto extra se calcula en la planilla, por ejemplo `=D2/E2*0,5`.",
+        "palavras": "descargar notas csv planilla excel exportar punto extra"
+      },
+      "selo": "guia do painel",
+      "revisado": false,
+      "url": "/professor/quizzes.php"
+    },
+    {
+      "id": "painel-professor-quiz-tempo",
+      "publico": "professor",
+      "tipo": "guia",
+      "assunto": "quiz da aula",
+      "titulo": "Como funciona o tempo do quiz",
+      "enunciado": "O tempo do quiz começa quando eu publico? E se a internet do aluno cair?",
+      "resolucao": "1. O tempo de cada aluno começa quando **ele** clica em **Começar**, e é contado pelo servidor. Recarregar a página não reinicia o tempo.\n2. O prazo do aluno é o início mais a duração do quiz. Se você clicar em **Encerrar quiz** antes, vale o horário do encerramento.\n3. Cada alternativa marcada é salva na hora. Se o aluno fechar a aba ou perder a internet, ao voltar ele continua de onde parou, dentro do tempo que sobrar.\n4. Quando o tempo acaba, a página entrega sozinha. O servidor ainda aceita até 15 segundos de atraso, por causa de rede lenta. Quem não entregou fica como **Tempo esgotado**, com as respostas salvas valendo.\n5. Cada aluno responde uma vez só. Dica: dê de 1 a 2 minutos de folga para a turma entrar na conta.",
+      "palavras": "tempo cronometro duracao minutos quando comeca prazo internet caiu fechou aba recarregar tempo esgotado entrega automatica atraso tolerancia uma vez",
+      "es": {
+        "selo": "guía del panel",
+        "titulo": "Cómo funciona el tiempo del quiz",
+        "enunciado": "¿El tiempo empieza cuando publico? ¿Y si el alumno pierde internet?",
+        "resolucao": "1. El tiempo de cada alumno empieza cuando él hace clic en **Começar**, contado por el servidor.\n2. Cada alternativa marcada se guarda al instante; si cierra la pestaña, continúa donde estaba dentro del tiempo restante.\n3. Al terminar el tiempo la página entrega sola; quien no entregó queda como **Tempo esgotado** con sus respuestas guardadas.",
+        "palavras": "tiempo cronómetro duración internet entrega automática plazo"
+      },
+      "selo": "guia do painel",
+      "revisado": false,
+      "url": "/professor/quizzes.php"
+    },
+    {
+      "id": "painel-professor-quiz-alunos",
+      "publico": "professor",
+      "tipo": "guia",
+      "assunto": "quiz da aula",
+      "titulo": "Como os alunos respondem o quiz da aula",
+      "enunciado": "O que eu falo para os alunos fazerem para responder o quiz?",
+      "resolucao": "Passos para dizer à turma, ou projetar:\n1. Abram o site e entrem em **Login** → **Aluno** com a conta criada com o código da turma. Quem não tem conta clica em criar conta e digita o código que está em [Turmas](/professor/turmas.php).\n2. Em **Minha conta**, aparece no topo **Quiz da aula aberto**. Cliquem em **Responder agora** (a lista também fica em /aluno/quiz.php).\n3. Cliquem em **Começar**: o tempo começa. Marquem as alternativas, que são salvas na hora, e cliquem em **Entregar**.\n4. Depois de entregar, aparece a nota. O gabarito aparece quando o professor encerrar o quiz.\nSe um aluno não vê o quiz, confira: o quiz está **No ar**, foi publicado para a turma certa e o aluno está nessa turma (veja em Turmas).",
+      "palavras": "aluno responder quiz como o aluno acessa onde o aluno ve minha conta responder agora comecar entregar aluno nao ve o quiz nao aparece login do aluno codigo da turma",
+      "es": {
+        "selo": "guía del panel",
+        "titulo": "Cómo responden los alumnos",
+        "enunciado": "¿Qué les digo a los alumnos para responder el quiz?",
+        "resolucao": "1. Entren en **Login** → **Aluno** con la cuenta creada con el código del grupo.\n2. En **Minha conta** aparece **Quiz da aula aberto**: hagan clic en **Responder agora**.\n3. **Começar** inicia el tiempo; marquen y hagan clic en **Entregar**.\nSi un alumno no ve el quiz, revisa que esté publicado para el grupo correcto y que el alumno esté en ese grupo.",
+        "palavras": "alumno responder acceso no aparece cuenta código grupo"
+      },
+      "selo": "guia do painel",
+      "revisado": false,
+      "url": "/professor/quizzes.php"
+    },
+    {
+      "id": "painel-professor-quiz-formulas",
+      "publico": "professor",
+      "tipo": "guia",
+      "assunto": "quiz da aula",
+      "titulo": "Escrever fórmulas no quiz sem LaTeX",
+      "enunciado": "Como escrevo fórmulas, integrais e frações nas questões sem saber LaTeX?",
+      "resolucao": "1. Escreva a conta **entre crases**, como numa calculadora: `x^2+1`, `sqrt(x)`, `(x+1)/(x-1)`, `int_0^1 x^2 dx`, `lim_(x->0) sin(x)/x`, `(del f)/(del x)`, `grad xx vec F`, `pi`, `oo`.\n2. Ou clique no campo e use a **barra de símbolos** do editor, que fica presa no alto da página: fração, raiz, ∫, ∬, ∭, ∮, Σ, lim, ∂, vec, ∇, ·, ×, letras gregas, ≤, ≥… O botão insere a fórmula com as crases e seleciona a letra de exemplo, para você digitar por cima.\n3. Confira na **Prévia** embaixo de cada questão: é como o aluno vai ver.\nCuidados:\n- integral dupla é `int int` (não existe `iint`);\n- frações com mais de um símbolo vão entre parênteses, como `(dr)/(dt)`, `3/(2x)` e `1/(2pi)`;\n- seno em português: `\"sen\"(x)`;\n- toda crase precisa de par.\nLaTeX entre \\( e \\) continua valendo.",
+      "palavras": "formula latex asciimath crase escrever integral fracao raiz derivada parcial limite simbolo matematico equacao vetor gradiente rotacional divergente previa barra de simbolos sem latex facil",
+      "es": {
+        "selo": "guía del panel",
+        "titulo": "Escribir fórmulas sin LaTeX",
+        "enunciado": "¿Cómo escribo fórmulas en las preguntas sin LaTeX?",
+        "resolucao": "1. Escribe la cuenta entre comillas invertidas, como en una calculadora: `x^2+1`, `sqrt(x)`, `int_0^1 x^2 dx`, `(del f)/(del x)`.\n2. O usa la barra de símbolos del editor.\n3. Revisa la **Prévia** de cada pregunta. Integral doble: `int int`; fracciones con varios símbolos entre paréntesis.",
+        "palavras": "fórmula latex símbolos integral fracción raíz vista previa"
+      },
+      "selo": "guia do painel",
+      "revisado": false,
+      "url": "/professor/quizzes.php?novo"
+    },
+    {
+      "id": "painel-professor-quiz-colar-texto",
+      "publico": "professor",
+      "tipo": "guia",
+      "assunto": "quiz da aula",
+      "titulo": "Colar várias questões de uma vez em texto",
+      "enunciado": "Dá para colar as questões prontas de um arquivo em vez de digitar uma por uma?",
+      "resolucao": "1. No editor do quiz, abra **Escrever ou colar várias questões de uma vez, em texto**.\n2. Cole as questões assim: um bloco por questão, com uma linha em branco entre elas; alternativas começando com a), b), c)…; um asterisco antes da correta (*b) ou (correta) no fim da linha); e, se quiser, uma linha `pontos: 1,5`. Sem ela, a questão vale 1.\n3. Clique em **Transformar em questões**. Elas entram no fim da lista, e as questões em branco do editor dão lugar a elas.\n4. Confira a **Prévia** e a alternativa marcada, e clique em **Salvar rascunho**.\nServe para colar de um arquivo seu, de outro quiz ou de outra IA. Para montar a partir de uma imagem, use a caixa **Aula Assistente**, no alto do editor.",
+      "palavras": "colar questoes texto importar varias questoes de uma vez arquivo word copiar transformar em questoes formato asterisco correta lote",
+      "es": {
+        "selo": "guía del panel",
+        "titulo": "Pegar varias preguntas en texto",
+        "enunciado": "¿Puedo pegar las preguntas listas en lugar de escribirlas una por una?",
+        "resolucao": "1. En el editor, abre **Escrever ou colar várias questões de uma vez, em texto**.\n2. Un bloque por pregunta, alternativas a), b)…, un asterisco antes de la correcta y, si quieres, `pontos: 1,5`.\n3. Haz clic en **Transformar em questões** y revisa la vista previa.",
+        "palavras": "pegar importar texto varias preguntas formato asterisco"
+      },
+      "selo": "guia do painel",
+      "revisado": false,
+      "url": "/professor/quizzes.php?novo"
+    },
+    {
+      "id": "painel-professor-quiz-assistente",
+      "publico": "professor",
+      "tipo": "guia",
+      "assunto": "quiz da aula",
+      "titulo": "Montar o quiz com o Aula Assistente (foto, PDF ou tema)",
+      "enunciado": "O Aula Assistente consegue montar o quiz a partir de uma foto, de um PDF ou de um tema?",
+      "resolucao": "1. No editor do quiz (**+ Novo quiz** ou um rascunho), a caixa **Aula Assistente** fica no alto. Clique em **Montar com o Aula Assistente**.\n2. Em **Ação**, escolha:\n- **Montar quiz**: no passo **Imagem ou PDF**, **cole a imagem com Ctrl+V** (um print, por exemplo), arraste o arquivo ou clique para escolher uma foto do quadro, um print de lista ou prova (PNG, JPEG, WebP) ou um PDF de até 6 páginas e 5 MB; ou escreva em **Pedido** o tema e o nível, como \"5 questões de Teorema de Stokes, com 4 alternativas e dificuldade média\";\n- **Gerar alternativas**: escolha a questão em **Questão do editor** (com a correta escrita e marcada) para ganhar três alternativas erradas a partir de erros comuns;\n- **Revisar o quiz**: o assistente aponta questão sem gabarito, ambígua, com alternativas iguais ou com fórmula quebrada;\n- **Variar números**: o assistente gera outra versão da questão escolhida, com outros dados, para outra turma.\n3. Clique no botão da ação e aguarde. As questões entram no editor e os avisos aparecem embaixo.\n4. **Confira tudo**, principalmente o gabarito quando o material não o indicava, e clique em **Salvar rascunho**. O assistente nunca salva nem publica sozinho.",
+      "palavras": "aula assistente montar quiz foto imagem pdf print quadro lista prova gerar questoes automatico ia inteligencia artificial gerar alternativas distratores revisar quiz variar numeros tema nivel colar imagem ctrl v print captura de tela arrastar",
+      "es": {
+        "selo": "guía del panel",
+        "titulo": "Armar el quiz con el Aula Assistente",
+        "enunciado": "¿El asistente puede armar el quiz con una foto, un PDF o un tema?",
+        "resolucao": "1. En el editor, la caja **Aula Assistente** está arriba: haz clic en **Montar com o Aula Assistente**.\n2. En **Ação**: **Montar quiz** (pega la imagen con Ctrl+V, arrástrala o elige una imagen o un PDF de hasta 6 páginas y 5 MB, o un pedido con tema y nivel), **Gerar alternativas**, **Revisar o quiz** o **Variar números**.\n3. Revisa todo, sobre todo la clave, y haz clic en **Salvar rascunho**.",
+        "palavras": "asistente armar quiz foto imagen pdf generar preguntas alternativas revisar variar pegar imagen ctrl v captura"
+      },
+      "selo": "guia do painel",
+      "revisado": false,
+      "url": "/professor/quizzes.php?novo"
+    },
+    {
+      "id": "painel-professor-quiz-boas-questoes",
+      "publico": "professor",
+      "tipo": "guia",
+      "assunto": "quiz da aula",
+      "titulo": "Dicas para um bom quiz relâmpago",
+      "enunciado": "Quantas questões e quanto tempo eu coloco num quiz de fim de aula? Como faço boas alternativas?",
+      "resolucao": "- **Tamanho:** para 10 minutos de aula sobrando, de 3 a 5 questões e tempo de 6 a 8 minutos. Conte de 45 s a 1 min por questão conceitual, de 1,5 a 2 min por conta curta e de 3 a 4 min por conta média (no máximo uma), mais 1 a 2 min de folga para a turma entrar.\n- **Uma ideia por questão**, com todos os dados no enunciado: domínio, orientação, limites.\n- **4 alternativas**, com uma única correta. Confira que nenhuma outra também esteja certa, como 1/2 e 0,5.\n- **Alternativas erradas que vêm de erros reais:** esquecer o jacobiano r, trocar a orientação da normal, errar o índice inicial da série, esquecer a regra da cadeia. Em **Questões**, você vê qual erro a turma cometeu.\n- **Evite \"todas/nenhuma das anteriores\"**: com o embaralhamento, \"anteriores\" perde o sentido.\n- **Pontos:** 1 por questão e 1,5 ou 2 nas mais longas.\n- **Antes de publicar,** resolva de novo ou use **Revisar o quiz** no Aula Assistente.",
+      "palavras": "dicas bom quiz quantas questoes quanto tempo colocar duracao ideal alternativas erradas distratores elaborar questoes boas praticas pontuacao peso",
+      "es": {
+        "selo": "guía del panel",
+        "titulo": "Consejos para un buen quiz rápido",
+        "enunciado": "¿Cuántas preguntas y cuánto tiempo pongo en un quiz de fin de clase?",
+        "resolucao": "- Para 10 minutos libres: de 3 a 5 preguntas y de 6 a 8 minutos.\n- Una idea por pregunta, 4 alternativas, una sola correcta.\n- Las alternativas incorrectas vienen de errores reales.\n- Evita \"todas/ninguna de las anteriores\".\n- Revisa con **Revisar o quiz** antes de publicar.",
+        "palavras": "consejos cuántas preguntas tiempo alternativas distractores puntuación"
+      },
+      "selo": "guia do painel",
+      "revisado": false,
+      "url": "/professor/quizzes.php"
+    },
+    {
+      "id": "painel-professor-quiz-problemas",
+      "publico": "professor",
+      "tipo": "guia",
+      "assunto": "quiz da aula",
+      "titulo": "Problemas comuns no quiz da aula",
+      "enunciado": "O aluno não está vendo o quiz, a fórmula não aparece ou não consigo editar. O que faço?",
+      "resolucao": "- **Aluno não vê o quiz:** confira se ele está **No ar** (não Rascunho nem Encerrado), se foi publicado para a turma certa e se o aluno está nessa turma em [Turmas](/professor/turmas.php). Ele precisa entrar na conta de aluno e abrir **Minha conta**.\n- **Aluno esqueceu a senha:** em Turmas, use **Senha temporária** na linha dele. Ela é mostrada uma vez só, e ele troca no próximo acesso.\n- **Fórmula aparece crua, com crases:** falta o par de uma crase, ou a fórmula usa algo que o AsciiMath não tem, como `iint`. Confira na **Prévia**.\n- **Não consigo editar:** o quiz já foi publicado. Use **Duplicar**, ou **Voltar para rascunho** se ninguém começou.\n- **Errei o gabarito depois que os alunos responderam:** o quiz publicado não muda. Anote, baixe o CSV e corrija na planilha a coluna da questão (Q1, Q2…), ou duplique para a próxima turma.\n- **Botão Publicar não funciona:** veja **Falta para publicar** no editor (turma, enunciado, duas alternativas e a correta).",
+      "palavras": "problema erro aluno nao ve quiz nao aparece formula nao aparece crase nao consigo editar quiz publicado gabarito errado corrigir nota esqueceu senha publicar nao funciona",
+      "es": {
+        "selo": "guía del panel",
+        "titulo": "Problemas comunes en el quiz",
+        "enunciado": "El alumno no ve el quiz, la fórmula no aparece o no puedo editar. ¿Qué hago?",
+        "resolucao": "- Alumno no ve el quiz: revisa que esté publicado para el grupo correcto y que el alumno esté en ese grupo.\n- Olvidó la contraseña: **Senha temporária** en Turmas.\n- Fórmula sin formato: falta una comilla invertida; revisa la **Prévia**.\n- No puedo editar: ya está publicado; usa **Duplicar**.",
+        "palavras": "problema error alumno no ve fórmula editar clave contraseña"
+      },
+      "selo": "guia do painel",
+      "revisado": false,
+      "url": "/professor/quizzes.php"
+    },
+    {
+      "id": "painel-professor-modo-projetor",
+      "publico": "professor",
+      "tipo": "guia",
+      "assunto": "modo projetor",
+      "titulo": "Usar o modo projetor em sala",
+      "enunciado": "Como projeto só o gráfico da atividade na aula?",
+      "resolucao": "1. Abra a atividade e, na barra em cima do gráfico, clique em **Modo projetor**.\n2. O gráfico ocupa a tela inteira, com letras maiores e traços mais grossos, e sem os textos ao redor.\n3. Para mexer nos valores durante a explicação:\n- nas atividades com o botão **Parâmetros** (com a setinha), abra a gaveta, e fórmulas e resultados voltam junto; feche para ficar só o gráfico;\n- em Curvas de nível, Superfícies de nível, Derivadas parciais e Teorema da Divergência, use o botão **Mostrar controles** (que vira \"Só o gráfico\").\n4. Saia com **Esc** ou com **Sair do modo projetor**.\nDica: projete a atividade antes de publicar o quiz da aula sobre o mesmo assunto.",
+      "palavras": "modo projetor projetar sala de aula tela cheia so o grafico datashow apresentar aula parametros mostrar controles esc sair",
+      "es": {
+        "selo": "guía del panel",
+        "titulo": "Usar el modo proyector",
+        "enunciado": "¿Cómo proyecto solo el gráfico de la actividad en clase?",
+        "resolucao": "1. En la barra del gráfico, haz clic en **Modo projetor**: el gráfico ocupa la pantalla.\n2. Con el botón **Parâmetros**, la gaveta muestra los controles y las fórmulas; en las actividades sin ese botón, usa **Mostrar controles**.\n3. Sal con **Esc** o **Sair do modo projetor**.",
+        "palavras": "modo proyector proyectar clase pantalla completa solo gráfico parámetros"
+      },
+      "selo": "guia do painel",
+      "revisado": false,
+      "url": "/professor/"
+    },
+    {
+      "id": "painel-professor-setas-fluxo",
+      "publico": "professor",
+      "tipo": "guia",
+      "assunto": "atividades",
+      "titulo": "Ajustar o tamanho das setas no Fluxo de Campos Vetoriais",
+      "enunciado": "As setas do campo estão grandes demais e escondem a superfície. Como diminuo?",
+      "resolucao": "1. Em [Fluxo de Campos Vetoriais](/fluxo-parametrico/), as setas acompanham o zoom: ao aproximar, a superfície cresce e as setas mantêm o tamanho na tela, sem passar do tamanho da superfície.\n2. Para mudar, use o controle **Tamanho das setas** (de 0,4 a 2,5×), ao lado de **Mostrar Campo Vetorial**.\n3. Para esconder o campo e ver só a superfície, desmarque **Mostrar Campo Vetorial**.\nA **versão original** da atividade mantém as setas fixas.",
+      "palavras": "setas grandes campo vetorial tamanho das setas diminuir setas fluxo zoom superficie escondida mostrar campo vetorial",
+      "es": {
+        "selo": "guía del panel",
+        "titulo": "Tamaño de las flechas en Flujo",
+        "enunciado": "Las flechas del campo tapan la superficie. ¿Cómo las achico?",
+        "resolucao": "1. En Flujo de campos vectoriales las flechas siguen el zoom y no superan el tamaño de la superficie.\n2. Usa **Tamanho das setas** (de 0,4 a 2,5×) o desmarca **Mostrar Campo Vetorial**.",
+        "palavras": "flechas grandes campo vectorial tamaño zoom"
+      },
+      "selo": "guia do painel",
+      "revisado": false,
+      "url": "/fluxo-parametrico/"
+    },
+    {
+      "id": "painel-professor-sugestoes-site",
+      "publico": "professor",
+      "tipo": "guia",
+      "assunto": "sugestões",
+      "titulo": "Mandar uma sugestão de mudança no site",
+      "enunciado": "Como peço uma mudança ou uma melhoria no site?",
+      "resolucao": "1. Abra o **Aula Assistente** (no painel ou numa atividade, logado como professor) e clique em **Sugerir mudança no site**. O texto da conversa já vem no formulário.\n2. O assistente identifica a página, ou pede que você a escolha, e acrescenta o contexto: o que acontece hoje, uma proposta, alternativas e como conferir. Numa atividade, você pode incluir os parâmetros abertos, ou desmarcar essa opção.\n3. Revise o texto e confirme.\n4. Acompanhe em [Sugestões para o site](/professor/sugestoes.php), onde dá para mudar a situação, apagar e copiar o texto para quem vai programar.",
+      "palavras": "sugestao sugerir mudanca melhoria pedir alteracao no site reclamar ideia nova funcao pedido para o programador sugestoes para o site",
+      "es": {
+        "selo": "guía del panel",
+        "titulo": "Enviar una sugerencia para el sitio",
+        "enunciado": "¿Cómo pido un cambio o una mejora en el sitio?",
+        "resolucao": "1. Abre el **Aula Assistente** y haz clic en **Sugerir mudança no site**.\n2. El asistente añade contexto: página, situación, propuesta y cómo verificar.\n3. Revisa y confirma; síguelo en **Sugestões para o site**.",
+        "palavras": "sugerencia cambio mejora pedido sitio"
+      },
+      "selo": "guia do painel",
+      "revisado": false,
+      "url": "/professor/sugestoes.php"
+    },
+    {
+      "id": "painel-professor-senha-aluno",
+      "publico": "professor",
+      "tipo": "guia",
+      "assunto": "turmas",
+      "titulo": "Aluno esqueceu a senha ou entrou na turma errada",
+      "enunciado": "Um aluno esqueceu a senha. Como ajudo?",
+      "resolucao": "1. Abra [Turmas](/professor/turmas.php) e a turma do aluno.\n2. Na tabela de alunos, clique em **Senha temporária** na linha dele. A senha aparece **uma vez só**: passe para o aluno. As sessões antigas dele são encerradas, e no próximo acesso ele vê o aviso para trocar a senha.\n3. Se ele entrou na turma errada, use **Remover** na linha dele: a conta continua e ele entra na turma certa com o novo código, em **Minha conta**.\nO site não pede e-mail aos alunos, então não há \"esqueci a senha\" automático.",
+      "palavras": "aluno esqueceu senha redefinir senha temporaria recuperar acesso aluno nao consegue entrar turma errada remover aluno trocar de turma",
+      "es": {
+        "selo": "guía del panel",
+        "titulo": "Alumno olvidó la contraseña",
+        "enunciado": "Un alumno olvidó la contraseña. ¿Cómo lo ayudo?",
+        "resolucao": "1. En [Turmas](/professor/turmas.php), abre el grupo.\n2. Haz clic en **Senha temporária** en la fila del alumno; se muestra una sola vez.\n3. Si entró en el grupo equivocado, usa **Remover**: la cuenta sigue y él entra con el código correcto.",
+        "palavras": "alumno olvidó contraseña temporal grupo equivocado remover"
+      },
+      "selo": "guia do painel",
+      "revisado": false,
+      "url": "/professor/turmas.php"
+    }
+  ]
+}

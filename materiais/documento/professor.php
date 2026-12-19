@@ -5,7 +5,8 @@ declare(strict_types=1);
 require __DIR__ . '/../../professor/lib.php';
 
 header('Content-Type: application/json; charset=utf-8');
-header('Cache-Control: public, max-age=60');
+// Sem cache: o professor salva no painel e já vê a edição ao abrir Materiais (antes levava até 60 s).
+header('Cache-Control: no-cache');
 header('X-Content-Type-Options: nosniff');
 $t = prof_taxonomia();
 $ajustes = prof_ajustes_publicos();

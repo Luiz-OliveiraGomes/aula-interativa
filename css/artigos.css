@@ -181,6 +181,15 @@ html[data-tema="escuro"] .materials-page {
   color: var(--artigo-roxo);
 }
 
+/* Material ainda sem capa: o cartão avisa "Sem imagem" até o professor escolher uma no painel. */
+.mat-doc-capa-vazia {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 8 / 5;
+  background: linear-gradient(135deg, #2a0f3d, #8117cb);
+}
+.mat-doc-capa-vazia::after { content: "Sem imagem"; color: #fff; font-weight: 600; letter-spacing: .02em; opacity: .92; }
+
 .mat-doc-capa-editorial span { font-weight: 700; }
 .mat-doc-capa-editorial strong {
   max-width: 17ch;

@@ -70,7 +70,11 @@ html[data-tema="escuro"] .prof-material, html[data-tema="escuro"] .prof-item { b
 html[data-tema="escuro"] .prof-status { background: #2b1d36; color: #f3ecf7; }
 html[data-tema="escuro"] .prof-aviso { background: #3a1018; }
 html[data-tema="escuro"] .prof-erro, html[data-tema="escuro"] .prof-perigo { color: #ff8fa3; }
-.mat-doc-capa-vazia { aspect-ratio: 8 / 5; background: linear-gradient(135deg, #2a0f3d, #8117cb); }
+.mat-doc-capa-vazia { display: grid; place-items: center; aspect-ratio: 8 / 5; background: linear-gradient(135deg, #2a0f3d, #8117cb); }
+.mat-doc-capa-vazia::after { content: "Sem imagem"; color: #fff; font-weight: 600; font-size: .9rem; opacity: .92; }
+/* Caixa de capa do editor: sem imagem escolhida, mostra o aviso no lugar da imagem. */
+.prof-capa-sem-imagem { justify-self: center; width: 320px; max-width: 100%; border-radius: 8px; }
+.prof-capa-caixa > img[src]:not([src=""]) + .prof-capa-sem-imagem { display: none; }
 
 /* Materiais do site: busca e grupos por seção */
 .prof-lista-site > input[type="search"] { width: 100%; max-width: 520px; margin: 4px 0 12px; padding: 10px 12px; border: 1px solid #d8c8e4; border-radius: 10px; font: inherit; }
@@ -118,12 +122,50 @@ html[data-tema="escuro"] .prof-campo input[readonly] { background: #241a2c; colo
 .prof-abas { margin: 16px 0; }
 .prof-abas [aria-pressed="true"] { color: #fff; background: #7620ae; }
 .prof-gestao-grupo { margin: 16px 0 32px; }
-.prof-gestao-grupo ol { display: grid; gap: 8px; padding: 0; list-style: none; }
-.prof-gestao-item { display: grid; grid-template-columns: minmax(160px, 1fr) auto auto; align-items: center; gap: 8px 12px; padding: 12px; border: 1px solid #e6dcec; border-radius: 10px; }
+.prof-gestao-grupo ol { position: relative; display: grid; gap: 8px; padding: 0; list-style: none; }
+.prof-gestao-item { display: grid; grid-template-columns: auto minmax(160px, 1fr) auto auto; align-items: center; gap: 8px 12px; padding: 12px; border: 1px solid #e6dcec; border-radius: 10px; background: #fff; }
 .prof-gestao-nome { grid-template-columns: minmax(0, 1fr) auto; gap: 8px; }
 .prof-gestao-item :disabled { opacity: .55; }
+.prof-gestao-dica { margin: -4px 0 10px; }
+/* Cor das capas (disciplina e arte do Aula Assistente): paleta + código #rrggbb. */
+.prof-cor-rotulo { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; color: #4a3857; }
+.prof-cor { display: inline-flex; align-items: center; gap: 6px; }
+/* A regra geral .prof-form input:not(...)… pesa (0,4,1); estas empatam e vencem por virem depois. */
+.prof-cor input.prof-cor-paleta, .prof-form .prof-cor input.prof-cor-paleta[type="color"] { flex: none; width: 40px; min-width: 40px; height: 36px; padding: 2px; border: 1px solid #d9c6e6; border-radius: 8px; background: #fff; cursor: pointer; }
+.prof-cor-codigo, .prof-form .prof-cor input.prof-cor-codigo[type="text"] { flex: none; width: 6.5em; padding: 7px 8px; border: 1px solid #d9c6e6; border-radius: 8px; font: 500 .9rem/1.2 ui-monospace, Consolas, monospace; }
+.prof-cor-codigo[aria-invalid="true"], .prof-form .prof-cor input.prof-cor-codigo[aria-invalid="true"] { border-color: #c2263e; background: #fff1f3; }
+.prof-capa-arte { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; padding: 12px; border: 1px solid #e6dcec; border-radius: 10px; background: #faf6fd; }
+.prof-capa-arte small { flex-basis: 100%; margin: 0; }
+.prof-capa-arte[hidden] { display: none; }
+/* Arquivo escolhido + botão × para tirá-lo. */
+.prof-arquivo-linha { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.prof-arquivo-linha input[type="file"] { min-width: 0; max-width: 100%; }
+.prof-tirar-arquivo {
+  display: inline-grid; place-items: center; width: 28px; height: 28px; padding: 0; border: 1px solid #d9c6e6; border-radius: 50%;
+  background: #fff; color: #7620ae; font: 700 1.15rem/1 inherit; cursor: pointer;
+}
+.prof-tirar-arquivo:hover { background: #fde8ec; border-color: #e3a3b0; color: #b3263e; }
+.prof-tirar-arquivo:focus-visible { outline: 2px solid #8117cb; outline-offset: 2px; }
+.prof-tirar-arquivo[hidden] { display: none; }
+/* Alça de arrastar: seis pontinhos desenhados no CSS (não dependem da fonte). */
+.prof-alca {
+  display: grid; place-items: center; width: 34px; height: 44px; padding: 0; border: 0; border-radius: 8px;
+  background: transparent; color: #8a6aa0; cursor: grab; touch-action: none;
+}
+.prof-alca::before {
+  content: ""; width: 10px; height: 16px;
+  background: radial-gradient(circle, currentColor 1.6px, transparent 1.9px) 0 0 / 5px 5.5px;
+}
+.prof-alca:hover { background: #f2e9f8; color: #6a1fa0; }
+.prof-alca:focus-visible { outline: 2px solid #8117cb; outline-offset: 2px; }
+.prof-alca:disabled { cursor: progress; }
+/* Item sendo arrastado: "levanta" da lista e segue o ponteiro. */
+.prof-gestao-item.prof-arrastando { position: relative; z-index: 5; border-color: #b98ad8; box-shadow: 0 14px 32px rgba(60, 20, 90, .22); }
+.prof-arrastando .prof-alca { cursor: grabbing; background: #f2e9f8; color: #6a1fa0; }
+.prof-arrastando-pagina, .prof-arrastando-pagina * { cursor: grabbing !important; user-select: none; }
 @media (max-width: 760px) {
-  .prof-gestao-item { grid-template-columns: minmax(0, 1fr); }
+  .prof-gestao-item { grid-template-columns: auto minmax(0, 1fr); }
+  .prof-alca { grid-row: 1 / span 3; align-self: stretch; height: auto; }
 }
 @media (max-width: 410px) {
   .prof-gestao-nome { grid-template-columns: minmax(0, 1fr); }
@@ -133,5 +175,40 @@ html[data-tema="escuro"] .prof-campo input[readonly] { background: #241a2c; colo
 html[data-tema="escuro"] .prof-capa-caixa { background: #241a2c; border-color: #4a3857; }
 html[data-tema="escuro"] .prof-capa-soltar { background: #1d1424; border-color: #6d4e82; }
 html[data-tema="escuro"] .prof-capa-arrastando .prof-capa-soltar { background: #3a2050; border-color: #c98fff; }
-html[data-tema="escuro"] .prof-gestao-item { border-color: #4a3857; }
+html[data-tema="escuro"] .prof-gestao-item { border-color: #4a3857; background: #1a1220; }
+html[data-tema="escuro"] .prof-alca { color: #c7a6e0; }
+html[data-tema="escuro"] .prof-cor-rotulo { color: #e9d5ff; }
+html[data-tema="escuro"] .prof-cor input[type="color"], html[data-tema="escuro"] .prof-cor-codigo { background: #1a1220; border-color: #6d4e82; color: #f3e8ff; }
+html[data-tema="escuro"] .prof-capa-arte { background: #1d1424; border-color: #4a3857; }
+html[data-tema="escuro"] .prof-tirar-arquivo {background: #241a2c; border-color: #6d4e82; color: #e9d5ff; }
+html[data-tema="escuro"] .prof-tirar-arquivo:hover { background: #4a1f2a; border-color: #c76b7e; color: #ffd6de; }
+html[data-tema="escuro"] .prof-alca:hover, html[data-tema="escuro"] .prof-arrastando .prof-alca { background: #2b1d36; color: #e9d5ff; }
+html[data-tema="escuro"] .prof-gestao-item.prof-arrastando { border-color: #8a5fb0; box-shadow: 0 14px 32px rgba(0, 0, 0, .55); }
 html[data-tema="escuro"] .prof-abas [aria-pressed="true"] { color: #fff; background: #7620ae; }
+
+/* ---------- Categorias do painel (19/12/2026) ----------
+   Três cartões com os atalhos, no lugar da fileira de links. Seletores com .prof-links.prof-categorias para
+   vencer as pílulas de .prof-links (aluno.css, carregado depois). */
+.prof-links.prof-categorias { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin: 22px 0 34px; }
+.prof-categoria { display: grid; align-content: start; gap: 8px; padding: 16px 16px 18px; border: 1px solid #e6dcec; border-radius: 16px; background: #fff; box-shadow: 0 6px 18px rgba(53, 16, 69, .05); }
+.prof-categoria h2 { margin: 0 0 4px; font: 700 13px/1.2 "DM Sans", system-ui, sans-serif; letter-spacing: .06em; text-transform: uppercase; color: #7a5a92; }
+.prof-links.prof-categorias a { display: grid; gap: 2px; padding: 10px 12px; border: 1px solid transparent; border-radius: 12px; background: #faf6ff; color: #351045; font-size: 15px; font-weight: 400; text-decoration: none; }
+.prof-links.prof-categorias a::after { content: none; }
+.prof-links.prof-categorias a strong { color: #5d1394; font-weight: 700; }
+.prof-links.prof-categorias a strong::after { content: " →"; opacity: .55; }
+.prof-links.prof-categorias a span { color: #6b5a75; font-size: 13.5px; line-height: 1.4; }
+.prof-links.prof-categorias a:hover, .prof-links.prof-categorias a:focus-visible { border-color: #c9a6e6; background: #f3e9fc; }
+/* O link de Sugestões que o assistente.js acrescentaria já está no cartão "Acompanhar o site". */
+.prof-categorias > a { display: none !important; }
+
+/* Área de materiais: uma aba por vez */
+.prof-area { scroll-margin-top: 96px; padding-top: 6px; border-top: 1px solid #ece2f3; }
+.prof-area-titulo { margin: 18px 0 4px; }
+.prof-area .prof-abas { margin: 10px 0 18px; }
+html[data-tema="escuro"] .prof-categoria { background: #1c1524; border-color: #3a2c47; }
+html[data-tema="escuro"] .prof-categoria h2 { color: #b9a6c8; }
+html[data-tema="escuro"] .prof-links.prof-categorias a { background: #241b2e; color: #f3ecf7; }
+html[data-tema="escuro"] .prof-links.prof-categorias a strong { color: #d2b4ff; }
+html[data-tema="escuro"] .prof-links.prof-categorias a span { color: #b9a6c8; }
+html[data-tema="escuro"] .prof-links.prof-categorias a:hover { background: #2d2238; border-color: #4a3a5a; }
+html[data-tema="escuro"] .prof-area { border-color: #3a2c47; }

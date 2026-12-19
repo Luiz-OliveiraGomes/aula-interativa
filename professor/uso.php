@@ -91,9 +91,12 @@ $questoes = array_slice($questoes, 0, 20);
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/css/home.css?v=20261214z">
   <link rel="stylesheet" href="/css/tema-escuro.css?v=20261201-tema">
-  <link rel="stylesheet" href="/css/tema.css?v=20261201-tema">
+  <link rel="stylesheet" href="/css/tema.css?v=20261215-tema">
   <link rel="stylesheet" href="/css/uso.css?v=20261214s">
-  <script src="/js/navigation.js?v=20261214-aluno" defer></script>
+  <link rel="stylesheet" href="/css/assistente.css?v=20261215-ditado-barra">
+  <script src="/js/assistente.js?v=20261215-ditado-barra" data-atividade="painel-professor" data-modo="flutuante"
+    data-csrf="<?= $h(prof_csrf()) ?>" defer></script>
+  <script src="/js/navigation.js?v=20261215-painel" defer></script>
   <script src="/js/tema.js?v=20261201-tema" defer></script>
   <!-- Fórmulas das questões do quiz (\( … \)), como na página do quiz. -->
   <script type="text/x-mathjax-config">MathJax.Hub.Config({ showMathMenu: false, messageStyle: 'none', tex2jax: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']], processEscapes: true }, CommonHTML: { linebreaks: { automatic: true, width: "container" } } });</script>
@@ -105,8 +108,9 @@ $questoes = array_slice($questoes, 0, 20);
     <div class="home-container header-inner">
       <a class="home-brand" href="/"><span class="brand-orbit" aria-hidden="true"></span>Aula Interativa</a>
       <nav id="home-navigation" aria-label="Navegação principal">
-        <a href="/professor/">Painel</a>
+        <a href="/professor/">Painel do professor</a>
         <a href="/professor/turmas.php">Turmas</a>
+        <a href="/professor/quizzes.php">Quiz da aula</a>
         <a href="/professor/uso.php" aria-current="page">Uso do site</a>
       </nav>
     </div>

@@ -95,6 +95,13 @@ switch ($acao) {
         rename("$destino.tmp", $destino); // repetir uma parte substitui a anterior
         responde(200, ['ok' => true]);
 
+    case 'descartar':
+        // Botão × ou troca de arquivo: apaga o envio que não vai ser publicado.
+        // Só envios temporários da própria conta; um material publicado não passa por aqui.
+        $info = prof_envio_info((string) (corpo_json()['envio'] ?? ''), $usuario);
+        if ($info !== null) prof_apagar_pasta($info['pasta']);
+        responde(200, ['ok' => true]);
+
     case 'concluir':
         $d = corpo_json();
         $info = prof_envio_info((string) ($d['envio'] ?? ''), $usuario);
@@ -238,7 +245,7 @@ switch ($acao) {
                 'atualizado_por' => $a ? (prof_conta((string) ($a['conta'] ?? ''))['nome'] ?? (string) ($a['conta'] ?? '')) : null,
             ];
         }
-        responde(200, ['ok' => true, 'materiais' => $lista, 'tipos' => prof_site_tipos()]);
+        responde(200, ['ok' => true, 'materiais' => $lista, 'pagina' => prof_pagina_itens(), 'tipos' => prof_site_tipos()]);
 
     case 'site_salvar':
     case 'site_ocultar':
@@ -287,6 +294,7 @@ switch ($acao) {
 
     case 'sugerir':
         require __DIR__ . '/sugerir.php';
+        prof_tempo_ia();
         $d = corpo_json();
         $imagens = array_values(array_filter(is_array($d['imagens'] ?? null) ? array_slice($d['imagens'], 0, 3) : [],
             fn($u) => is_string($u) && strlen($u) <= 560000 && preg_match('~^data:image/jpeg;base64,[A-Za-z0-9+/]+={0,2}$~', $u)));
@@ -303,6 +311,26 @@ switch ($acao) {
         $sugestao = prof_sugerir($entrada);
         if ($sugestao === null) falha(200, 'assistente', 'Não foi possível gerar sugestões agora; preencha os campos.');
         responde(200, ['ok' => true, 'sugestao' => $sugestao]);
+
+    case 'capa_arte':
+        // ✦ Arte do Aula Assistente: projeto de capa a partir do PDF inteiro. Não grava nada;
+        // o navegador desenha e a capa só vale ao salvar o material.
+        require __DIR__ . '/sugerir.php';
+        prof_tempo_ia();
+        $d = corpo_json();
+        $entrada = [
+            'texto' => is_string($d['texto'] ?? null) ? prof_cortar($d['texto'], PROF_ARTE_TEXTO) : '',
+            'paginas' => max(0, min(5000, (int) ($d['paginas'] ?? 0))),
+            'titulo' => is_string($d['titulo'] ?? null) ? prof_cortar($d['titulo'], 120) : '',
+            'disciplina' => is_string($d['disciplina'] ?? null) ? prof_cortar($d['disciplina'], 80) : '',
+        ];
+        if (trim($entrada['texto']) === '') falha(200, 'campos', 'Este PDF não tem texto que o Aula Assistente consiga ler (pode ser só imagem). Use outra opção de capa.');
+        if (!assistente_tem_chave()) falha(200, 'assistente', 'O Aula Assistente não está disponível agora. Use outra opção de capa.');
+        ['arte' => $arte, 'motivo' => $motivo] = prof_arte($entrada);
+        if ($arte === null) falha(200, 'assistente', 'O Aula Assistente não conseguiu criar a arte agora'
+            . ($motivo !== '' ? ' (' . rtrim($motivo, '.') . ')' : '') . '. Tente de novo ou use outra opção de capa.');
+        prof_registrar($usuario, 'capa-arte', $entrada['titulo']);
+        responde(200, ['ok' => true, 'arte' => $arte]);
 
     case 'miniatura':
         require __DIR__ . '/sugerir.php';

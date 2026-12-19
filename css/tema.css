@@ -85,3 +85,28 @@ html body [aria-expanded="true"]:not(summary):not(.menu-toggle)::after {
   html body details > summary::after,
   html body [aria-expanded]:not(summary):not(.menu-toggle)::after { transition: none; }
 }
+
+/* Tema escuro: blocos que ainda ficavam claros (15/12/2026). */
+html[data-tema="escuro"] .btn-default { background: #241b2a; color: #ece4f3; border-color: #4a3a55; }
+html[data-tema="escuro"] .btn-default:is(:hover, :focus-visible) { background: #30243a; color: #fff; border-color: #8a63a8; }
+html[data-tema="escuro"] .btn-default:is(.active, [aria-pressed="true"]) { background: #3d2c4b; color: #fff; border-color: #a77bd0; }
+html[data-tema="escuro"] .btn-default:disabled { background: #1e1621; color: #8d7d97; }
+html[data-tema="escuro"] .alert-info { background: #16252e; color: #a9d6ea; border-color: #24495a; }
+html[data-tema="escuro"] input[type="range"].slider { background: #3b2f42; }
+
+/* Quadro dos gráficos 3D: continua claro (as cores da cena são pensadas para fundo claro), só menos ofuscante. */
+html[data-tema="escuro"] :is(.migracao-palco, #applet_container[data-aula-graph3d], [id^="riemann3d-cena"]) { background: #e4e8ee; border-color: #3b2f42; }
+
+/* Cinemática: painel de controles do Bootstrap. */
+html[data-tema="escuro"] body[data-activity="cinematica"] :is(.panel-default, #tControls, #mechanicsLink) { background: #1e1621; color: #e0d6e6; border-color: #3b2f42; }
+
+/* Transformações lineares: app próprio em Tailwind. */
+html[data-tema="escuro"] body[data-activity="transformacoes-lineares"] #root { color: #ece4f3; }
+html[data-tema="escuro"] body[data-activity="transformacoes-lineares"] #root :is([class*="bg-white"], [class*="bg-slate-"], [class*="bg-blue-50"], [class*="bg-indigo-50"], [class*="bg-muted"], [class*="bg-[#f8fafc]"]) {
+  background-color: #1e1621 !important;
+  border-color: #3b2f42 !important;
+}
+html[data-tema="escuro"] body[data-activity="transformacoes-lineares"] #root [data-state="active"] { background-color: #3d2c4b !important; color: #fff !important; }
+html[data-tema="escuro"] body[data-activity="transformacoes-lineares"] #root :is([class*="text-gray-"], [class*="text-slate-"]) { color: #e0d6e6 !important; }
+html[data-tema="escuro"] body[data-activity="transformacoes-lineares"] #root :is([class*="text-blue-"], [class*="text-indigo-"]) { color: #a9c8ff !important; }
+html[data-tema="escuro"] body[data-activity="transformacoes-lineares"] #root :is([class*="border-blue-"], [class*="border-indigo-"], [class*="border-slate-"]) { border-color: #3b2f42 !important; }

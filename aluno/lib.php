@@ -5,6 +5,8 @@
 declare(strict_types=1);
 require_once dirname(__DIR__) . '/professor/lib.php';
 
+require_once __DIR__ . '/lib-quiz.php'; // quiz da aula (docs/quiz-aula.md)
+
 // Sem letras e números que se confundem (I, L, O, 0, 1).
 const ALUNO_ALFABETO = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
 
@@ -326,6 +328,7 @@ function aluno_apagar_conta(string $usuario, string $senha): string
     if (!is_array($aluno) || !password_verify($senha, (string) $aluno['hash'])) return 'A senha não confere.';
     aluno_contas_alterar(function (array &$turmas, array &$alunos) use ($usuario) { unset($alunos[$usuario]); });
     aluno_progresso_apagar((string) $aluno['id']);
+    quizaula_apagar_aluno($usuario);
     return '';
 }
 

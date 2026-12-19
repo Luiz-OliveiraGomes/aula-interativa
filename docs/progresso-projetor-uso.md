@@ -37,6 +37,36 @@ O progresso fica só no navegador do aluno (`localStorage`). Nada vai para o ser
 
 Gráficos 3D (WebGL) ficam com a espessura normal. As 56 atividades com `activity-extras.js` ganharam o botão. Também foram conferidas atividades com dois gráficos, 3D e sem `canvas`.
 
+### Só o gráfico (pedido do professor, 19/12/2026)
+
+O professor pediu que o modo projetor mostre só o gráfico, em vez de apenas engrossar as linhas. Desde 19/12 (`modo-projetor.js?v=20261219p10`):
+- a gaveta "Parâmetros" da tela cheia fecha;
+- os blocos ao redor do gráfico somem (`[data-projetor-info]`);
+- nos painéis `.nivel-lab`, também saem `.nivel-controles`, `.nivel-lado`, os parágrafos e o `output`, e o gráfico ocupa toda a largura;
+- **onde há gaveta "Parâmetros"**, o próprio botão dela traz tudo de volta: abrir a gaveta mostra também fórmulas e resultados, e fechar volta a só o gráfico. A barra fica com zoom, "Parâmetros" e "Sair do modo projetor". O Luiz notou em 19/12 que um botão a mais, "Mostrar controles", repetia o "Parâmetros";
+- **nos painéis `.nivel-lab`** (Curvas e Superfícies de nível, Derivadas parciais, Teorema da Divergência) e nos gráficos sem gaveta (depois de 2,5 s), aparece o botão **Mostrar controles**, que vira "Só o gráfico";
+- a escolha vale até a página ser recarregada;
+- se o projetor foi ligado sobre a tela cheia comum, a gaveta volta a abrir ao sair.
+
+O engrossamento dos traços 2D continua. Conferido em Fluxo de Campos Vetoriais e Teorema da Divergência.
+
+**Aviso "Não foi possível carregar a atividade" ao entrar e sair (19/12):**
+- ao mudar de tamanho várias vezes seguidas, o navegador às vezes solta o aviso inofensivo "ResizeObserver loop completed with undelivered notifications";
+- o `js/local-ui.js` (e o `local-ui-algebra.js`) tratava qualquer erro da página como falha e mostrava o aviso;
+- agora ele ignora essa mensagem (versão `?v=20261219r` nas 98 páginas que carregam esses arquivos, incluindo 13 que estavam sem versão);
+- num teste de 14 atividades, entrando e saindo 3 vezes em cada uma, só a mensagem do ResizeObserver apareceu, no Stokes.
+
+## Setas do fluxo que acompanham o zoom (19/12/2026)
+
+Pedido do professor para Fluxo de Campos Vetoriais (`/fluxo-parametrico/`): ao aproximar, as setas ficavam maiores que a superfície e a escondiam. `fluxo-parametrico/js/setas-zoom.js` é carregado só pelo `index.html`; o `index-original.html` fica como era.
+- **Comprimento das setas:** proporcional à distância da câmera (0,075 × distância), entre 3 % e 42 % do tamanho da superfície. Ao aproximar, elas mantêm o tamanho na tela e a superfície cresce; ao afastar, nunca passam do teto.
+- **Controle:** "Tamanho das setas" (de 0,4 a 2,5×), ao lado de "Mostrar Campo Vetorial".
+- **Abrangência:** vale para os modos gráfico, paramétrico e equação cartesiana.
+- **Superfície paramétrica:** foi refeita com malha de 128 × 128 (antes 64) e grade da textura 40 × 40 (antes 32), para ficar mais densa e visível.
+- **Outras atividades revisadas, sem mudança:**
+  - em Stokes, as amostras do campo ficam desligadas por padrão, e as setas vêm de `js/aula-graph/espaco.js`, arquivo do Codex;
+  - no Teorema da Divergência, as setas são poucas e ficam fora da esfera.
+
 ## Uso do site (painel do professor)
 
 - **`api/uso.php`:** recebe POST JSON da mesma origem, com até 1 KB. Aceita dois eventos:

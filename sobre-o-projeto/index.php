@@ -27,10 +27,10 @@
   <link rel="stylesheet" href="/vendor/bootstrap/css/bootstrap.min.css">
   <link rel="stylesheet" href="/css/local.css?v=20261127-visitantes-2">
   <link rel="stylesheet" href="/css/home.css?v=20261214z">
-  <script src="/js/navigation.js?v=20261214-aluno" defer></script>
-  <!-- tema claro/escuro --><script>(function(){try{var t=localStorage.getItem("aula-tema");if(t!=="claro"&&t!=="escuro")t=window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"escuro":"claro";document.documentElement.setAttribute("data-tema",t)}catch(e){}})();</script><link rel="stylesheet" href="/css/tema-escuro.css?v=20261201-tema"><link rel="stylesheet" href="/css/tema.css?v=20261201-tema"><script src="/js/tema.js?v=20261201-tema" defer></script><!-- /tema -->
+  <script src="/js/navigation.js?v=20261215-painel" defer></script>
+  <!-- tema claro/escuro --><script>(function(){try{var t=localStorage.getItem("aula-tema");if(t!=="claro"&&t!=="escuro")t=window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"escuro":"claro";document.documentElement.setAttribute("data-tema",t)}catch(e){}})();</script><link rel="stylesheet" href="/css/tema-escuro.css?v=20261201-tema"><link rel="stylesheet" href="/css/tema.css?v=20261215-tema"><script src="/js/tema.js?v=20261201-tema" defer></script><!-- /tema -->
   <link rel="stylesheet" href="/_previa/carrossel.css?v=20261213-capas"><script src="/_previa/carrossel.js?v=20261204-menu" defer></script>
-<link rel="stylesheet" href="/css/ajuda.css?v=20261214z"><script src="/js/ajuda-dados.js" defer></script><script src="/js/ajuda-interface.js?v=20261214z" defer></script><script src="/js/ajuda-quiz.js" defer></script><script src="/js/ajuda.js?v=20261214z" defer></script><link rel="stylesheet" href="/css/movimento.css?v=20261204-cabecalho2"><script src="/js/movimento.js?v=20261204-cabecalho2" defer></script><link rel="stylesheet" href="/css/assistente.css?v=20261214g">
+<link rel="stylesheet" href="/css/ajuda.css?v=20261214z"><script src="/js/ajuda-dados.js" defer></script><script src="/js/ajuda-interface.js?v=20261214z" defer></script><script src="/js/ajuda-quiz.js" defer></script><script src="/js/ajuda.js?v=20261214z" defer></script><link rel="stylesheet" href="/css/movimento.css?v=20261204-cabecalho2"><script src="/js/movimento.js?v=20261215-transicao3" defer></script><link rel="stylesheet" href="/css/assistente.css?v=20261215-ditado-barra">
 <link rel="stylesheet" href="/css/leitura.css?v=20261213c">
 </head>
 <body class="homepage sobre-page" id="myPage">
@@ -275,6 +275,6 @@
       <div class="footer-credit"><span>Projeto do professor Hector Carrion<br>Desenvolvimento original por Maciel Barbosa</span><span>Desenvolvimento desta versão<br><a href="https://github.com/Luiz-OliveiraGomes" target="_blank" rel="noopener noreferrer">Luiz Felipe · GitHub ↗</a></span></div>
       <a class="back-top" href="sobre-o-projeto/#myPage">Voltar ao início ↑</a>
     </div>
-  </footer><script src="/js/assistente.js?v=20261214g" data-atividade="site" data-modo="flutuante" defer></script>
+  </footer><script src="/js/assistente.js?v=20261215-ditado-barra" data-atividade="site" data-modo="flutuante" defer></script>
 </body>
 </html>

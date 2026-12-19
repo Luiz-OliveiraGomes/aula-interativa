@@ -2,7 +2,13 @@
 
 Esta passagem foi escrita em 13/12/2026, ao fim de uma sessão do Claude Code. O Luiz pediu que o Codex continue o trabalho. Responda em português do Brasil. O contexto geral da AulaGraph (migração das atividades, limites combinados) está em `CLAUDE.md`, e vale para você também.
 
+> **Capa feita pelo Aula Assistente: feita pelo Claude Code em 16/12/2026, a pedido do Luiz. Não refaça.** O botão "✦ Arte do Aula Assistente" está na caixa de capa do editor (caminho A: o Nemotron devolve um projeto de capa em JSON e o navegador desenha; sem modelo de imagem). Os arquivos são a ação `capa_arte` em `professor/api.php`, as funções `prof_arte_*` em `professor/sugerir.php` e `js/professor-arte.js`. O que foi feito e como testar estão em `docs/assistente-capa.md`.
+
+> **Aula Assistente no Painel do professor (15/12/2026):** botão e acervo interno implementados no Painel, em Turmas e em Uso do site. O contexto do painel exige sessão de professor. Veja `docs/assistente-professor.md` e `tests/check-assistente-professor.php`.
+
 > **Tarefa nova (14/12/2026):** o Luiz pediu para juntar o repositório e a prévia do 8081 numa versão só. O Claude Code fez a comparação e o plano, sem copiar nada. Comece por `docs/consolidacao/README.md`: lá estão o que difere, os cuidados (a biblioteca está em pastas diferentes nas duas cópias) e o plano. O que ficou pronto em 14/12 está no fim desse arquivo e em `docs/area-do-professor.md`. Esse documento também tem, na seção "Aprovado pelo Luiz, a fazer", a capa no estilo Google Imagens e as disciplinas e seções editáveis. Isso fica para depois da parte de Materiais da junção.
+
+> **Revisão visual (14/12/2026, fim do dia):** Luiz escolheu o estilo existente em Limites e continuidade como referência para as quatro disciplinas. As atividades usam faixa de título e painéis com a cor da disciplina, manual e atalhos. A fonte Cabin é usada nas atividades e no catálogo. O endereço de teste serve a página normal da Integral Dupla. Os detalhes ficam em `docs/revisao-atividades.md`.
 
 > **Gráficos exatos no Aula Assistente (14/12):** a ferramenta `desenhar_grafico` desenha gráficos 2D e 3D com a AulaGraph no navegador. A especificação está em `docs/assistente-graficos.md`.
 
@@ -23,17 +29,24 @@ Esta passagem foi escrita em 13/12/2026, ao fim de uma sessão do Claude Code. O
 - **Onde trabalhar:** o trabalho vai direto na `main` deste repositório.
 - **Commits:** nada desta rodada foi commitado. Faça commit só quando o Luiz pedir, e então só na `main`.
 - **Preservar:** os `index-original.html` e os arquivos do GeoGebra ficam como estão.
+- **Material publicado é editável (pedido do Luiz em 15/12/2026):**
+  - Todo material novo da página de Materiais entra em `materiais/documento/materiais.json`, com um cartão `documento/?id=…` em `materiais/index.html`. Assim o professor pode editar, ocultar e trocar a capa no painel.
+  - Nunca escreva um PDF direto no HTML; o `tests/check-professor.php` recusa isso.
+  - Sem capa, use `<div class="mat-doc-capa mat-doc-capa-vazia"></div>`, que mostra "Sem imagem".
+  - Em 15/12, os 17 PDFs de Álgebra Linear, a Teoria de Superfícies, o Livro de Cálculo III e os Guias de EDT foram passados para o catálogo.
 
 ## Duas cópias do site
 
 > **Após a consolidação em 14/12/2026:** 8081 e 8082 servem este repositório com `tools/router.php`. A pasta `previa-otimizada` é a cópia de retorno. A rotina de sincronização abaixo descreve o cenário anterior à troca. Para o trabalho atual e o roteiro de retorno, consulte `docs/consolidacao/README.md`.
 
-| Porta | Pasta | Roteador |
+**Situação atual (15/12/2026):** a 8081 serve **este repositório**, e o controle da área de trabalho do Luiz também aponta para cá. A `previa-otimizada` é só a cópia de retorno: não edite nela. A tabela abaixo é histórica, do cenário anterior a 14/12.
+
+| Porta (antes de 14/12) | Pasta | Roteador |
 |---|---|---|
 | 8082 | este repositório | `tools/router.php` |
 | 8081 (a que o Luiz testa) | `C:\Users\luizf\Documents\Codex\2026-12-02\https-chatgpt-com-share-6b1099a0-3808\work\previa-otimizada` | `work\preview-router.php` |
 
-- **Sincronização:** toda mudança do assistente vai para as duas cópias. Edite aqui e copie o arquivo para a mesma posição na outra pasta. Ao terminar, compare os hashes de `assistente\*.php`, `assistente\materiais\*.json`, `js\assistente.js`, `css\assistente.css`, `tests\check-assistente*` e `docs\assistente.md`.
+- **Sincronização (só valia antes de 14/12; hoje não copie nada para a `previa-otimizada`):** toda mudança do assistente ia para as duas cópias. Edite aqui e copie o arquivo para a mesma posição na outra pasta. Ao terminar, compare os hashes de `assistente\*.php`, `assistente\materiais\*.json`, `js\assistente.js`, `css\assistente.css`, `tests\check-assistente*` e `docs\assistente.md`.
 - **Diferenças da cópia do 8081:**
   - tem 56 atividades, uma a mais que o repositório: `projecoes-de-superficies`;
   - tem 15 páginas gerais com o assistente; o repositório tem 9;

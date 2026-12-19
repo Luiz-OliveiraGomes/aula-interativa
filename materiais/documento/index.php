@@ -31,17 +31,17 @@ if ($id === '030-edo-lineares-de-primeira-ordem' && $secao === 'calculo-1' && ($
   <link rel="stylesheet" href="../../css/home.css?v=20261214z">
   <link rel="stylesheet" href="../../css/materiais.css?v=20261214-prof">
   <link rel="stylesheet" href="../../css/tema-escuro.css?v=20261201-tema">
-  <link rel="stylesheet" href="../../css/tema.css?v=20261201-tema">
+  <link rel="stylesheet" href="../../css/tema.css?v=20261215-tema">
   <link rel="stylesheet" href="../../css/movimento.css?v=20261204-cabecalho2">
-  <link rel="stylesheet" href="../../css/artigos.css?v=20261204-catalogo">
+  <link rel="stylesheet" href="../../css/artigos.css?v=20261215-sem-imagem">
   <link rel="stylesheet" href="/css/ajuda.css?v=20261214z">
   <script src="/js/ajuda-dados.js" defer></script>
   <script src="/js/ajuda-interface.js?v=20261214z" defer></script>
   <script src="/js/ajuda.js?v=20261214z" defer></script>
-  <script src="../../js/navigation.js?v=20261214-aluno" defer></script>
+  <script src="../../js/navigation.js?v=20261215-painel" defer></script>
   <script src="../../js/tema.js?v=20261201-tema" defer></script>
-  <script src="../../js/movimento.js?v=20261204-cabecalho2" defer></script>
-<link rel="stylesheet" href="/css/assistente.css?v=20261214g">
+  <script src="../../js/movimento.js?v=20261215-transicao3" defer></script>
+<link rel="stylesheet" href="/css/assistente.css?v=20261215-ditado-barra">
 <?php $calculoAvancado = in_array($material['disciplina'] ?? '', ['Cálculo II', 'Cálculo III'], true) || in_array($secao, ['provas-calculo-3', 'sem-2024-2', 'sem-2025-2'], true); ?>
 <?php if ($calculoAvancado): ?>
 <link rel="stylesheet" href="/css/cabin-calculo.css?v=20261213">
@@ -177,6 +177,6 @@ if ($id === '030-edo-lineares-de-primeira-ordem' && $secao === 'calculo-1' && ($
     <?php endif; ?>
   </main>
   <footer class="mat-footer">Aula Interativa · ECT/UFRN</footer>
-<script src="/js/assistente.js?v=20261214g" data-atividade="site" data-modo="flutuante" defer></script>
+<script src="/js/assistente.js?v=20261215-ditado-barra" data-atividade="site" data-modo="flutuante" defer></script>
 </body>
 </html>

@@ -63,3 +63,11 @@ a.quiz-source:hover{text-decoration:underline}
   .quiz-list { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
   .quiz-main :is(.quiz-lead, .quiz-stmt, .quiz-steps) { max-width: 78ch; }
 }
+
+/* Barra de progresso do placar (js/quiz-page.js): verde = acertos de primeira; lilás = as outras respondidas. */
+.quiz-score-texto{display:block}
+.quiz-score-barra{display:flex;height:6px;margin-top:8px;border-radius:999px;background:rgba(255,255,255,.18);overflow:hidden}
+.quiz-score-barra>span{height:100%;transition:width .3s ease}
+.quiz-score-barra .is-ok{background:#5fd3a5}
+.quiz-score-barra .is-feito{background:#c9a5ff}
+@media (prefers-reduced-motion:reduce){.quiz-score-barra>span{transition:none}}

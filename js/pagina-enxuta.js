@@ -19,8 +19,10 @@
   function start() {
     if (!document.body.classList.contains('activity-page')) return;
     document.body.classList.add('pagina-enxuta');
-    const graphSelector = '.act-workspace,.nivel-lab,.proj-visual,.raup-workspace,.polar3d-workspace,.local-graph-panel,#canvas-container,#applet_container,#geogebra,#geogebra1';
-    const interactive = 'input,select,textarea,canvas,svg,iframe,[role="alert"],[role="status"],output,.nivel-lab,.act-workspace,.local-graph-panel,#canvas-container,#applet_container';
+    const graphSelector = '.act-workspace,.integral-workspace,.nivel-lab,.proj-visual,.raup-workspace,.polar3d-workspace';
+    const surfaceSelector = '.local-graph-panel,[data-aula-graph],#canvas-container,#applet_container,#geogebra,#geogebra1,.activity-controls';
+    const interactive = 'input,select,textarea,button,canvas,svg,iframe,[role="alert"],[role="status"],output,'
+      + graphSelector + ',' + surfaceSelector;
     function disclosure(parent, nodes, label) {
       if (!nodes.length) return null;
       const details = document.createElement('details'); details.className = 'enxuta-detalhes';
@@ -70,8 +72,8 @@
       if (p.id || p.hasAttribute('role') || p.closest('details') || p.textContent.length < 130) return;
       disclosure(p.parentElement, [p], 'Saiba mais · como usar');
     });
-    const h1 = document.querySelector('h1');
-    const graph = document.querySelector(graphSelector);
+    const h1 = document.querySelector('main h1, body > .container h1');
+    const graph = document.querySelector(graphSelector) || document.querySelector('#root, ' + surfaceSelector);
     if (h1 && graph) {
       if (!graph.id) graph.id = 'explorar-grafico';
       const nav = document.createElement('nav'); nav.className = 'enxuta-atalhos'; nav.setAttribute('aria-label', 'Nesta atividade');

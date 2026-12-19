@@ -1,0 +1,93 @@
+/* Sugestões para o site (/professor/sugestoes.php). Cabeçalho, título, textos e botões vêm de
+   home.css, uso.css e aluno.css, como em Turmas e Quiz da aula (19/12/2026). */
+.sugestoes-professor {
+  --sug-fundo: #fff;
+  --sug-borda: #e2d1ed;
+  --sug-texto: #2a1636;
+  --sug-suave: #6b5a78;
+  --sug-link: #8117cb;
+  --sug-realce: #faf6ff;
+  color: var(--sug-texto);
+}
+html[data-tema="escuro"] .sugestoes-professor {
+  --sug-fundo: #1c1524;
+  --sug-borda: #3a2c47;
+  --sug-texto: #f4e7f8;
+  --sug-suave: #b9a6c8;
+  --sug-link: #d2b4ff;
+  --sug-realce: #241b2e;
+}
+html[data-tema="escuro"] .sugestoes-professor :is(h1, h2) { color: #f4e7f8; }
+html[data-tema="escuro"] .sugestoes-professor :is(.uso-lead, .uso-nota) { color: #c9b6d8; }
+html[data-tema="escuro"] .sugestoes-professor .uso-vazio { border-color: #4a3a5a; color: #c9b6d8; }
+
+.sugestoes-topo { margin: 18px 0 22px; }
+/* Cartões e aviso ocupam a largura do conteúdo, como as tabelas de Turmas; só o texto corrido fica mais estreito. */
+.sugestoes-professor .uso-vazio { line-height: 1.6; }
+.sugestoes-professor .uso-lead { max-width: 880px; }
+
+/* Cartões da lista e dos formulários */
+.sugestoes-cartao {
+  display: grid;
+  gap: 14px;
+  margin-top: 16px;
+  padding: 20px 22px;
+  border: 1px solid var(--sug-borda);
+  border-radius: 16px;
+  background: var(--sug-fundo);
+  box-shadow: 0 6px 18px rgba(53, 16, 69, .06);
+}
+.sugestoes-cartao:target { border-color: var(--sug-link); box-shadow: 0 0 0 3px rgba(129, 23, 203, .18); }
+.sugestoes-cabeca { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; }
+.sugestoes-cabeca time { color: var(--sug-suave); font-size: 14px; }
+
+/* Selo da situação, com cor por estado */
+.sugestoes-situacao {
+  display: inline-block;
+  padding: 3px 11px;
+  border-radius: 999px;
+  background: #f1e4fb;
+  color: #5d1394;
+  font-size: 13px;
+  font-weight: 700;
+}
+.sugestoes-situacao[data-situacao="em andamento"] { background: #fff4dc; color: #8a5300; }
+.sugestoes-situacao[data-situacao="feita"] { background: #e8f6ef; color: #1d6b46; }
+.sugestoes-situacao[data-situacao="recusada"] { background: #f1eef3; color: #6b5a78; }
+html[data-tema="escuro"] .sugestoes-situacao { background: #34204a; color: #e2c6f8; }
+html[data-tema="escuro"] .sugestoes-situacao[data-situacao="em andamento"] { background: #3d2e12; color: #ffd27a; }
+html[data-tema="escuro"] .sugestoes-situacao[data-situacao="feita"] { background: #173527; color: #9ce0bd; }
+html[data-tema="escuro"] .sugestoes-situacao[data-situacao="recusada"] { background: #2a2330; color: #b9a6c8; }
+
+/* Formulários */
+.sugestoes-formulario { display: grid; gap: 10px; }
+.sugestoes-professor label, .sugestoes-professor summary { font-weight: 600; }
+.sugestoes-professor summary { cursor: pointer; color: var(--sug-link); width: fit-content; }
+.sugestoes-professor details[open] > summary { margin-bottom: 8px; }
+.sugestoes-professor :is(select, textarea) {
+  box-sizing: border-box;
+  border: 1px solid #d6c3e6;
+  border-radius: 10px;
+  padding: 9px 12px;
+  color: inherit;
+  background: var(--sug-fundo);
+  font: 15px/1.5 "DM Sans", system-ui, sans-serif;
+}
+.sugestoes-professor :is(select, textarea):focus-visible { outline: 2px solid var(--sug-link); outline-offset: 1px; border-color: var(--sug-link); }
+.sugestoes-professor textarea { width: 100%; resize: vertical; }
+.sugestoes-formulario select { max-width: 520px; }
+.sugestoes-exportar textarea { font-family: ui-monospace, Consolas, monospace; font-size: 13px; }
+html[data-tema="escuro"] .sugestoes-professor :is(select, textarea) { border-color: #4a3a5a; background: #16111b; }
+
+/* Linhas de botões */
+.sugestoes-acoes { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; }
+.sugestoes-acoes [role="status"] { color: var(--sug-suave); font-size: 14px; }
+.sugestoes-rodape { justify-content: space-between; padding-top: 12px; border-top: 1px solid var(--sug-borda); }
+.sugestoes-rodape form { margin: 0; }
+.sugestoes-rodape label { font-size: 14px; color: var(--sug-suave); }
+.sugestoes-rodape select { padding: 5px 10px; font-size: 14px; }
+.sugestoes-professor button[disabled] { opacity: .6; cursor: progress; }
+
+.sugestoes-texto { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.6; }
+.sugestoes-nota { margin: 0; color: var(--sug-suave); font-size: 14px; }
+.sugestoes-contexto:not([hidden]) { display: flex; gap: 8px; align-items: baseline; font-weight: 500; }

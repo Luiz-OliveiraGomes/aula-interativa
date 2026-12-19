@@ -232,3 +232,12 @@ html[data-tema="escuro"] .transformacoes-page #root [role="tab"][aria-selected="
     max-width: 80ch;
   }
 }
+
+/* Transformações lineares (app em Tailwind): em telas médias, a coluna de controles tinha só ~190 px.
+   Entre 1024 e 1279 px ela fica com 260 px e os dois planos dividem o resto. */
+@media (min-width: 1024px) and (max-width: 1279px) {
+  body[data-activity="transformacoes-lineares"] #root .lg\:grid-cols-4 { grid-template-columns: 260px minmax(0, 1fr); }
+  body[data-activity="transformacoes-lineares"] #root .lg\:grid-cols-4 > :is(.lg\:col-span-1, .lg\:col-span-3) { grid-column: auto; }
+}
+/* Transformações lineares: a etiqueta "Plano original/transformado" do app caía sobre "Grade do plano" e a barra de botões do site; vai para o pé do cartão. */
+body[data-activity="transformacoes-lineares"] #root .absolute.top-4.left-4 { top: auto; bottom: 16px; }

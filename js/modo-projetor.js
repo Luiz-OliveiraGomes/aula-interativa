@@ -4,7 +4,10 @@
  *  - aumenta a letra dos controles e dos textos do painel;
  *  - engrossa os traços e aumenta os textos desenhados nos gráficos 2D (Canvas), multiplicando
  *    lineWidth e o tamanho em px de font no CanvasRenderingContext2D. Nada muda nas bibliotecas;
- *    ao sair, as propriedades originais voltam. Gráficos 3D (WebGL) ficam com a espessura normal.
+ *    ao sair, as propriedades originais voltam. Gráficos 3D (WebGL) ficam com a espessura normal;
+ *  - mostra só o gráfico (pedido do professor, 19/12/2026): a gaveta de parâmetros fecha e somem os
+ *    controles, fórmulas e resultados ao redor. O botão "Mostrar controles" traz tudo de volta sem
+ *    sair do modo projetor; a escolha vale até a página ser recarregada.
  * Carregado por js/activity-extras.js.
  */
 (function () {
@@ -94,8 +97,63 @@
     'html.modo-projetor .projetor-grade>.local-graph-surface{grid-column:1/-1;grid-row:2;height:auto!important;min-height:0;overflow:hidden}',
     'html.modo-projetor .projetor-grade>[data-projetor-info]{margin-block:6px!important;padding:6px 14px!important;overflow:auto;max-height:28vh}',
     'html.modo-projetor .projetor-aviso{position:fixed;left:50%;top:14px;transform:translateX(-50%);z-index:2147483000;padding:8px 16px;border-radius:999px;background:rgba(53,16,69,.92);color:#fff;font:600 15px "DM Sans",system-ui,sans-serif;pointer-events:none;transition:opacity .4s}',
-    'html.modo-projetor .assistente-botao,html.modo-projetor .assistente-flutuante{display:none!important}'
+    'html.modo-projetor .assistente-botao,html.modo-projetor .assistente-flutuante{display:none!important}',
+    // Só o gráfico: blocos ao redor e controles dos painéis .nivel-lab saem; a barra do gráfico fica.
+    'html.projetor-so-grafico [data-projetor-info]{display:none!important}',
+    'html.projetor-so-grafico .projetor-nivel>:is(.nivel-controles,.nivel-lado,output,p){display:none!important}',
+    'html.projetor-so-grafico .nivel-lab.projetor-nivel:has(>.nivel-lado){grid-template-columns:minmax(0,1fr)!important}',
+    'html.projetor-so-grafico .projetor-nivel:has(>.nivel-lado)>:not(.nivel-lado){grid-column:1!important}',
+    '.projetor-controles{margin-left:4px}'
   ].join('\n');
+
+  // ---- Só o gráfico ----
+  var soGrafico = true;
+
+  // A gaveta "Parâmetros" da tela cheia é criada por fullscreen-parameters.js quando a tela cheia começa.
+  // Devolve true quando já existe e ficou no estado pedido.
+  // Onde há gaveta, o próprio botão "Parâmetros" faz o papel de "Mostrar controles" (pedido do Luiz em 19/12):
+  // abrir a gaveta mostra também fórmulas e resultados ao redor do gráfico; fechar volta a só o gráfico.
+  function ajustarGaveta(painel) {
+    if (!painel || ehNivel(painel)) return true;
+    var botao = painel.querySelector('.fullscreen-parameter-toggle');
+    var gaveta = painel.querySelector('.fullscreen-parameter-drawer');
+    if (!botao || !gaveta) return false;
+    if (!botao.dataset.projetorSincroniza) {
+      botao.dataset.projetorSincroniza = '1';
+      botao.addEventListener('click', function () {
+        setTimeout(function () {
+          if (!ativo || ativo.painel !== painel) return;
+          var fechada = !!gaveta.hidden;
+          if (fechada === soGrafico) return;
+          soGrafico = fechada;
+          document.documentElement.classList.toggle('projetor-so-grafico', soGrafico);
+          redesenhar();
+        }, 0);
+      });
+    }
+    if (soGrafico === !gaveta.hidden) botao.click();
+    return true;
+  }
+
+  function aplicarSoGrafico() {
+    document.documentElement.classList.toggle('projetor-so-grafico', !!ativo && soGrafico);
+    if (ativo && ativo.painel) ativo.gavetaOk = ajustarGaveta(ativo.painel);
+    document.querySelectorAll('.projetor-controles').forEach(function (b) {
+      b.textContent = soGrafico ? 'Mostrar controles' : 'Só o gráfico';
+      b.setAttribute('aria-pressed', String(!soGrafico));
+    });
+  }
+
+  function criarBotaoControles(painel) {
+    var perto = painel && painel.querySelector('.projetor-botao');
+    if (!perto || painel.querySelector('.projetor-controles')) return;
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'btn btn-default projetor-controles';
+    b.title = 'Mostra ou esconde os controles, fórmulas e resultados ao redor do gráfico';
+    b.addEventListener('click', function () { soGrafico = !soGrafico; aplicarSoGrafico(); redesenhar(); });
+    perto.after(b);
+  }
 
   function instalarEstilos() {
     if (document.getElementById('modo-projetor-estilos')) return;
@@ -182,6 +240,9 @@
       }
     }
     marcarBotoes(true);
+    // Painéis .nivel-lab não têm gaveta "Parâmetros": ganham o botão "Mostrar controles".
+    if (ehNivel(painel)) criarBotaoControles(painel);
+    aplicarSoGrafico();
     redesenhar();
     setTimeout(function () { avisar(painel); }, 250);
     // Sai junto quando a tela cheia acabar (Esc, botão "Sair da tela cheia" ou outro caminho).
@@ -190,7 +251,20 @@
     vigia = setInterval(function () {
       if (!ativo) return;
       var aberto = ativo.painel ? painelExpandido(ativo.painel) : !!document.fullscreenElement;
-      if (aberto) { ativo.confirmado = true; return; }
+      if (aberto) {
+        ativo.confirmado = true;
+        if (!ativo.gavetaOk && ativo.painel) {
+          ativo.gavetaOk = ajustarGaveta(ativo.painel);
+          if (ativo.gavetaOk) redesenhar();
+          // Gráfico sem gaveta de parâmetros: o botão próprio é o único jeito de trazer o resto de volta.
+          else if (Date.now() - ativo.inicio > 2500) {
+            ativo.gavetaOk = true;
+            criarBotaoControles(ativo.painel);
+            aplicarSoGrafico();
+          }
+        }
+        return;
+      }
       if (ativo.confirmado) { sair(true); return; }
       if (Date.now() - ativo.inicio < 1500) return;
       if (ativo.painel) {
@@ -221,6 +295,12 @@
       jaFechouTela = true;
     }
     if (painel) painel.classList.remove('projetor-nivel');
+    // Continuando na tela cheia comum, a gaveta de parâmetros volta a abrir.
+    if (manterCheia && painel && !ehNivel(painel)) {
+      var gaveta = painel.querySelector('.fullscreen-parameter-drawer');
+      var botaoGaveta = painel.querySelector('.fullscreen-parameter-toggle');
+      if (gaveta && gaveta.hidden && botaoGaveta) botaoGaveta.click();
+    }
     if (!jaFechouTela) {
       if (painel) {
         var tela = painel.querySelector(BOTAO_TELA);
@@ -231,7 +311,8 @@
     }
     ajustarCanvas(false);
     if (painel) desarrumarPainel(painel);
-    document.documentElement.classList.remove('modo-projetor', 'projetor-pagina');
+    document.querySelectorAll('.projetor-controles').forEach(function (b) { b.remove(); });
+    document.documentElement.classList.remove('modo-projetor', 'projetor-pagina', 'projetor-so-grafico');
     marcarBotoes(false);
     redesenhar();
   }
@@ -242,7 +323,7 @@
     b.type = 'button';
     b.className = classe;
     b.textContent = 'Modo projetor';
-    b.title = 'Tela cheia com letras maiores e traços mais grossos, para projetar em sala';
+    b.title = 'Tela cheia só com o gráfico, letras maiores e traços mais grossos, para projetar em sala';
     b.setAttribute('aria-pressed', 'false');
     b.addEventListener('click', function () { if (ativo) sair(false); else entrar(painel); });
     return b;

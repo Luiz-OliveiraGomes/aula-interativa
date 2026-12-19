@@ -3,7 +3,7 @@ window.AulaAjudaIniciar=function(){
  'use strict';if(window.AulaAjuda)return;
  const D=window.AULA_AJUDA_DADOS;if(!D)return;
  const activity=document.body.classList.contains('activity-page');
- const slug=decodeURIComponent(location.pathname.split('/').filter(Boolean)[0]||'');
+ const slug=document.body?.dataset.activity || decodeURIComponent(location.pathname.split('/').filter(Boolean)[0]||'');
  const make=(tag,text,cls)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(cls)n.className=cls;return n;};
  const query=s=>{try{return document.querySelector(s);}catch(_){return null;}};
  const visible=e=>e&&e.getClientRects().length&&!e.hidden;

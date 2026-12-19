@@ -26,17 +26,17 @@
   <link rel="stylesheet" href="/vendor/bootstrap/css/bootstrap.min.css">
   <link rel="stylesheet" href="/css/local.css?v=20261127-visitantes-2">
   <link rel="stylesheet" href="/css/home.css?v=20261214z">
-  <script src="/js/navigation.js?v=20261214-aluno" defer></script>
+  <script src="/js/navigation.js?v=20261215-painel" defer></script>
   <script src="/js/home.js?v=20261214z" defer></script>
   <?php /* Progresso na página inicial: só com login do aluno, vindo da conta (docs/login-aluno.md). */ ?>
   <script src="/js/aluno-progresso.js?v=20261214a1" defer></script>
   <script src="/js/progresso-inicio.js?v=20261214a1" defer></script>
   <script src="/js/visitor-map.js?v=20261127-visitantes-2" defer></script>
   <script src="/js/visits.js?v=20261127-visitantes-2" defer></script>
-  <!-- tema claro/escuro --><script>(function(){try{var t=localStorage.getItem("aula-tema");if(t!=="claro"&&t!=="escuro")t=window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"escuro":"claro";document.documentElement.setAttribute("data-tema",t)}catch(e){}})();</script><link rel="stylesheet" href="/css/tema-escuro.css?v=20261201-tema"><link rel="stylesheet" href="/css/tema.css?v=20261201-tema"><script src="/js/tema.js?v=20261201-tema" defer></script><!-- /tema -->
+  <!-- tema claro/escuro --><script>(function(){try{var t=localStorage.getItem("aula-tema");if(t!=="claro"&&t!=="escuro")t=window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"escuro":"claro";document.documentElement.setAttribute("data-tema",t)}catch(e){}})();</script><link rel="stylesheet" href="/css/tema-escuro.css?v=20261201-tema"><link rel="stylesheet" href="/css/tema.css?v=20261215-tema"><script src="/js/tema.js?v=20261201-tema" defer></script><!-- /tema -->
   <link rel="stylesheet" href="/_previa/carrossel.css?v=20261213-capas"><script src="/_previa/carrossel.js?v=20261204-menu" defer></script>
-<link rel="stylesheet" href="/css/ajuda.css?v=20261214z"><script src="/js/ajuda-dados.js" defer></script><script src="/js/ajuda-interface.js?v=20261214z" defer></script><script src="/js/ajuda-quiz.js" defer></script><script src="/js/ajuda.js?v=20261214z" defer></script><link rel="stylesheet" href="/css/movimento.css?v=20261204-cabecalho2"><script src="/js/movimento.js?v=20261204-cabecalho2" defer></script><link rel="stylesheet" href="/css/assistente.css?v=20261214g">
-<link rel="stylesheet" href="/css/cabin-calculo.css?v=20261213">
+<link rel="stylesheet" href="/css/ajuda.css?v=20261214z"><script src="/js/ajuda-dados.js" defer></script><script src="/js/ajuda-interface.js?v=20261214z" defer></script><script src="/js/ajuda-quiz.js" defer></script><script src="/js/ajuda.js?v=20261214z" defer></script><link rel="stylesheet" href="/css/movimento.css?v=20261204-cabecalho2"><script src="/js/movimento.js?v=20261215-transicao3" defer></script><link rel="stylesheet" href="/css/assistente.css?v=20261215-ditado-barra">
+<link rel="stylesheet" href="/css/cabin-calculo.css?v=20261214-disciplinas">
 <link rel="stylesheet" href="/css/leitura.css?v=20261213c">
 </head>
 <body class="homepage" id="myPage">
@@ -72,7 +72,7 @@
   <main id="conteudo">
     <section class="hero home-container" aria-labelledby="hero-title">
       <div class="hero-content">
-        <h1 id="hero-title">Matemática para ver,<br><span>explorar e entender.</span></h1>
+        <h1 id="hero-title">Matemática para&nbsp;ver,<br><span>explorar e entender.</span></h1>
         <p>Experimente gráficos e superfícies. Mude os parâmetros e descubra a matemática em movimento.</p>
         <div class="hero-actions"><a class="button" href="#atividades">Explorar atividades <span aria-hidden="true">↓</span></a></div>
       </div>
@@ -451,6 +451,6 @@ html[data-tema="escuro"] .filtro-recurso select{background:#1f1927;color:#efe8f4
       <a class="back-top" href="#myPage">Voltar ao início ↑</a>
     </div>
   </footer>
-<script src="/js/assistente.js?v=20261214g" data-atividade="site" data-modo="flutuante" defer></script>
+<script src="/js/assistente.js?v=20261215-ditado-barra" data-atividade="site" data-modo="flutuante" defer></script>
 </body>
 </html>

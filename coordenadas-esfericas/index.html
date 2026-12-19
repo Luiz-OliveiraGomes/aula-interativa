@@ -25,25 +25,36 @@
     <link href="https://fonts.googleapis.com/css?family=Lato" rel="stylesheet" type="text/css">
     <link rel="stylesheet" type="text/css" href="/css/template.css">
 <link rel="stylesheet" href="/css/local.css?v=20261126-6">
-<script src="/js/local-ui.js?v=20261126-11" defer></script>
+<script src="/js/local-ui.js?v=20261219r" defer></script>
 <script src="/js/visits.js" defer></script>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;600;700&amp;family=DM+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/css/home.css?v=20261214z">
-  <link rel="stylesheet" href="/css/activity.css?v=20261214z">
-  <script src="/js/navigation.js?v=20261214-aluno" defer></script>
+  <link rel="stylesheet" href="/css/activity.css?v=20261215b">
+  <script src="/js/navigation.js?v=20261215-painel" defer></script>
 
-<link rel="stylesheet" href="/css/learning.css?v=20261126-3">
+<link rel="stylesheet" href="/css/learning.css?v=20261215">
 
 
 
 <link rel="stylesheet" href="/css/coordinate-controls.css?v=20261214z">
 <script src="/js/fullscreen-parameters.js?v=20261126-11" defer></script>
 <link rel="stylesheet" href="/css/activity-extras.css?v=20261214z">
-<script src="/js/activity-extras.js?v=20261214a2" defer></script>
-<script src="/js/three/three.min.js" defer></script><script src="/js/canvas-renderer.js" defer></script><link rel="stylesheet" href="/css/aulagraph-migracoes.css"><link rel="stylesheet" href="/css/aula-atividade.css"><link rel="stylesheet" href="/css/aulagraph-2d.css?v=20261213j"><script src="/js/coordinate-model.js" defer></script><script src="/js/aula-graph/expr.js" defer></script><script src="/js/aula-graph/curvas-nivel.js" defer></script><script src="/js/aula-graph/plano.js" defer></script><script src="/js/aula-graph/campo-vetorial.js" defer></script><script src="/js/aula-graph/atividade-2d.js" defer></script><script src="/js/aula-graph/riemann-model.js" defer></script><script src="/js/aula-graph/malha-implicita.js" defer></script><script src="/js/aula-graph/espaco.js" defer></script><script src="/js/aula-graph/migracoes.js" defer></script><script src="/js/aula-graph/algebra-linear.js?v=20261213k" defer></script>
-<script src="/js/aula-graph/migracoes-algebra.js?v=20261213k" defer></script><script src="/js/aula-graph/migracoes-geometria.js" defer></script><script src="/js/aula-graph/migracoes-calculo.js" defer></script><link rel="stylesheet" href="/css/assistente.css?v=20261214g">
-<link rel="stylesheet" href="/css/cabin-calculo.css?v=20261213">
+<script src="/js/activity-extras.js?v=20261219a2" defer></script>
+<script src="/js/three/three.min.js" defer></script><script src="/js/canvas-renderer.js" defer></script><link rel="stylesheet" href="/css/aulagraph-migracoes.css"><link rel="stylesheet" href="/css/aula-atividade.css"><link rel="stylesheet" href="/css/aulagraph-2d.css?v=20261213j"><script src="/js/coordinate-model.js" defer></script><script src="/js/aula-graph/expr.js" defer></script><script src="/js/aula-graph/curvas-nivel.js" defer></script><script src="/js/aula-graph/plano.js" defer></script><script src="/js/aula-graph/campo-vetorial.js" defer></script><script src="/js/aula-graph/atividade-2d.js" defer></script><script src="/js/aula-graph/riemann-model.js" defer></script><script src="/js/aula-graph/malha-implicita.js" defer></script><script src="/js/aula-graph/espaco.js" defer></script><script src="/js/aula-graph/migracoes.js?v=20261214-orientacao" defer></script><script src="/js/aula-graph/algebra-linear.js?v=20261213k" defer></script>
+<script src="/js/aula-graph/migracoes-algebra.js?v=20261213k" defer></script><script src="/js/aula-graph/migracoes-geometria.js?v=20261214-angulo" defer></script><script src="/js/aula-graph/migracoes-calculo.js" defer></script><link rel="stylesheet" href="/css/assistente.css?v=20261215-ditado-barra">
+<link rel="stylesheet" href="/css/cabin-calculo.css?v=20261214-disciplinas">
 <link rel="stylesheet" href="/css/leitura.css?v=20261213c">
+<link rel="stylesheet" href="/css/pagina-enxuta.css">
+<link rel="stylesheet" href="/css/manual-atividade.css">
+<link rel="stylesheet" href="/css/ajuda.css">
+<link rel="stylesheet" href="/css/movimento.css?v=20261214-disciplinas">
+<script src="/js/pagina-enxuta.js?v=20261214-disciplinas" defer></script>
+<script src="/js/manual-atividade.js?v=20261214-disciplinas" defer></script>
+<script src="/js/ajuda-dados.js" defer></script>
+<script src="/js/ajuda-interface.js?v=20261214-disciplinas" defer></script>
+<script src="/js/ajuda-quiz.js" defer></script>
+<script src="/js/ajuda.js" defer></script>
+<!-- tema claro/escuro --><script>(function(){try{var t=localStorage.getItem("aula-tema");if(t!=="claro"&&t!=="escuro")t=window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"escuro":"claro";document.documentElement.setAttribute("data-tema",t)}catch(e){}})();</script><link rel="stylesheet" href="/css/tema-escuro.css?v=20261201-tema"><link rel="stylesheet" href="/css/tema.css?v=20261215-tema"><script src="/js/tema.js?v=20261201-tema" defer></script><!-- /tema -->
 </head>
 <body data-fonte="cabin" class="activity-page calculus-page act2d-page" data-aulagraph-pilot="true" data-activity="coordenadas-esfericas" data-nav-section="calculo"><header class="home-header">
     <div class="home-container header-inner">
@@ -78,11 +89,11 @@
         <h2>Explore</h2><div class="migracao-campos"></div><button type="submit" class="act-primary">Atualizar</button><p class="act-error" role="alert"></p>
       </form>
       <section class="migracao-stage" aria-label="Resultado da atividade">
-        <div class="migracao-acoes"><p class="act-help">Arraste para girar. Use a roda para ampliar.</p>
+        <div class="migracao-acoes"><p class="act-help">Arraste o ponto rosa P para mudar os ângulos. Arraste o fundo para girar.</p>
           <button type="button" class="btn btn-default" data-animar aria-pressed="false" hidden>Animar</button>
           <button type="button" class="btn btn-default" data-restaurar>Restaurar vista</button>
         </div>
-        <div><div class="migracao-palco" id="migracao-palco" data-aula-graph="3d" data-aula-graph-hint="Arraste para girar. Use a roda para ampliar."></div></div>
+        <div><div class="migracao-palco" id="migracao-palco" data-aula-graph="3d" data-aula-graph-hint="Arraste o ponto rosa P para mudar os ângulos. Arraste o fundo para girar."></div></div>
         <output class="migracao-resultado" aria-live="polite"></output>
       </section>
     </section><details class="migracao-referencia learning-intro" id="saiba-mais"><summary>Texto e figuras da atividade</summary><h2>Localize um ponto no espaço</h2><p>O raio r mede a distância à origem. O ângulo θ é medido a partir do eixo z positivo; φ indica a direção no plano xy.</p><p class="try-example">Fixe θ para variar φ: o ponto percorre uma circunferência horizontal. Fixe φ para variar θ: o ponto percorre um meridiano. Arraste a bolinha roxa pelo caminho dourado; as medidas acompanham o movimento.</p><p>\(x=r\sin\theta\cos\phi\), \(y=r\sin\theta\sin\phi\), \(z=r\cos\theta\).<br>\(r\geq0,\;0\leq\theta\leq\pi,\;0\leq\phi&lt;2\pi\).</p><p class="coordinate-live-note">Arraste a bolinha roxa para variar as coordenadas. Use Girar vista para mudar o ponto de observação e a roda do mouse para dar zoom.</p><p>Desenvolvido por <a href="https://github.com/Luiz-OliveiraGomes" target="_blank" rel="noopener noreferrer">Luiz Felipe</a>.</p></details></main><footer class="text-center rodape">
@@ -90,6 +101,6 @@
         Escola de Ciências e Tecnologia - UFRN
         <img alt="UFRN" src="/imagens/ufrn-logo.png">
     </footer>
-<script src="/js/assistente.js?v=20261214g" data-atividade="coordenadas-esfericas" data-modo="flutuante" defer></script>
+<script src="/js/assistente.js?v=20261215-ditado-barra" data-atividade="coordenadas-esfericas" data-modo="flutuante" defer></script>
 </body>
 </html>

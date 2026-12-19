@@ -104,13 +104,14 @@ const A = require('../js/assistente.js');
   // Estado da página: rótulos, placeholder como valor em uso, matriz em textarea, painel excluído.
   const campo = (props) => ramo('INPUT', props);
   function ramo(tagName, props) {
-    return Object.assign({ tagName, type: 'text', value: '', placeholder: '', labels: [], getAttribute: () => null, closest: () => null }, props);
+    return Object.assign({ tagName, type: 'text', value: '', placeholder: '', labels: [], getAttribute: () => null,
+      closest: () => null, getClientRects: () => [{}] }, props);
   }
   const painel = { contains: (el) => el.doPainel === true };
   const rotulo = (texto) => ({ querySelector: () => null, cloneNode: () => ({ querySelectorAll: () => [], textContent: texto, ownerDocument: null }) });
   const etiquetaCorte = { ...rotulo('Posição do corte:'), querySelector: () => ({ tagName: 'OUTPUT' }) };
   const grupo = { getAttribute: () => 'Tipo da região' };
-  const doc = { querySelectorAll: () => [
+  const conteudo = { querySelectorAll: () => [
     campo({ labels: [rotulo('f(x) =')], placeholder: 'x^2' }),
     campo({ tagName: 'TEXTAREA', type: 'textarea', labels: [rotulo('Matriz')], value: '1; 2\n 0; 1 ' }),
     campo({ type: 'range', labels: [rotulo('a')], value: '3' }),
@@ -119,17 +120,20 @@ const A = require('../js/assistente.js');
     ramo('BUTTON', { ...rotulo('Tipo II · dx dy'), type: 'button', getAttribute: (q) => q === 'aria-pressed' ? 'true' : null,
       closest: (q) => q.includes('tablist') ? grupo : null }),
     campo({ value: 'antigo', disabled: true, labels: [rotulo('Valor desativado')] }),
+    campo({ value: 'valor de outro modo', getClientRects: () => [], labels: [rotulo('Oculto pelo estilo')] }),
     campo({ type: 'checkbox', labels: [rotulo('Mostrar normal')], checked: true }),
     campo({ tagName: 'TEXTAREA', type: 'textarea', value: 'pergunta', doPainel: true, labels: [rotulo('Sua pergunta')] })
   ] };
-  assert.deepStrictEqual(A.estadoDaPagina(doc, painel), [
+  const esperado = [
     { rotulo: 'Tipo da região', valor: 'Tipo II · dx dy' },
     { rotulo: 'f(x) =', valor: 'x^2' },
     { rotulo: 'Matriz', valor: 'linha 1: 1; 2 | linha 2: 0; 1' },
     { rotulo: 'a', valor: '3' },
     { rotulo: 'Posição do corte', valor: 'y = 1' },
     { rotulo: 'Mostrar normal', valor: 'marcado' }
-  ]);
+  ];
+  assert.deepStrictEqual(A.estadoDaPagina({ querySelector: s => s === 'main' ? conteudo : null }, painel), esperado);
+  assert.deepStrictEqual(A.estadoDaPagina({ querySelector: s => s === 'body.activity-page > .container' ? conteudo : null }, painel), esperado);
 
   console.log('assistente: ok');
 })().catch((e) => { console.error(e); process.exit(1); });

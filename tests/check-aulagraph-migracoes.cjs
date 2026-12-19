@@ -15,7 +15,7 @@ const graph = {
   riemann: require('../js/aula-graph/riemann-model.js'),
   algebraLinear: require('../js/aula-graph/algebra-linear.js')
 };
-const window = { AulaGraph: graph };
+const window = { AulaGraph: graph, THREE };
 const context = vm.createContext({ window, AulaGraph: graph, AulaCoordinates: require('../js/coordinate-model.js'), document: { addEventListener() {} } });
 for (const file of ['atividade-2d', 'migracoes', 'migracoes-algebra', 'migracoes-geometria', 'migracoes-calculo']) {
   vm.runInContext(fs.readFileSync(path.join(base, 'js/aula-graph', file + '.js'), 'utf8'), context, { filename: file });
@@ -44,10 +44,20 @@ for (const [slug, activity] of Object.entries(catalog)) {
   let shapes = 0;
   const scene = {
     mostrar() {},
+    atualizar() {},
+    cena: { add(grupo) {
+      assert.equal(grupo.children.length, 2, slug);
+      grupo.children.forEach(mesh => {
+        finite(mesh.geometry.attributes.position.array, slug);
+        assert.equal(mesh.material.depthTest, false, slug);
+      });
+      shapes++;
+    } },
     adicionarSecao(...args) { return espaco.secaoImplicita(THREE, ...args); }
   };
   const draw = {
     cena: scene, put: x => x,
+    aoAnimar(fn) { fn(.1); },
     curva2(x, y, t) { finite([x(t[0]), y(t[0])], slug); shapes++; },
     funcao2(f) { assert.equal(typeof f(0.217), 'number'); shapes++; },
     segmento2(a, b) { finite([...a, ...b], slug); shapes++; },

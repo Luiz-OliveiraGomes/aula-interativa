@@ -36,5 +36,11 @@ $m = mensagens_validas([
 $c(count($m) === 3 && $m[0]['role'] === 'user', 'descarta system');
 $c(is_string($m[0]['content']) && str_contains($m[0]['content'], 'anexou 1 imagem'), 'imagem antiga vira nota');
 $c(is_array($m[2]['content']) && $m[2]['content'][1]['image_url']['url'] === $png && $m[2]['content'][0]['text'] !== '', 'última mantém imagem e ganha texto');
+$docente = mensagens_validas([
+    ['role' => 'tool', 'tool_call_id' => 'teste', 'content' => 'ignorar'],
+    ['role' => 'user', 'content' => [['type' => 'text', 'text' => 'veja'], ['type' => 'image_url', 'image_url' => ['url' => $png]]]],
+], true);
+$c(count($docente) === 1 && ($docente[0]['content'][1]['image_url']['url'] ?? '') === $png,
+    'chat do professor mantém a imagem e descarta mensagens de ferramenta');
 echo "$ok ok, $falhas falhas\n";
 exit($falhas ? 1 : 0);

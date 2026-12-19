@@ -113,17 +113,19 @@
   }
   function raster(nome) {
     const [a,b] = planos[nome], c = document.createElement('canvas');
-    c.width = c.height = 384;
+    // Lado em potência de 2: o Three.js r88 reduz texturas de outro tamanho (384 virava 256) e avisa no console.
+    const L = 512;
+    c.width = c.height = L;
     const ctx = c.getContext('2d');
-    const xy = p => [384*(p[a]-limites[a][0])/(limites[a][1]-limites[a][0]), 384*(limites[b][1]-p[b])/(limites[b][1]-limites[b][0])];
+    const xy = p => [L*(p[a]-limites[a][0])/(limites[a][1]-limites[a][0]), L*(limites[b][1]-p[b])/(limites[b][1]-limites[b][0])];
     ctx.fillStyle = ctx.strokeStyle = cores[nome];
     // Nos exemplos, desenha a região matemática diretamente: não herda a malha 3D.
     if(exemplo){
-      const map=(u,v)=>[384*(u-limites[a][0])/(limites[a][1]-limites[a][0]),384*(limites[b][1]-v)/(limites[b][1]-limites[b][0])];
+      const map=(u,v)=>[L*(u-limites[a][0])/(limites[a][1]-limites[a][0]),L*(limites[b][1]-v)/(limites[b][1]-limites[b][0])];
       ctx.beginPath();
       if(exemplo==='esfera'||exemplo==='elipsoide'||nome==='xy'){
         const radii=exemplo==='elipsoide'?[3,2,1]:[2,2,2];
-        const center=map(0,0);ctx.ellipse(...center,384*radii[a]/(limites[a][1]-limites[a][0]),384*radii[b]/(limites[b][1]-limites[b][0]),0,0,2*Math.PI);
+        const center=map(0,0);ctx.ellipse(...center,L*radii[a]/(limites[a][1]-limites[a][0]),L*radii[b]/(limites[b][1]-limites[b][0]),0,0,2*Math.PI);
       }else{
         const low=u=>exemplo==='dois'?u*u:0;
         const high=u=>exemplo==='paraboloide'?4-u*u:exemplo==='cone'?2-Math.abs(u):exemplo==='dois'?8-u*u:4;

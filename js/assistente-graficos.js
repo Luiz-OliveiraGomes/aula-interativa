@@ -141,18 +141,17 @@
     funcao: c => 'y = ' + c.expr,
     parametrica: c => 'Curva (' + c.x + ', ' + c.y + ')',
     polar: c => 'r = ' + c.r,
-    area: c => 'Região em [' + c.a + ', ' + c.b + ']',
-    tangente: c => 'Tangente em x = ' + c.x0,
+    area: (c, es) => (es ? 'Región en [' : 'Região em [') + c.a + ', ' + c.b + ']',
+    tangente: (c, es) => (es ? 'Tangente en x = ' : 'Tangente em x = ') + c.x0,
     ponto: c => '(' + [c.x, c.y, c.z].filter(v => v !== undefined).join(', ') + ')',
     segmento: () => 'Segmento',
     texto: c => c.texto,
     campo: c => 'Campo (' + c.x + ', ' + c.y + ')',
-    niveis: c => 'Curvas de nível de ' + c.expr,
+    niveis: (c, es) => (es ? 'Curvas de nivel de ' : 'Curvas de nível de ') + c.expr,
     superficie: c => 'z = ' + c.expr,
     curva: c => 'Curva (' + [c.x, c.y, c.z].join(', ') + ')',
-    vetor: c => 'Vetor (' + c.componentes.join(', ') + ')'
+    vetor: (c, es) => (es ? 'Vector (' : 'Vetor (') + c.componentes.join(', ') + ')'
   };
-  const rotulo = c => c.rotulo || rotulos[c.tipo](c);
 
   function desenho2d(c) {
     switch (c.tipo) {
@@ -260,7 +259,9 @@
     }
   }
 
-  function montar(local, dados, ampliado = false) {
+  function montar(local, dados, ampliado = false, idioma = 'pt') {
+    const es = idioma === 'es';
+    const t = (pt, espanhol) => es ? espanhol : pt;
     const receita = validar(dados);
     const doc = local.ownerDocument;
     const figura = doc.createElement('figure');
@@ -276,8 +277,8 @@
     legenda.append(titulo, lista);
     figura.append(visor, legenda, controles);
     local.append(figura);
-    const nomes = receita.camadas.map(rotulo);
-    const descricao = receita.titulo + '. Camadas: ' + nomes.join('; ') + '.';
+    const nomes = receita.camadas.map(c => c.rotulo || rotulos[c.tipo](c, es));
+    const descricao = receita.titulo + t('. Camadas: ', '. Capas: ') + nomes.join('; ') + '.';
     const preparado = receita.tipo === '3d' ? preparar3d(receita, espaco()) : null;
     const marcas = nomes.map(nome => {
       const item = doc.createElement('li');
@@ -325,7 +326,7 @@
       dialogo.className = 'assistente-grafico-dialogo';
       dialogo.setAttribute('aria-label', receita.titulo);
       fechar.type = 'button';
-      fechar.textContent = 'Fechar gráfico';
+      fechar.textContent = t('Fechar gráfico', 'Cerrar gráfico');
       fechar.addEventListener('click', () => dialogo.close());
       dialogo.append(fechar, conteudo);
       doc.body.append(dialogo);
@@ -338,8 +339,8 @@
         dialogo.remove();
         modal = null;
       }, { once: true });
-      try { destruir = montar(conteudo, receita, true); }
-      catch (e) { conteudo.textContent = 'Não foi possível ampliar este gráfico.'; }
+      try { destruir = montar(conteudo, receita, true, idioma); }
+      catch (e) { conteudo.textContent = t('Não foi possível ampliar este gráfico.', 'No se pudo ampliar este gráfico.'); }
     }
 
     // Alguns navegadores só entregam tamanho após inserir o elemento no painel.
@@ -347,8 +348,8 @@
     catch (e) { figura.remove(); throw e; }
     const observador = new MutationObserver(atualizarTema);
     observador.observe(doc.documentElement, { attributes: true, attributeFilter: ['data-tema'] });
-    botao('−', () => renderizador.zoom(1 / 1.2), 'Reduzir zoom do gráfico');
-    botao('+', () => renderizador.zoom(1.2), 'Aumentar zoom do gráfico');
+    botao('−', () => renderizador.zoom(1 / 1.2), t('Reduzir zoom do gráfico', 'Alejar el gráfico'));
+    botao('+', () => renderizador.zoom(1.2), t('Aumentar zoom do gráfico', 'Acercar el gráfico'));
     if (!ampliado) botao('Ampliar', abrir);
     return () => {
       modal?.close();

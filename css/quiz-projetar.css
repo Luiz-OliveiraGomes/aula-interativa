@@ -1,0 +1,52 @@
+/* Quiz da aula no projetor (professor/quiz-projetar.php, 19/12/2026). Letras grandes, alto contraste. */
+.projetar [hidden] { display: none !important; }
+.projetar { margin: 0; min-height: 100vh; background: #f6f0fb; color: #1f1027; font-family: "DM Sans", system-ui, sans-serif; }
+.projetar-topo { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 28px; background: #351045; color: #fff; }
+.projetar-topo a { color: #e7d3f7; text-decoration: none; font-weight: 600; }
+.projetar-marca { font-weight: 700; letter-spacing: .02em; opacity: .85; }
+.projetar-botao { font: 600 16px/1 "DM Sans", sans-serif; padding: 10px 16px; border: 1px solid #c9a6e6; border-radius: 10px; background: #fff; color: #5d1394; cursor: pointer; }
+.projetar-topo .projetar-botao { background: transparent; color: #fff; border-color: rgba(255, 255, 255, .5); }
+.projetar-botao:hover, .projetar-botao:focus-visible { background: #faf3ff; outline: 3px solid #8117cb; outline-offset: 2px; }
+.projetar-main { max-width: 1400px; margin: 0 auto; padding: 24px 32px 48px; display: grid; gap: 24px; }
+.projetar-main h1 { margin: 0; font: 700 clamp(32px, 4.5vw, 60px)/1.1 "Bricolage Grotesque", sans-serif; text-align: center; color: #351045; }
+.projetar-entrar { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; }
+.projetar-passo { display: grid; gap: 8px; align-content: start; padding: 22px 24px; border-radius: 20px; background: #fff; box-shadow: 0 10px 30px rgba(53, 16, 69, .08); text-align: center; }
+.projetar-rotulo { font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: #7a5a92; font-size: clamp(14px, 1.3vw, 18px); }
+.projetar-endereco { font: 700 clamp(22px, 2.4vw, 38px)/1.15 "Bricolage Grotesque", sans-serif; color: #5d1394; overflow-wrap: break-word; }
+.projetar-codigo { font: 800 clamp(44px, 6vw, 92px)/1 ui-monospace, Consolas, monospace; letter-spacing: .08em; color: #351045; }
+.projetar-tempo { font: 800 clamp(40px, 5vw, 80px)/1 "Bricolage Grotesque", sans-serif; color: #351045; }
+.projetar-dica { margin: 0; color: #5d4a6a; font-size: clamp(15px, 1.3vw, 19px); }
+.projetar-placar { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+.projetar-placar div { display: grid; justify-items: center; padding: 18px; border-radius: 20px; background: #351045; color: #fff; }
+.projetar-placar strong { font: 800 clamp(48px, 6vw, 96px)/1 "Bricolage Grotesque", sans-serif; font-variant-numeric: tabular-nums; }
+.projetar-placar span { font-size: clamp(16px, 1.5vw, 22px); opacity: .85; }
+.projetar-cronometro { display: grid; justify-items: center; gap: 10px; padding: 18px; border-radius: 20px; background: #fff; }
+.projetar-relogio { font: 800 clamp(64px, 10vw, 160px)/1 ui-monospace, Consolas, monospace; font-variant-numeric: tabular-nums; color: #351045; }
+.projetar-relogio.is-acabando { color: #b3541e; }
+.projetar-relogio.is-acabou { color: #a3122f; animation: projetar-pisca 1s steps(2) 3; }
+@keyframes projetar-pisca { 50% { opacity: .3; } }
+.projetar-cronometro-acoes { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px; }
+.projetar-cronometro-acoes label { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; }
+.projetar-cronometro-acoes input { width: 5em; font: inherit; padding: 8px; border: 1px solid #cdbfd6; border-radius: 8px; }
+.projetar-resultado { padding: 18px 22px; border-radius: 20px; background: #fff; }
+.projetar-resultado-topo { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+.projetar-resultado h2 { margin: 0; font: 700 clamp(22px, 2.2vw, 32px)/1.2 "Bricolage Grotesque", sans-serif; }
+.projetar-questoes { display: grid; gap: 18px; margin: 16px 0 0; padding-left: 1.4em; font-size: clamp(17px, 1.6vw, 24px); }
+.projetar-enunciado { margin: 0 0 8px; font-weight: 600; }
+.projetar-questoes ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.projetar-questoes ul li { display: flex; justify-content: space-between; gap: 16px; padding: 8px 14px; border-radius: 10px;
+  background: linear-gradient(90deg, rgba(129, 23, 203, .18) var(--p, 0%), #f6f0fb var(--p, 0%)); }
+.projetar-questoes ul li.is-certa { background: linear-gradient(90deg, #b9e8c8 var(--p, 0%), #effaf2 var(--p, 0%)); }
+.projetar-questoes ul li.is-certa > span:first-child::after { content: "  ✓"; color: #1c6b37; font-weight: 800; }
+.projetar-pct { font-variant-numeric: tabular-nums; white-space: nowrap; font-weight: 700; }
+@media (max-width: 700px) { .projetar-placar { grid-template-columns: 1fr; } .projetar-main { padding: 16px; } }
+
+html[data-tema="escuro"] .projetar { background: #120d17; color: #f3ecf7; }
+html[data-tema="escuro"] :is(.projetar-passo, .projetar-cronometro, .projetar-resultado) { background: #1c1524; box-shadow: none; }
+html[data-tema="escuro"] :is(.projetar-main h1, .projetar-codigo, .projetar-tempo, .projetar-relogio) { color: #f3ecf7; }
+html[data-tema="escuro"] .projetar-endereco { color: #d2b4ff; }
+html[data-tema="escuro"] .projetar-dica { color: #c9b6d8; }
+html[data-tema="escuro"] .projetar-placar div { background: #2d1a3b; }
+html[data-tema="escuro"] .projetar-questoes ul li { background: linear-gradient(90deg, rgba(201, 165, 255, .3) var(--p, 0%), #241b2e var(--p, 0%)); }
+html[data-tema="escuro"] .projetar-questoes ul li.is-certa { background: linear-gradient(90deg, #22573a var(--p, 0%), #173322 var(--p, 0%)); }
+html[data-tema="escuro"] .projetar-botao { background: #241b2e; color: #d2b4ff; border-color: #4a3a5a; }

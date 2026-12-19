@@ -61,6 +61,7 @@
     let objetosNovos = [];
     let fit;
     let ultimo = 0;
+    let animarCena;
     let valueState = Object.create(null);
 
     function ler() {
@@ -121,10 +122,19 @@
       limpar() { listaObjetos.forEach(obj => cena?.remover(obj)); listaObjetos = []; },
       calcular: render,
       trocar(camposNovos) {
-        for (const [chave, valor] of Object.entries(camposNovos)) campos[chave].value = valor;
+        for (const [chave, valor] of Object.entries(camposNovos)) {
+          campos[chave].value = valor;
+          if (avisos[chave]) avisos[chave].value = fmt(campos[chave].valueAsNumber);
+        }
       },
       resultado(t) { output.value = t; },
       put(obj) { objetosNovos.push(obj); return obj; },
+      aoAnimar(fn) { animarCena = fn; },
+      remover(obj) {
+        const i = listaObjetos.indexOf(obj);
+        if (i !== -1) listaObjetos.splice(i, 1);
+        cena.remover(obj);
+      },
       curva2(x, y, t, cor = cores.roxo) { return this.put(cena.adicionar({ tipo: 'parametrica', x, y, t, cor })); },
       funcao2(f, cor = cores.roxo, opcoes = {}) { return this.put(cena.adicionar({ tipo: 'funcao', f, cor, ...opcoes })); },
       linhas2(linhas, cor = cores.cinza, opcoes = {}) {
@@ -219,23 +229,30 @@
     function parar() {
       if (job !== null) cancelAnimationFrame(job);
       job = null; ultimo = 0;
-      animate.setAttribute('aria-pressed','false'); animate.textContent = 'Animar';
+      animate.setAttribute('aria-pressed','false'); animate.textContent = def.animarCena ? 'Animar setas' : 'Animar';
     }
     function quadro(t) {
       if (!ultimo) { ultimo = t; anterior = t; }
-      if (t - anterior > 61) {
-        const campo = campos[def.animar];
+      if (t - anterior > (def.animarCena ? 24 : 61)) {
         const p = (t - ultimo) % 7000 / 7000;
-        campo.value = passo(Number(campo.min),Number(campo.max),p);
-        render(false); anterior = t;
+        if (def.animarCena) animarCena?.(p);
+        else {
+          const campo = campos[def.animar];
+          campo.value = passo(Number(campo.min),Number(campo.max),p);
+          render(false);
+        }
+        anterior = t;
       }
       job = requestAnimationFrame(quadro);
     }
-    animate.hidden = !def.animar;
-    if (def.animar) animate.addEventListener('click', () => {
-      if (job !== null) { parar(); return; }
-      animate.setAttribute('aria-pressed','true'); animate.textContent = 'Pausar';
+    function iniciarAnimacao() {
+      animate.setAttribute('aria-pressed','true'); animate.textContent = def.animarCena ? 'Pausar setas' : 'Pausar';
       job = requestAnimationFrame(quadro);
+    }
+    animate.hidden = !def.animar && !def.animarCena;
+    if (!animate.hidden) animate.addEventListener('click', () => {
+      if (job !== null) parar();
+      else iniciarAnimacao();
     });
     ambiente.querySelector('[data-restaurar]').hidden = !teclado;
     ambiente.querySelector('[data-restaurar]').addEventListener('click', () => { parar(); if (cena?.restaurar) cena.restaurar(); else render(true); });
@@ -243,6 +260,7 @@
     form.addEventListener('submit', e => { e.preventDefault(); parar(); render(false); });
     document.addEventListener('visibilitychange', () => { if (document.hidden) parar(); });
     render(true);
+    if (def.animarCena && !document.hidden && !root.matchMedia('(prefers-reduced-motion: reduce)').matches) iniciarAnimacao();
   }
 
   G.migracao = { atividades, cores, fmt, tupla, num, texto, lista, check, exp, escalar, vetor, soma, sub, produto,

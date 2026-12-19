@@ -71,7 +71,9 @@
  window.addEventListener('load',()=>document.querySelectorAll('body.activity-page input').forEach(i=>{if((i.type==='text'||i.type==='number')&&!i.closest('.home-header'))ghostInput(i);}));
  if(document.querySelector('.learning-entry')){
   const note=document.createElement('p');note.className='learning-input-note';note.textContent='Os valores em cinza são os padrões do exemplo. Digite diretamente para substituí-los; deixe o campo vazio para manter o padrão.';
-  const scope=document.querySelector('.learning-entry').closest('.activity-controls,.col-sm-6,form')||document.querySelector('.learning-entry').parentElement;scope.prepend(note);
+  const entry=document.querySelector('.learning-entry'),scope=entry.closest('.activity-controls,.col-sm-6,form'),app=entry.closest('#root');
+  // Num app próprio (#root, ex.: Transformações lineares) o aviso vai logo acima do app, com a largura toda, fora da árvore do React.
+  if(scope)scope.prepend(note);else if(app)app.before(note);else entry.parentElement.prepend(note);
  }
  function enhanceGraph(){
   if(originalAlgebra){styleOriginalAnimationButtons();return;}

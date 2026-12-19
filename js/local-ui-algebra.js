@@ -4,6 +4,9 @@
  window.addEventListener('error', function (event) {
   const graph = document.querySelector('#canvas-container, #applet_container, #geogebra, #geogebra1');
   if (!graph || reported || !event.message || /MathJax|google|youtube/i.test(event.filename || '')) return;
+  // Aviso inofensivo do navegador quando o gráfico muda de tamanho várias vezes seguidas
+  // (tela cheia, modo projetor): não é falha da atividade.
+  if (/ResizeObserver loop/i.test(event.message)) return;
   reported = true;
   const notice = document.createElement('div');
   notice.className = 'local-graph-error';

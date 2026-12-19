@@ -97,10 +97,11 @@ $titulo = $aluno ? 'Minha conta' : ($modo === 'criar' ? 'Criar conta de aluno' :
   <link rel="stylesheet" href="/css/home.css?v=20261214z">
   <link rel="stylesheet" href="/css/materiais.css?v=20261214-capas-secoes2">
   <link rel="stylesheet" href="/css/tema-escuro.css?v=20261201-tema">
-  <link rel="stylesheet" href="/css/tema.css?v=20261201-tema">
-  <link rel="stylesheet" href="/css/professor.css?v=20261214-capas-secoes2">
+  <link rel="stylesheet" href="/css/tema.css?v=20261215-tema">
+  <link rel="stylesheet" href="/css/professor.css?v=20261219-categorias">
   <link rel="stylesheet" href="/css/aluno.css?v=20261214a3">
-  <script src="/js/navigation.js?v=20261214-aluno" defer></script>
+  <link rel="stylesheet" href="/css/quiz-aula.css?v=20261219-analise2">
+  <script src="/js/navigation.js?v=20261215-painel" defer></script>
   <script src="/js/tema.js?v=20261201-tema" defer></script>
 </head>
 <body class="materials-page professor-page aluno-page">
@@ -165,7 +166,7 @@ $titulo = $aluno ? 'Minha conta' : ($modo === 'criar' ? 'Criar conta de aluno' :
       <p class="mat-lead">Use o código da turma que o professor passou.</p>
       <div class="aluno-aviso">
         <strong>O que fica guardado e quem vê</strong>
-        <p>O professor da turma vê seu nome, as atividades que você abriu, suas notas nos quizzes e a primeira resposta que você deu em cada questão.</p>
+        <p>O professor da turma vê seu nome, as atividades que você abriu, suas notas nos quizzes e a primeira resposta que você deu em cada questão. No quiz da aula, ele vê as alternativas que você marcou, a nota e o horário de início e de entrega.</p>
         <p>O site guarda seu nome, o usuário, a senha cifrada, as atividades abertas (primeira e última vez, quantas vezes) e, no quiz, a melhor nota e a primeira resposta de cada questão, certa ou errada. Não pedimos e-mail nem matrícula. Em "Minha conta" você pode apagar a conta e todos esses dados.</p>
       </div>
       <form method="post" action="/aluno/?criar" class="prof-form">
@@ -208,12 +209,27 @@ $titulo = $aluno ? 'Minha conta' : ($modo === 'criar' ? 'Criar conta de aluno' :
 <?php if (!empty($aluno['temporaria'])): ?>
     <p class="prof-erro aluno-temporaria" role="alert">Você entrou com uma senha temporária dada pelo professor. Troque a senha abaixo.</p>
 <?php endif; ?>
+<?php
+    // Quiz da aula publicado pelo professor e que o aluno ainda não terminou: aparece no topo.
+    $quizzesAbertos = array_filter(quizaula_para_aluno($aluno), function ($q) use ($aluno) {
+        if (($q['situacao'] ?? '') !== 'publicado') return false;
+        $t = quizaula_tentativa((string) $q['id'], $aluno);
+        return !$t || !quizaula_terminou($q, $t);
+    });
+?>
+<?php foreach ($quizzesAbertos as $q): $comecou = (bool) quizaula_tentativa((string) $q['id'], $aluno); ?>
+    <section class="aluno-cartao quiz-aula-chamada" aria-label="Quiz da aula aberto">
+      <p><strong>Quiz da aula aberto:</strong> <?= $h($q['titulo']) ?> · <?= count($q['questoes']) ?> questões · <?= (int) $q['duracao'] ?> min</p>
+      <a class="mat-btn prof-btn-principal" href="/aluno/quiz.php?id=<?= $h($q['id']) ?>"><?= $comecou ? 'Continuar respondendo' : 'Responder agora' ?></a>
+    </section>
+<?php endforeach; ?>
 
     <div class="aluno-grade">
       <section class="aluno-cartao" aria-labelledby="conta-progresso">
         <h2 id="conta-progresso">Seu progresso</h2>
         <p><?= $resumo['abertas'] ?> atividade<?= $resumo['abertas'] === 1 ? '' : 's' ?> aberta<?= $resumo['abertas'] === 1 ? '' : 's' ?> · <?= $resumo['quizzes'] ?> quiz<?= $resumo['quizzes'] === 1 ? '' : 'zes' ?> concluído<?= $resumo['quizzes'] === 1 ? '' : 's' ?><?= $resumo['media'] !== null ? ' · nota média ' . $resumo['media'] . '%' : '' ?></p>
         <p><a href="/index.php#atividades">Ir para as atividades →</a></p>
+        <p><a href="/aluno/quiz.php">Quiz da aula: notas e gabaritos →</a></p>
       </section>
 
       <section class="aluno-cartao" aria-labelledby="conta-turmas">

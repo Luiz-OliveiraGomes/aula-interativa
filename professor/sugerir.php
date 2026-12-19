@@ -7,7 +7,19 @@ require_once __DIR__ . '/lib.php';
 if (getenv('PROF_TESTE_DIR') && !defined('ASSISTENTE_SEM_LOCAL')) define('ASSISTENTE_SEM_LOCAL', true);
 require_once PROF_RAIZ . '/assistente/lib.php';
 
-const PROF_CAMPOS_SUGESTAO = ['disciplina' => '', 'tipo' => '', 'titulo' => '', 'autor' => '', 'resumo' => '', 'topicos' => [], 'relacionados' => []];
+/**
+ * Libera o tempo de execução para uma chamada ao modelo: até 'tempo_limite' (90 s) na NVIDIA,
+ * mais a mesma espera no serviço de reserva, como em assistente/api.php. Sem isso o PHP corta
+ * a resposta aos 30 s e o painel mostra "O servidor não respondeu como esperado".
+ */
+function prof_tempo_ia(): int
+{
+    $segundos = 2 * (int) assistente_config()['tempo_limite'] + 15;
+    if (function_exists('set_time_limit')) @set_time_limit($segundos);
+    return $segundos;
+}
+
+const PROF_CAMPOS_SUGESTAO =['disciplina' => '', 'tipo' => '', 'titulo' => '', 'autor' => '', 'resumo' => '', 'topicos' => [], 'relacionados' => []];
 
 function prof_cortar(string $texto, int $max): string
 {
@@ -102,6 +114,150 @@ function prof_sugestao_ler(string $resposta, array $atividades = []): array
         }
     }
     return $s;
+}
+
+// ---------- Arte da capa (docs/assistente-capa.md, caminho A) ----------
+// O modelo só gera texto: ele devolve um projeto de capa em JSON e o navegador desenha.
+// Nada do que o modelo escreve vira HTML; os textos são desenhados num canvas.
+
+/** Desenhos que o navegador sabe fazer (js/professor.js, desenharMotivo). */
+const PROF_ARTE_MOTIVOS = [
+    'grafico' => 'curva de uma função num plano com eixos (funções, derivadas, limites, otimização)',
+    'integral' => 'área sob uma curva com retângulos de Riemann (integrais definidas, somas)',
+    'superficie' => 'malha de uma superfície em 3D (funções de duas variáveis, integrais duplas e triplas, quádricas)',
+    'curvas_nivel' => 'curvas de nível concêntricas (funções de várias variáveis, gradiente, mapas)',
+    'vetores' => 'campo de setas (campos vetoriais, fluxo, rotacional, divergência, integrais de linha)',
+    'espiral' => 'curva paramétrica em espiral ou hélice (curvas no espaço, coordenadas polares, movimento)',
+    'ondas' => 'ondas sobrepostas (Fourier, equações diferenciais, oscilações, calor, Laplace)',
+    'matriz' => 'matriz entre colchetes e vetores-coluna (álgebra linear, sistemas, autovalores)',
+    'pontos' => 'sequência de pontos que converge (sequências, séries, aproximações)',
+];
+const PROF_ARTE_CORES = ['#2a0f3d', '#8117cb']; // roxo do site
+const PROF_ARTE_TEXTO = 24000; // caracteres do PDF enviados ao modelo (≈ 6 a 8 mil tokens)
+
+/** Mensagens para o modelo. $entrada: texto (amostra do PDF inteiro), paginas, titulo, disciplina. */
+function prof_arte_prompt(array $entrada): array
+{
+    $motivos = '';
+    foreach (PROF_ARTE_MOTIVOS as $nome => $descricao) $motivos .= "  - $nome: $descricao\n";
+    $sistema = "Você cria capas para materiais de aula de matemática do site Aula Interativa (ECT/UFRN). "
+        . "Leia o material inteiro e projete uma capa que represente o conteúdo principal, não só a primeira página. "
+        . "Responda SOMENTE com um objeto JSON, sem texto antes ou depois, com as chaves exatas:\n"
+        . "{\"titulo_curto\": \"\", \"subtitulo\": \"\", \"formula\": \"\", \"motivo\": \"\", \"palavras\": []}\n"
+        . "A cor da capa é escolhida pelo professor; não sugira cores.\n"
+        . "Regras:\n- Escreva em português do Brasil.\n"
+        . "- titulo_curto: o assunto central, em até 40 caracteres.\n"
+        . "- subtitulo: uma frase curta, até 70 caracteres, sobre o que o material cobre.\n"
+        . "- formula: a fórmula ou equação mais representativa do material, até 50 caracteres, escrita em texto comum com símbolos Unicode "
+        . "(por exemplo ∫, ∬, ∂, ∇, Σ, √, π, θ, ², ³, ≤, →). Nunca use LaTeX nem barra invertida. Se não houver fórmula central, deixe vazio.\n"
+        . "- motivo: o desenho de fundo que melhor combina com o assunto, exatamente um destes nomes:\n$motivos"
+        . "- palavras: até 3 palavras-chave curtas do conteúdo.";
+    $texto = "Material em PDF" . (!empty($entrada['paginas']) ? ' com ' . (int) $entrada['paginas'] . ' páginas' : '') . ".\n";
+    if (!empty($entrada['disciplina'])) $texto .= 'Disciplina: ' . prof_cortar((string) $entrada['disciplina'], 80) . "\n";
+    if (!empty($entrada['titulo'])) $texto .= 'Título informado pelo professor: ' . prof_cortar((string) $entrada['titulo'], 120) . "\n";
+    $texto .= "\nTexto de todas as páginas (cada página resumida ao seu começo quando o material é longo):\n"
+        . prof_cortar((string) ($entrada['texto'] ?? ''), PROF_ARTE_TEXTO) . "\n";
+    return [['role' => 'system', 'content' => $sistema], ['role' => 'user', 'content' => $texto]];
+}
+
+/** Lê o projeto de capa e aplica os limites; null se não houver um título utilizável. */
+function prof_arte_ler(string $resposta): ?array
+{
+    if (function_exists('assistente_limpar_texto')) $resposta = assistente_limpar_texto($resposta);
+    $dados = null;
+    if (preg_match('~```(?:json)?\s*(\{.*?\})\s*```~s', $resposta, $m)) $dados = json_decode($m[1], true);
+    if (!is_array($dados)) {
+        $inicio = strpos($resposta, '{');
+        $fim = strrpos($resposta, '}');
+        if ($inicio !== false && $fim > $inicio) $dados = json_decode(substr($resposta, $inicio, $fim - $inicio + 1), true);
+    }
+    if (!is_array($dados)) return null;
+    // Texto simples de uma linha: sem caracteres de controle nem < >, espaços normalizados, cortado.
+    $limpo = function ($valor, int $max): string {
+        if (!is_string($valor)) return '';
+        $valor = preg_replace(['/[\x00-\x1f\x7f<>]/u', '/\s+/u'], ['', ' '], $valor) ?? '';
+        return trim(prof_cortar(trim($valor), $max));
+    };
+    $arte = [
+        'titulo_curto' => $limpo($dados['titulo_curto'] ?? null, 48),
+        'subtitulo' => $limpo($dados['subtitulo'] ?? null, 80),
+        'formula' => $limpo($dados['formula'] ?? null, 60),
+        'motivo' => is_string($dados['motivo'] ?? null) && isset(PROF_ARTE_MOTIVOS[$dados['motivo']]) ? $dados['motivo'] : 'grafico',
+        'cores' => PROF_ARTE_CORES,
+        'palavras' => [],
+    ];
+    if ($arte['titulo_curto'] === '') return null;
+    if (str_contains($arte['formula'], '\\')) $arte['formula'] = ''; // LaTeX sairia ilegível no desenho
+    $cores = is_array($dados['cores'] ?? null) ? array_values($dados['cores']) : [];
+    if (count($cores) >= 2 && is_string($cores[0]) && is_string($cores[1])
+        && preg_match('/^#[0-9a-f]{6}$/i', $cores[0]) && preg_match('/^#[0-9a-f]{6}$/i', $cores[1])) {
+        $arte['cores'] = [strtolower($cores[0]), strtolower($cores[1])];
+    }
+    foreach (is_array($dados['palavras'] ?? null) ? $dados['palavras'] : [] as $p) {
+        $p = $limpo($p, 24);
+        if ($p !== '' && count($arte['palavras']) < 3) $arte['palavras'][] = $p;
+    }
+    return $arte;
+}
+
+/**
+ * Pedido da arte. O Nemotron raciocina antes de responder, e o raciocínio gasta o mesmo limite de tokens:
+ * com o PDF inteiro no pedido, ele podia gastar tudo pensando e não escrever o projeto (16/12/2026).
+ * Por isso pede raciocínio desligado e dá mais folga de tokens que o chat.
+ */
+function prof_arte_corpo(array $mensagens): array
+{
+    $config = assistente_config();
+    return [
+        'model' => $config['modelo'],
+        'messages' => $mensagens,
+        'max_tokens' => max(8192, (int) $config['max_tokens']),
+        'temperature' => 0.4,
+        'chat_template_kwargs' => ['enable_thinking' => false],
+    ];
+}
+
+/**
+ * Lê a resposta do serviço: [projeto ou null, motivo da falha ('' se deu certo)].
+ * Aproveita o projeto mesmo quando ele vem no campo de raciocínio.
+ */
+function prof_arte_resposta(array $dados): array
+{
+    $mensagem = $dados['choices'][0]['message'] ?? [];
+    $fim = $dados['choices'][0]['finish_reason'] ?? '';
+    foreach (['content', 'reasoning_content', 'reasoning'] as $campo) {
+        $texto = is_array($mensagem) && is_string($mensagem[$campo] ?? null) ? $mensagem[$campo] : '';
+        if ($texto !== '' && ($arte = prof_arte_ler($texto)) !== null) return [$arte, ''];
+    }
+    return [null, $fim === 'length'
+        ? 'O Aula Assistente gastou todo o limite de texto antes de terminar a arte.'
+        : 'O Aula Assistente respondeu, mas sem um projeto de capa que desse para usar.'];
+}
+
+/**
+ * Pede o projeto de capa ao modelo: ['arte' => projeto ou null, 'motivo' => por que falhou].
+ * $chat existe para os testes; o padrão é assistente_chat (NVIDIA, com o serviço de reserva).
+ */
+function prof_arte(array $entrada, ?callable $chat = null): array
+{
+    $chat ??= 'assistente_chat';
+    $corpo = prof_arte_corpo(prof_arte_prompt($entrada));
+    try {
+        try {
+            [$dados] = $chat($corpo);
+        } catch (RuntimeException $e) {
+            // Serviço que não conhece o pedido de raciocínio desligado: tenta de novo sem ele.
+            if ($e->getCode() !== 400) throw $e;
+            unset($corpo['chat_template_kwargs']);
+            [$dados] = $chat($corpo);
+        }
+        [$arte, $motivo] = prof_arte_resposta(is_array($dados) ? $dados : []);
+    } catch (Throwable $e) {
+        // A mensagem nunca traz a chave: ela só vai no cabeçalho do pedido.
+        [$arte, $motivo] = [null, prof_cortar(trim($e->getMessage()), 300)];
+    }
+    if ($arte === null) error_log('Aula Interativa, arte da capa: ' . $motivo);
+    return ['arte' => $arte, 'motivo' => $motivo];
 }
 
 /** Baixa um recurso externo pequeno (até $max bytes); null se falhar. */

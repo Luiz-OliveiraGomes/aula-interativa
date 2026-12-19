@@ -34,6 +34,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 }
 $conta = $usuario ? prof_conta($usuario) : null;
 $csrf = prof_csrf();
+header('Cache-Control: no-store');
 $versao = '20261214-capas-secoes2';
 ?>
 <!doctype html>
@@ -48,17 +49,20 @@ $versao = '20261214-capas-secoes2';
   <link rel="stylesheet" href="/css/home.css?v=20261214z">
   <link rel="stylesheet" href="/css/materiais.css?v=<?= $versao ?>">
   <link rel="stylesheet" href="/css/tema-escuro.css?v=20261201-tema">
-  <link rel="stylesheet" href="/css/tema.css?v=20261201-tema">
+  <link rel="stylesheet" href="/css/tema.css?v=20261215-tema">
   <link rel="stylesheet" href="/css/movimento.css?v=20261204-cabecalho2">
-  <link rel="stylesheet" href="/css/artigos.css?v=20261204-catalogo">
-  <link rel="stylesheet" href="/css/professor.css?v=<?= $versao ?>">
+  <link rel="stylesheet" href="/css/artigos.css?v=20261215-sem-imagem">
+  <link rel="stylesheet" href="/css/professor.css?v=20261219-categorias">
   <link rel="stylesheet" href="/css/aluno.css?v=20261214a3">
-  <script src="/js/navigation.js?v=20261214-aluno" defer></script>
+  <script src="/js/navigation.js?v=20261215-painel" defer></script>
   <script src="/js/tema.js?v=20261201-tema" defer></script>
-  <script src="/js/movimento.js?v=20261204-cabecalho2" defer></script>
+  <script src="/js/movimento.js?v=20261215-transicao3" defer></script>
 <?php if ($conta): ?>
-  <script src="/js/materiais-professor.js?v=<?= $versao ?>" defer></script>
-  <script src="/js/professor.js?v=<?= $versao ?>" type="module"></script>
+  <link rel="stylesheet" href="/css/assistente.css?v=20261215-ditado-barra">
+  <script src="/js/assistente.js?v=20261215-ditado-barra" data-atividade="painel-professor" data-modo="flutuante"
+    data-csrf="<?= prof_texto($csrf) ?>" defer></script>
+  <script src="/js/materiais-professor.js?v=20261215-sem-imagem" defer></script>
+  <script src="/js/professor.js?v=20261219-categorias" type="module"></script>
 <?php endif; ?>
 </head>
 <body class="materials-page professor-page">
@@ -113,12 +117,8 @@ $versao = '20261214-capas-secoes2';
     <div class="prof-topo">
       <div>
         <p class="mat-artigo-tema">Área do professor</p>
-        <h1>Seus materiais</h1>
-        <p class="mat-lead">Olá, <?= prof_texto($conta['nome']) ?>. Escolha a disciplina e a seção de cada material que publicar.</p>
-        <nav class="prof-links" aria-label="Outras páginas do professor">
-          <a href="/professor/turmas.php">Turmas e progresso dos alunos</a>
-          <a href="/professor/uso.php">Uso do site</a>
-        </nav>
+        <h1>Painel do professor</h1>
+        <p class="mat-lead">Olá, <?= prof_texto($conta['nome']) ?>. Escolha o que quer fazer.</p>
       </div>
       <form method="post" action="/professor/">
         <input type="hidden" name="csrf" value="<?= prof_texto($csrf) ?>">
@@ -126,6 +126,27 @@ $versao = '20261214-capas-secoes2';
         <button class="mat-btn mat-btn-ghost" type="submit">Sair</button>
       </form>
     </div>
+    <!-- Categorias do painel (pedido do Luiz em 19/12/2026: menos coisa na tela, mesmas funções).
+         A classe prof-links fica porque o assistente.js procura ali o link de Sugestões. -->
+    <nav class="prof-links prof-categorias" aria-label="Áreas do painel">
+      <section class="prof-categoria" aria-labelledby="cat-sala">
+        <h2 id="cat-sala">Em sala de aula</h2>
+        <a href="/professor/turmas.php"><strong>Turmas e progresso dos alunos</strong><span>Código da turma, alunos, atividades abertas e notas</span></a>
+        <a href="/professor/quizzes.php"><strong>Quiz da aula (com tempo)</strong><span>Montar, publicar no fim da aula e baixar as notas</span></a>
+      </section>
+      <section class="prof-categoria" aria-labelledby="cat-materiais">
+        <h2 id="cat-materiais">Materiais</h2>
+        <a href="#novo" data-aba="novo"><strong>Publicar material</strong><span>PDF, vídeo, áudio ou página</span></a>
+        <a href="#publicados" data-aba="publicados"><strong>Publicados por você</strong><span>Editar, ocultar ou apagar</span></a>
+        <a href="#site" data-aba="site"><strong>Materiais do site</strong><span>Todos os cartões da página de Materiais</span></a>
+        <a href="#secoes" data-aba="secoes"><strong>Disciplinas e seções</strong><span>Criar, renomear e ordenar</span></a>
+      </section>
+      <section class="prof-categoria" aria-labelledby="cat-site">
+        <h2 id="cat-site">Acompanhar o site</h2>
+        <a href="/professor/uso.php"><strong>Uso do site</strong><span>Aberturas das atividades e erros no quiz</span></a>
+        <a href="/professor/sugestoes.php"><strong>Sugestões para o site</strong><span>Pedir mudanças e acompanhar os pedidos</span></a>
+      </section>
+    </nav>
     <div id="painel" data-csrf="<?= prof_texto($csrf) ?>" data-usuario="<?= prof_texto($usuario) ?>" data-nome="<?= prof_texto($conta['nome']) ?>"
          data-taxonomia="<?= prof_texto(json_encode(prof_taxonomia_painel(prof_taxonomia()), JSON_UNESCAPED_UNICODE)) ?>"
          data-tipos="<?= prof_texto(json_encode(prof_tipos(), JSON_UNESCAPED_UNICODE)) ?>"

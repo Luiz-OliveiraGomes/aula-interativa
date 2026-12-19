@@ -254,8 +254,8 @@ html[data-tema="escuro"] body.activity-page[data-nav-section="calculo"] { --act-
 html[data-tema="escuro"] body.activity-page[data-nav-section="edt"] { --act-accent: #d6a6fb; }
 html[data-tema="escuro"] body.activity-page[data-nav-section="algebra"] { --act-accent: #9ac4ff; }
 
-body.activity-page[data-nav-section]:not([data-activity="projecoes-de-superficies"])
-  :is(main, body > .container, .raup-heading) > :is(h1, h2:first-child) {
+body.activity-page[data-nav-section]
+  :is(:is(main, body > .container, .raup-heading) > :is(h1, h2:first-child), main .window-title) {
   padding: 16px clamp(14px, 3vw, 30px);
   border-inline-start: 5px solid var(--act-accent);
   border-radius: 10px;
@@ -293,6 +293,16 @@ body.activity-page[data-nav-section] :is(.enxuta-atalhos a:first-child, .act-pri
   border-color: var(--act-accent);
   background: var(--act-accent);
   color: var(--act-on-color);
+}
+
+body.activity-page[data-nav-section] #integral-controls :is(.integral-primary, .integral-order [aria-pressed="true"]) {
+  border-color: var(--act-accent);
+  background: var(--act-accent);
+  color: var(--act-on-color);
+}
+
+body.activity-page[data-nav-section] #integral-controls :is(.integral-primary, .integral-order [aria-pressed="true"]):hover {
+  background: color-mix(in srgb, var(--act-accent) 88%, var(--act-on-color));
 }
 
 body.activity-page[data-nav-section] :is(.enxuta-atalhos a:first-child, .act-primary, .integral-primary, .generate-surface, .raup-submit):is(:hover, :focus-visible) {

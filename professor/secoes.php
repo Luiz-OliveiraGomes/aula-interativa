@@ -9,6 +9,16 @@ const PROF_DISCIPLINAS_INICIAIS = [
     'algebra' => ['Álgebra Linear', 'algebra-linear'],
     'outros' => ['Outros', 'seminarios'],
 ];
+// Cor de cada disciplina, usada pela "✦ Arte do Aula Assistente". O professor troca na aba "Disciplinas e seções".
+const PROF_DISCIPLINAS_CORES = [
+    'calc1' => '#1d4ed8', // azul
+    'calc2' => '#0f766e', // verde-azulado
+    'calc3' => '#7e22ce', // roxo
+    'edt' => '#c2410c',   // laranja queimado
+    'algebra' => '#be123c', // vinho
+    'outros' => '#475569', // cinza-azulado
+];
+const PROF_COR_PADRAO = '#8117cb'; // roxo do site, para disciplinas novas
 const PROF_SECOES_INICIAIS = [
     'calculo-1' => 'Cálculo I',
     'livro' => 'Livro',
@@ -74,9 +84,8 @@ function prof_classificar(array $material, array $t): array
 
 function prof_taxonomia_painel(array $t): array
 {
-    // O livro e os PDFs de Álgebra Linear têm cartões estáticos independentes do catálogo.
-    $uso = ['disciplinas' => ['calc3' => 2, 'algebra' => 1],
-        'secoes' => ['livro' => 1, 'algebra-linear' => 1, 'listas' => 1, 'resolucoes-hector' => 1]];
+    // Todo material da página de Materiais está no catálogo (contado abaixo); só o botão de Listas resolvidas é fixo.
+    $uso = ['disciplinas' => [], 'secoes' => ['listas' => 1]];
     $ajustes = prof_ajustes_ler();
     $materiais = prof_catalogo_ler();
     foreach (prof_site_originais() as $id => $original) $materiais[$id] = prof_site_aplicar($original, $ajustes[$id] ?? null);
@@ -89,7 +98,10 @@ function prof_taxonomia_painel(array $t): array
     }
     $painel = ['disciplinas' => [], 'secoes' => []];
     foreach ($t as $grupo => $itens) {
-        foreach ($itens as $id => $item) $painel[$grupo][] = $item + ['materiais' => $uso[$grupo][$id] ?? 0];
+        foreach ($itens as $id => $item) {
+            if ($grupo === 'disciplinas') $item['cor'] = $item['cor'] ?? PROF_DISCIPLINAS_CORES[$id] ?? PROF_COR_PADRAO;
+            $painel[$grupo][] = $item + ['materiais' => $uso[$grupo][$id] ?? 0];
+        }
     }
     return $painel;
 }
@@ -98,8 +110,12 @@ function prof_taxonomia_alterar(array $d): array
 {
     $grupo = $d['grupo'] ?? '';
     $acao = $d['operacao'] ?? '';
-    if (!in_array($grupo, ['disciplinas', 'secoes'], true) || !in_array($acao, ['criar', 'renomear', 'ordenar', 'ocultar', 'apagar'], true)) {
+    if (!in_array($grupo, ['disciplinas', 'secoes'], true) || !in_array($acao, ['criar', 'renomear', 'ordenar', 'ocultar', 'apagar', 'cor'], true)
+        || ($acao === 'cor' && $grupo !== 'disciplinas')) {
         throw new InvalidArgumentException('Escolha o que deseja alterar.');
+    }
+    if ($acao === 'cor' && !preg_match('/^#[0-9a-f]{6}$/i', is_string($d['cor'] ?? null) ? $d['cor'] : '')) {
+        throw new InvalidArgumentException('Use uma cor no formato #rrggbb, por exemplo #1d4ed8.');
     }
     return prof_com_trava('secoes', function () use ($d, $grupo, $acao) {
         $t = prof_taxonomia();
@@ -127,16 +143,24 @@ function prof_taxonomia_alterar(array $d): array
             } else {
                 $itens[$id]['nome'] = $nome;
             }
+        } elseif ($acao === 'cor') {
+            $itens[$id]['cor'] = strtolower($d['cor']);
         } elseif ($acao === 'ocultar') {
             $itens[$id]['oculto'] = (bool) ($d['oculto'] ?? true);
         } elseif ($acao === 'ordenar') {
             $ids = array_keys($itens);
             $indice = array_search($id, $ids, true);
-            $distancia = match ($d['direcao'] ?? '') { 'subir' => -1, 'descer' => 1, default => 0 };
-            if (isset($ids[$indice + $distancia])) {
-                [$ids[$indice], $ids[$indice + $distancia]] = [$ids[$indice + $distancia], $ids[$indice]];
-                $itens = array_replace(array_fill_keys($ids, null), $itens);
+            if (array_key_exists('posicao', $d)) {
+                // Arrastar e soltar no painel: posição final, 0 = primeira; além do fim vai para o fim.
+                $posicao = $d['posicao'];
+                if (!is_int($posicao) || $posicao < 0) throw new InvalidArgumentException('Posição inválida.');
+                array_splice($ids, $indice, 1);
+                array_splice($ids, min($posicao, count($ids)), 0, [$id]);
+            } else {
+                $distancia = match ($d['direcao'] ?? '') { 'subir' => -1, 'descer' => 1, default => 0 };
+                if (isset($ids[$indice + $distancia])) [$ids[$indice], $ids[$indice + $distancia]] = [$ids[$indice + $distancia], $ids[$indice]];
             }
+            $itens = array_replace(array_fill_keys($ids, null), $itens);
         } else {
             $painel = array_column(prof_taxonomia_painel($t)[$grupo], null, 'id');
             if ($painel[$id]['materiais']) throw new InvalidArgumentException('Mova os materiais antes de apagar este item.');

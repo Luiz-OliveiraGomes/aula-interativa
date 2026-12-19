@@ -10,7 +10,7 @@
 const fs = require('fs');
 const path = require('path');
 const [raiz, CSS_V, JS_V] = process.argv.slice(2);
-if (!raiz || !/^\w+$/.test(CSS_V || '') || !/^\w+$/.test(JS_V || '')) {
+if (!raiz || !/^[\w-]+$/.test(CSS_V || '') || !/^[\w-]+$/.test(JS_V || '')) {
   console.error('Uso: node tools/assistente-paginas.cjs <raiz> <versão do css> <versão do js>');
   process.exit(1);
 }
@@ -30,8 +30,8 @@ function percorrer(dir, funcao) {
 percorrer(raiz, (arq) => {
   const h = fs.readFileSync(arq, 'utf8');
   if (!h.includes('/js/assistente.js') && !h.includes('/css/assistente.css')) return;
-  const novo = h.replace(/\/css\/assistente\.css\?v=\w+/g, '/css/assistente.css?v=' + CSS_V)
-    .replace(/\/js\/assistente\.js\?v=\w+/g, '/js/assistente.js?v=' + JS_V);
+  const novo = h.replace(/\/css\/assistente\.css\?v=[\w-]+/g, '/css/assistente.css?v=' + CSS_V)
+    .replace(/\/js\/assistente\.js\?v=[\w-]+/g, '/js/assistente.js?v=' + JS_V);
   if (novo !== h) { fs.writeFileSync(arq, novo); resumo.atualizadas++; }
 });
 

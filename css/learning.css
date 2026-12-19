@@ -19,3 +19,7 @@
 .polar3d-page .local-graph-toolbar{width:100%;margin:0 0 10px;box-sizing:border-box}
 .polar3d-page .polar3d-stage .applet_scaler{max-width:100%}
 @media(max-width:850px){.polar3d-page .polar3d-workspace{grid-template-columns:minmax(0,1fr)}.polar3d-page .polar3d-workspace>.activity-controls{width:100%}}
+
+/* Quando o aviso cai dentro de uma linha flexível (ex.: Transformações lineares), ele ocupa a linha inteira, acima do campo. */
+.learning-input-note{flex:1 0 100%;margin:0 0 6px}
+:has(> .learning-input-note){flex-wrap:wrap}

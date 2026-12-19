@@ -17,3 +17,26 @@
 .migracao-referencia > summary { cursor: pointer; font-weight: 650; }
 .migracao-app .local-graph-panel:fullscreen .migracao-palco,
 .migracao-app .local-graph-expanded .migracao-palco { flex: 1 1 0; min-height: 0; }
+
+/* Em Stokes, o palco acompanha a altura da coluna de parâmetros. */
+[data-aula-migracao="stokes"] .local-graph-panel:not(:fullscreen, .local-graph-expanded) > .migracao-palco {
+  height: clamp(290px, 80vw, 420px);
+}
+
+@media (min-width: 901px) {
+  [data-aula-migracao="stokes"] > .migracao-stage {
+    align-self: stretch;
+    display: flex;
+    flex-direction: column;
+  }
+  [data-aula-migracao="stokes"] .local-graph-panel:not(:fullscreen, .local-graph-expanded) {
+    flex: 1 0 auto;
+    display: flex;
+    flex-direction: column;
+  }
+  [data-aula-migracao="stokes"] .local-graph-panel:not(:fullscreen, .local-graph-expanded) > .migracao-palco {
+    flex: 1 0 auto;
+    height: auto;
+    min-height: clamp(360px, 52vh, 540px);
+  }
+}

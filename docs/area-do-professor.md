@@ -57,7 +57,7 @@ Os limites ficam em `professor/config.php`:
 | `professor/config.local.php` | Contas: nome, papel e hash da senha |
 | `professor/dados/catalogo.json` | Catálogo dos materiais enviados, com a conta de cada um |
 | `professor/dados/ajustes.json` | Edições nos materiais do site (por id), com a conta e a data |
-| `professor/dados/secoes.json` | Disciplinas, seções, ordem e visibilidade |
+| `professor/dados/secoes.json` | Disciplinas (com a cor das capas do Aula Assistente), seções, ordem e visibilidade |
 | `materiais/enviados/_site/<id>.<ext>` | Capas novas dos materiais do site |
 | `professor/dados/` (resto) | Sessões, bloqueios, registro e envios em andamento (apagados após 24 h) |
 | `materiais/enviados/<id>/` | Arquivo (`arquivo.pdf`, `.mp4` ou `.mp3`) e capa de cada material |
@@ -85,6 +85,7 @@ O teste roda numa pasta temporária e num servidor próprio na porta 8093, sem t
 - tipos de arquivo, links de vídeo e ids;
 - senha, bloqueio, sessão, expiração e CSRF;
 - envio em partes, com parte repetida e envio abandonado;
+- botão × do arquivo (ação `descartar`): apaga na hora o envio temporário da própria conta. Também é usado ao trocar de arquivo, ao mudar o tipo de envio e em "Cancelar", para o arquivo anterior não ficar 24 h no servidor;
 - publicação, edição, ocultar e apagar, cada conta mexendo só no que é seu;
 - catálogo gravado por 20 processos ao mesmo tempo;
 - a página do documento (PDF, vídeo, áudio, link, oculto e id repetido) e o catálogo público.
@@ -99,6 +100,22 @@ O teste roda numa pasta temporária e num servidor próprio na porta 8093, sem t
   - usa o menu de cima simples do repositório, porque o menu agrupado do 8081 depende de um `css/home.css` que também muda a página inicial;
   - não tem o link "Listas resolvidas", porque a página `listas/` ainda não está no repositório.
 - **Cache do menu:** no 8081, as 115 páginas pedem `navigation.js?v=20261214-login`. No repositório, 40 páginas ainda pedem `?v=20261204-aba` e 69 não pedem versão. Ao publicar, convém trocar a versão, para os navegadores buscarem o menu novo com o Login.
+
+## Página inicial por categorias (19/12/2026)
+
+O Luiz achou a página inicial do painel cheia demais. Ela foi reorganizada, e todas as funções continuam lá.
+
+- **Topo:** o título passou a ser "Painel do professor", seguido da saudação e do botão Sair.
+- **Três cartões de atalhos**, em `nav.prof-links.prof-categorias` dentro de `professor/index.php`:
+  - **Em sala de aula:** Turmas e progresso dos alunos, e Quiz da aula (com tempo).
+  - **Materiais:** Publicar material (`#novo`), Publicados por você (`#publicados`), Materiais do site (`#site`), e Disciplinas e seções (`#secoes`).
+  - **Acompanhar o site:** Uso do site e Sugestões para o site.
+- **Classe `prof-links`:** foi mantida porque o `js/assistente.js` procura ali o link de Sugestões. O link já vem no cartão, então ele não é acrescentado de novo.
+- **Área "Materiais":** mostra uma aba de cada vez, entre Publicados por você, Materiais do site e Disciplinas e seções. Antes, as duas listas vinham empilhadas.
+  - O formulário de publicar ou editar fica acima das abas.
+  - `alternarAba('publicados' | 'site' | 'secoes')` em `js/professor.js` ainda aceita `true`/`false`, como antes.
+  - Os atalhos `#…` abrem a aba certa, também com o endereço direto (`/professor/#site`) e com um segundo clique no mesmo atalho.
+- **Versões:** `professor.js` e `professor.css` estão em `?v=20261219-categorias`.
 
 ## Capa e seções aprovadas pelo Luiz em 14/12/2026
 
@@ -115,9 +132,12 @@ O campo "Trocar capa" vira uma caixa única, nos formulários de material novo e
 │   ou  escolha um arquivo do computador        │
 │ ─────────────────── OU ────────────────────── │
 │  [ Cole o link de uma imagem          ] [Usar]│
-│  Usar a 1ª página do PDF · Voltar à original  │
+│  ✦ Arte do Aula Assistente · 1ª página do PDF │
+│  · Voltar à original                          │
 └───────────────────────────────────────────────┘
 ```
+
+- **✦ Arte do Aula Assistente** (desde 16/12/2026): o assistente lê o PDF inteiro e o navegador desenha uma capa a partir do projeto que ele devolve. Veja `docs/assistente-capa.md`.
 
 - **Arrastar ou escolher arquivo:** o mesmo envio de hoje, dentro da caixa. A caixa muda de cor quando há um arquivo em cima dela.
 - **Ctrl+V:** aceita imagem colada (PNG, JPEG ou WebP), como no Aula Assistente (`paste` no painel, `getAsFile`). É o caminho para o Google: no Google Imagens, botão direito, "Copiar imagem", e colar na caixa.
@@ -148,7 +168,7 @@ Seção       [ Seminários            ▾ ]   (última opção: + Nova seção�
 ```
 
 - "+ Nova disciplina…" e "+ Nova seção…" pedem o nome e criam na hora. Uma seção nova ganha um id sem acento (por exemplo `minicursos`) e vira um botão e um bloco no fim da página Materiais, montados por `js/materiais-professor.js`.
-- **Aba "Disciplinas e seções" no painel:** renomear, mudar a ordem com setas e esconder.
+- **Aba "Disciplinas e seções" no painel:** renomear, mudar a ordem e esconder. Desde 15/12/2026, a ordem muda arrastando pela alça ⋮⋮ (mouse ou dedo), com animação. Pelo teclado, as setas para cima e para baixo na alça fazem o mesmo, e Esc cancela o arraste. O painel manda `operacao: ordenar` com `posicao` (0 = primeira). A forma antiga, com `direcao` (subir ou descer), continua aceita.
 - **Proteções:**
   - não dá para apagar uma seção ou disciplina que ainda tem material;
   - seções vazias não aparecem para os alunos.

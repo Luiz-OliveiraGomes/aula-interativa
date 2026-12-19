@@ -453,7 +453,8 @@ function prof_validar_campos(array $d, array $opcoes = []): array
         }
         if ($links) $grupos[] = $links;
     }
-    $c['relacionados'] = array_slice($grupos, 0, 8);
+    // 12: o livro de Cálculo III tem 10 atividades relacionadas, e editar não pode cortar nenhuma.
+    $c['relacionados'] = array_slice($grupos, 0, 12);
     return [$c, ''];
 }
 // ---------- Páginas públicas ----------
@@ -533,6 +534,49 @@ function prof_site_publico(): array
         if (!$c['oculto']) $lista[$id] = array_replace($m, ['disciplina' => $c['disciplina']]);
     }
     return $lista;
+}
+
+/**
+ * Itens escritos direto na página de Materiais, fora do catálogo: listas de PDFs (.exam-row), blocos
+ * article.mat-card e botões de recurso da seção (Listas resolvidas). São lidos da própria página a cada
+ * pedido, então o que for acrescentado ao HTML aparece no painel sem outro passo, mas só para consulta.
+ * Material novo vai para materiais.json (cartão documento/?id=), para o professor poder editá-lo.
+ * Os cartões do catálogo (a.mat-card → documento/?id=) ficam de fora: o painel já os lista com edição.
+ */
+function prof_pagina_itens(): array
+{
+    $arquivo = PROF_RAIZ . '/materiais/index.html';
+    if (!is_file($arquivo)) return [];
+    $doc = new DOMDocument();
+    $anterior = libxml_use_internal_errors(true);
+    $doc->loadHTML('<?xml encoding="utf-8"?>' . file_get_contents($arquivo), LIBXML_NONET);
+    libxml_clear_errors();
+    libxml_use_internal_errors($anterior);
+    $xp = new DOMXPath($doc);
+    $classe = fn(string $c) => "contains(concat(' ', normalize-space(@class), ' '), ' $c ')";
+    $texto = fn(?DOMNode $n) => $n ? trim(preg_replace('/\s+/u', ' ', $n->textContent)) : '';
+    $url = function (string $href): string {
+        if ($href === '' || preg_match('~^(?:[a-z]+:|//|/)~i', $href)) return $href;
+        return '/materiais/' . ltrim($href, './');
+    };
+    $itens = [];
+    foreach ($xp->query("//section[@id and {$classe('mat-section')}]") as $secao) {
+        $id = $secao->getAttribute('id');
+        $nos = $xp->query(".//*[{$classe('exam-row')}] | .//article[{$classe('mat-card')}] | .//a[@data-recurso-secao]", $secao);
+        foreach ($nos as $no) {
+            $link = $no->nodeName === 'a' ? $no : $xp->query('.//a[@href]', $no)->item(0);
+            $href = $link ? $url($link->getAttribute('href')) : '';
+            if (str_contains($href, 'documento/?id=')) continue;
+            if ($no->nodeName === 'a') { $titulo = $texto($xp->query('.//h2', $secao)->item(0)) ?: $texto($no); $descricao = $texto($no); }
+            elseif ($no->nodeName === 'article') { $titulo = $texto($xp->query('.//h3', $no)->item(0)); $descricao = $texto($xp->query('.//p[not(@class)]', $no)->item(0)); }
+            else { $titulo = $texto($xp->query('.//strong', $no)->item(0)); $descricao = $texto($xp->query('.//p', $no)->item(0)); }
+            $grupo = $xp->query("ancestor::article[{$classe('exam-sem')}]/h4", $no)->item(0);
+            if ($titulo === '') continue;
+            $itens[] = ['secao' => $id, 'secao_nome' => $texto($xp->query('.//h2', $secao)->item(0)),
+                'grupo' => $texto($grupo), 'titulo' => $titulo, 'descricao' => preg_match('/^.{0,200}/us', $descricao, $m) ? $m[0] : '', 'url' => $href];
+        }
+    }
+    return $itens;
 }
 
 /** Ajustes só com os campos públicos, para os cartões da página de Materiais. */

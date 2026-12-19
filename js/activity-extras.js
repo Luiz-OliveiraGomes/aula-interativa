@@ -88,6 +88,8 @@
   var CATALOG_ANCHOR = { algebra: 'algebra-linear', calculo: 'calculo', calc1: 'calculo-1', edt: 'edt' };
 
   function currentSlug() {
+    var atividade = document.body.dataset.activity;
+    if (atividade) return atividade.normalize('NFC');
     var parts = location.pathname.split('/').filter(Boolean).map(function (p) {
       try { return decodeURIComponent(p); } catch (e) { return p; }
     }).filter(function (p) { return p !== 'versao-teste'; });
@@ -201,7 +203,7 @@
   function carregarProjetor() {
     if (document.querySelector('script[data-modo-projetor]')) return;
     var s = document.createElement('script');
-    s.src = '/js/modo-projetor.js?v=20261214p8';
+    s.src = '/js/modo-projetor.js?v=20261219p10';
     s.defer = true;
     s.setAttribute('data-modo-projetor', '');
     document.head.append(s);

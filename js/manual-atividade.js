@@ -1,6 +1,6 @@
 (function(){
  'use strict';
- const slug=decodeURIComponent(location.pathname.split('/').filter(Boolean).filter(p=>p!=='versao-teste')[0]||'');
+ const slug=document.body?.dataset.activity || decodeURIComponent(location.pathname.split('/').filter(Boolean).filter(p=>p!=='versao-teste')[0]||'');
  const guides={
  'calc1-limites':'Escolha um exemplo ou escreva f(x). Defina a e reduza h para comparar as aproximações pelos dois lados na tabela. Nos exemplos de infinito, acompanhe o sentido de aproximação indicado.',
  'calc1-derivada':'Escolha f(x), mova a até o ponto desejado e reduza h. Compare a secante com a tangente; ative f′(x) e a reta normal para sobrepor essas construções.',

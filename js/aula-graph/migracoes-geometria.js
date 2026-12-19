@@ -8,14 +8,14 @@
   const circular = (r,t,z=0)=>[r*Math.cos(t),r*Math.sin(t),z];
 
   // Tubo fino em volta de uma curva: deixa caminhos e arcos de ângulo visíveis (linhas de 1 px somem no 3D).
-  function tubo(p,c,t,cor,raio=.035) {
+  function tubo(p,c,t,cor,raio=.035,amostras=72) {
     const quadro=s=>{
       const h=1e-4*(t[1]-t[0]), T=unidade(sub(c(s+h),c(s-h)));
       const N=unidade(cruz(T,Math.abs(T[2])<.9?[0,0,1]:[1,0,0]));
       return [N,cruz(T,N)];
     };
     return p.param((s,a)=>{ const q=c(s), [N,B]=quadro(s); return q.map((x,i)=>x+raio*(Math.cos(a)*N[i]+Math.sin(a)*B[i])); },
-      t,[0,tau],{nu:72,nv:8,malha:false,cor,opacidade:1});
+      t,[0,tau],{nu:amostras,nv:8,malha:false,cor,opacidade:1});
   }
   const dourado='#d39b12';
   const graus=a=>fmt(Math.round(a/grau*10)/10)+'°';
@@ -28,35 +28,53 @@
       check('mostrar','Mostrar esfera',true)],
     desenhar(p,v) {
       const M=AulaCoordinates, r=v.r, th=v.theta*grau, ph=v.phi*grau;
-      const S=(t,f)=>M.sphere(r,t,f), P=S(th,ph), base=[P[0],P[1],0];
+      const S=(t,f)=>M.sphere(r,t,f), P=S(th,ph);
       const suporte=p.param((t,s)=>S(s,t),[0,tau],[0,Math.PI],{cor:C.azul,opacidade:.13});
       p.cena.mostrar(suporte,v.mostrar);
       p.curva3(t=>circular(r,t),[0,tau],C.cinza);                       // equador
       if(v.modo==='theta') tubo(p,t=>S(th,t),[0,tau],dourado,.045);      // paralelo de θ fixo
       else if(v.modo==='phi') tubo(p,t=>S(t,ph),[0,Math.PI],dourado,.045); // meridiano de φ fixo
-      else { p.curva3(t=>S(th,t),[0,tau],dourado); p.curva3(t=>S(t,ph),[0,Math.PI],dourado); }
-      p.vetor3(O,P,C.roxo);
-      p.curva3(t=>[t*base[0],t*base[1],0],[0,1],C.cinza);
-      p.curva3(t=>[base[0],base[1],t*P[2]],[0,1],C.cinza);
-      // Arcos dos ângulos, com a medida escrita no gráfico.
       const ra=Math.max(.5,.36*r);
-      if(ph>1e-6) tubo(p,t=>circular(ra,t),[0,ph],C.verde);
-      p.ponto3(circular(ra*1.25,ph/2,-.06*r),{rotulo:'φ',raio:.03,cor:C.verde});
-      if(th>1e-6) tubo(p,t=>M.sphere(ra,t,ph),[0,th],C.laranja);
-      p.ponto3(M.sphere(ra*1.25,th/2,ph),{rotulo:'θ',raio:.03,cor:C.laranja});
+      let medidas=[],quadro=null;
+      function desenharMedidas(pos,polar,azimute) {
+        medidas.forEach(obj=>p.remover(obj));
+        const [x,y,z]=pos;
+        medidas=[
+          p.vetor3(O,pos,C.roxo),
+          p.curva3(t=>[t*x,t*y,0],[0,1],C.cinza,{n:2}),
+          p.curva3(t=>[x,y,t*z],[0,1],C.cinza,{n:2})
+        ];
+        if(v.modo==='livre') {
+          medidas.push(p.curva3(t=>S(polar,t),[0,tau],dourado));
+          medidas.push(p.curva3(t=>S(t,azimute),[0,Math.PI],dourado));
+        }
+        if(azimute>1e-6)medidas.push(tubo(p,t=>circular(ra,t),[0,azimute],C.verde,.035,28));
+        medidas.push(p.ponto3(circular(ra*1.25,azimute/2,-.06*r),{rotulo:'φ = '+graus(azimute),raio:.03,cor:C.verde}));
+        if(polar>1e-6)medidas.push(tubo(p,t=>M.sphere(ra,t,azimute),[0,polar],C.laranja,.035,28));
+        medidas.push(p.ponto3(M.sphere(ra*1.25,polar/2,azimute),{rotulo:'θ = '+graus(polar),raio:.03,cor:C.laranja}));
+      }
+      desenharMedidas(P,th,ph);
       const projetar=pos=>{
         if(v.modo==='theta') return S(th,M.cylindrical(pos,{phi:ph}).phi);
         if(v.modo==='phi') { const s=pos[0]*Math.cos(ph)+pos[1]*Math.sin(ph); return S(Math.atan2(Math.max(s,0),pos[2]),ph); }
         const s=M.spherical(pos,{theta:th,phi:ph}); return S(s.theta,s.phi);
       };
-      p.ponto3(P,{rotulo:'P   θ = '+graus(th)+' · φ = '+graus(ph),raio:.10,cor:C.rosa,arrastavel:true,superficie:v.modo==='livre'&&v.mostrar?suporte:undefined,
+      p.ponto3(P,{rotulo:'P',raio:.13,cor:C.rosa,arrastavel:true,superficie:v.modo==='livre'&&v.mostrar?suporte:undefined,
         restringir:projetar,
         aoMover(pos) {
           const s=M.spherical(pos,{theta:th,phi:ph});
           p.trocar({phi:Math.round(s.phi/grau)%360,theta:Math.round(s.theta/grau)});
           p.resultado('P = '+tupla(pos)+' · θ = '+graus(s.theta)+' · φ = '+graus(s.phi));
+          if(quadro!==null)cancelAnimationFrame(quadro);
+          quadro=requestAnimationFrame(()=>{
+            quadro=null;
+            desenharMedidas(pos,s.theta,s.phi);
+          });
         },
-        aoSoltar() { p.calcular(); }
+        aoSoltar() {
+          if(quadro!==null)cancelAnimationFrame(quadro);
+          p.calcular();
+        }
       });
       const guia=v.modo==='theta'?' · θ fixo: P percorre a circunferência horizontal z = ρ cos θ.'
         :v.modo==='phi'?' · φ fixo: P percorre o meridiano de azimute φ.':'';

@@ -4,9 +4,24 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Encontrou um erro? · Aula Interativa</title>
 <link rel="stylesheet" href="/css/home.css?v=20261214z">
-<link rel="stylesheet" href="/css/tema.css">
-<script src="/js/tema.js" defer></script>
-<link rel="stylesheet" href="/css/movimento.css?v=20261204-cabecalho2"><script src="/js/movimento.js?v=20261204-cabecalho2" defer></script><link rel="stylesheet" href="/css/leitura.css?v=20261213c">
+<script>(function(){try{var t=localStorage.getItem("aula-tema");if(t!=="claro"&&t!=="escuro")t=window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"escuro":"claro";document.documentElement.setAttribute("data-tema",t)}catch(e){}})();</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="/css/tema-escuro.css?v=20261201-tema">
+<link rel="stylesheet" href="/css/tema.css?v=20261215-tema">
+<script src="/js/tema.js?v=20261201-tema" defer></script>
+<style>
+  body.leitura-relato { font-family: "DM Sans", Arial, sans-serif; color: #351045; }
+  .leitura-relato h1 { font-family: "Bricolage Grotesque", "DM Sans", sans-serif; }
+  .leitura-relato label { font-weight: 600; }
+  .leitura-relato :is(input, textarea) { width: 100%; box-sizing: border-box; padding: 10px 12px; border: 1px solid #d6cfdf; border-radius: 8px; background: #fff; color: inherit; font: inherit; }
+  .leitura-relato :is(input, textarea):focus-visible { outline: 2px solid #9b25e5; outline-offset: 1px; }
+  .leitura-relato button[type="submit"] { justify-self: start; padding: 11px 20px; border: 0; border-radius: 10px; background: #9b25e5; color: #fff; font: 600 15px "DM Sans", sans-serif; cursor: pointer; }
+  .leitura-relato button[type="submit"]:is(:hover, :focus-visible) { background: #6810a6; }
+  html[data-tema="escuro"] body.leitura-relato { color: #ece4f3; }
+  html[data-tema="escuro"] .leitura-relato :is(input, textarea) { background: #1e1621; border-color: #4a3a55; }
+  html[data-tema="escuro"] .leitura-relato a { color: #d3a8f5; }
+</style>
+<link rel="stylesheet" href="/css/movimento.css?v=20261204-cabecalho2"><script src="/js/movimento.js?v=20261215-transicao3" defer></script><link rel="stylesheet" href="/css/leitura.css?v=20261213c">
 <body class="leitura-relato">
 <main class="home-container">
   <p><a href="/">← Voltar à capa</a></p>

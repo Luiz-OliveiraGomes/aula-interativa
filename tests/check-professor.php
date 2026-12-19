@@ -286,6 +286,13 @@ confere(($r['erro'] ?? '') === 'tipo', 'tipo fora da lista recusado no início')
 confere($st === 403, 'outra conta não envia partes num envio alheio');
 [$st, $r2] = parte($jarA, $tokenA, $r['envio'], 5, '%PDF');
 confere(($r2['erro'] ?? '') === 'envio', 'índice de parte fora do arquivo recusado');
+// Botão × do arquivo: o envio abandonado sai do servidor na hora, não só depois de 24 h.
+$abandonado = $r['envio'];
+confere(api('descartar', $jarB, $tokenB, ['envio' => $abandonado])[0] === 200 && is_dir(prof_caminho('dados') . "/tmp/$abandonado"),
+    'outra conta não descarta um envio alheio');
+[$st, $r2] = api('descartar', $jarA, $tokenA, ['envio' => $abandonado]);
+confere($st === 200 && ($r2['ok'] ?? false) && !is_dir(prof_caminho('dados') . "/tmp/$abandonado"), 'descartar apaga o envio temporário');
+confere(api('descartar', $jarA, $tokenA, ['envio' => '../../dados'])[0] === 200 && is_dir(prof_caminho('dados')), 'descartar ignora nomes de envio inválidos');
 
 [$st, $r] = api('publicar', $jarA, $tokenA, $campos + ['arquivo' => $envioPdf, 'paginas' => 12]);
 $idPdf = $r['id'] ?? '';
@@ -373,6 +380,69 @@ confere(count(array_filter($usuarioMsg, fn($p) => $p['type'] === 'image_url')) =
 
 [$st, $r] = api('sugerir', $jarA, $tokenA, ['texto' => 'Séries alternadas']);
 confere($st === 200 && ($r['ok'] ?? null) === false && ($r['erro'] ?? '') === 'assistente', 'sem chave, sugerir avisa e segue para o manual');
+// ---------- Arte da capa pelo Aula Assistente (caminho A: o modelo devolve um projeto em JSON) ----------
+$arte = prof_arte_ler("Raciocinei.\n```json\n" . json_encode([
+    'titulo_curto' => 'Integrais triplas', 'subtitulo' => 'Coordenadas esféricas e o jacobiano',
+    'formula' => '∭ f dV = ∭ f ρ² sen φ dρ dφ dθ', 'motivo' => 'superficie', 'cores' => ['#1B0A33', '#7A2FD0'],
+    'palavras' => ['jacobiano', 'volume', 'esferas', 'quarta palavra demais'],
+], JSON_UNESCAPED_UNICODE) . "\n```");
+confere($arte !== null && $arte['titulo_curto'] === 'Integrais triplas' && $arte['motivo'] === 'superficie'
+    && $arte['cores'] === ['#1b0a33', '#7a2fd0'] && $arte['formula'] === '∭ f dV = ∭ f ρ² sen φ dρ dφ dθ', 'projeto de capa lido do bloco json');
+confere(count($arte['palavras']) === 3, 'no máximo 3 palavras-chave na capa');
+$arte = prof_arte_ler(json_encode([
+    'titulo_curto' => str_repeat('T', 200) . "\u{0007}<script>", 'subtitulo' => ['não é texto'], 'formula' => '\\iiint f\\,dV',
+    'motivo' => 'javascript:alert(1)', 'cores' => ['red', 'url(x)', '#12345'], 'palavras' => 'solta',
+]));
+confere($arte !== null && prof_caracteres($arte['titulo_curto']) <= 48 && !preg_match('/[\x00-\x1f<>]/', $arte['titulo_curto'])
+    && $arte['subtitulo'] === '' && $arte['palavras'] === [], 'textos cortados, sem controle nem < >, campos de tipo errado ficam vazios');
+confere($arte['formula'] === '', 'fórmula em LaTeX é descartada (a capa desenha só texto legível)');
+confere($arte['motivo'] === 'grafico' && $arte['cores'] === PROF_ARTE_CORES, 'motivo fora da lista e cores inválidas voltam ao padrão');
+confere(prof_arte_ler('não é json') === null && prof_arte_ler('{"motivo":"vetores"}') === null, 'sem título não há capa');
+$msgs = prof_arte_prompt(['texto' => "[p. 1] Integrais triplas\n[p. 40] Exercícios finais", 'paginas' => 40, 'titulo' => 'Aula 9', 'disciplina' => 'Cálculo III']);
+$textoArte = $msgs[1]['content'];
+confere(str_contains($msgs[0]['content'], 'JSON') && str_contains($msgs[0]['content'], 'superficie') && str_contains($msgs[0]['content'], 'curvas_nivel')
+    && str_contains($textoArte, '[p. 40] Exercícios finais') && str_contains($textoArte, '40 páginas') && str_contains($textoArte, 'Cálculo III'),
+    'prompt da arte com a lista de motivos e o texto do PDF inteiro');
+confere(!str_contains($msgs[0]['content'], '"cores"') && str_contains($msgs[0]['content'], 'não sugira cores'), 'a cor vem do professor, não do modelo');
+// Resposta real da NVIDIA: o Nemotron raciocina antes, e o raciocínio gasta o mesmo limite de tokens (16/12/2026).
+$projeto = json_encode(['titulo_curto' => 'Integrais triplas', 'motivo' => 'superficie'], JSON_UNESCAPED_UNICODE);
+[$a, $motivo] = prof_arte_resposta(['choices' => [['message' => ['content' => $projeto], 'finish_reason' => 'stop']]]);
+confere($a !== null && $a['titulo_curto'] === 'Integrais triplas' && $motivo === '', 'resposta normal vira projeto de capa');
+[$a, $motivo] = prof_arte_resposta(['choices' => [['message' => ['content' => '', 'reasoning_content' => 'pensando…'], 'finish_reason' => 'length']]]);
+confere($a === null && str_contains($motivo, 'limite'), 'raciocínio que gasta o limite é explicado ao professor');
+[$a, $motivo] = prof_arte_resposta(['choices' => [['message' => ['content' => null, 'reasoning_content' => "Vou montar.\n$projeto"], 'finish_reason' => 'stop']]]);
+confere($a !== null && $a['motivo'] === 'superficie', 'projeto que veio só no raciocínio é aproveitado');
+[$a, $motivo] = prof_arte_resposta(['choices' => [['message' => ['content' => 'Não sei.'], 'finish_reason' => 'stop']]]);
+confere($a === null && $motivo !== '', 'resposta sem projeto tem motivo');
+$corpoArte = prof_arte_corpo([['role' => 'user', 'content' => 'x']]);
+confere(($corpoArte['chat_template_kwargs']['enable_thinking'] ?? null) === false && $corpoArte['max_tokens'] >= 8192,
+    'arte pede para o modelo não raciocinar longamente e dá folga de tokens');
+// Serviço simulado: se não aceitar o pedido de raciocínio curto (400), tenta de novo sem ele.
+$pedidos = [];
+$falso = function (array $corpo) use (&$pedidos, $projeto) {
+    $pedidos[] = $corpo;
+    if (isset($corpo['chat_template_kwargs'])) throw new RuntimeException('O serviço de IA respondeu com erro 400.', 400);
+    return [['choices' => [['message' => ['content' => $projeto], 'finish_reason' => 'stop']]], 'modelo'];
+};
+$res = prof_arte(['texto' => 'x', 'paginas' => 1], $falso);
+confere(count($pedidos) === 2 && !isset($pedidos[1]['chat_template_kwargs']) && ($res['arte']['titulo_curto'] ?? '') === 'Integrais triplas',
+    'serviço que recusa o raciocínio curto recebe o pedido de novo sem ele');
+$res = prof_arte(['texto' => 'x', 'paginas' => 1], fn() => throw new RuntimeException('Não foi possível falar com o serviço de IA.'));
+confere($res['arte'] === null && str_contains($res['motivo'], 'Não foi possível falar'), 'falha do serviço chega ao professor com o motivo');
+[$st, $r] = api('capa_arte', $jarA, $tokenA, ['texto' => 'Integrais triplas', 'paginas' => 3]);
+confere($st === 200 && ($r['ok'] ?? null) === false && ($r['erro'] ?? '') === 'assistente', 'sem chave, a arte avisa e os outros botões seguem valendo');
+[$st, $r] = api('capa_arte', $jarA, $tokenA, ['texto' => '', 'paginas' => 0]);
+confere(($r['erro'] ?? '') === 'campos', 'arte sem texto do PDF é recusada');
+// O Nemotron pode levar até 'tempo_limite' (90 s) por chamada, mais a reserva; o padrão do PHP (30 s)
+// cortava a resposta no meio ("O servidor não respondeu como esperado", 16/12/2026).
+$fonteApi = file_get_contents($raiz . '/professor/api.php');
+foreach (['sugerir', 'capa_arte'] as $acaoIa) {
+    $bloco = preg_match("~case '$acaoIa':(.*?)(?:\n    case '|\n    default:)~s", $fonteApi, $m) ? $m[1] : '';
+    confere(str_contains($bloco, 'prof_tempo_ia()'), "$acaoIa libera o tempo de espera do serviço de IA");
+}
+require_once $raiz . '/professor/sugerir.php';
+confere(prof_tempo_ia() >= 2 * (int) assistente_config()['tempo_limite'] + 15, 'tempo liberado cobre a chamada e a reserva');
+
 [$st, $r] = api('miniatura', $jarA, $tokenA, ['link' => 'https://drive.google.com/file/d/1AbC_dEf/view']);
 confere(($r['ok'] ?? null) === false && ($r['erro'] ?? '') === 'miniatura', 'Drive não tem miniatura');
 [$st, $r] = api('miniatura', $jarA, $tokenA, ['link' => 'https://evil.example/x']);
@@ -424,6 +494,29 @@ $lim = $site['limites-e-continuidade'] ?? [];
 confere(($lim['titulo'] ?? '') === 'Limites e Continuidade (Limites e Derivadas)' && ($lim['capa'] ?? '') === 'capas/limites-e-continuidade.jpg'
     && ($lim['ajustado'] ?? null) === false && ($lim['oculto'] ?? null) === false && count($lim['topicos'] ?? []) === 7, 'material do site vem com os dados originais');
 confere(!isset($site['t-video']) && !isset($site['t-link']), 'lista do site não mistura os materiais enviados');
+// Os 17 PDFs de Álgebra Linear e a Teoria de Superfícies são cartões do catálogo: editáveis como os outros.
+$algebra = array_values(array_filter($site, fn($m) => ($m['secao'] ?? '') === 'algebra-linear'));
+$arquivosAlgebra = array_map(fn($m) => $m['arquivos'][0]['url'] ?? '', $algebra);
+confere(count($algebra) === 17 && in_array('algebra-linear/espacos-vetoriais.pdf', $arquivosAlgebra, true), 'os 17 PDFs de Álgebra Linear são materiais editáveis');
+$esp = $site['algebra-espacos-vetoriais'] ?? [];
+confere(($esp['titulo'] ?? '') === 'Espaços vetoriais' && ($esp['disciplina_id'] ?? '') === 'algebra' && empty($esp['capa']), 'PDF de Álgebra Linear vem com título, disciplina e sem capa');
+$sup = $site['teoria-de-superficies-resolucoes'] ?? [];
+confere(($sup['secao'] ?? '') === 'resolucoes-hector' && ($sup['arquivos'][0]['url'] ?? '') === 'calculo-3/teoria-de-superficies-resolucoes.pdf', 'Teoria de Superfícies é material editável');
+foreach (array_merge($algebra, [$sup]) as $m) {
+    confere(is_file(PROF_RAIZ . '/materiais/' . ($m['arquivos'][0]['url'] ?? '-')), 'PDF existe: ' . ($m['id'] ?? '?'));
+}
+$htmlMateriais = (string) file_get_contents(PROF_RAIZ . '/materiais/index.html');
+foreach (array_merge($algebra, [$sup]) as $m) {
+    confere(str_contains($htmlMateriais, 'documento/?id=' . ($m['id'] ?? '-') . '"'), 'cartão na página de Materiais: ' . ($m['id'] ?? '?'));
+}
+confere(isset($site['livro-calculo-iii'], $site['guias-de-estudo-edt']) && count($site['livro-calculo-iii']['relacionados'] ?? []) === 10, 'Livro de Cálculo III e Guias de EDT são materiais editáveis');
+// Regra para quem publica (Claude, Codex): material novo entra em materiais.json, nunca como PDF escrito à mão na página.
+confere(!preg_match('/href="[^"]+\.pdf"/i', $htmlMateriais), 'nenhum PDF escrito direto na página de Materiais (todo material é editável no painel)');
+// Itens escritos direto na página de Materiais (fora do catálogo) também aparecem, lidos da própria página.
+$pagina = $r['pagina'] ?? [];
+confere(!array_filter($pagina, fn($p) => in_array($p['secao'] ?? '', ['algebra-linear', 'resolucoes-hector'], true)), 'Álgebra Linear e Resoluções não aparecem mais como "escrito na página"');
+confere(array_column($pagina, 'secao') === ['listas'], 'só o botão de Listas resolvidas fica como "escrito na página"');
+confere(!array_filter($pagina, fn($p) => str_contains((string) ($p['url'] ?? ''), 'documento/?id=')), 'itens da página não repetem os cartões do catálogo');
 
 $ajuste = ['id' => 'limites-e-continuidade', 'tipo' => 'Slides', 'titulo' => 'Limites e continuidade <b>revisto</b>', 'autor' => 'Prof. Darlan',
     'resumo' => 'Resumo novo.', 'topicos' => ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h'], 'relacionados' => [[['rotulo' => 'Limites', 'url' => '../calc1-limites/']]],
@@ -527,9 +620,31 @@ confere(mudar_classificacao('secoes', 'criar', ['nome' => '  MINICURSOS  '])[0] 
 confere($st === 200 && $res['id'] === $secaoNova, 'renomear não troca o id');
 [$st, $res] = mudar_classificacao('secoes', 'ordenar', ['id' => $secaoNova, 'direcao' => 'subir']);
 confere($st === 200 && array_slice(array_column($res['taxonomia']['secoes'], 'id'), -2) === [$secaoNova, 'resolucoes-hector'], 'move a seção para cima');
+// Arrastar e soltar: o painel manda a posição final (0 = primeira).
+[$st, $res] = mudar_classificacao('secoes', 'ordenar', ['id' => $secaoNova, 'posicao' => 0]);
+$ordem = array_column($res['taxonomia']['secoes'] ?? [], 'id');
+confere($st === 200 && ($ordem[0] ?? '') === $secaoNova && ($ordem[1] ?? '') === 'calculo-1', 'arrastar leva a seção para a primeira posição');
+[$st, $res] = mudar_classificacao('secoes', 'ordenar', ['id' => $secaoNova, 'posicao' => 999]);
+$ordem = array_column($res['taxonomia']['secoes'] ?? [], 'id');
+confere($st === 200 && end($ordem) === $secaoNova && count($ordem) === 10, 'posição além do fim vai para o fim, sem perder itens');
+confere(mudar_classificacao('secoes', 'ordenar', ['id' => $secaoNova, 'posicao' => 'x'])[0] === 400
+    && mudar_classificacao('secoes', 'ordenar', ['id' => $secaoNova, 'posicao' => -1])[0] === 400, 'posição inválida é recusada');
+[$st, $res] = mudar_classificacao('secoes', 'ordenar', ['id' => $secaoNova, 'posicao' => 8]);
+confere($st === 200 && array_slice(array_column($res['taxonomia']['secoes'], 'id'), -2) === [$secaoNova, 'resolucoes-hector'], 'arrastar para o meio da lista');
 [$st, $res] = mudar_classificacao('disciplinas', 'criar', ['nome' => 'Computação']);
 $discNova = $res['id'] ?? '';
 confere($st === 200 && $discNova === 'computacao', 'cria disciplina independente da seção');
+// Cor de cada disciplina: a arte do Aula Assistente usa essa cor (pedido do Luiz em 16/12/2026).
+$cores = array_column($res['taxonomia']['disciplinas'], 'cor', 'id');
+confere(count(array_unique(array_intersect_key($cores, PROF_DISCIPLINAS_INICIAIS))) === count(PROF_DISCIPLINAS_INICIAIS)
+    && ($cores[$discNova] ?? '') === PROF_COR_PADRAO, 'disciplinas iniciais com cores diferentes; disciplina nova com o roxo do site');
+[$st, $res] = mudar_classificacao('disciplinas', 'cor', ['id' => $discNova, 'cor' => '#1D4ED8']);
+confere($st === 200 && array_column($res['taxonomia']['disciplinas'], 'cor', 'id')[$discNova] === '#1d4ed8', 'professor escolhe a cor da disciplina');
+confere(mudar_classificacao('disciplinas', 'cor', ['id' => $discNova, 'cor' => 'red'])[0] === 400
+    && mudar_classificacao('disciplinas', 'cor', ['id' => $discNova, 'cor' => '#12345'])[0] === 400
+    && mudar_classificacao('secoes', 'cor', ['id' => $secaoNova, 'cor' => '#123456'])[0] === 400, 'cor só em #rrggbb e só em disciplinas');
+[, $res] = mudar_classificacao('disciplinas', 'renomear', ['id' => $discNova, 'nome' => 'Computação']);
+confere(array_column($res['taxonomia']['disciplinas'], 'cor', 'id')[$discNova] === '#1d4ed8', 'renomear mantém a cor');
 [$st, $res] = api('publicar', $jarA, $tokenA, ['disciplina_id' => $discNova, 'secao' => $secaoNova,
     'link' => 'https://youtu.be/dQw4w9WgXcQ', 'titulo' => 'Teste de minicursos'] + $campos);
 $idNovo = $res['id'] ?? '';

@@ -192,6 +192,9 @@
       root.append(el('p', 'quiz-book', 'Inclui exercícios do livro "Cálculo III: Funções de Várias Variáveis", de David A. Z. Villanueva e Hector L. Carrion Salazar (UFRN). A fonte aparece em cada questão.'));
     }
     var score = el('div', 'quiz-score'); score.setAttribute('role', 'status');
+    // Barra de progresso do placar: verde = acertos de primeira; lilás = as outras respondidas.
+    var scoreText = el('span', 'quiz-score-texto'), bar = el('span', 'quiz-score-barra'), barOk = el('span', 'is-ok'), barDone = el('span', 'is-feito');
+    bar.setAttribute('aria-hidden', 'true'); bar.append(barOk, barDone); score.append(scoreText, bar);
     var state = questions.map(function () { return null; });
     // Resultado da primeira conferência de cada questão: é o que conta na nota e no painel do professor.
     var primeira = questions.map(function () { return null; });
@@ -200,7 +203,9 @@
       var done = state.filter(function (s) { return s !== null; }).length;
       var right = state.filter(function (s) { return s === true; }).length, studied = state.filter(function (s) { return s === 'estudo'; }).length;
       var rightFirst = primeira.filter(function (s) { return s === true; }).length, later = right - rightFirst;
-      score.textContent = done === 0 ? 'Nenhuma questão respondida ainda.' : 'Respondidas: ' + done + ' de ' + questions.length + ' · Acertos de primeira: ' + rightFirst + (later > 0 ? ' · Acertou depois de tentar de novo: ' + later : '') + (studied ? ' · Estudadas (sem correção automática): ' + studied : '');
+      barOk.style.width = (100 * rightFirst / questions.length) + '%';
+      barDone.style.width = (100 * (done - rightFirst) / questions.length) + '%';
+      scoreText.textContent = done === 0 ? 'Nenhuma questão respondida ainda.' : 'Respondidas: ' + done + ' de ' + questions.length + ' · Acertos de primeira: ' + rightFirst + (later > 0 ? ' · Acertou depois de tentar de novo: ' + later : '') + (studied ? ' · Estudadas (sem correção automática): ' + studied : '');
       if (done === questions.length && finished.hidden) {
         finished.hidden = false;
         try {

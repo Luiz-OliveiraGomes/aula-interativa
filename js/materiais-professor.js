@@ -11,6 +11,16 @@
     return n;
   }
 
+  function imagemCapa(src) {
+    const img = el('img');
+    img.src = src;
+    img.width = 640;
+    img.height = 400;
+    img.loading = 'lazy';
+    img.alt = '';
+    return img;
+  }
+
   /** Cartão igual aos de materiais/index.html. entrada.capaUrl (opcional) troca a capa, para a pré-visualização. */
   function montar(e) {
     const a = el('a', 'mat-card mat-doc-card');
@@ -23,14 +33,8 @@
     if (document.getElementById('materiais-nova-aba')) a.setAttribute('aria-describedby', 'materiais-nova-aba');
 
     const capa = el('div', 'mat-doc-capa');
-    const img = el('img');
     const src = e.capaUrl || (e.capa ? '/materiais/' + e.capa : '');
-    if (src) img.src = src; else { img.hidden = true; capa.classList.add('mat-doc-capa-vazia'); }
-    img.width = 640;
-    img.height = 400;
-    img.loading = 'lazy';
-    img.alt = '';
-    capa.append(img);
+    if (src) capa.append(imagemCapa(src)); else capa.classList.add('mat-doc-capa-vazia'); // o CSS escreve "Sem imagem"
 
     const resumo = el('div', 'mat-doc-resumo');
     const meta = el('div', 'mat-meta');
@@ -103,8 +107,17 @@
       }
       const descricao = a.querySelector('.mat-doc-descricao');
       if (descricao && aj.resumo) descricao.textContent = aj.resumo;
-      const img = a.querySelector('.mat-doc-capa img');
-      if (img && aj.capa) img.src = '/materiais/' + aj.capa;
+      const capa = a.querySelector('.mat-doc-capa');
+      if (capa && aj.capa) {
+        const img = capa.querySelector('img');
+        if (img) img.src = '/materiais/' + aj.capa;
+        else {
+          // Cartão sem imagem ("Sem imagem") ou com capa de texto: a capa escolhida no painel entra no lugar.
+          capa.classList.remove('mat-doc-capa-vazia', 'mat-doc-capa-editorial');
+          capa.removeAttribute('aria-hidden');
+          capa.replaceChildren(imagemCapa('/materiais/' + aj.capa));
+        }
+      }
     });
   }
 
@@ -173,7 +186,10 @@
         filtros.hidden = ocupadas.size < 2;
         if (manter !== 'all') filtros.querySelector('[aria-pressed="true"]')?.click();
       }
-      secao.hidden = item.oculto || (!cartoes.some(c => !c.hidden) && !secao.querySelector('[data-recurso-secao]'));
+      // Conta como conteúdo: cartão visível, recurso da seção ou lista de PDFs escrita no HTML
+      // (a seção Álgebra Linear usa .exam-row, sem .mat-card, e sumia inteira com o link do índice).
+      const temConteudo = cartoes.some(c => !c.hidden) || secao.querySelector('.exam-row:not([hidden]), [data-recurso-secao]');
+      secao.hidden = !!item.oculto || !temConteudo;
       if (!secao.hidden) {
         const link = originais[item.id] || el('a', '', item.nome);
         if (item.renomeada) link.textContent = item.nome;

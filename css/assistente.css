@@ -69,14 +69,78 @@ html[data-tema="escuro"] .assistente-erro { color: #ff9b97; }
 /* Depois da primeira pergunta, as sugestões saem para dar espaço à conversa. */
 .assistente-conversa:not(:empty) ~ .assistente-sugestoes { display: none; }
 .assistente-conversa:not(:empty) { margin-bottom: 10px; }
-.assistente-form { display: flex; gap: 8px; align-items: stretch; }
-.assistente-form textarea {
-  flex: 1; min-height: 44px; padding: 8px 10px; border: 1px solid var(--as-borda); border-radius: 8px;
-  background: transparent; color: inherit; font: inherit; resize: vertical;
+.assistente-form {
+  display: flex; gap: 4px; align-items: flex-end;
+  padding: 5px; border: 1px solid var(--as-borda); border-radius: 16px; background: var(--as-fundo);
 }
-.assistente-enviar { background: var(--as-destaque) !important; border-color: var(--as-destaque) !important; color: #fff !important; font-weight: 600; }
-html[data-tema="escuro"] .assistente-enviar { color: #0b1420 !important; }
+.assistente-form:focus-within { border-color: var(--as-destaque); }
+.assistente .assistente-form button {
+  display: grid; place-items: center; flex: 0 0 40px;
+  box-sizing: border-box; width: 40px; height: 40px; padding: 0;
+  border: 0; border-radius: 50%; background: transparent; color: var(--as-suave);
+}
+.assistente .assistente-form button:focus-visible,
+.assistente-idioma:focus-visible { outline: 2px solid var(--as-destaque); outline-offset: 2px; }
+.assistente .assistente-form :is(.assistente-anexar, .assistente-microfone, .assistente-ditado button):hover:not(:disabled) {
+  background: var(--as-aluno); color: var(--as-destaque);
+}
+.assistente-form [hidden] { display: none !important; }
+.assistente-ditado {
+  display: flex; align-items: center; flex: 1; gap: 8px; min-width: 0;
+}
+.assistente .assistente-ditado button { box-shadow: inset 0 0 0 1px var(--as-borda); }
+.assistente-ditado-onda {
+  display: grid; grid-template-columns: repeat(30, minmax(0, 1fr)); place-items: center;
+  flex: 1; min-width: 0; height: 38px; padding-inline: 4px; color: var(--as-suave);
+}
+.assistente-ditado-onda i {
+  width: min(3px, 65%); height: var(--onda-altura, 45%); border-radius: 2px;
+  background: currentColor; opacity: .45; transform: scaleY(.22);
+}
+.assistente-ditado-onda i:nth-child(4n + 1) { --onda-altura: 66%; --onda-atraso: -175ms; }
+.assistente-ditado-onda i:nth-child(7n + 2) { --onda-altura: 82%; --onda-atraso: -280ms; }
+.assistente-ditado-onda i:nth-child(3n) { --onda-altura: 32%; --onda-atraso: -80ms; }
+.assistente-ditado[data-som] .assistente-ditado-onda { color: var(--as-destaque); }
+.assistente-ditado[data-som] .assistente-ditado-onda i {
+  animation: assistente-onda-voz 420ms ease-in-out var(--onda-atraso, 0ms) infinite alternate;
+  opacity: .85;
+}
+@keyframes assistente-onda-voz {
+  from { transform: scaleY(.38); }
+  to { transform: scaleY(1); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .assistente-ditado[data-som] .assistente-ditado-onda i { animation: none; transform: scaleY(.8); }
+}
+.assistente :is(.assistente-ditado-status, .assistente-envio-status) {
+  color: var(--as-suave, var(--as-texto));
+  font-size: 13px;
+  line-height: 1.4;
+  margin: 0 0 6px;
+}
+.assistente :is(.assistente-ditado-status, .assistente-envio-status):empty { display: none; }
+.assistente-form textarea {
+  box-sizing: border-box; flex: 1; min-width: 0; min-height: 40px; max-height: 26vh;
+  padding: 9px 5px; border: 0; border-radius: 6px; outline: none;
+  overflow-y: auto; background: transparent; color: inherit; font: inherit; resize: none;
+}
+.assistente-form textarea::placeholder { color: var(--as-suave); opacity: 1; }
+.assistente .assistente-form .assistente-enviar {
+  background: linear-gradient(135deg, #7b2ff7 0%, #4f46e5 55%, #2563eb 100%);
+  color: #fff;
+}
+.assistente .assistente-form .assistente-enviar:hover:not(:disabled) { filter: brightness(1.08); }
+.assistente-enviar:not([data-interromper]) .assistente-icone-parar,
+.assistente-enviar[data-interromper] .assistente-icone-enviar { display: none; }
 .assistente-acoes { display: flex; gap: 6px; }
+.assistente-idioma {
+  cursor: pointer; align-self: center; max-width: 100%;
+  padding: 4px 5px; border: 1px solid var(--as-borda); border-radius: 8px;
+  background: transparent; color: inherit; font: inherit; font-size: 12px;
+}
+.assistente-idioma option { background: var(--as-fundo); color: var(--as-texto); }
+.assistente .assistente-acao-sugestao { margin-block: 8px 0; font-size: 13px; }
+.assistente-acao-sugestao a { color: var(--as-destaque); text-decoration: underline; text-underline-offset: 3px; }
 .assistente-fechar { font-size: 20px !important; line-height: 1; padding: 2px 10px !important; }
 
 /* Modo flutuante: botão no canto e chat por cima da página.
@@ -139,7 +203,6 @@ html[data-tema="escuro"] .assistente-botao { border-color: rgba(255, 255, 255, .
 }
 /* Anexos de imagem. O CSS do site mostra inputs mesmo com hidden, daí o !important. */
 .assistente .assistente-arquivo { display: none !important; }
-.assistente-anexar { align-self: stretch; display: flex; align-items: center; padding: 0 10px !important; }
 .assistente-anexos { display: flex; flex-wrap: wrap; gap: 8px; }
 .assistente-anexos:not(:empty) { margin-bottom: 8px; }
 .assistente-anexo { position: relative; display: inline-block; }
@@ -324,6 +387,7 @@ html[data-tema="escuro"] .assistente-em-pagina .assistente-cabecalho { backgroun
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, .3);
 }
 .assistente-em-pagina .assistente-acoes { gap: 8px; }
+.assistente-em-pagina .assistente-idioma { border-color: #ffffff47; color: #f3e8ff; }
 .assistente-em-pagina .assistente-voltar,
 .assistente-em-pagina .assistente-cabecalho button {
   padding: 7px 14px; border: 1px solid rgba(255, 255, 255, .28); border-radius: 999px;
@@ -382,21 +446,12 @@ html[data-tema="escuro"] .assistente-em-pagina .assistente-assistente { backgrou
 html[data-tema="escuro"] .assistente-em-pagina .assistente-sugestoes button { background: #1c1524; }
 .assistente-em-pagina .assistente-sugestoes button:hover { border-color: var(--as-destaque); color: var(--as-destaque); }
 .assistente-em-pagina .assistente-form {
-  margin-inline: var(--as-lado); padding: 8px !important; gap: 6px;
+  margin-inline: var(--as-lado); padding: 5px; gap: 4px;
   border: 1px solid var(--as-borda); border-radius: 18px; background: #fff;
   box-shadow: 0 10px 30px rgba(53, 16, 69, .12);
 }
 html[data-tema="escuro"] .assistente-em-pagina .assistente-form { background: #1c1524; box-shadow: 0 10px 30px rgba(0, 0, 0, .4); }
 .assistente-em-pagina .assistente-form:focus-within { border-color: var(--as-destaque); }
-.assistente-em-pagina .assistente-form textarea { border: 0; padding: 10px 8px; resize: none; outline: none; }
-.assistente-em-pagina .assistente-anexar { border: 0 !important; border-radius: 12px !important; color: var(--as-suave); }
-.assistente-em-pagina .assistente-anexar:hover { background: var(--as-aluno) !important; color: var(--as-destaque); }
-.assistente-em-pagina .assistente-enviar {
-  align-self: flex-end; min-height: 44px; padding: 0 18px !important; border: 0 !important; border-radius: 12px !important;
-  background: linear-gradient(135deg, #7b2ff7 0%, #4f46e5 55%, #2563eb 100%) !important; color: #fff !important;
-}
-html[data-tema="escuro"] .assistente-em-pagina .assistente-enviar { color: #fff !important; }
-.assistente-em-pagina .assistente-enviar:hover:not(:disabled) { filter: brightness(1.08); }
 .assistente-em-pagina .assistente-anexos:not(:empty) { margin-bottom: 10px; }
 
 @media (max-width: 600px) {
@@ -483,6 +538,33 @@ html[data-tema="escuro"] .assistente-flutuante .assistente-cabecalho { backgroun
 .assistente.assistente-geral.assistente-flutuante .assistente-conversa:empty::after {
   content: "Pergunte qual atividade estudar ou tire uma dúvida de Cálculo, Álgebra Linear ou Equações Diferenciais.";
 }
+.assistente.assistente-professor .assistente-conversa:empty::before {
+  content: "Como posso ajudar no painel?";
+}
+.assistente.assistente-professor .assistente-conversa:empty::after {
+  content: "Pergunte sobre materiais, capas, turmas ou uso do site.";
+}
+.assistente.assistente-professor.assistente-transferindo .assistente-conversa:empty::before {
+  content: "Carregando conversa…";
+}
+.assistente.assistente-professor.assistente-transferindo .assistente-conversa:empty::after {
+  content: none;
+}
+.assistente[lang="es-419"].assistente-em-pagina .assistente-contexto::before { content: "Actividad"; }
+.assistente[lang="es-419"].assistente-em-pagina .assistente-conversa:empty::before { content: "¿Qué quieres estudiar hoy?"; }
+.assistente[lang="es-419"].assistente-flutuante .assistente-conversa:empty::before { content: "¿En qué puedo ayudarte?"; }
+.assistente[lang="es-419"] .assistente-conversa:empty::after {
+  content: "Pregunta sobre esta actividad, pide una pista o adjunta una foto de tu solución.";
+}
+.assistente[lang="es-419"].assistente-geral .assistente-conversa:empty::after {
+  content: "Pregunta qué actividad estudiar o consulta una duda de Cálculo, Álgebra Lineal o Ecuaciones Diferenciales.";
+}
+.assistente[lang="es-419"].assistente-professor .assistente-conversa:empty::before { content: "¿En qué puedo ayudarte en el panel?"; }
+.assistente[lang="es-419"].assistente-professor .assistente-conversa:empty::after {
+  content: "Pregunta sobre materiales, portadas, clases o estadísticas de uso.";
+}
+.assistente[lang="es-419"].assistente-transferindo .assistente-conversa:empty::before { content: "Cargando la conversación…"; }
+.assistente[lang="es-419"].assistente-transferindo .assistente-conversa:empty::after { content: none; }
 .assistente-flutuante .assistente-msg { padding: 10px 14px; border-radius: 16px; line-height: 1.55; }
 .assistente-flutuante .assistente-aluno { border-bottom-right-radius: 6px; color: var(--as-texto); }
 .assistente-flutuante .assistente-assistente {
@@ -501,21 +583,12 @@ html[data-tema="escuro"] .assistente-flutuante .assistente-sugestoes button { ba
 .assistente-flutuante .assistente-sugestoes button:hover:not(:disabled) { border-color: var(--as-destaque); color: var(--as-destaque); }
 .assistente-flutuante .assistente-anexos:not(:empty) { margin-bottom: 8px; }
 .assistente-flutuante .assistente-form {
-  margin: 0 12px 12px; padding: 6px; gap: 4px;
+  margin: 0 12px 12px;
   border: 1px solid var(--as-borda); border-radius: 16px; background: #fff;
   box-shadow: 0 8px 24px rgba(53, 16, 69, .12);
 }
 html[data-tema="escuro"] .assistente-flutuante .assistente-form { background: #1c1524; box-shadow: 0 8px 24px rgba(0, 0, 0, .4); }
 .assistente-flutuante .assistente-form:focus-within { border-color: var(--as-destaque); }
-.assistente-flutuante .assistente-form textarea { min-height: 44px; border: 0; padding: 10px 6px; resize: none; outline: none; }
-.assistente-flutuante .assistente-anexar { border: 0 !important; border-radius: 12px !important; color: var(--as-suave); }
-.assistente-flutuante .assistente-anexar:hover { background: var(--as-aluno) !important; color: var(--as-destaque); }
-.assistente-flutuante .assistente-enviar {
-  align-self: flex-end; min-height: 42px; padding: 0 16px !important; border: 0 !important; border-radius: 12px !important;
-  background: linear-gradient(135deg, #7b2ff7 0%, #4f46e5 55%, #2563eb 100%) !important; color: #fff !important;
-}
-html[data-tema="escuro"] .assistente-flutuante .assistente-enviar { color: #fff !important; }
-.assistente-flutuante .assistente-enviar:hover:not(:disabled) { filter: brightness(1.08); }
 
 @media (max-width: 600px) {
   .assistente-flutuante .assistente-cabecalho { flex-wrap: wrap; }

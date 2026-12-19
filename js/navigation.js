@@ -5,13 +5,13 @@
   if (!toggle || !navigation) return;
 
   // Login, depois de "Contato": abre /aluno/, com as abas Aluno e Professor.
-  // As marcas aula_prof_logado e aula_aluno_logado (sem segredo) trocam o texto por "Painel" ou "Minha conta".
+  // As marcas aula_prof_logado e aula_aluno_logado (sem segredo) trocam o texto por "Painel do professor" ou "Minha conta".
   if (!navigation.querySelector('a[data-nav-login]')) {
     const login = document.createElement('a');
     const professor = /(?:^|;\s*)aula_prof_logado=1(?:;|$)/.test(document.cookie);
     const aluno = /(?:^|;\s*)aula_aluno_logado=1(?:;|$)/.test(document.cookie);
     login.href = professor ? '/professor/' : '/aluno/';
-    login.textContent = professor ? 'Painel' : aluno ? 'Minha conta' : 'Login';
+    login.textContent = professor ? 'Painel do professor' : aluno ? 'Minha conta' : 'Login';
     login.dataset.navLogin = '';
     const contato = [...navigation.querySelectorAll(':scope > a')].find(a => a.textContent.trim() === 'Contato');
     if (contato) contato.after(login);

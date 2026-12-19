@@ -232,9 +232,55 @@
     return {s:(r,th)=>g(x0+r*Math.cos(th),y0+r*Math.sin(th)),u:[0,R],w:[0,tau],auto:true,
       bordas:[{c:t=>g(x0+R*Math.cos(t),y0+R*Math.sin(t)),t:[0,tau]}]};
   }
+  function marcaDeOrientacao(p) {
+    const THREE = window.THREE;
+    const grupo = new THREE.Group();
+    for (const [fator, cor, ordem] of [[1.28,0xfff5e8,10],[1,0xc3490b,11]]) {
+      const pontos = [[-.43,-.35],[-.2,-.35],[.48,0],[-.2,.35],[-.43,.35],[.18,0]];
+      const posicoes = pontos.flatMap(([a,b]) => [a*fator,b*fator,0]);
+      const geometria = new THREE.BufferGeometry();
+      geometria.addAttribute('position', new THREE.BufferAttribute(new Float32Array(posicoes),3));
+      geometria.setIndex([0,1,2,0,2,5,5,2,3,5,3,4]);
+      // O contorno claro mantém a indicação legível sobre a malha translúcida.
+      const material = new THREE.MeshBasicMaterial({
+        color:cor, side:THREE.DoubleSide, depthTest:false, depthWrite:false, transparent:true
+      });
+      const marca = new THREE.Mesh(geometria,material);
+      marca.renderOrder = ordem;
+      grupo.add(marca);
+    }
+    p.cena.cena.add(grupo);
+    return p.put(grupo);
+  }
+
+  function orientarBorda(p,bordas) {
+    const THREE = window.THREE;
+    const marcas = Array.from({length:4},()=>marcaDeOrientacao(p));
+    const desvio=bordas.length>1 ? .055 : .018;
+    function mover(fase) {
+      marcas.forEach((marca,i)=>{
+        const k=((fase+(i+.5)/4)%1)*bordas.length;
+        const {c,t}=bordas[Math.floor(k)];
+        const fracao=k%1, amostra=Math.max(desvio,Math.min(1-desvio,fracao));
+        const de=c(passo(...t,amostra-desvio)),ate=c(passo(...t,amostra+desvio));
+        const delta=sub(ate,de),comprimento=norm(...delta),centro=c(passo(...t,fracao));
+        marca.visible=centro.every(Number.isFinite)&&Number.isFinite(comprimento)&&comprimento>0;
+        if(!marca.visible)return;
+        const x=new THREE.Vector3(...delta).normalize();
+        const y=new THREE.Vector3().crossVectors(x,Math.abs(x.z)<.85 ? new THREE.Vector3(0,0,1) : new THREE.Vector3(0,1,0)).normalize();
+        const z=new THREE.Vector3().crossVectors(x,y);
+        marca.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(x,y,z));
+        marca.position.set(...centro);
+        marca.scale.setScalar(comprimento);
+      });
+      p.cena.atualizar();
+    }
+    mover(0);
+    p.aoAnimar(mover);
+  }
   const doGrafico=v=>v.modo!=='param',doParam=v=>v.modo==='param';
   A['stokes']={
-    titulo:'Teorema de Stokes',dimensao:'3d',
+    titulo:'Teorema de Stokes',dimensao:'3d',animarCena:true,
     escala(v){
       try{
         const {s,u,w,bordas}=stokesSuperficie(v);let m=1;
@@ -267,16 +313,15 @@
       const fluxo=G.riemann.integralDupla((a,b)=>produto(rot(s(a,b)),cruz(deriv(x=>s(x,b),a),deriv(y=>s(a,y),b))),u,w,G.atividade2d.integrate);
       p.param(s,u,w,{opacidade:.52,cor:C.roxo,malha:true,n:24});
       for(const {c,t} of bordas)p.curva3(c,t,C.laranja,{n:bordas.length>1?80:340});
-      const {c:c0,t:t0}=bordas[0],tm=t0[0]+(t0[1]-t0[0])*(bordas.length>1?.5:.12);
-      const prim=c0(tm);
-      p.vetor3(prim,soma(prim,escala(unidade(deriv(c0,tm)),.63)),C.laranja);
+      orientarBorda(p,bordas);
       if(v.campo)for(let i=1;i<6;i++)for(let j=0;j<8;j++){
         const q=s(passo(...u,i/6),passo(...w,j/8));
         p.vetor3(q,soma(q,escala(unidade(F(...q)),.52)),C.verde);
       }
       return 'Circulação ∮ F·dr ≈ '+fmt(circ)+' · fluxo de rot F ≈ '+fmt(fluxo)+'\n'+(auto
         ?'A borda é calculada a partir da região e percorrida no sentido anti-horário visto de cima, com o vetor normal apontando para cima.'
-        :'A igualdade pressupõe que a curva seja a borda orientada da superfície.');
+        :'A igualdade pressupõe que a curva seja a borda orientada da superfície.')
+        +'\nAs pontas laranja indicam o sentido de percurso da borda.';
     }
   };
 })(AulaGraph.migracao);
