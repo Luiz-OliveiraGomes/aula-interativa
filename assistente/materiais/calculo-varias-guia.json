@@ -211,7 +211,7 @@
       "titulo": "Teorema da Divergência para uma superfície fechada",
       "enunciado": "Como calcular o fluxo de \\(\\mathbf F=(x,y,z)\\) que sai da esfera unitária?",
       "resolucao": "Pelo teorema da divergência, o fluxo pela fronteira fechada, com normal exterior, iguala a integral de volume de \\(\\nabla\\cdot\\mathbf F\\). Aqui a divergência é \\(3\\) e o volume é \\(4\\pi/3\\), então o fluxo vale \\(4\\pi\\). Para usar o teorema com uma superfície aberta, feche-a com tampas e subtraia o fluxo delas.",
-      "palavras": "teorema da divergência Gauss superfície fechada fluxo exterior divergente volume diferença Stokes tampa",
+      "palavras": "teorema da divergência Gauss superfície fechada fluxo para fora exterior divergente volume diferença Stokes tampa",
       "url": "/teorema-da-divergencia/",
       "revisado": false
     }
